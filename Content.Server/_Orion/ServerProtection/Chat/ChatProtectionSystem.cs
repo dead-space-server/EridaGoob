@@ -130,6 +130,22 @@ public sealed class ChatProtectionSystem : EntitySystem
         return false;
     }
 
+    // Erida start
+    public bool ContainsOocBannedWord(string message)
+    {
+        if (!_protectionEnabled || string.IsNullOrEmpty(message))
+            return false;
+
+        if (!_cacheDone)
+        {
+            CachePrototypes();
+            _cacheDone = true;
+        }
+
+        return _oocWords.Any(word => message.Contains(word, StringComparison.OrdinalIgnoreCase));
+    }
+    // Erida end
+
     private void HandleViolation(ICommonSession player, string word, string channel)
     {
         var banReason = Loc.GetString("chat-protection-ban-reason", ("word", word), ("channel", channel));
