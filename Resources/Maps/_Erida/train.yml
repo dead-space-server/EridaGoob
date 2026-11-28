@@ -20910,12 +20910,7 @@ entities:
       supportedDisciplines:
       - Industrial
       - Arsenal
-      - Security
-      - Cargo
-      - Shaft
       - Experimental
-      - Robotics
-      - Medical
       - CivilianServices
 - proto: BalloonSyn
   entities:
@@ -118228,12 +118223,7 @@ entities:
       supportedDisciplines:
       - Industrial
       - Arsenal
-      - Security
-      - Cargo
-      - Shaft
       - Experimental
-      - Robotics
-      - Medical
       - CivilianServices
 - proto: SeedExtractor
   entities:
@@ -128154,12 +128144,7 @@ entities:
       supportedDisciplines:
       - Industrial
       - Arsenal
-      - Security
-      - Cargo
-      - Shaft
       - Experimental
-      - Robotics
-      - Medical
       - CivilianServices
 - proto: Vaccinator
   entities:

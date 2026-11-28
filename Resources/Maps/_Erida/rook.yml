@@ -38841,10 +38841,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: SeedExtractor
   entities:
   - uid: 6046
@@ -43257,10 +43257,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: Vaccinator
   entities:
   - uid: 6615

@@ -187531,10 +187531,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
   - uid: 28176
     components:
     - type: Transform
@@ -187542,10 +187542,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: SeedExtractor
   entities:
   - uid: 28177
@@ -205445,10 +205445,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: UniformScrubsColorBlue
   entities:
   - uid: 30922

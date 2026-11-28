@@ -138424,10 +138424,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: SeedExtractor
   entities:
   - uid: 20916
@@ -152354,10 +152354,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: UraniumReinforcedWindowDirectional
   entities:
   - uid: 22763
