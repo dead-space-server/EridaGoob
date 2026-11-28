@@ -319,7 +319,7 @@ namespace Content.Server.Database
                 traits.ToHashSet(),
                 loadouts,
                 barkVoice // Goob Station - Barks
-            ) { JobAlternateTitles = ParseJobAltTitles(profile) }; // Erida edit
+            ) { JobAlternateTitles = ParseJobAltTitles(profile), CDCharacterRecords = ParseCharacterRecords(profile) }; // Erida edit
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -353,7 +353,10 @@ namespace Content.Server.Database
             profile.Height = humanoid.Height; // Goobstation: port EE height/width sliders
             profile.Width = humanoid.Width; // Goobstation: port EE height/width sliders
             profile.CustomSpecies = humanoid.CustomSpecies; // Erida edit
-            profile.JobAlternateTitles = SerializeJobAltTitles(humanoid); // Erida edit
+            // Erida start
+            profile.JobAlternateTitles = SerializeJobAltTitles(humanoid);
+            profile.CharacterRecords = SerializeCharacterRecords(humanoid);
+            // Erida end
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();
             profile.Gender = humanoid.Gender.ToString();

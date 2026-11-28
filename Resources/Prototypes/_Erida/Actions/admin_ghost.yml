@@ -1,0 +1,13 @@
+- type: entity
+  parent: BaseAGhostAction
+  id: ActionAGhostShowCharacterRecords
+  name: Character Records Interface
+  description: View all of the character records.
+  components:
+  - type: Action
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: station_records }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: station_records }
+    keywords: [ "AI", "console", "interface" ]
+    priority: -10
+  - type: InstantAction
+    event: !type:ToggleIntrinsicUIEvent { key: enum.CharacterRecordConsoleKey.Key }

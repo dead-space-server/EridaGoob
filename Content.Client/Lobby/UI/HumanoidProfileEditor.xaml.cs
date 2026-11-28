@@ -520,6 +520,7 @@ namespace Content.Client.Lobby.UI
             #endregion Markings
 
             RefreshFlavorText();
+            InitializeRecordsTab(); // Erida edit
 
             RefreshVoiceTab(); // CorvaxGoob-TTS
 
@@ -1394,6 +1395,7 @@ namespace Content.Client.Lobby.UI
 
             UpdateTraitsSelection(); // DeltaV - Traits
             UpdateCustomSpeciesEdit(); // Erida edit
+            UpdateRecordsTab(); // Erida edit
 
 
             RefreshAntags();

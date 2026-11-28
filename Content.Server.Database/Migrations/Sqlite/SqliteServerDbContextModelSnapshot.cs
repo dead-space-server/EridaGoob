@@ -1209,6 +1209,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("char_name");
 
+                    b.Property<string>("CharacterRecords")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("character_records");
+
                     b.Property<string>("CustomSpecies")
                         .IsRequired()
                         .HasColumnType("TEXT")

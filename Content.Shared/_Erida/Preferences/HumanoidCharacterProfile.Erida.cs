@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Erida.Records;
 using Content.Shared._Erida.Roles;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -16,6 +17,22 @@ public sealed partial class HumanoidCharacterProfile
     /// </summary>
     [DataField]
     public Dictionary<ProtoId<JobPrototype>, ProtoId<JobAlternateTitlePrototype>> JobAlternateTitles { get; set; } = [];
+
+    /// <summary>
+    /// Most entries a character can have in each of its record lists.
+    /// </summary>
+    public const int MaxCharacterRecordEntries = 15;
+
+    /// <summary>
+    /// Medical, security and employment records the player wrote for this character.
+    /// </summary>
+    [DataField]
+    public PlayerProvidedCharacterRecords? CDCharacterRecords { get; set; } = PlayerProvidedCharacterRecords.DefaultRecords();
+
+    public HumanoidCharacterProfile WithCDCharacterRecords(PlayerProvidedCharacterRecords records)
+    {
+        return new(this) { CDCharacterRecords = records };
+    }
 
     public HumanoidCharacterProfile WithJobAltTitle(ProtoId<JobPrototype> job, ProtoId<JobAlternateTitlePrototype>? title)
     {
@@ -60,6 +77,29 @@ public sealed partial class HumanoidCharacterProfile
         {
             if (!TryGetJobAltTitle(job, prototypes, out _))
                 JobAlternateTitles.Remove(job);
+        }
+    }
+
+    private bool CharacterRecordsEqual(HumanoidCharacterProfile other)
+    {
+        if (CDCharacterRecords is not { } records || other.CDCharacterRecords is not { } otherRecords)
+            return CDCharacterRecords == other.CDCharacterRecords;
+
+        return records.MemberwiseEquals(otherRecords);
+    }
+
+    private void ValidateCharacterRecords(IPrototypeManager prototypes)
+    {
+        CDCharacterRecords ??= PlayerProvidedCharacterRecords.DefaultRecords();
+        CDCharacterRecords.Allergens.RemoveAll(allergen => !prototypes.HasIndex(allergen));
+        CDCharacterRecords.EnsureValid();
+
+        List<PlayerProvidedCharacterRecords.RecordEntry>[] lists =
+            [CDCharacterRecords.EmploymentEntries, CDCharacterRecords.MedicalEntries, CDCharacterRecords.SecurityEntries];
+        foreach (var list in lists)
+        {
+            if (list.Count > MaxCharacterRecordEntries)
+                list.RemoveRange(MaxCharacterRecordEntries, list.Count - MaxCharacterRecordEntries);
         }
     }
 }
