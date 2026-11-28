@@ -1,0 +1,65 @@
+- type: allergen
+  id: AllergenMilk
+  name: erida-allergen-milk
+  reagents: [ Milk, Cream, Butter ]
+
+- type: allergen
+  id: AllergenSoy
+  name: erida-allergen-soy
+  reagents: [ MilkSoy, Soysauce ]
+
+- type: allergen
+  id: AllergenChocolate
+  name: erida-allergen-chocolate
+  reagents: [ Theobromine ]
+
+- type: allergen
+  id: AllergenGarlic
+  name: erida-allergen-garlic
+  reagents: [ Allicin ]
+
+- type: allergen
+  id: AllergenAlcohol
+  name: erida-allergen-alcohol
+  reagents: [ Ethanol ]
+  reagentParents: [ BaseAlcohol ]
+
+- type: allergen
+  id: AllergenNicotine
+  name: erida-allergen-nicotine
+  reagents: [ Nicotine ]
+
+- type: allergen
+  id: AllergenBicaridine
+  name: erida-allergen-bicaridine
+  reagents: [ Bicaridine ]
+
+- type: allergen
+  id: AllergenKelotane
+  name: erida-allergen-kelotane
+  reagents: [ Kelotane ]
+
+- type: allergen
+  id: AllergenDermaline
+  name: erida-allergen-dermaline
+  reagents: [ Dermaline ]
+
+- type: allergen
+  id: AllergenDylovene
+  name: erida-allergen-dylovene
+  reagents: [ Dylovene ]
+
+- type: allergen
+  id: AllergenDexalin
+  name: erida-allergen-dexalin
+  reagents: [ Dexalin, DexalinPlus ]
+
+- type: allergen
+  id: AllergenInaprovaline
+  name: erida-allergen-inaprovaline
+  reagents: [ Inaprovaline ]
+
+- type: allergen
+  id: AllergenTricordrazine
+  name: erida-allergen-tricordrazine
+  reagents: [ Tricordrazine ]
