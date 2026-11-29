@@ -7,23 +7,23 @@
   components:
   - type: Sprite
     sprite: _Orion/Clothing/Back/Modsuits/suspicious.rsi
-  - type: ToggleableClothing
-    clothingPrototypes:
+  - type: ModSuit
+    theme: ModThemeStandard
+    parts:
       head: ClothingModsuitHelmetSuspicious
       gloves: ClothingModsuitGauntletsSuspicious
       outerClothing: ClothingModsuitChestplateSuspicious
       shoes: ClothingModsuitBootsSuspicious
 - type: entity
-  parent:
-  - ClothingModsuitSuspicious
-  - ClothingModsuitStandardPowerCell
+  parent: ClothingModsuitSuspicious
   id: ClothingModsuitSuspiciousPowerCell
+  suffix: High-Capacity Battery
   components:
   - type: ItemSlots
     slots:
-      cell_slot:
-        name: power-cell-slot-component-slot-name-default
-        startingItem: PowerCellHigh
+      mod-core:
+        name: modsuit-core-slot-name
+        startingItem: ModsuitCoreStandardHighCapacity
         whitelist:
           components:
-          - PowerCell
+          - ModCore
