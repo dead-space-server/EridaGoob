@@ -29,9 +29,11 @@
   - [bold]Накопление.[/bold] Страх растёт, пока живые видят вас, и резко подскакивает каждый раз, когда вы пугаете новую жертву. Если вас какое-то время никто не видит, он медленно спадает.
   - [bold]Скорость.[/bold] При полном страхе вы двигаетесь быстрее: нарастающая паника мешает от вас убежать.
   - [bold]Присутствие.[/bold] По мере накопления страха начинает играть ваша музыкальная тема, а с определённого момента за вами тянется кровавый след. Нажмите на индикатор [bold]Страх[/bold], чтобы выключить или снова включить тему для себя; ваши жертвы всё равно её слышат.
-  - [bold]Ужас.[/bold] Те, на кого вы охотитесь, сами накапливают страх. При 45% страха они замедляются, а при 90% начинают получать урон.
+  - [bold]Ужас.[/bold] Те, на кого вы охотитесь, сами накапливают страх. Чем сильнее они боятся, тем слабее их удары по вам, вплоть до 30% меньше урона при полном страхе. При сильном страхе (90) они начинают получать урон.
+  - [bold]Восстановление.[/bold] В материальной форме вы медленно лечитесь: от 0.2 урона в секунду при пустой шкале до 4 в секунду при полной. Не прячьтесь слишком долго в нематериальной форме.
+  - [bold]Возвышение.[/bold] После возвышения ваша шкала всегда заполнена, а ваши запугивания дают жертвам на 40+ страха больше обычного.
 
-Оставайтесь на виду, чтобы наращивать силу и сеять ужас.
+Оставайтесь на виду, чтобы наращивать силу и сеять ужас. Многие способности усиливаются вместе со шкалой страха.
 
   ## Способности
 
@@ -74,6 +76,7 @@ Can only be used on an incapacitated or restrained target within close range. Fo
   - Living souls: +1.5 slash damage, +5% armor per soul
   - Dead souls: +0.75 slash damage, +2.5% armor per soul
   - Maximum armor: 70% damage reduction
+  - The [bold]Soul Bonus[/bold] alert shows your bonus slash damage (top) and bonus armor (bottom)
   - Unlocks [bold]Possession[/bold] after stealing 10 souls
   - Triggers [bold]Ascendance[/bold] at 15 total souls (station-wide announcement)
   - After ascending, lights periodically flicker and break around you
@@ -85,7 +88,13 @@ Can only be used on an incapacitated or restrained target within close range. Fo
   <Box Orientation="Vertical">
     ## Relentless Grab
 
-When activated, your next punch will instantly hard-grab your target. Perfect for securing your targets onto your meatspikes.
+Hit someone with this to instantly grab them. How hard you hold on depends on your fear meter. Perfect for securing your targets onto your meatspikes.
+
+  - Below 20 fear: soft grab
+  - 20 to 40 fear: hard grab
+  - 41 fear and above: hard grab and a short (1.5 second) stun
+
+If used on a door it instantly forces it open and stops it from shutting for 5 seconds. Welded doors cannot be forced open.
 
 [italic]Cooldown: 15 seconds.[/italic]
   </Box>
@@ -104,7 +113,7 @@ An incredibly powerful attack mode tied to your machete. Activating this makes i
   - The 13th consecutive hit decapitates your victim
   - Missing or switching targets resets the combo
   - Killing a victim with massacre grants a temporary speed boost and healing (scales with hit count)
-  - Chain ends automatically if 10 seconds pass without landing a hit
+  - Chain ends automatically if 10 seconds pass without landing a hit. A countdown next to your cursor shows the time left
 
 [italic]Cooldown: 20 seconds.[/italic]
   </Box>
@@ -170,7 +179,7 @@ Instantly summon an Ominious Meat Spike at your current position. Victims who ge
   <Box Orientation="Vertical">
     ## Stagger Area
 
-Release a wave of terror in a 3.5 tile radius around you, slowing all nearby enemies by 50% for 8 seconds. Very useful for catching fleeing victims.
+Release a wave of terror around you, slowing all nearby enemies by 50% for 8 seconds. The radius grows with your current fear meter, from 3.5 tiles with an empty meter up to 10 tiles at full fear.
 
 [italic]Cooldown: 20 seconds.[/italic]
   </Box>
@@ -207,6 +216,9 @@ Toggleable night vision that allows you to see perfectly in darkness with a red 
   - Пока он нематериален, перезарядка его способностей заморожена.
   - Держитесь группами и передвигайтесь вместе: Мясник лучше всего справляется с одиночками.
   - Если он схватил вас крепким захватом и пытается насадить на мясной крюк, это можно прервать толчком.
+  - Он может открыть даже заболтированные двери. Остановят его только заваренные.
+  - Чем больше ваш страх, тем меньше урона вы ему наносите, вплоть до 30%.
+  - Если держаться за Мясника, можно последовать за ним при телепорте после возрождения.
   - Он не может пользоваться огнестрельным оружием.
   - У него нет критического состояния. Он либо жив, либо мёртв.
 

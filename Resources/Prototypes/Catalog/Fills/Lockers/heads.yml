@@ -4,6 +4,7 @@
   id: LockerFillQuarterMaster
   table: !type:AllSelector
     children:
+    - id: ModsuitPlatingLoader # Goob
     - id: BoxEncryptionKeyCargo
     - id: BoxFolderQmClipboard
     - id: BoxQMCircuitboards
@@ -19,11 +20,6 @@
     - id: CargoMegaphone # goob - loudspeaker
     - id: SlotMachineHighRollerFlatPack # Goob - gambling
     - id: CargoComputerCommsFlatpack # erida edit
-    - id: CandyBowlFilledLollypopsMystery # Goob - Happy Halloween!
-    - !type:NestedSelector # Goob - Happy Halloween!
-      tableId: RandomSnackTable
-      rolls: !type:RangeNumberSelector
-        range: 1, 4
 
 - type: entity
   id: LockerQuarterMasterFilled
@@ -40,6 +36,7 @@
   id: LockerFillCaptainNoLaser
   table: !type:AllSelector
     children:
+    - id: ModsuitPlatingCaptain # Goob
     - id: CaptainIDCard
     - id: CigarGoldCase
       prob: 0.25
@@ -61,11 +58,6 @@
       conditions:
       - !type:PlayerCountCondition
         max: 15
-    - id: CandyBowlFilledLollypopsMystery # Goob - Happy Halloween!
-    - !type:NestedSelector # Goob - Happy Halloween!
-      tableId: RandomSnackTable
-      rolls: !type:RangeNumberSelector
-        range: 1, 4
 
 # No laser table + Laser table
 - type: entityTable
@@ -81,7 +73,7 @@
   id: FillCaptainHardsuit
   table: !type:AllSelector
     children:
-    - id: UndeterminedVoidsuitCaptain # Goobstation - Modsuit Update
+    - id: ClothingOuterHardsuitCap
     - id: ClothingMaskGasCaptain
     - id: JetpackCaptainFilled
     - id: OxygenTankFilled
@@ -147,18 +139,12 @@
     - id: ClothingNeckGoldmedal
     - id: DoorRemoteService
     - id: HoPIDCard
-    - id: ComputerFundingAllocationFlatpack # Goobstation
-    - id: ComputerCargoRequestServiceFlatpack # Goobstation
     - id: WeaponDisabler
     - id: ClothingEyesHudCommand
     - id: ServiceTechFabCircuitboard # Goobstation - Service Techfab
     - id: CommandMegaphone # goob - loudspeakers
     - id: ServiceComputerCommsFlatpack # erida edit
-    - id: CandyBowlFilledLollypopsMystery # Goob - Happy Halloween!
-    - !type:NestedSelector # Goob - Happy Halloween!
-      tableId: RandomSnackTable
-      rolls: !type:RangeNumberSelector
-        range: 1, 4
+    - id: ShredderFlatpack # Goob
 
 - type: entity
   id: LockerHeadOfPersonnelFilled
@@ -202,11 +188,6 @@
     - id: RCDRechargingCE
     - id: EngiComputerCommsFlatpack # erida edit
     - id: MaterialSiloFlatpack # Goob
-    - id: CandyBowlFilledLollypopsMystery # Goob - Happy Halloween!
-    - !type:NestedSelector # Goob - Happy Halloween!
-      tableId: RandomSnackTable
-      rolls: !type:RangeNumberSelector
-        range: 1, 4
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -283,11 +264,6 @@
     - id: DiseaseDiagnoserFlatPack
     - id: VaccinatorFlatPack
     - id: MedicalComputerCommsFlatpack # erida edit
-    - id: CandyBowlFilledLollypopsMystery # Happy Halloween!
-    - !type:NestedSelector # Happy Halloween!
-      tableId: RandomSnackTable
-      rolls: !type:RangeNumberSelector
-        range: 1, 4
     # Goobstation End
 
 # Hardsuit table, used for suit storage as well
@@ -331,6 +307,7 @@
   id: LockerFillResearchDirectorNoHardsuit
   table: !type:AllSelector
     children:
+    - id: ModsuitPlatingRD # Goob
     - id: Intellicard
     - id: BoxEncryptionKeyScience
     - id: BoxRDCircuitboards
@@ -349,11 +326,6 @@
     - id: ClothingBeltGeminiHoloProjector # Goobstation - Who better to do science with than yourself?
     - id: MMI # Goobstation
     - id: ScienceComputerCommsFlatpack # erida edit
-    - id: CandyBowlFilledLollypopsMystery # Goob - Happy Halloween!
-    - !type:NestedSelector # Goob - Happy Halloween!
-      tableId: RandomSnackTable
-      rolls: !type:RangeNumberSelector
-        range: 1, 4
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -361,7 +333,7 @@
   table: !type:AllSelector
     children:
     - id: ClothingMaskBreath
-    - id: UndeterminedVoidsuitRD
+    - id: ClothingOuterHardsuitRd
     - id: OxygenTankFilled
     - id: NitrogenTankFilled
 
@@ -396,6 +368,7 @@
   id: LockerFillHeadOfSecurityNoHardsuit
   table: !type:AllSelector
     children:
+    - id: ModsuitPlatingHeadOfSecurity # Goob
    # - id: WeaponEnergyMagnum # Goobstation - Remove Energy Magnum
     - id: BookSpaceLaw
     - id: BoxEncryptionKeySecurity
@@ -419,7 +392,6 @@
     - id: ClothingBeltSheathHeadOfSecurityFilled # Goobstation - security revamp
     - id: MaterialSiloFlatpack # Goob
     - id: SecurityComputerCommsFlatpack # erida edit
-    - id: FoodPacketLollypopTrash # Goob - ...happy halloween?
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -427,7 +399,7 @@
   table: !type:AllSelector
     children:
     - id: ClothingMaskGasSwat
-    - id: UndeterminedVoidsuitHeadOfSecurity # Goob edit
+    - id: ClothingOuterHardsuitSecurityRed
     - id: JetpackSecurityFilled
     - id: OxygenTankFilled
     - id: NitrogenTankFilled
@@ -469,11 +441,6 @@
     - id: BikeHorn
     - id: FoodMango #Goobstation
       prob: 0.65
-    - !type:NestedSelector # Goob - Happy Halloween!
-      tableId: RandomSnackTable
-      prob: 0.9
-      rolls: !type:RangeNumberSelector
-        range: 2, 6
 
 - type: entity
   id: LockerFreezerVaultFilled
