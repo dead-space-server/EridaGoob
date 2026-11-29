@@ -2461,3 +2461,12 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/127
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Fix] Decals issue'
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: Апстрим
+  id: 182
+  time: '2026-11-29T01:04:47.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/126
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Upstream
