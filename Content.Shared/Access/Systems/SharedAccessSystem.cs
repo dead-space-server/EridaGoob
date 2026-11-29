@@ -77,14 +77,9 @@ namespace Content.Shared.Access.Systems
             if (!Resolve(uid, ref access))
                 return false;
 
-            foreach (var group in newGroups)
-            {
-                if (!_prototypeManager.Resolve<AccessGroupPrototype>(group, out var proto))
-                    continue;
-
-                access.Tags.UnionWith(proto.Tags);
-            }
-
+            // Erida start
+            AddGroupsTo(access.Tags, newGroups);
+            // Erida end
             Dirty(uid, access);
             return true;
         }
@@ -105,17 +100,32 @@ namespace Content.Shared.Access.Systems
             if (!Resolve(uid, ref access))
                 return;
 
-            access.Tags.Clear();
-            access.Tags.UnionWith(prototype.Access);
-            Dirty(uid, access);
+            // Erida start
+            TrySetTags(uid, GetJobAccess(prototype, extended), access);
+        }
 
-            TryAddGroups(uid, prototype.AccessGroups, access);
-
+        public HashSet<ProtoId<AccessLevelPrototype>> GetJobAccess(JobPrototype job, bool extended)
+        {
+            var tags = new HashSet<ProtoId<AccessLevelPrototype>>(job.Access);
+            AddGroupsTo(tags, job.AccessGroups);
             if (extended)
             {
-                access.Tags.UnionWith(prototype.ExtendedAccess);
-                TryAddGroups(uid, prototype.ExtendedAccessGroups, access);
+                tags.UnionWith(job.ExtendedAccess);
+                AddGroupsTo(tags, job.ExtendedAccessGroups);
+            }
+
+            return tags;
+        }
+
+        private void AddGroupsTo(HashSet<ProtoId<AccessLevelPrototype>> tags,
+            IEnumerable<ProtoId<AccessGroupPrototype>> groups)
+        {
+            foreach (var group in groups)
+            {
+                if (_prototypeManager.Resolve<AccessGroupPrototype>(group, out var prototype))
+                    tags.UnionWith(prototype.Tags);
             }
         }
+        // Erida end
     }
 }

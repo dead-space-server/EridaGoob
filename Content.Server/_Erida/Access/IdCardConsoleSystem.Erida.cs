@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using System.Linq;
+using Content.Server.Station.Components;
+using Content.Server.Station.Systems;
+using Content.Shared.Access;
+using Content.Shared.Access.Components;
+using Content.Shared.Roles;
+using Content.Shared.StationRecords;
+using Robust.Shared.Prototypes;
+using static Content.Shared.Access.Components.IdCardConsoleComponent;
+
+namespace Content.Server.Access.Systems;
+
+public sealed partial class IdCardConsoleSystem
+{
+    [Dependency] private readonly StationSystem _station = default!;
+
+    private void OnEditTargetIdMessage(EntityUid uid, IdCardConsoleComponent component, EditTargetIdMessage args)
+    {
+        if (args.Actor is not { Valid: true } player ||
+            component.TargetIdSlot.Item is not { Valid: true } target ||
+            GetNetEntity(target) != args.Target ||
+            !PrivilegedIdIsAuthorized(uid, component, out var privilegedId) ||
+            !TryComp<IdCardComponent>(target, out var card))
+        {
+            return;
+        }
+
+        switch (args.Edit)
+        {
+            case CardEdit.FullName:
+                WriteDetails(target, card, player, fullName: args.Value);
+                break;
+            case CardEdit.JobTitle:
+                WriteDetails(target, card, player, jobTitle: args.Value);
+                break;
+            case CardEdit.Preset:
+            case CardEdit.Access:
+            case CardEdit.AllAccess:
+                EditAccess(uid, target, privilegedId.Value, player, card, args);
+                break;
+        }
+
+        UpdateUserInterface(uid, component, args);
+    }
+
+    private void EditAccess(EntityUid console, EntityUid target, EntityUid privilegedId, EntityUid player,
+        IdCardComponent card, EditTargetIdMessage edit)
+    {
+        if (_access.TryGetTags(target) is not { } tags)
+            return;
+
+        var extended = UsesExtendedJobAccess(console);
+        var editable = GetConsoleAccessLevels(console, extended);
+        editable.IntersectWith(_accessReader.FindAccessTags(privilegedId));
+        var oldTags = tags.ToHashSet();
+        var newTags = new HashSet<ProtoId<AccessLevelPrototype>>(oldTags);
+
+        switch (edit.Edit)
+        {
+            case CardEdit.Preset:
+                var job = GetConsoleJobs().FirstOrDefault(candidate => candidate.ID == edit.Value);
+                if (job == null)
+                    return;
+
+                var jobAccess = _access.GetJobAccess(job, extended);
+                jobAccess.IntersectWith(editable);
+                newTags.ExceptWith(editable);
+                newTags.UnionWith(jobAccess);
+                WriteDetails(target, card, player, jobTitle: job.LocalizedName, job: job);
+                break;
+            case CardEdit.Access:
+                ProtoId<AccessLevelPrototype> level = edit.Value;
+                if (!editable.Contains(level))
+                    return;
+
+                if (edit.Enabled)
+                    newTags.Add(level);
+                else
+                    newTags.Remove(level);
+                break;
+            case CardEdit.AllAccess:
+                if (edit.Enabled)
+                    newTags.UnionWith(editable);
+                else
+                    newTags.ExceptWith(editable);
+                break;
+        }
+
+        WriteAccess(target, player, oldTags, newTags);
+    }
+
+    private bool UsesExtendedJobAccess(EntityUid console) =>
+        TryComp(_station.GetOwningStation(console), out StationJobsComponent? jobs) && jobs.ExtendedAccess;
+
+    private IdCardConsoleBoundUserInterfaceState BuildConsoleState(EntityUid console, IdCardConsoleComponent component)
+    {
+        var operatorId = component.PrivilegedIdSlot.Item;
+        var targetId = component.TargetIdSlot.Item;
+        TryComp<IdCardComponent>(targetId, out var card);
+        TryComp<AccessComponent>(targetId, out var access);
+
+        var job = card?.JobPrototype ?? new ProtoId<JobPrototype>(string.Empty);
+        if (TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage) &&
+            keyStorage.Key is { } key &&
+            _record.TryGetRecord<GeneralStationRecord>(key, out var record))
+        {
+            job = record.JobPrototype;
+        }
+
+        var validOperator = operatorId is { Valid: true } ? operatorId : null;
+        var validTarget = targetId is { Valid: true } ? targetId : null;
+        return new IdCardConsoleBoundUserInterfaceState(
+            component.PrivilegedIdSlot.HasItem,
+            PrivilegedIdIsAuthorized(console, component, out _),
+            validTarget.HasValue,
+            card?.FullName,
+            card?.LocalizedJobTitle,
+            access?.Tags.ToList(),
+            validOperator is { } operatorEntity ? _accessReader.FindAccessTags(operatorEntity).ToList() : null,
+            job,
+            validOperator is { } operatorCard ? Name(operatorCard) : string.Empty,
+            validTarget is { } targetCard ? Name(targetCard) : string.Empty,
+            GetNetEntity(validOperator),
+            GetNetEntity(validTarget),
+            validTarget.HasValue && UsesExtendedJobAccess(console),
+            card?.JobIcon);
+    }
+
+    private void WriteDetails(EntityUid targetId, IdCardComponent card, EntityUid player,
+        string? fullName = null, string? jobTitle = null, JobPrototype? job = null)
+    {
+        if (fullName != null)
+            _idCard.TryChangeFullName(targetId, fullName, card, player);
+
+        if (jobTitle != null)
+            _idCard.TryChangeJobTitle(targetId, jobTitle, card, player);
+
+        if (job != null)
+        {
+            if (_prototype.TryIndex(job.Icon, out var icon))
+                _idCard.TryChangeJobIcon(targetId, icon, card, player);
+            _idCard.TryChangeJobDepartment(targetId, job, card);
+            card.JobPrototype = job.ID;
+            Dirty(targetId, card);
+        }
+
+        UpdateStationRecord(targetId, fullName == null ? null : card.FullName ?? string.Empty,
+            jobTitle == null ? null : card.LocalizedJobTitle ?? string.Empty, job);
+    }
+}

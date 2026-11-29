@@ -28,7 +28,7 @@ using Robust.Shared.Random;
 namespace Content.Server.Access.Systems;
 
 [UsedImplicitly]
-public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
+public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem // Erida edit
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly StationRecordsSystem _record = default!;
@@ -47,6 +47,7 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
         base.Initialize();
 
         SubscribeLocalEvent<IdCardConsoleComponent, WriteToTargetIdMessage>(OnWriteToTargetIdMessage);
+        SubscribeLocalEvent<IdCardConsoleComponent, EditTargetIdMessage>(OnEditTargetIdMessage); // Erida edit
 
         // one day, maybe bound user interfaces can be shared too.
         SubscribeLocalEvent<IdCardConsoleComponent, ComponentStartup>(UpdateUserInterface);
@@ -74,59 +75,13 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
         if (!component.Initialized)
             return;
 
-        var privilegedIdName = string.Empty;
-        List<ProtoId<AccessLevelPrototype>>? possibleAccess = null;
-        if (component.PrivilegedIdSlot.Item is { Valid: true } item)
-        {
-            privilegedIdName = Comp<MetaDataComponent>(item).EntityName;
-            possibleAccess = _accessReader.FindAccessTags(item).ToList();
-        }
-
-        IdCardConsoleBoundUserInterfaceState newState;
-        // this could be prettier
-        if (component.TargetIdSlot.Item is not { Valid: true } targetId)
-        {
-            newState = new IdCardConsoleBoundUserInterfaceState(
-                component.PrivilegedIdSlot.HasItem,
-                PrivilegedIdIsAuthorized(uid, component, out _),
-                false,
-                null,
-                null,
-                null,
-                possibleAccess,
-                string.Empty,
-                privilegedIdName,
-                string.Empty);
-        }
-        else
-        {
-            var targetIdComponent = Comp<IdCardComponent>(targetId);
-            var targetAccessComponent = Comp<AccessComponent>(targetId);
-
-            var jobProto = targetIdComponent.JobPrototype ?? new ProtoId<JobPrototype>(string.Empty);
-            if (TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
-                && keyStorage.Key is { } key
-                && _record.TryGetRecord<GeneralStationRecord>(key, out var record))
-            {
-                jobProto = record.JobPrototype;
-            }
-
-            newState = new IdCardConsoleBoundUserInterfaceState(
-                component.PrivilegedIdSlot.HasItem,
-                PrivilegedIdIsAuthorized(uid, component, out _),
-                true,
-                targetIdComponent.FullName,
-                targetIdComponent.LocalizedJobTitle,
-                targetAccessComponent.Tags.ToList(),
-                possibleAccess,
-                jobProto,
-                privilegedIdName,
-                Name(targetId));
-        }
-
-        _userInterface.SetUiState(uid, IdCardConsoleUiKey.Key, newState);
+        // Erida start
+        var state = BuildConsoleState(uid, component);
+        _userInterface.SetUiState(uid, IdCardConsoleUiKey.Key, state);
+        // Erida end
     }
 
+    // Erida start
     /// <summary>
     /// Called whenever an access button is pressed, adding or removing that access from the target ID card.
     /// Writes data passed from the UI into the ID stored in <see cref="IdCardConsoleComponent.TargetIdSlot"/>, if present.
@@ -145,39 +100,16 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
         if (component.TargetIdSlot.Item is not { Valid: true } targetId || !PrivilegedIdIsAuthorized(uid, component, out var privilegedId))
             return;
 
-        _idCard.TryChangeFullName(targetId, newFullName, player: player);
-        _idCard.TryChangeJobTitle(targetId, newJobTitle, player: player);
-
-        if (_prototype.TryIndex(newJobProto, out var job) // Goob - Fix (client input, no log)
-            && _prototype.Resolve(job.Icon, out var jobIcon))
-        {
-            _idCard.TryChangeJobIcon(targetId, jobIcon, player: player);
-            _idCard.TryChangeJobDepartment(targetId, job);
-        }
-
-        UpdateStationRecord(uid, targetId, newFullName, newJobTitle, job);
-        if ((!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
-            || keyStorage.Key is not { } key
-            || !_record.TryGetRecord<GeneralStationRecord>(key, out _))
-            && newJobProto != string.Empty)
-        {
-            Comp<IdCardComponent>(targetId).JobPrototype = newJobProto;
-        }
-
         if (!newAccessList.TrueForAll(x => component.AccessLevels.Contains(x)))
         {
             _sawmill.Warning($"User {ToPrettyString(uid)} tried to write unknown access tag.");
             return;
         }
 
-        var oldTags = _access.TryGetTags(targetId)?.ToList() ?? new List<ProtoId<AccessLevelPrototype>>();
-
-        if (oldTags.SequenceEqual(newAccessList))
-            return;
-
-        // I hate that C# doesn't have an option for this and don't desire to write this out the hard way.
-        // var difference = newAccessList.Difference(oldTags);
-        var difference = newAccessList.Union(oldTags).Except(newAccessList.Intersect(oldTags)).ToHashSet();
+        var oldTags = _access.TryGetTags(targetId)?.ToHashSet() ?? [];
+        var newTags = newAccessList.ToHashSet();
+        var difference = new HashSet<ProtoId<AccessLevelPrototype>>(oldTags);
+        difference.SymmetricExceptWith(newTags);
         var privilegedPerms = _accessReader.FindAccessTags(privilegedId.Value);
         if (!difference.IsSubsetOf(privilegedPerms))
         {
@@ -185,15 +117,23 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
             return;
         }
 
-        var addedTags = newAccessList.Except(oldTags).Select(tag => "+" + tag).ToList();
-        var removedTags = oldTags.Except(newAccessList).Select(tag => "-" + tag).ToList();
-        _access.TrySetTags(targetId, newAccessList);
-
-        /*TODO: ECS SharedIdCardConsoleComponent and then log on card ejection, together with the save.
-        This current implementation is pretty shit as it logs 27 entries (27 lines) if someone decides to give themselves AA*/
-        _adminLogger.Add(LogType.Action,
-            $"{player} has modified {targetId} with the following accesses: [{string.Join(", ", addedTags.Union(removedTags))}] [{string.Join(", ", newAccessList)}]");
+        _prototype.TryIndex(newJobProto, out var job);
+        WriteDetails(targetId, Comp<IdCardComponent>(targetId), player, newFullName, newJobTitle, job);
+        WriteAccess(targetId, player, oldTags, newTags);
     }
+
+    private void WriteAccess(EntityUid targetId, EntityUid player,
+        HashSet<ProtoId<AccessLevelPrototype>> oldTags, HashSet<ProtoId<AccessLevelPrototype>> newTags)
+    {
+        if (oldTags.SetEquals(newTags) || !_access.TrySetTags(targetId, newTags))
+            return;
+
+        var addedTags = newTags.Except(oldTags).Select(tag => "+" + tag);
+        var removedTags = oldTags.Except(newTags).Select(tag => "-" + tag);
+        _adminLogger.Add(LogType.Action,
+            $"{player} changed access on {targetId}: [{string.Join(", ", addedTags.Concat(removedTags))}] [{string.Join(", ", newTags)}]");
+    }
+    // Erida end
 
     /// <summary>
     /// Returns true if there is an ID in <see cref="IdCardConsoleComponent.PrivilegedIdSlot"/> and said ID satisfies the requirements of <see cref="AccessReaderComponent"/>.
@@ -211,7 +151,8 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
         return _accessReader.IsAllowed(id.Value, uid, reader);
     }
 
-    private void UpdateStationRecord(EntityUid uid, EntityUid targetId, string newFullName, ProtoId<AccessLevelPrototype> newJobTitle, JobPrototype? newJobProto)
+    // Erida start
+    private void UpdateStationRecord(EntityUid targetId, string? newFullName, string? newJobTitle, JobPrototype? newJobProto)
     {
         if (!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
             || keyStorage.Key is not { } key
@@ -220,8 +161,10 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
             return;
         }
 
-        record.Name = newFullName;
-        record.JobTitle = newJobTitle;
+        if (newFullName != null)
+            record.Name = newFullName;
+        if (newJobTitle != null)
+            record.JobTitle = newJobTitle;
 
         if (newJobProto != null)
         {
@@ -231,6 +174,7 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
 
         _record.Synchronize(key);
     }
+    // Erida end
 
     private void OnMachineDeconstructed(Entity<IdCardConsoleComponent> entity, ref MachineDeconstructedEvent args)
     {

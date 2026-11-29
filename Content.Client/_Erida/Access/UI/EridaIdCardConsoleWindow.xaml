@@ -1,0 +1,89 @@
+<ui:FancyWindow xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:access="clr-namespace:Content.Client._Erida.Access.UI"
+                Title="{Loc erida-id-console-title}"
+                SetSize="1000 650" MinSize="820 435" Resizable="True">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <PanelContainer Name="OperatorPanel" HorizontalExpand="True">
+                <BoxContainer Orientation="Horizontal" Margin="8 5" SeparationOverride="7">
+                    <SpriteView Name="OperatorSprite" SetSize="36 36" Stretch="Fill" VerticalAlignment="Center" />
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Text="{Loc erida-id-console-operator}" StyleClasses="LabelSubText" />
+                        <Label Name="OperatorName" ClipText="True" />
+                    </BoxContainer>
+                    <Button Name="PrivilegedIdButton" Access="Public" VerticalAlignment="Center" MinHeight="28" />
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer Name="TargetPanel" HorizontalExpand="True">
+                <BoxContainer Orientation="Horizontal" Margin="8 5" SeparationOverride="7">
+                    <SpriteView Name="TargetSprite" SetSize="36 36" Stretch="Fill" VerticalAlignment="Center" />
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Text="{Loc erida-id-console-target}" StyleClasses="LabelSubText" />
+                        <Label Name="TargetName" ClipText="True" />
+                    </BoxContainer>
+                    <Button Name="TargetIdButton" Access="Public" VerticalAlignment="Center" MinHeight="28" />
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
+            <ScrollContainer SetWidth="270" HScrollEnabled="False" ReserveScrollbarSpace="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
+                    <PanelContainer StyleClasses="PanelDark">
+                        <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="5">
+                            <Label Text="{Loc erida-id-console-card-details}" StyleClasses="LabelHeading" />
+                            <Label Text="{Loc id-card-console-window-full-name-label}" StyleClasses="LabelSubText" />
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                                <LineEdit Name="FullNameEdit" HorizontalExpand="True" />
+                                <Button Name="SaveNameButton" Text="{Loc id-card-console-window-save-button}" />
+                            </BoxContainer>
+                            <Label Text="{Loc id-card-console-window-job-title-label}" StyleClasses="LabelSubText" />
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                                <TextureRect Name="JobIconView" SetSize="16 16" TextureScale="2 2" Stretch="KeepAspectCentered" VerticalAlignment="Center" Visible="False" />
+                                <LineEdit Name="JobTitleEdit" HorizontalExpand="True" />
+                                <RichTextLabel Name="JobTitlePreview" HorizontalExpand="True" Visible="False" />
+                                <Button Name="SaveJobButton" Text="{Loc id-card-console-window-save-button}" />
+                            </BoxContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <PanelContainer StyleClasses="PanelDark">
+                        <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+                            <Label Text="{Loc erida-id-console-job-preset}" StyleClasses="LabelHeading" />
+                            <access:EridaIdCardPresetPicker Name="PresetPicker" HorizontalExpand="True" />
+                            <BoxContainer Name="PresetPreview" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                                <RichTextLabel Name="AddedAccess" />
+                                <RichTextLabel Name="RemovedAccess" />
+                                <RichTextLabel Name="UnavailableAccess" />
+                                <Label Name="UnchangedAccess" Text="{Loc erida-id-console-no-access-change}" StyleClasses="LabelSubText" />
+                                <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right" SeparationOverride="4">
+                                    <Button Name="CancelPresetButton" Text="{Loc erida-id-console-cancel}" />
+                                    <Button Name="ApplyPresetButton" Text="{Loc erida-id-console-apply}" />
+                                </BoxContainer>
+                            </BoxContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <Button Name="ManifestButton" Access="Public" Text="{Loc crew-manifest-button-label}" HorizontalAlignment="Left" />
+                </BoxContainer>
+            </ScrollContainer>
+            <PanelContainer StyleClasses="PanelDark" HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="7">
+                    <Label Text="{Loc erida-id-console-access}" StyleClasses="LabelHeading" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <LineEdit Name="AccessSearch" PlaceHolder="{Loc erida-id-console-search}" HorizontalExpand="True" />
+                        <Button Name="AllFilter" Text="{Loc erida-id-console-filter-all}" ToggleMode="True" />
+                        <Button Name="GrantedFilter" Text="{Loc erida-id-console-filter-granted}" ToggleMode="True" />
+                        <Button Name="EditableFilter" Text="{Loc erida-id-console-filter-editable}" ToggleMode="True" />
+                    </BoxContainer>
+                    <ScrollContainer Name="AccessScroll" VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True">
+                        <access:EridaIdCardAccessLayout Name="AccessGroups" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <Label Name="EmptyAccess" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True" StyleClasses="LabelSubText" Visible="False" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="5" HorizontalAlignment="Right">
+                        <Button Name="GrantAllButton" Text="{Loc id-card-console-window-select-all-button}" />
+                        <Button Name="RevokeAllButton" Text="{Loc id-card-console-window-deselect-all-button}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+</ui:FancyWindow>
