@@ -709,12 +709,7 @@ public sealed partial class ServerApi : IPostInjectInit
         PlayerNotFound = 4,
         GameRuleNotFound = 5,
         BadRequest = 6,
-        // Erida start
-        PlayTimeNotLoaded = 7,
-        OocDisabled = 8,
-        PlayerBanned = 9,
-        MessageBlocked = 10,
-        // Erida end
+        PlayTimeNotLoaded = 7, // Erida edit
     }
 
     #endregion

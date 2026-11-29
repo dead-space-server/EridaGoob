@@ -10,10 +10,7 @@ using System.Web;
 using Content.Server._Erida.Discord;
 using Content.Server._Erida.Discord.Linking;
 using Content.Server._Erida.Players;
-using Content.Server._Erida.Sponsor;
 using Content.Server.Administration.Logs;
-using Content.Server.Database;
-using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
@@ -28,7 +25,6 @@ public sealed partial class ServerApi
     [Dependency] private readonly PlayTimeEditManager _playTimeEdit = default!;
     [Dependency] private readonly EridaWebhooks _eridaWebhooks = default!;
     [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
 
     private void InitializeEridaPart()
     {
@@ -37,8 +33,6 @@ public sealed partial class ServerApi
         RegisterHandler(HttpMethod.Get, "/admin/playtime/trackers", GetPlayTimeTrackers);
         RegisterHandler(HttpMethod.Get, "/admin/playtime", GetPlayTime);
         RegisterActorHandler(HttpMethod.Post, "/admin/actions/playtime/add", ActionAddPlayTime);
-
-        RegisterHandler(HttpMethod.Post, "/ooc/discord", ActionDiscordOoc);
     }
 
     private async Task RequestUpdateDiscordLinkingData(IStatusHandlerContext context)
@@ -200,62 +194,6 @@ public sealed partial class ServerApi
         });
     }
 
-    /// <summary>
-    /// Sends a sponsor's message from a Discord channel to OOC under their SS14 name. The bot checks the subscription
-    /// and the account link, the game checks bans and the OOC state.
-    /// </summary>
-    private async Task ActionDiscordOoc(IStatusHandlerContext context)
-    {
-        var body = await ReadJson<DiscordOocBody>(context);
-        if (body == null)
-            return;
-
-        var message = body.Message?.ReplaceLineEndings(" ").Trim() ?? "";
-        if (message.Length == 0 || body.Rank <= 0)
-        {
-            await RespondBadRequest(context, "Message and a positive rank are required");
-            return;
-        }
-
-        if (message.Length > _config.GetCVar(CCVars.ChatMaxMessageLength))
-        {
-            await RespondBadRequest(context, "Message is too long");
-            return;
-        }
-
-        var userId = new NetUserId(body.UserId);
-        if (await _playerLocator.LookupIdAsync(userId) is not { } located)
-        {
-            await RespondPlayerNotFound(context);
-            return;
-        }
-
-        if (await _db.GetBanAsync(null, userId, null, null) != null)
-        {
-            await RespondError(context, ErrorCode.PlayerBanned, HttpStatusCode.Forbidden, "Player is banned");
-            return;
-        }
-
-        await RunOnMainThread(async () =>
-        {
-            var sponsors = _entitySystemManager.GetEntitySystem<SponsorManagerSystem>();
-            switch (sponsors.TrySendDiscordOoc(located.Username, body.Rank, message))
-            {
-                case DiscordOocResult.OocDisabled:
-                    await RespondError(context, ErrorCode.OocDisabled, HttpStatusCode.Conflict, "OOC is disabled");
-                    return;
-                case DiscordOocResult.BannedWord:
-                    await RespondError(context,
-                        ErrorCode.MessageBlocked,
-                        HttpStatusCode.UnprocessableContent,
-                        "Message contains a banned word");
-                    return;
-            }
-
-            await RespondOk(context);
-        });
-    }
-
     private static Dictionary<string, long> ToMinutes(Dictionary<string, TimeSpan> times)
     {
         return times.ToDictionary(t => t.Key, t => (long) t.Value.TotalMinutes);
@@ -292,21 +230,6 @@ public sealed partial class ServerApi
         public required Dictionary<string, int> Minutes { get; init; }
 
         public string? Reason { get; init; }
-    }
-
-    private sealed class DiscordOocBody
-    {
-        /// <summary>
-        /// SS14 account linked to the Discord author.
-        /// </summary>
-        public required Guid UserId { get; init; }
-
-        /// <summary>
-        /// Boosty rank of the author, picks the name color.
-        /// </summary>
-        public required int Rank { get; init; }
-
-        public required string Message { get; init; }
     }
 
     private sealed record PlayTimeTrackerInfo(string Id, string Name);

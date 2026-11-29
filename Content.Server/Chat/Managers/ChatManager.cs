@@ -3,7 +3,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
-using Content.Server._Erida.Sponsor;
 using Content.Server._Orion.ServerProtection.Chat;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -308,13 +307,6 @@ internal sealed partial class ChatManager : IChatManager
                     ("message", FormattedMessage.EscapeText(message)));
             }
         }
-        // Erida start
-        else if (_netConfigManager.GetClientCVar(player.Channel, CCVars.ShowOocPatronColor)
-            && _entityManager.System<SponsorManagerSystem>().TryWrapOoc(player, message, colorOverride, out var sponsorMessage))
-        {
-            wrappedMessage = sponsorMessage;
-        }
-        // Erida end
 
         //TODO: player.Name color, this will need to change the structure of the MsgChatMessage
         ChatMessageToAll(ChatChannel.OOC, message, wrappedMessage, EntityUid.Invalid, hideChat: false, recordReplay: true, colorOverride: colorOverride, author: player.UserId);
