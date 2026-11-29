@@ -2443,3 +2443,12 @@ Entries:
   media:
     - >-
       https://github.com/user-attachments/assets/7d388775-0912-4e2e-a266-930d2c814b02
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Баг с запуском трейна
+  id: 180
+  time: '2026-11-29T00:01:09.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/124
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Train and Plasma maps'
