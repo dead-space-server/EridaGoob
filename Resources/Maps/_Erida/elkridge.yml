@@ -95235,10 +95235,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: SeedExtractor
   entities:
   - uid: 13501
@@ -105416,10 +105416,10 @@ entities:
       parent: 2
     - type: TechnologyDatabase
       supportedDisciplines:
-      - Engineering
+      - Industrial
       - Arsenal
-      - Scientific
-      - Service
+      - Experimental
+      - CivilianServices
 - proto: UniformShortsRed
   entities:
   - uid: 14884
