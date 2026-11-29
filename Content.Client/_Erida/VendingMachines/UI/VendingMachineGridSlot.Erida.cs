@@ -2,13 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using System.Numerics;
 using System.Text;
 using Content.Client.Stylesheets;
-using Content.Shared.Chemistry;
-using Content.Shared.Chemistry.Components;
-using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Labels.Components;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -21,7 +17,6 @@ namespace Content.Client._Funkystation.VendingMachines.UI;
 
 public sealed partial class VendingMachineGridSlot
 {
-    [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IResourceCache _resCache = default!;
 
     private const float NameStripHeight = 16f;
@@ -44,12 +39,6 @@ public sealed partial class VendingMachineGridSlot
     };
 
     private Font _nameFont = null!;
-
-    /// <summary>
-    /// Starting solution to show in the fill layer of the preview, and the preview it was applied to.
-    /// </summary>
-    private Solution? _contents;
-    private EntityUid? _contentsShownOn;
 
     public event Action? Pressed;
 
@@ -76,11 +65,6 @@ public sealed partial class VendingMachineGridSlot
     {
         ShortName = GetShortName(prototype);
         _nameLabel.Text = Truncate(ShortName, SlotSize - NameStripInset * 2 - NamePadding * 2);
-
-        _contents = prototype.TryComp<SolutionContainerVisualsComponent>(out _, _componentFactory)
-            ? GetContents(prototype)
-            : null;
-        _contentsShownOn = null;
     }
 
     private string GetShortName(EntityPrototype prototype)
@@ -131,42 +115,6 @@ public sealed partial class VendingMachineGridSlot
     private float GetRuneWidth(Rune rune)
     {
         return _nameFont.TryGetCharMetrics(rune, 1f, out var metrics) ? metrics.Advance : 0f;
-    }
-
-    /// <summary>
-    /// The starting solution shown by the item sprite, or the first one if the sprite does not pick.
-    /// </summary>
-    private Solution? GetContents(EntityPrototype prototype)
-    {
-        if (!prototype.TryComp<SolutionContainerManagerComponent>(out var manager, _componentFactory)
-            || manager.Solutions is not { Count: > 0 } solutions)
-            return null;
-
-        if (prototype.TryComp<SolutionContainerVisualsComponent>(out var visuals, _componentFactory)
-            && visuals.SolutionName is { } name
-            && solutions.TryGetValue(name, out var shown))
-            return shown;
-
-        return solutions.Values.First();
-    }
-
-    /// <summary>
-    /// The preview entity is spawned on the client without its solutions, so its fill layer is set by hand.
-    /// The view respawns the preview whenever it enters the tree, hence the check every frame.
-    /// </summary>
-    private void UpdateContents()
-    {
-        if (_contents == null
-            || ItemSprite.Entity is not { } preview
-            || preview.Owner == _contentsShownOn)
-            return;
-
-        _contentsShownOn = preview.Owner;
-
-        var appearanceSystem = _entMan.System<SharedAppearanceSystem>();
-        var appearance = _entMan.EnsureComponent<AppearanceComponent>(preview.Owner);
-        appearanceSystem.SetData(preview.Owner, SolutionContainerVisuals.FillFraction, _contents.FillFraction, appearance);
-        appearanceSystem.SetData(preview.Owner, SolutionContainerVisuals.Color, _contents.GetColor(_protoManager), appearance);
     }
 
     private void OnSlotKeyBindDown(GUIBoundKeyEventArgs args)

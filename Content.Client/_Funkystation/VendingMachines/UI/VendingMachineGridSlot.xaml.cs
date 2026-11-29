@@ -185,7 +185,6 @@ public sealed partial class VendingMachineGridSlot : PanelContainer
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        UpdateContents(); // Erida edit
 
         if (!_animating)
             return;
