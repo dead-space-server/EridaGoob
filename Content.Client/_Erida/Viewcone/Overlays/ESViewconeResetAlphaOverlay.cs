@@ -5,7 +5,7 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 
-namespace Content.Client._Erida._ForEvents.Viewcone.Overlays;
+namespace Content.Client._Erida.Viewcone.Overlays;
 
 /// <summary>
 /// After entities are drawn, restores the alpha that <see cref="ESViewconeSetAlphaOverlay"/> changed.
@@ -25,6 +25,8 @@ public sealed class ESViewconeResetAlphaOverlay : Overlay
 
         _cone = _ent.System<ESViewconeOverlayManagementSystem>();
         _sprite = _ent.System<SpriteSystem>();
+        // Same-ZIndex overlays draw in random order, and world overlays like status icons must still see the hidden sprites.
+        ZIndex = 1000;
     }
 
     protected override void Draw(in OverlayDrawArgs args)

@@ -2,15 +2,13 @@
 // Ported from https://github.com/Lost-Paradise-Project/Lost-Light/blob/d67c4d747060511f0162c6b8ce679b1895ff16c2/Content.Client/_ES/Viewcone/Overlays/ESViewconeConeOverlay.cs
 
 using Content.Client.Eye;
-using Content.Shared._Erida._ForEvents.Viewcone;
-using Content.Shared._Erida._ForEvents.Viewcone.Components;
-using Content.Shared._Erida.CCVar;
+using Content.Shared._Erida.Viewcone;
+using Content.Shared._Erida.Viewcone.Components;
 using Robust.Client.Graphics;
-using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
-namespace Content.Client._Erida._ForEvents.Viewcone.Overlays;
+namespace Content.Client._Erida.Viewcone.Overlays;
 
 /// <summary>
 /// Renders the darkened area outside of the cone, without alpha modulation.
@@ -18,7 +16,6 @@ namespace Content.Client._Erida._ForEvents.Viewcone.Overlays;
 public sealed class ESViewconeConeOverlay : Overlay
 {
     [Dependency] private readonly IEntityManager _ent = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
 
     private readonly ESViewconeAngleSystem _angle;
@@ -29,11 +26,11 @@ public sealed class ESViewconeConeOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> ShaderPrototype = "Viewcone";
     private readonly ShaderInstance _viewconeShader;
 
-    private const float BaselineGrainMult = 0.35f;
-    private const float MaxDarkenAmount = 0.5f;
+    public const float BaselineGrainMult = 0.35f;
+    public const float MaxDarkenAmount = 0.5f;
 
-    private float _grainMult = BaselineGrainMult;
-    private float _darkenAmount;
+    public float GrainMult = BaselineGrainMult;
+    public float DarkenAmount;
 
     private Entity<EyeComponent, ESViewconeComponent>? _eyeEntity;
     private float _coneAngle;
@@ -49,9 +46,6 @@ public sealed class ESViewconeConeOverlay : Overlay
 
         _viewconeShader = _proto.Index(ShaderPrototype).InstanceUnique();
         ZIndex = -6;
-
-        _cfg.OnValueChanged(ECCVars.ViewconeDisableGrain, disabled => _grainMult = disabled ? 0f : BaselineGrainMult, true);
-        _cfg.OnValueChanged(ECCVars.ViewconeOcclusionOpacity, opacity => _darkenAmount = opacity * MaxDarkenAmount, true);
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -65,7 +59,7 @@ public sealed class ESViewconeConeOverlay : Overlay
             if (args.Viewport.Eye != eye.Eye)
                 continue;
 
-            _coneAngle = _angle.GetModifiedViewconeAngle((uid, viewcone));
+            _coneAngle = viewcone.CurrentConeAngle;
             // A zero feather breaks the shader for a zero-angle cone.
             _coneFeather = _coneAngle <= 0f ? 0.01f : viewcone.ConeFeather;
             _coneIgnoreRadius = (_angle.GetModifiedConeIgnoreRadius((uid, viewcone)) - viewcone.ConeIgnoreFeather) * 50f;
@@ -91,8 +85,8 @@ public sealed class ESViewconeConeOverlay : Overlay
         _viewconeShader.SetParameter("ConeFeather", _coneFeather);
         _viewconeShader.SetParameter("ConeIgnoreRadius", _coneIgnoreRadius);
         _viewconeShader.SetParameter("ConeIgnoreFeather", _coneIgnoreFeather);
-        _viewconeShader.SetParameter("GrainMult", _grainMult);
-        _viewconeShader.SetParameter("DarkenAmount", _darkenAmount);
+        _viewconeShader.SetParameter("GrainMult", GrainMult);
+        _viewconeShader.SetParameter("DarkenAmount", DarkenAmount);
 
         worldHandle.UseShader(_viewconeShader);
         worldHandle.DrawRect(args.WorldBounds, Color.White);

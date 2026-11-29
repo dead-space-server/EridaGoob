@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared._Erida._ForEvents.Viewcone;
+using Content.Shared._Erida.Viewcone;
 
-namespace Content.Client._Erida._ForEvents.Viewcone;
+namespace Content.Client._Erida.Viewcone;
 
 /// <summary>
 /// Spawns the clientside viewcone effects the server sends.

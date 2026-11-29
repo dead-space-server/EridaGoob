@@ -5,7 +5,7 @@ using Robust.Shared.ComponentTrees;
 using Robust.Shared.GameStates;
 using Robust.Shared.Physics;
 
-namespace Content.Shared._Erida._ForEvents.Viewcone.Components;
+namespace Content.Shared._Erida.Viewcone.Components;
 
 /// <summary>
 /// Marks an entity that fades away clientside when it is out of the local player's viewcone.
@@ -27,12 +27,6 @@ public sealed partial class ESViewconeOccludableComponent : Component, IComponen
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool OverrideBaseAlpha;
-
-    /// <summary>
-    /// For effects, the entity that caused it. Its own effects are never shown to it.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public EntityUid? Source;
 
     public EntityUid? TreeUid { get; set; }
     public DynamicTree<ComponentTreeEntry<ESViewconeOccludableComponent>>? Tree { get; set; }

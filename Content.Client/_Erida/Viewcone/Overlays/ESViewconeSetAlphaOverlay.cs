@@ -1,17 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Ported from https://github.com/Lost-Paradise-Project/Lost-Light/blob/d67c4d747060511f0162c6b8ce679b1895ff16c2/Content.Client/_ES/Viewcone/Overlays/ESViewconeSetAlphaOverlay.cs
 
-using Content.Client._Erida._ForEvents.Viewcone.ComponentTree;
+using Content.Client._Erida.Viewcone.ComponentTree;
 using Content.Client.Eye;
-using Content.Shared._Erida._ForEvents.Viewcone;
-using Content.Shared._Erida._ForEvents.Viewcone.Components;
+using Content.Shared._Erida.Viewcone;
+using Content.Shared._Erida.Viewcone.Components;
 using Content.Shared.Movement.Pulling.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player;
 using Robust.Shared.Enums;
 
-namespace Content.Client._Erida._ForEvents.Viewcone.Overlays;
+namespace Content.Client._Erida.Viewcone.Overlays;
 
 /// <summary>
 /// Before entities are drawn, sets the alpha of every <see cref="ESViewconeOccludableComponent"/> in view
@@ -20,7 +19,6 @@ namespace Content.Client._Erida._ForEvents.Viewcone.Overlays;
 public sealed class ESViewconeSetAlphaOverlay : Overlay
 {
     [Dependency] private readonly IEntityManager _ent = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
 
     private readonly ESViewconeOverlayManagementSystem _cone;
     private readonly ESViewconeAngleSystem _angle;
@@ -75,9 +73,9 @@ public sealed class ESViewconeSetAlphaOverlay : Overlay
         var eyeRot = cone.ViewAngle - eye.Rotation;
 
         // Whatever we pull stays visible.
-        var pulled = _ent.GetComponentOrNull<PullerComponent>(_player.LocalEntity)?.Pulling;
+        var pulled = _ent.GetComponentOrNull<PullerComponent>(ent)?.Pulling;
 
-        var radConeAngle = MathHelper.DegreesToRadians(_angle.GetModifiedViewconeAngle((ent, cone)));
+        var radConeAngle = MathHelper.DegreesToRadians(cone.CurrentConeAngle);
         var radConeFeather = MathHelper.DegreesToRadians(cone.ConeFeather);
         var ignoreRadius = _angle.GetModifiedConeIgnoreRadius((ent, cone));
 
@@ -88,7 +86,6 @@ public sealed class ESViewconeSetAlphaOverlay : Overlay
             var uid = entry.Uid;
 
             if (uid == pulled
-                || comp.Source == ent
                 || !comp.OccludeIfAnchored && xform.Anchored
                 || !_ent.TryGetComponent<SpriteComponent>(uid, out var sprite)
                 || !sprite.Visible) // hidden by another system, e.g. equipped items

@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Ported from https://github.com/Lost-Paradise-Project/Lost-Light/blob/d67c4d747060511f0162c6b8ce679b1895ff16c2/Content.Shared/_Funkystation/Viewcone/ViewconeStorageBlindSystem.cs
 
-using Content.Shared._Erida._ForEvents.Viewcone.Components;
+using Content.Shared._Erida.Viewcone.Components;
 using Content.Shared.Storage.Components;
 using Robust.Shared.Containers;
 
-namespace Content.Shared._Erida._ForEvents.Viewcone;
+namespace Content.Shared._Erida.Viewcone;
 
 /// <summary>
 /// Blinds viewcone holders inside a closed entity storage (lockers, crates).
