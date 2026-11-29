@@ -2470,3 +2470,16 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/126
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: Upstream
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: Тестовая механика ограниченного зрения
+  id: 183
+  time: '2026-11-29T01:24:19.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/128
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Add] Viewcone system'
+  media:
+    - >-
+      https://github.com/user-attachments/assets/7a78f34b-a578-4df4-9c20-aed3bcad24e9
+  highlight: true
