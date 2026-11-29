@@ -13,8 +13,6 @@ using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Radiation.Components;
 using Content.Shared.Stacks;
-using Content.Shared.Tools;
-using Content.Shared.Tools.Systems;
 using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
@@ -41,9 +39,8 @@ public sealed partial class PTLSystem : EntitySystem
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private AudioSystem _aud = default!;
     [Dependency] private EmagSystem _emag = default!;
-    [Dependency] private SharedToolSystem _tool = default!;
 
-    private static readonly ProtoId<ToolQualityPrototype> _qualityScrewing = "Screwing";
+    private static readonly ProtoId<TagPrototype> _tagScrewdriver = "Screwdriver";
     private static readonly ProtoId<TagPrototype> _tagMultitool = "Multitool";
 
     private readonly SoundPathSpecifier _soundKaching = new("/Audio/Effects/kaching.ogg");
@@ -146,18 +143,18 @@ public sealed partial class PTLSystem : EntitySystem
 
         var usedMJ = energyUsed / megajoule;
         // some random formula i found in bounty thread i popped it into desmos i think it looks good
-        var spesos = (int) (usedMJ * 75 / (Math.Log(usedMJ * 5) + 1));
+        var spesos = (int) (usedMJ * 500 / (Math.Log(usedMJ * 5) + 1));
 
         if (!double.IsFinite(spesos) || spesos < 0)
             return;
 
         // EVIL behavior based on energy actually used.
-        var evil = (float) (usedMJ / 2 * ent.Comp1.EvilMultiplier);
+        var evil = (float) (usedMJ * ent.Comp1.EvilMultiplier);
 
         if (TryComp<RadiationSourceComponent>(ent, out var rad))
             rad.Intensity = evil;
 
-        _flash.FlashArea(ent.Owner, ent, evil / 2, TimeSpan.FromSeconds(evil / 2));
+        _flash.FlashArea(ent.Owner, ent, evil/2, TimeSpan.FromSeconds(evil / 2));
 
         ent.Comp1.SpesosHeld += spesos;
     }
@@ -184,7 +181,7 @@ public sealed partial class PTLSystem : EntitySystem
 
         var held = args.Used;
 
-        if (_tool.HasQuality(held, _qualityScrewing))
+        if (_tag.HasTag(held, _tagScrewdriver))
         {
             var delay = ent.Comp.ShootDelay + ent.Comp.ShootDelayIncrement;
             if (delay > ent.Comp.ShootDelayThreshold.Max)
