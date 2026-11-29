@@ -2,8 +2,8 @@
 // Ported from https://github.com/Lost-Paradise-Project/Lost-Light/blob/d67c4d747060511f0162c6b8ce679b1895ff16c2/Content.Shared/_ES/Viewcone/ESViewconeEffectSystem.cs
 
 using System.Numerics;
-using Content.Shared._Erida._ForEvents.Viewcone.Components;
 using Content.Shared._Erida.CCVar;
+using Content.Shared._Erida.Viewcone.Components;
 using Content.Shared.Throwing;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -12,7 +12,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Erida._ForEvents.Viewcone;
+namespace Content.Shared._Erida.Viewcone;
 
 /// <summary>
 /// Sends markers (footsteps, landed throws) to nearby viewcone holders, who spawn them clientside.

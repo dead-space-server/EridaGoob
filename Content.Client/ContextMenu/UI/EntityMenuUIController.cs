@@ -7,7 +7,7 @@ using Content.Client.Examine;
 using Content.Client.Gameplay;
 using Content.Client.Verbs;
 using Content.Client.Verbs.UI;
-using Content.Shared._Erida._ForEvents.Viewcone;
+using Content.Shared._Erida.Viewcone;
 using Content.Shared.CCVar;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;

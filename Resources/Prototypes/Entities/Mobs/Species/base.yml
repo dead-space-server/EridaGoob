@@ -266,6 +266,7 @@
   # Erida start
   - type: ExamineNotice
   - type: TemporaryStatus
+  - type: ESViewcone
   # Erida end
 
 - type: entity

@@ -9,7 +9,7 @@
     inverted: true
     overrideBaseAlpha: true
   - type: Sprite
-    sprite: _Erida/_ForEvents/Viewcone/viewcone_effects.rsi
+    sprite: _Erida/Viewcone/viewcone_effects.rsi
     drawdepth: Effects
     noRot: true
     color: '#FFFFFF00' # hidden until the set alpha overlay shows it

@@ -2,8 +2,8 @@
 // Ported from https://github.com/Lost-Paradise-Project/Lost-Light/blob/d67c4d747060511f0162c6b8ce679b1895ff16c2/Content.Shared/Interaction/SharedInteractionSystem.cs
 // Ported from https://github.com/Lost-Paradise-Project/Lost-Light/blob/d67c4d747060511f0162c6b8ce679b1895ff16c2/Content.Shared/Throwing/ThrowingSystem.cs
 
-using Content.Shared._Erida._ForEvents.Viewcone.Components;
 using Content.Shared._Erida.CCVar;
+using Content.Shared._Erida.Viewcone.Components;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CombatMode;
 using Content.Shared.Interaction;
@@ -15,7 +15,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 
-namespace Content.Shared._Erida._ForEvents.Viewcone;
+namespace Content.Shared._Erida.Viewcone;
 
 /// <summary>
 /// Turns viewcone holders towards what they throw and towards where they open the context menu,
@@ -40,7 +40,7 @@ public sealed class ESViewconeFacingSystem : EntitySystem
 
         Subs.CVar(_cfg, ECCVars.ViewconeEnabled, value => _enabled = value, true);
 
-        SubscribeLocalEvent<ThrowEvent>(OnThrow);
+        SubscribeLocalEvent<ESViewconeComponent, ThrowEvent>(OnThrow);
 
         CommandBinds.Builder
             .Bind(EngineKeyFunctions.UseSecondary, new PointerInputCmdHandler(HandleUseSecondary))
@@ -62,16 +62,15 @@ public sealed class ESViewconeFacingSystem : EntitySystem
         return _enabled && user is { } uid && _viewconeQuery.HasComp(uid);
     }
 
-    private void OnThrow(ref ThrowEvent args)
+    private void OnThrow(Entity<ESViewconeComponent> ent, ref ThrowEvent args)
     {
         if (!_enabled
-            || args.User is not { } user
-            || !_viewconeQuery.HasComp(user)
+            || args.User != ent.Owner
             || !TryComp<PhysicsComponent>(args.Thrown, out var physics)
             || physics.LinearVelocity.LengthSquared() < 0.01f)
             return;
 
-        _rotate.TryFaceAngle(user, physics.LinearVelocity.ToWorldAngle());
+        _rotate.TryFaceAngle(ent.Owner, physics.LinearVelocity.ToWorldAngle());
     }
 
     /// <summary>

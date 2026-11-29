@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._Erida.Leash.Components;
-using Content.Shared._Erida._ForEvents.Viewcone;
+using Content.Shared._Erida.Viewcone;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CCVar;
 using Content.Shared.Friction;

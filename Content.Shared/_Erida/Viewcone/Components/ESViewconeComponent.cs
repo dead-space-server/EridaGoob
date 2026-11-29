@@ -5,7 +5,7 @@ using System.Numerics;
 using Content.Shared.Mobs;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._Erida._ForEvents.Viewcone.Components;
+namespace Content.Shared._Erida.Viewcone.Components;
 
 /// <summary>
 /// Limits what the entity sees to a cone in front of it. Everything behind fades out clientside.
@@ -15,7 +15,7 @@ namespace Content.Shared._Erida._ForEvents.Viewcone.Components;
 public sealed partial class ESViewconeComponent : Component
 {
     /// <summary>
-    /// Base cone angle in degrees, without modifiers. Use <see cref="ESViewconeAngleSystem.GetModifiedViewconeAngle"/> for the actual angle.
+    /// Base cone angle in degrees, without modifiers. Use <see cref="ESViewconeAngleSystem.GetModifiedViewconeAngle"/> for the angle with modifiers.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float BaseConeAngle = 210f;
@@ -61,6 +61,6 @@ public sealed partial class ESViewconeComponent : Component
     public Angle LastMouseRotationAngle;
     public Vector2 LastWorldPos;
     public Angle LastWorldRotationAngle;
-    public float CurrentConeAngle = 210f;
-    public float DesiredConeAngle = 210f;
+    public float CurrentConeAngle;
+    public float DesiredConeAngle;
 }

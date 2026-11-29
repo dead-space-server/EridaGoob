@@ -78,6 +78,11 @@ public sealed class EntityHealthBarOverlay : Overlay
                 xform.MapID != args.MapId)
                 continue;
 
+            // Erida start
+            if (!spriteComponent.Visible)
+                continue;
+            // Erida end
+
             if (damageableComponent.DamageContainerID == null || !DamageContainers.Contains(damageableComponent.DamageContainerID))
                 continue;
 

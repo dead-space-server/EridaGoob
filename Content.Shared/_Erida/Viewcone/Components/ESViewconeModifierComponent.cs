@@ -3,7 +3,7 @@
 
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._Erida._ForEvents.Viewcone.Components;
+namespace Content.Shared._Erida.Viewcone.Components;
 
 /// <summary>
 /// Modifies the viewcone angle of the wearer (head, eyes or mask slot) or of the entity itself.
