@@ -58,6 +58,7 @@ public sealed partial class CargoSystem
         {
             var stackPrototype = _protoMan.Index(ent.Comp.CashType);
             _stack.SpawnAtPosition(args.Amount, stackPrototype, Transform(ent).Coordinates);
+            Dirty(station, bank); // Erida edit
 
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
