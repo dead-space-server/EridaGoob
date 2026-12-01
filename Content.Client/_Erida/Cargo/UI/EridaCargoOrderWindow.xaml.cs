@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Client.Cargo.Systems;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
@@ -32,13 +33,20 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
     private const int QueueTab = 1;
     private const float FundsWindowWidth = 448;
 
+    private static readonly StyleBoxFlat SelectionOutlineStyle = new()
+    {
+        BackgroundColor = Color.White.WithAlpha(0.08f),
+        BorderColor = Color.White.WithAlpha(0.40f),
+        BorderThickness = new Thickness(1),
+    };
+
     [Dependency] private readonly IEntityManager _entities = default!;
     [Dependency] private readonly ILocalizationManager _localization = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
 
-    private readonly List<(CargoProductPrototype Product, string Category)> _catalog = new();
-    private readonly List<(PanelContainer Selection, string? Category)> _categoryButtons = new();
+    private readonly List<(CargoProductPrototype Product, string Category, Control Row)> _catalog = [];
+    private readonly List<(PanelContainer Selection, string? Category)> _categoryButtons = [];
 
     private readonly SpriteSystem _sprites;
     private readonly EridaCargoAppearance _appearance;
@@ -83,6 +91,7 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
         _cargo = _entities.System<CargoSystem>();
         _bankQuery = _entities.GetEntityQuery<StationBankAccountComponent>();
         _consoleQuery = _entities.GetEntityQuery<CargoOrderConsoleComponent>();
+        _readerQuery = _entities.GetEntityQuery<AccessReaderComponent>();
         InitializeTransfers();
     }
 
@@ -98,6 +107,7 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
             _ordersSize = SetSize;
             MinSize = new Vector2(FundsWindowWidth, 0);
             SetSize = new Vector2(FundsWindowWidth, float.NaN);
+            RefreshFunds();
             return;
         }
 
@@ -166,9 +176,9 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
 
     private void LoadCatalog(List<ProtoId<CargoProductPrototype>> availableProducts)
     {
-        _catalog.Clear();
-        var labels = new Dictionary<string, string>();
-        var missingCategories = new HashSet<string>();
+        Dictionary<string, string> labels = [];
+        HashSet<string> missingCategories = [];
+        List<(CargoProductPrototype Product, string Category)> products = [];
 
         foreach (var id in availableProducts)
         {
@@ -190,15 +200,25 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
                 }
             }
 
-            _catalog.Add((product, missingCategories.Contains(category) ? string.Empty : category));
+            products.Add((product, missingCategories.Contains(category) ? string.Empty : category));
         }
 
         if (missingCategories.Count > 0)
             labels.Add(string.Empty, Loc.GetString("erida-cargo-category-other"));
 
-        _catalog.Sort((left, right) => StringComparer.CurrentCultureIgnoreCase.Compare(left.Product.Name, right.Product.Name));
-        if (_draft != null && !_catalog.Any(entry => entry.Product == _draft))
+        products.Sort((left, right) => StringComparer.CurrentCultureIgnoreCase.Compare(left.Product.Name, right.Product.Name));
+        if (_draft != null && !products.Any(entry => entry.Product == _draft))
             SetDraft(null);
+
+        _catalog.Clear();
+        _selectedProductOutline = null;
+        Products.RemoveAllChildren();
+        foreach (var (product, category) in products)
+        {
+            var row = CreateProductRow(product);
+            Products.AddChild(row);
+            _catalog.Add((product, category, row));
+        }
 
         CategoryList.RemoveAllChildren();
         _categoryButtons.Clear();
@@ -252,12 +272,7 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
         {
             Visible = false,
             MouseFilter = MouseFilterMode.Ignore,
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.White.WithAlpha(0.08f),
-                BorderColor = Color.White.WithAlpha(0.40f),
-                BorderThickness = new Thickness(1),
-            },
+            PanelOverride = SelectionOutlineStyle,
         };
     }
 
@@ -277,29 +292,24 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
             return;
 
         CatalogScroll.VScroll = 0;
-        _selectedProductOutline = null;
-        Products.RemoveAllChildren();
 
         var query = Search.Text.Trim();
-        foreach (var (product, category) in _catalog)
+        var anyVisible = false;
+        foreach (var (product, category, row) in _catalog)
         {
-            if (_category != null && category != _category)
-                continue;
-
-            if (query.Length > 0 &&
-                !product.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) &&
-                !product.Description.Contains(query, StringComparison.CurrentCultureIgnoreCase))
-                continue;
-
-            AddProductRow(product);
+            row.Visible = (_category == null || category == _category) &&
+                          (query.Length == 0 ||
+                           product.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
+                           product.Description.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+            anyVisible |= row.Visible;
         }
 
-        CatalogStatus.Visible = Products.ChildCount == 0;
+        CatalogStatus.Visible = !anyVisible;
         if (CatalogStatus.Visible)
             CatalogStatus.Text = Loc.GetString("erida-cargo-no-products");
     }
 
-    private void AddProductRow(CargoProductPrototype product)
+    private Control CreateProductRow(CargoProductPrototype product)
     {
         var button = new ContainerButton { MinHeight = 34 };
         button.AddStyleClass(ContainerButton.StyleClassButton);
@@ -366,7 +376,7 @@ public sealed partial class EridaCargoOrderWindow : FancyWindow
             OrderTabs.CurrentTab = FormTab;
         };
 
-        Products.AddChild(new Control { Children = { button, selection, accessMarks } });
+        return new Control { Children = { button, selection, accessMarks } };
     }
 
     private void SetDraft(CargoProductPrototype? product)
