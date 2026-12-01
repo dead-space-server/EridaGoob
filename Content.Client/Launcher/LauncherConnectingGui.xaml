@@ -26,6 +26,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     </BoxContainer>
                     <BoxContainer Orientation="Vertical" Name="ConnectFail" Visible="False" SeparationOverride="10">
                         <RichTextLabel Name="ConnectFailReason" VerticalAlignment="Stretch"/>
+                        <!-- Erida start -->
+                        <BoxContainer Name="EridaDiscordLink" Orientation="Horizontal" Align="Center" Visible="False">
+                            <Button Name="EridaDiscordCopyButton"
+                                    Text="{Loc 'erida-discord-link-copy-key'}"
+                                    StyleClasses="OpenRight"/>
+                            <Button Name="EridaDiscordOpenButton"
+                                    Text="{Loc 'erida-discord-link-open'}"
+                                    StyleClasses="OpenLeft"/>
+                        </BoxContainer>
+                        <!-- Erida end -->
                         <BoxContainer Orientation="Horizontal" Align="Center">
                             <Button Name="RetryButton"
                                     Text="{Loc 'connecting-retry'}"
