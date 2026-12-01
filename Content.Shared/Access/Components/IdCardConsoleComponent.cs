@@ -98,8 +98,7 @@ public sealed partial class IdCardConsoleComponent : Component
         public readonly NetEntity? TargetCard;
         public readonly bool ExtendedJobAccess;
         public readonly ProtoId<StatusIcon.JobIconPrototype>? TargetJobIcon;
-        public NetEntity? LastEditActor;
-        public uint LastEditSequence;
+        public Dictionary<NetEntity, uint> LastEditSequences = [];
         // Erida end
 
         public IdCardConsoleBoundUserInterfaceState(bool isPrivilegedIdPresent,

@@ -305,8 +305,13 @@ public sealed partial class EridaIdCardConsoleWindow : FancyWindow
             _editable.IntersectWith(supported);
         }
 
-        if (_state is { LastEditActor: { } actor } state && actor == _entities.GetNetEntity(_player.LocalEntity))
-            _pending.RemoveAll(pending => pending.Sequence <= state.LastEditSequence);
+        if (_entities.GetNetEntity(_player.LocalEntity) is { } actor &&
+            _state?.LastEditSequences.TryGetValue(actor, out var acknowledged) == true)
+        {
+            _nextSequence = Math.Max(_nextSequence, acknowledged);
+            _pending.RemoveAll(pending => pending.Sequence <= acknowledged);
+        }
+
         foreach (var pending in _pending)
             ApplyAccessEdit(pending);
 

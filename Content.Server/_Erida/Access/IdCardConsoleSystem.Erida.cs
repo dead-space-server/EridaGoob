@@ -20,8 +20,7 @@ public sealed partial class IdCardConsoleSystem
     [SubscribeLocalEvent]
     private void OnEditTargetIdMessage(EntityUid uid, IdCardConsoleComponent component, EditTargetIdMessage args)
     {
-        component.LastEditActor = GetNetEntity(args.Actor);
-        component.LastEditSequence = args.Sequence;
+        component.LastEditSequences[GetNetEntity(args.Actor)] = args.Sequence;
 
         if (args.Actor is not { Valid: true } player ||
             component.TargetIdSlot.Item is not { Valid: true } target ||
@@ -50,6 +49,13 @@ public sealed partial class IdCardConsoleSystem
         }
 
         UpdateUserInterface(uid, component, args);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnUiClosed(Entity<IdCardConsoleComponent> ent, ref BoundUIClosedEvent args)
+    {
+        if (args.UiKey is IdCardConsoleUiKey.Key)
+            ent.Comp.LastEditSequences.Remove(GetNetEntity(args.Actor));
     }
 
     /// <summary>
@@ -168,8 +174,7 @@ public sealed partial class IdCardConsoleSystem
             validTarget.HasValue && UsesExtendedJobAccess(console),
             card?.JobIcon)
         {
-            LastEditActor = component.LastEditActor,
-            LastEditSequence = component.LastEditSequence,
+            LastEditSequences = new(component.LastEditSequences),
         };
     }
 

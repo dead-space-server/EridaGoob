@@ -10,13 +10,10 @@ public sealed partial class IdCardConsoleComponent
     public bool IncludeJobAccess;
 
     /// <summary>
-    /// The last processed <see cref="EditTargetIdMessage"/>, sent back so its author can drop the edits the server has already applied.
+    /// The last processed <see cref="EditTargetIdMessage"/> of each user, sent back so its author can drop the edits the server has already applied.
     /// </summary>
     [ViewVariables]
-    public NetEntity? LastEditActor;
-
-    [ViewVariables]
-    public uint LastEditSequence;
+    public Dictionary<NetEntity, uint> LastEditSequences = [];
 
     public enum CardEdit : byte
     {
