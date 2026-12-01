@@ -627,6 +627,7 @@
   description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
   components:
   - type: IdCardConsole
+    includeJobAccess: true # Erida edit
     privilegedIdSlot:
       name: id-card-console-privileged-id
       ejectSound: /Audio/Machines/id_swipe.ogg
@@ -650,7 +651,7 @@
   - type: UserInterface
     interfaces:
       enum.IdCardConsoleUiKey.Key:
-        type: IdCardConsoleBoundUserInterface
+        type: EridaIdCardConsoleBoundUserInterface # Erida edit
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: CrewManifestViewer
