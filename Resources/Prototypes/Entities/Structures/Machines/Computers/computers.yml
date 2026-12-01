@@ -978,7 +978,7 @@
   - type: UserInterface
     interfaces:
       enum.CargoConsoleUiKey.Orders:
-        type: CargoOrderConsoleBoundUserInterface
+        type: EridaCargoOrderBoundUserInterface # Erida edit
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: Computer
