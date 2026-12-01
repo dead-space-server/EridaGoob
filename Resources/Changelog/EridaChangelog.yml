@@ -2483,3 +2483,25 @@ Entries:
     - >-
       https://github.com/user-attachments/assets/7a78f34b-a578-4df4-9c20-aed3bcad24e9
   highlight: true
+- author: BerBer0s
+  changes:
+    - type: Tweak
+      message: >-
+        обновлена консоль ID-карт. Доступы сгруппированы по отделам, при выборе
+        пресета должности можно заранее посмотреть, какие права изменятся.
+    - type: Fix
+      message: поиск доступов теперь работает по названиям на русском языке.
+  id: 184
+  time: '2026-12-01T20:22:58.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/129
+  avatar_url: https://avatars.githubusercontent.com/u/224435325?v=4
+  title: Переработка айди консоли
+  media:
+    - >-
+      https://github.com/user-attachments/assets/713267ad-5951-4456-8152-1964ebc6795d
+    - >-
+      https://github.com/user-attachments/assets/b5427a60-ac60-4f62-98eb-8238c9f4d9d2
+    - >-
+      https://github.com/user-attachments/assets/bcbf3ba3-a124-4277-bfb7-fb8cc8aae5ee
+    - >-
+      https://github.com/user-attachments/assets/20d9eb8e-aa4e-4562-99b8-c339023ce3d9
