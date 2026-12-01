@@ -1,0 +1,54 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:cargo="clr-namespace:Content.Client._Erida.Cargo.UI"
+         RectClipContent="True">
+    <PanelContainer StyleClasses="BackgroundPanel">
+        <cargo:EridaCargoMeasuredStack Margin="5 6" Gap="6">
+            <cargo:EridaCargoPriceRow>
+                <BoxContainer SeparationOverride="6">
+                    <TextureRect Name="Icon" SetSize="32 32" CanShrink="True" Stretch="KeepAspectCentered" VerticalAlignment="Top"/>
+                    <RichTextLabel Name="Details" HorizontalExpand="True" VerticalAlignment="Top"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Vertical" SeparationOverride="3" VerticalAlignment="Top">
+                    <cargo:EridaCargoStripePanel>
+                        <Label Name="Total" Margin="8 3" Align="Right" StyleClasses="LabelKeyText"/>
+                    </cargo:EridaCargoStripePanel>
+                    <cargo:EridaCargoStripePanel Name="AccountBadge" MouseFilter="Pass">
+                        <Label Name="AccountCode" Margin="8 2" MaxWidth="100" ClipText="True"
+                               Align="Left" StyleClasses="LabelSubText"/>
+                    </cargo:EridaCargoStripePanel>
+                </BoxContainer>
+            </cargo:EridaCargoPriceRow>
+            <cargo:EridaCargoMeasuredStack Gap="2">
+                <cargo:EridaCargoStripePanel>
+                    <BoxContainer Margin="6 3" SeparationOverride="6">
+                        <Label Text="{Loc 'cargo-console-order-menu-requester-label'}" SetWidth="68"
+                               StyleClasses="LabelSubText" VerticalAlignment="Top"/>
+                        <RichTextLabel Name="Requester" HorizontalExpand="True" VerticalAlignment="Top"/>
+                    </BoxContainer>
+                </cargo:EridaCargoStripePanel>
+                <cargo:EridaCargoStripePanel Name="ReasonField" Visible="False">
+                    <BoxContainer Margin="6 3" SeparationOverride="6">
+                        <Label Text="{Loc 'cargo-console-order-menu-reason-label'}" SetWidth="68"
+                               StyleClasses="LabelSubText" VerticalAlignment="Top"/>
+                        <RichTextLabel Name="Reason" HorizontalExpand="True" VerticalAlignment="Top"/>
+                    </BoxContainer>
+                </cargo:EridaCargoStripePanel>
+                <Label Name="Outstanding" Margin="6 0" StyleClasses="LabelSubText" Visible="False"/>
+            </cargo:EridaCargoMeasuredStack>
+            <BoxContainer Name="Actions" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <PanelContainer StyleClasses="LowDivider"/>
+                <BoxContainer SeparationOverride="4">
+                    <Button Name="Approve"
+                            Text="{Loc 'cargo-console-menu-order-row-button-approve'}"
+                            StyleClasses="positive"
+                            HorizontalExpand="True"/>
+                    <Button Name="Cancel"
+                            Text="{Loc 'cargo-console-menu-order-row-button-cancel'}"
+                            HorizontalExpand="True"/>
+                </BoxContainer>
+            </BoxContainer>
+        </cargo:EridaCargoMeasuredStack>
+    </PanelContainer>
+    <BoxContainer Name="AccessMarks" Orientation="Vertical" SetWidth="3"
+                  HorizontalAlignment="Left" MouseFilter="Ignore"/>
+</Control>

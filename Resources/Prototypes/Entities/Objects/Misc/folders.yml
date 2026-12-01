@@ -467,7 +467,7 @@
   - type: UserInterface
     interfaces:
       enum.CargoConsoleUiKey.Orders:
-        type: CargoOrderConsoleBoundUserInterface
+        type: EridaCargoOrderBoundUserInterface # Erida edit
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
   - type: MeleeWeapon
