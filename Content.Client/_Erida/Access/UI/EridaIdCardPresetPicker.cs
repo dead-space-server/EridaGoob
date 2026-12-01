@@ -19,6 +19,10 @@ public sealed class EridaIdCardPresetPicker : ContainerButton
     [Dependency] private readonly IPrototypeManager _prototypes = default!;
     [Dependency] private readonly IEntitySystemManager _systems = default!;
 
+    private static readonly ProtoId<DepartmentPrototype> CommandDepartment = "Command";
+    private static readonly ProtoId<DepartmentPrototype> CivilianDepartment = "Civilian";
+    private static readonly ProtoId<JobPrototype> RadioHostJob = "RadioHost";
+
     private readonly Label _title = new()
     {
         HorizontalExpand = true,
@@ -97,14 +101,14 @@ public sealed class EridaIdCardPresetPicker : ContainerButton
             .ToList();
 
         var departments = _prototypes.EnumeratePrototypes<DepartmentPrototype>()
-            .OrderBy(department => department.ID != "Command")
+            .OrderBy(department => department.ID != CommandDepartment.Id)
             .ThenByDescending(department => department.Primary)
             .ThenBy(department => department, DepartmentUIComparer.Instance);
 
         foreach (var department in departments)
         {
-            var roles = remaining.Where(job => job.ID == "RadioHost"
-                ? department.ID == "Civilian"
+            var roles = remaining.Where(job => job.ID == RadioHostJob.Id
+                ? department.ID == CivilianDepartment.Id
                 : department.Roles.Contains(job.ID)).ToArray();
             if (roles.Length == 0)
                 continue;
@@ -133,7 +137,7 @@ public sealed class EridaIdCardPresetPicker : ContainerButton
             HorizontalExpand = true,
         };
         section.AddChild(new Label { Text = title, FontColorOverride = Color.White, StyleClasses = { StyleClass.LabelSubText } });
-        var rows = new List<(string, ContainerButton)>();
+        List<(string, ContainerButton)> rows = [];
         foreach (var job in jobs)
         {
             var icon = CreateIcon();

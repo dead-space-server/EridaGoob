@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Access.Systems
 {
-    public abstract class SharedAccessSystem : EntitySystem
+    public abstract partial class SharedAccessSystem : EntitySystem // Erida edit
     {
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
 
@@ -77,9 +77,14 @@ namespace Content.Shared.Access.Systems
             if (!Resolve(uid, ref access))
                 return false;
 
-            // Erida start
-            AddGroupsTo(access.Tags, newGroups);
-            // Erida end
+            foreach (var group in newGroups)
+            {
+                if (!_prototypeManager.Resolve<AccessGroupPrototype>(group, out var proto))
+                    continue;
+
+                access.Tags.UnionWith(proto.Tags);
+            }
+
             Dirty(uid, access);
             return true;
         }
@@ -100,32 +105,17 @@ namespace Content.Shared.Access.Systems
             if (!Resolve(uid, ref access))
                 return;
 
-            // Erida start
-            TrySetTags(uid, GetJobAccess(prototype, extended), access);
-        }
+            access.Tags.Clear();
+            access.Tags.UnionWith(prototype.Access);
+            Dirty(uid, access);
 
-        public HashSet<ProtoId<AccessLevelPrototype>> GetJobAccess(JobPrototype job, bool extended)
-        {
-            var tags = new HashSet<ProtoId<AccessLevelPrototype>>(job.Access);
-            AddGroupsTo(tags, job.AccessGroups);
+            TryAddGroups(uid, prototype.AccessGroups, access);
+
             if (extended)
             {
-                tags.UnionWith(job.ExtendedAccess);
-                AddGroupsTo(tags, job.ExtendedAccessGroups);
-            }
-
-            return tags;
-        }
-
-        private void AddGroupsTo(HashSet<ProtoId<AccessLevelPrototype>> tags,
-            IEnumerable<ProtoId<AccessGroupPrototype>> groups)
-        {
-            foreach (var group in groups)
-            {
-                if (_prototypeManager.Resolve<AccessGroupPrototype>(group, out var prototype))
-                    tags.UnionWith(prototype.Tags);
+                access.Tags.UnionWith(prototype.ExtendedAccess);
+                TryAddGroups(uid, prototype.ExtendedAccessGroups, access);
             }
         }
-        // Erida end
     }
 }

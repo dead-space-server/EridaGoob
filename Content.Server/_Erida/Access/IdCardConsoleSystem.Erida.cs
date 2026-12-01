@@ -5,6 +5,7 @@ using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
+using Content.Shared.Database;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
 using Robust.Shared.Prototypes;
@@ -16,14 +17,20 @@ public sealed partial class IdCardConsoleSystem
 {
     [Dependency] private readonly StationSystem _station = default!;
 
+    [SubscribeLocalEvent]
     private void OnEditTargetIdMessage(EntityUid uid, IdCardConsoleComponent component, EditTargetIdMessage args)
     {
+        component.LastEditActor = GetNetEntity(args.Actor);
+        component.LastEditSequence = args.Sequence;
+
         if (args.Actor is not { Valid: true } player ||
             component.TargetIdSlot.Item is not { Valid: true } target ||
             GetNetEntity(target) != args.Target ||
             !PrivilegedIdIsAuthorized(uid, component, out var privilegedId) ||
             !TryComp<IdCardComponent>(target, out var card))
         {
+            // The client has already applied the change locally, so it needs the real state back
+            UpdateUserInterface(uid, component, args);
             return;
         }
 
@@ -45,6 +52,41 @@ public sealed partial class IdCardConsoleSystem
         UpdateUserInterface(uid, component, args);
     }
 
+    /// <summary>
+    /// Keeps the upstream console window working through the same checks as <see cref="EditTargetIdMessage"/>.
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnWriteToTargetIdMessage(EntityUid uid, IdCardConsoleComponent component, WriteToTargetIdMessage args)
+    {
+        if (args.Actor is { Valid: true } player &&
+            component.TargetIdSlot.Item is { Valid: true } target &&
+            PrivilegedIdIsAuthorized(uid, component, out var privilegedId) &&
+            TryComp<IdCardComponent>(target, out var card))
+        {
+            _prototype.TryIndex(args.JobPrototype, out var job);
+            WriteDetails(target, card, player, args.FullName, args.JobTitle, job);
+
+            if (_access.TryGetTags(target) is { } tags)
+            {
+                var editable = GetEditableAccess(uid, privilegedId.Value, UsesExtendedJobAccess(uid));
+                var oldTags = tags.ToHashSet();
+                HashSet<ProtoId<AccessLevelPrototype>> newTags = [.. oldTags];
+                newTags.ExceptWith(editable);
+                newTags.UnionWith(args.AccessList.Where(editable.Contains));
+                WriteAccess(target, player, oldTags, newTags);
+            }
+        }
+
+        UpdateUserInterface(uid, component, args);
+    }
+
+    private HashSet<ProtoId<AccessLevelPrototype>> GetEditableAccess(EntityUid console, EntityUid privilegedId, bool extended)
+    {
+        var editable = GetConsoleAccessLevels(console, extended);
+        editable.IntersectWith(_accessReader.FindAccessTags(privilegedId));
+        return editable;
+    }
+
     private void EditAccess(EntityUid console, EntityUid target, EntityUid privilegedId, EntityUid player,
         IdCardComponent card, EditTargetIdMessage edit)
     {
@@ -52,10 +94,9 @@ public sealed partial class IdCardConsoleSystem
             return;
 
         var extended = UsesExtendedJobAccess(console);
-        var editable = GetConsoleAccessLevels(console, extended);
-        editable.IntersectWith(_accessReader.FindAccessTags(privilegedId));
+        var editable = GetEditableAccess(console, privilegedId, extended);
         var oldTags = tags.ToHashSet();
-        var newTags = new HashSet<ProtoId<AccessLevelPrototype>>(oldTags);
+        HashSet<ProtoId<AccessLevelPrototype>> newTags = [.. oldTags];
 
         switch (edit.Edit)
         {
@@ -125,7 +166,11 @@ public sealed partial class IdCardConsoleSystem
             GetNetEntity(validOperator),
             GetNetEntity(validTarget),
             validTarget.HasValue && UsesExtendedJobAccess(console),
-            card?.JobIcon);
+            card?.JobIcon)
+        {
+            LastEditActor = component.LastEditActor,
+            LastEditSequence = component.LastEditSequence,
+        };
     }
 
     private void WriteDetails(EntityUid targetId, IdCardComponent card, EntityUid player,
@@ -146,7 +191,42 @@ public sealed partial class IdCardConsoleSystem
             Dirty(targetId, card);
         }
 
-        UpdateStationRecord(targetId, fullName == null ? null : card.FullName ?? string.Empty,
+        UpdateCardRecord(targetId, fullName == null ? null : card.FullName ?? string.Empty,
             jobTitle == null ? null : card.LocalizedJobTitle ?? string.Empty, job);
+    }
+
+    private void WriteAccess(EntityUid targetId, EntityUid player,
+        HashSet<ProtoId<AccessLevelPrototype>> oldTags, HashSet<ProtoId<AccessLevelPrototype>> newTags)
+    {
+        if (oldTags.SetEquals(newTags) || !_access.TrySetTags(targetId, newTags))
+            return;
+
+        var addedTags = newTags.Except(oldTags).Select(tag => "+" + tag);
+        var removedTags = oldTags.Except(newTags).Select(tag => "-" + tag);
+        _adminLogger.Add(LogType.Action,
+            $"{player} changed access on {targetId}: [{string.Join(", ", addedTags.Concat(removedTags))}] [{string.Join(", ", newTags)}]");
+    }
+
+    private void UpdateCardRecord(EntityUid targetId, string? newFullName, string? newJobTitle, JobPrototype? newJobProto)
+    {
+        if (!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
+            || keyStorage.Key is not { } key
+            || !_record.TryGetRecord<GeneralStationRecord>(key, out var record))
+        {
+            return;
+        }
+
+        if (newFullName != null)
+            record.Name = newFullName;
+        if (newJobTitle != null)
+            record.JobTitle = newJobTitle;
+
+        if (newJobProto != null)
+        {
+            record.JobPrototype = newJobProto.ID;
+            record.JobIcon = newJobProto.Icon;
+        }
+
+        _record.Synchronize(key);
     }
 }

@@ -22,11 +22,6 @@ public sealed partial class IdCardConsoleComponent : Component
     [DataField]
     public ItemSlot TargetIdSlot = new();
 
-    // Erida start
-    [DataField, AutoNetworkedField]
-    public bool IncludeJobAccess;
-    // Erida end
-
     [Serializable, NetSerializable]
     public sealed class WriteToTargetIdMessage : BoundUserInterfaceMessage
     {
@@ -103,6 +98,8 @@ public sealed partial class IdCardConsoleComponent : Component
         public readonly NetEntity? TargetCard;
         public readonly bool ExtendedJobAccess;
         public readonly ProtoId<StatusIcon.JobIconPrototype>? TargetJobIcon;
+        public NetEntity? LastEditActor;
+        public uint LastEditSequence;
         // Erida end
 
         public IdCardConsoleBoundUserInterfaceState(bool isPrivilegedIdPresent,

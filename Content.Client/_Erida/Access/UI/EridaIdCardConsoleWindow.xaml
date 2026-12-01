@@ -1,8 +1,9 @@
+<!-- Erida size 1000 -> 1010 for new ui -->
 <ui:FancyWindow xmlns="https://spacestation14.io"
                 xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
                 xmlns:access="clr-namespace:Content.Client._Erida.Access.UI"
                 Title="{Loc erida-id-console-title}"
-                SetSize="1000 650" MinSize="820 435" Resizable="True">
+                SetSize="1010 650" MinSize="820 435" Resizable="True">
     <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
             <PanelContainer Name="OperatorPanel" HorizontalExpand="True">
