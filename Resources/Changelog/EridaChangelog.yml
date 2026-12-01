@@ -2505,3 +2505,30 @@ Entries:
       https://github.com/user-attachments/assets/bcbf3ba3-a124-4277-bfb7-fb8cc8aae5ee
     - >-
       https://github.com/user-attachments/assets/20d9eb8e-aa4e-4562-99b8-c339023ce3d9
+- author: BerBer0s
+  changes:
+    - type: Tweak
+      message: >-
+        обновлён интерфейс консолей заказа грузов и планшета квартирмейстера.
+        Каталог сгруппирован по отделам, оформление заказа открывается рядом с
+        каталогом, а заявки разделены по статусу
+    - type: Fix
+      message: >-
+        переведены названия и описания ящиков со слаймами для ксенобиологии,
+        рациями и сервером РНД
+  id: 185
+  time: '2026-12-01T21:57:04.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/130
+  avatar_url: https://avatars.githubusercontent.com/u/224435325?v=4
+  title: Переделка консоли заказа карго всех отделов всех и планшет и всё всё
+  media:
+    - >-
+      https://github.com/user-attachments/assets/fe7fd57d-500a-4c77-b037-3e0ec3fd5f70
+    - >-
+      https://github.com/user-attachments/assets/11ffde0c-0f49-43fc-9c01-b0312dc9b901
+    - >-
+      https://github.com/user-attachments/assets/a5b544f0-7207-4f36-972a-23162de2f5ea
+    - >-
+      https://github.com/user-attachments/assets/3ab23b4a-58e9-4e7c-9d4a-d59718accb67
+    - >-
+      https://github.com/user-attachments/assets/6a9c1df6-6bfa-422f-b551-c8c45e9bc54f
