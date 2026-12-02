@@ -973,7 +973,9 @@
   id: ChiefEngineerNeck
   name: loadout-group-chief-engineer-neck
   minLimit: 0
+  defaultSelected: 1 # Erida edit
   loadouts:
+  - ChiefEngineerCloak # Erida edit
   - ClothingNeckCloakWhiteCe # goob
   - ClothingNeckCloakGreenCe # goob
   - ClothingNeckMantleWhiteCE # goob

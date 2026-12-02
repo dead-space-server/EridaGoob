@@ -15,7 +15,7 @@
   id: RadioHostGear
   equipment:
     ears: ClothingHeadsetAltRadioHost
-    eyes: ClothingEyesGlassesSunglasses
+    # eyes: ClothingEyesGlassesSunglasses # Erida edit
     belt: ClothingBeltStorageWaistbag
     shoes: ClothingShoesColorBlack
     id: RadioHostPDA

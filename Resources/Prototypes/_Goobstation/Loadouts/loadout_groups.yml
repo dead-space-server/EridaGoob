@@ -1093,8 +1093,9 @@
 - type: loadoutGroup
   id: BlueshieldOfficerEyes
   name: loadout-group-bso-eyes
-  minLimit: 0
+  # minLimit: 0 # Erida edit
   loadouts:
+  - BlueshieldOfficerGlasses # Erida edit
   - BlueshieldOfficerGlassesErida
   - BlueshieldOfficerVisorErida
 
@@ -1117,6 +1118,7 @@
   id: BlueshieldOfficerShoes
   name: loadout-group-bso-shoes
   loadouts:
+  - CombatBoots # Erida edit
   - JackBoots
   - BlackCowboyBoots
   - SnowjacksBso
@@ -1224,6 +1226,7 @@
   name: loadout-group-reporter-outerclothing
   loadouts:
   - NoPro
+  - NoProHarness # Erida edit
 
 - type: loadoutGroup
   id: ReporterEnvirohelm
@@ -1519,6 +1522,7 @@
   - ArmorVest
   - ArmorVestSlim
   - SecurityOfficerWintercoat
+  - ClothingOuterVestArmorMedSec # Erida edit
 
 - type: loadoutGroup
   id: BrigmedicJobTrinkets
