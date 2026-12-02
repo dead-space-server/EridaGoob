@@ -1,0 +1,84 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:craft="clr-namespace:Content.Client._Erida.Construction.UI"
+                      MinSize="730 400"
+                      SetSize="830 530">
+    <BoxContainer Margin="10" SeparationOverride="8">
+        <BoxContainer Name="CategoriesColumn" Orientation="Vertical" MinWidth="154" SetWidth="154"
+                      SeparationOverride="5">
+            <BoxContainer SeparationOverride="8" MinHeight="30">
+                <PanelContainer StyleClasses="LowDivider" HorizontalExpand="True" VerticalAlignment="Center"/>
+                <Label Text="{Loc 'erida-construction-categories'}" StyleClasses="LabelKeyText" VerticalAlignment="Center"/>
+                <PanelContainer StyleClasses="LowDivider" HorizontalExpand="True" VerticalAlignment="Center"/>
+            </BoxContainer>
+            <BoxContainer Name="QuickCategories" Orientation="Vertical" SeparationOverride="3" Margin="0 0 14 0"/>
+            <PanelContainer StyleClasses="LowDivider"/>
+            <craft:EridaConstructionScroll VerticalExpand="True">
+                <BoxContainer Name="CategoryList" Orientation="Vertical" SeparationOverride="3" Margin="0 0 4 4"/>
+            </craft:EridaConstructionScroll>
+        </BoxContainer>
+
+        <BoxContainer Name="CatalogColumn" Orientation="Vertical" HorizontalExpand="True" MinWidth="204"
+                      SizeFlagsStretchRatio="1.05" SeparationOverride="6">
+            <BoxContainer SeparationOverride="5" MinHeight="30">
+                <LineEdit Name="SearchBar" PlaceHolder="{Loc 'construction-menu-search'}"
+                          HorizontalExpand="True"/>
+                <Button Name="GridButton" ToggleMode="True" Text="{Loc 'erida-construction-grid'}"
+                        ToolTip="{Loc 'construction-menu-grid-view'}"/>
+            </BoxContainer>
+            <PanelContainer Name="CatalogPanel" VerticalExpand="True">
+                <craft:EridaConstructionScroll Name="CatalogScroll" Margin="5">
+                    <craft:EridaConstructionRecipeGrid Name="Catalog" Margin="0 0 4 4"/>
+                </craft:EridaConstructionScroll>
+                <RichTextLabel Name="CatalogEmpty" Margin="12" VerticalAlignment="Top"
+                               MouseFilter="Ignore" Visible="False"/>
+            </PanelContainer>
+        </BoxContainer>
+
+        <BoxContainer Name="RecipeColumn" Orientation="Vertical" HorizontalExpand="True" MinWidth="300"
+                      SizeFlagsStretchRatio="1.15" SeparationOverride="6">
+            <BoxContainer SeparationOverride="8" MinHeight="30">
+                <PanelContainer StyleClasses="LowDivider" HorizontalExpand="True" VerticalAlignment="Center"/>
+                <Label Text="{Loc 'erida-construction-recipe'}" StyleClasses="LabelKeyText" VerticalAlignment="Center"/>
+                <PanelContainer StyleClasses="LowDivider" HorizontalExpand="True" VerticalAlignment="Center"/>
+            </BoxContainer>
+            <PanelContainer Name="RecipePanel" VerticalExpand="True">
+                <RichTextLabel Name="RecipePrompt" Text="{Loc 'erida-construction-select-recipe'}"
+                               Margin="12" VerticalAlignment="Top" MouseFilter="Ignore"/>
+                <craft:EridaConstructionScroll Name="DetailScroll" HideBarWhenFits="True" Margin="8" Visible="False">
+                    <craft:EridaConstructionMeasuredStack Name="RecipeBody" SeparationOverride="8" Margin="0 0 5 5">
+                        <BoxContainer SeparationOverride="8">
+                            <PanelContainer Name="TargetIconPanel" SetSize="62 62" VerticalAlignment="Top">
+                                <EntityPrototypeView Name="TargetIcon" Stretch="Fill" Margin="7"/>
+                            </PanelContainer>
+                            <Control HorizontalExpand="True">
+                                <BoxContainer Orientation="Vertical" VerticalAlignment="Center"
+                                              Margin="0 0 38 0" SeparationOverride="3">
+                                    <RichTextLabel Name="TargetName" StyleClasses="LabelKeyText"/>
+                                    <Label Name="TargetKind" StyleClasses="LabelSubText" ClipText="True"/>
+                                </BoxContainer>
+                                <Button Name="FavoriteButton" SetWidth="30" MinHeight="30"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                            </Control>
+                        </BoxContainer>
+                        <RichTextLabel Name="TargetDescription" VerticalAlignment="Top"/>
+                        <PanelContainer StyleClasses="LowDivider"/>
+                        <Label Text="{Loc 'erida-construction-steps'}" StyleClasses="LabelKeyText"/>
+                        <RichTextLabel Name="GuideStatus" VerticalAlignment="Top"/>
+                        <BoxContainer Name="Steps" Orientation="Vertical" SeparationOverride="5"/>
+                    </craft:EridaConstructionMeasuredStack>
+                </craft:EridaConstructionScroll>
+            </PanelContainer>
+            <Button Name="BuildButton" StyleClasses="positive" ToggleMode="True" MinHeight="32" Disabled="True"
+                    Text="{Loc 'erida-construction-place'}"/>
+            <BoxContainer SeparationOverride="4">
+                <Button Name="EraseButton" ToggleMode="True" HorizontalExpand="True"
+                        Text="{Loc 'construction-menu-eraser-mode'}"/>
+                <Button Name="ClearButton" HorizontalExpand="True"
+                        Text="{Loc 'erida-construction-clear'}"
+                        ToolTip="{Loc 'erida-construction-clear-tooltip'}"/>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

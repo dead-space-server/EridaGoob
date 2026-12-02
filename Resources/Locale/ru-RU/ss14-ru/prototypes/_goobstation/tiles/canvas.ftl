@@ -1,2 +1,4 @@
-ent-FloorTileItemCanvas = canvas floor
-    .desc = { ent-FloorTileItemBase.desc }
+# Erida start
+ent-FloorTileItemCanvas = { tiles-canvas-floor }
+    .desc = Напольная плитка с холстовым покрытием.
+# Erida end
