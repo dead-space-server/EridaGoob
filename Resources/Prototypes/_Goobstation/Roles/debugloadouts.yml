@@ -94,6 +94,10 @@
   id: BlueShieldOfficerGearDebug
   parent: BlueshieldOfficerGear
   equipment:
+    # Erida start
+    eyes: ClothingEyesGlassesBSO
+    back: ClothingBackpackBlueshield
+    # Erida end
     outerClothing: ClothingBlueshieldArmourVest
     head: ClothingHeadHatBeretBlueshield
     gloves: ClothingHandsGlovesCombat

@@ -141,7 +141,6 @@
     belt: ClothingBeltMedicalEMTFilled
     #pocket1: WeaponPistolMk58 # EE parity | Goob - moved to loadouts
     pocket2: WeaponDisabler # Goob
-    outerClothing: ClothingOuterVestArmorMedSec # Erida edit
   storage:
     back:
     - Flash
