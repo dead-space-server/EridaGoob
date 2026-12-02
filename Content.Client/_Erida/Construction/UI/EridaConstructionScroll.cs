@@ -17,6 +17,7 @@ public sealed class EridaConstructionScroll : Container
     public bool HideBarWhenFits { get; set; }
 
     internal event Action<float>? LayoutUpdating;
+    internal event Action<float, float>? ViewportChanged;
 
     public EridaConstructionScroll()
     {
@@ -78,6 +79,7 @@ public sealed class EridaConstructionScroll : Container
         _bar.ValueTarget = target;
 
         _viewport.Offset = Math.Clamp(_bar.Value, 0, max - page);
+        ViewportChanged?.Invoke(_viewport.Offset, height);
         _viewport.Arrange(UIBox2.FromDimensions(0, 0, _viewportWidth, height));
         if (_bar.Visible)
         {

@@ -78,6 +78,9 @@ public sealed partial class EridaConstructionWindow
             SearchBar.ReleaseKeyboardFocus();
 
         toggle.Panel.Visible = !toggle.Panel.Visible;
+        if (!CatalogColumn.Visible)
+            Catalog.SetViewport(0, 0);
+
         visibleCount += toggle.Panel.Visible ? 1 : -1;
         var categoriesOnly = visibleCount == 1 && CategoriesColumn.Visible;
         CategoriesColumn.HorizontalExpand = categoriesOnly;

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Erida start
 using Content.Client._Erida.Construction.UI;
 using Content.Client.Lobby;
 using Content.Client.UserInterface.Systems.MenuBar.Widgets;
@@ -13,18 +12,16 @@ using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration; // Goobstation
-// Erida end
-using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Construction.UI
 {
-    // Erida start
     /// <summary>
-    /// Connects the player's menu to the construction system.
+    /// This class presents the Construction/Crafting UI to the client, linking the <see cref="ConstructionSystem" /> with the
+    /// model. This is where the bulk of UI work is done, either calling functions in the model to change state, or collecting
+    /// data out of the model to *present* to the screen though the UI framework.
     /// </summary>
-    internal sealed partial class ConstructionMenuPresenter : IDisposable
-    // Erida end
+    internal sealed partial class ConstructionMenuPresenter : IDisposable // Erida edit
     {
         [Dependency] private readonly EntityManager _entManager = default!;
         [Dependency] private readonly IEntitySystemManager _systemManager = default!;
@@ -44,9 +41,7 @@ namespace Content.Client.Construction.UI
 
         private ConstructionSystem? _constructionSystem;
         private ConstructionPrototype? _selected;
-        // Erida start
-        private bool _autoFocusSearch; // Goobstation
-        // Erida end
+        private bool _autoFocusSearch = false; // Goobstation
 
         private bool CraftingAvailable
         {
@@ -92,16 +87,13 @@ namespace Content.Client.Construction.UI
         /// </summary>
         public ConstructionMenuPresenter()
         {
-            // Erida start
+            // This is a lot easier than a factory
             IoCManager.InjectDependencies(this);
-            _constructionView = new EridaConstructionWindow();
-            // Erida end
+            _constructionView = new EridaConstructionWindow(); // Erida edit
             _whitelistSystem = _entManager.System<EntityWhitelistSystem>();
             _spriteSystem = _entManager.System<SpriteSystem>();
             _sawmill = _logManager.GetSawmill("construction.ui");
             _cfg = IoCManager.Resolve<IConfigurationManager>(); // Goobstation
-
-            PopulateCategories(); // Erida edit
 
             // This is required so that if we load after the system is initialized, we can bind to it immediately
             if (_systemManager.TryGetEntitySystem<ConstructionSystem>(out var constructionSystem))
@@ -114,9 +106,7 @@ namespace Content.Client.Construction.UI
 
             _constructionView.OnClose +=
                 () => _uiManager.GetActiveUIWidget<GameTopMenuBar>().CraftingButton.Pressed = false;
-            // Erida start
-            BindConstructionView();
-            // Erida end
+            BindConstructionView(); // Erida edit
 
             // Goobstation EDIT START
             _autoFocusSearch = _cfg.GetCVar(GoobCVars.AutoFocusSearchOnBuildMenu);
@@ -146,52 +136,8 @@ namespace Content.Client.Construction.UI
 
         private void OnPlacementChanged(object? sender, EventArgs e)
         {
-            _constructionView.ResetPlacement();
+            _constructionView.QueuePlacementRefresh(); // Erida edit
         }
-
-        // Erida start
-        private void BuildButtonToggled(bool pressed)
-        {
-            if (!pressed)
-            {
-                _placementManager.Clear();
-                return;
-            }
-
-            if (_selected == null || _constructionSystem == null)
-            {
-                _constructionView.BuildButtonPressed = false;
-                return;
-            }
-
-            if (_selected.Type == ConstructionType.Item)
-            {
-                _constructionSystem.TryStartItemConstruction(_selected.ID);
-                _constructionView.BuildButtonPressed = false;
-                return;
-            }
-
-            UpdateGhostPlacement();
-        }
-
-        private void UpdateGhostPlacement()
-        {
-            if (ActiveRecipe is not { } recipe || _constructionSystem is not { } system)
-                return;
-
-            if (recipe.Type != ConstructionType.Structure)
-            {
-                _placementManager.Clear();
-                return;
-            }
-
-            _placementManager.BeginPlacing(
-                new PlacementInformation { IsTile = false, PlacementOption = recipe.PlacementMode },
-                new ConstructionPlacementHijack(system, recipe));
-
-            _constructionView.BuildButtonPressed = true;
-        }
-        // Erida end
 
         private void OnSystemLoaded(object? sender, SystemChangedArgs args)
         {
@@ -205,19 +151,27 @@ namespace Content.Client.Construction.UI
                 SystemBindingChanged(null);
         }
 
-        // Erida start
         private void SystemBindingChanged(ConstructionSystem? newSystem)
         {
-            if (_constructionSystem == newSystem)
-                return;
+            if (newSystem is null)
+            {
+                if (_constructionSystem is null)
+                    return;
 
-            if (_constructionSystem != null)
                 UnbindFromSystem();
+            }
+            else
+            {
+                if (_constructionSystem is null)
+                {
+                    BindToSystem(newSystem);
+                    return;
+                }
 
-            if (newSystem != null)
+                UnbindFromSystem();
                 BindToSystem(newSystem);
+            }
         }
-        // Erida end
 
         private void BindToSystem(ConstructionSystem system)
         {
@@ -296,15 +250,7 @@ namespace Content.Client.Construction.UI
 
         private void SystemFlipConstructionPrototype(object? sender, EventArgs eventArgs)
         {
-            // Erida start
-            if (!IsPlacingConstruction || ActiveRecipe?.Mirror is not { } mirror ||
-                !_prototypeManager.TryIndex(mirror, out var variant))
-                return;
-
-            _placementVariant = variant.ID == _selected?.ID ? null : variant;
-            UpdateGhostPlacement();
-            PopulateSelectedInfo();
-            // Erida end
+            FlipSelectedRecipe(); // Erida edit
         }
 
         private void SystemGuideAvailable(object? sender, string e)

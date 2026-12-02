@@ -5,6 +5,7 @@ using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client._Erida.Construction.UI;
 
+[Virtual]
 public class EridaConstructionMeasuredStack : BoxContainer
 {
     public EridaConstructionMeasuredStack()

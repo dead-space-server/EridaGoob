@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Client._Erida.Construction.UI;
 using Content.Shared.Construction.Prototypes;
 using Robust.Client.Placement;
+using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
 #pragma warning disable IDE0130
@@ -34,9 +35,12 @@ internal sealed partial class ConstructionMenuPresenter
 
     private void BindConstructionView()
     {
+        PopulateCategories();
         _constructionView.ClearAllGhosts += () => _constructionSystem?.ClearAllGhosts();
         _constructionView.FiltersChanged += ApplyRecipeFilters;
         _constructionView.RecipeSelected += SelectRecipe;
+        _constructionView.PlacementRefreshRequested += SyncPlacementButtons;
+        _constructionView.OnOpen += SyncPlacementButtons;
         _constructionView.BuildButtonToggled += BuildButtonToggled;
         _constructionView.EraseButtonToggled += OnEraseButtonToggled;
         _constructionView.RecipeFavorited += ToggleFavorite;
@@ -78,6 +82,59 @@ internal sealed partial class ConstructionMenuPresenter
             ApplyRecipeFilters();
     }
 
+    private void BuildButtonToggled(bool pressed)
+    {
+        if (!pressed)
+        {
+            _placementManager.Clear();
+            return;
+        }
+
+        if (_selected == null || _constructionSystem == null)
+        {
+            _constructionView.BuildButtonPressed = false;
+            return;
+        }
+
+        if (_selected.Type == ConstructionType.Item)
+        {
+            _constructionSystem.TryStartItemConstruction(_selected.ID);
+            _constructionView.BuildButtonPressed = false;
+            return;
+        }
+
+        UpdateGhostPlacement();
+    }
+
+    private void UpdateGhostPlacement()
+    {
+        if (ActiveRecipe is not { } recipe || _constructionSystem is not { } system)
+            return;
+
+        if (recipe.Type != ConstructionType.Structure)
+        {
+            _placementManager.Clear();
+            return;
+        }
+
+        _placementManager.BeginPlacing(
+            new PlacementInformation { IsTile = false, PlacementOption = recipe.PlacementMode },
+            new ConstructionPlacementHijack(system, recipe));
+
+        _constructionView.BuildButtonPressed = true;
+    }
+
+    private void FlipSelectedRecipe()
+    {
+        if (!IsPlacingConstruction || ActiveRecipe?.Mirror is not { } mirror ||
+            !_prototypeManager.TryIndex(mirror, out var variant))
+            return;
+
+        _placementVariant = variant.ID == _selected?.ID ? null : variant;
+        UpdateGhostPlacement();
+        PopulateSelectedInfo();
+    }
+
     private void SelectRecipe(ConstructionPrototype? recipe)
     {
         _selected = recipe;
@@ -85,7 +142,7 @@ internal sealed partial class ConstructionMenuPresenter
         if (recipe == null)
         {
             _constructionView.SetSelectedRecipe(null);
-            if (_constructionView.BuildButtonPressed)
+            if (IsPlacingConstruction)
                 _placementManager.Clear();
 
             _constructionView.ClearRecipeInfo();
@@ -110,7 +167,7 @@ internal sealed partial class ConstructionMenuPresenter
         if (!_catalog.SequenceEqual(recipes))
         {
             _catalog = recipes;
-            _constructionView.SetRecipes(_catalog, _favorites, _spriteSystem);
+            _constructionView.SetRecipes(_catalog, _favorites);
         }
 
         ApplyRecipeFilters();
@@ -131,7 +188,7 @@ internal sealed partial class ConstructionMenuPresenter
             player is { } entity &&
             (showAll || (showFavorites ? _favorites.Contains(entry.Prototype.ID) : MatchesCategories(categories, entry))) &&
             (search.Length == 0 ||
-             (entry.Prototype.Name ?? entry.Target.Name).Contains(search, StringComparison.OrdinalIgnoreCase) ||
+             entry.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
              entry.Prototype.ID.Contains(search, StringComparison.OrdinalIgnoreCase)) &&
             !_whitelistSystem.IsWhitelistFail(entry.Prototype.EntityWhitelist, entity),
             Loc.GetString(emptyMessage));
@@ -218,8 +275,20 @@ internal sealed partial class ConstructionMenuPresenter
 
     private ConstructionPrototype? ActiveRecipe => _placementVariant ?? _selected;
 
-    private bool IsPlacingConstruction => _constructionView.BuildButtonPressed &&
-        _placementManager is { IsActive: true, Eraser: false };
+    private ConstructionPlacementHijack? ActiveConstructionPlacement =>
+        _placementManager is PlacementManager { IsActive: true, Hijack: ConstructionPlacementHijack hijack } &&
+        hijack.CurrentConstructionSystem == _constructionSystem
+            ? hijack
+            : null;
+
+    private bool IsPlacingConstruction => ActiveConstructionPlacement is { CurrentPrototype: not null } &&
+        !_placementManager.Eraser;
+
+    private void SyncPlacementButtons()
+    {
+        _constructionView.BuildButtonPressed = IsPlacingConstruction;
+        _constructionView.EraseButtonPressed = _placementManager.Eraser && ActiveConstructionPlacement != null;
+    }
 
     private void PopulateSelectedInfo()
     {
