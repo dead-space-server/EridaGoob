@@ -21,6 +21,11 @@ public abstract class ToggleableSmiteSystem<T> : EntitySystem where T : Componen
 
     private void OnShutdown(Entity<T> ent, ref ComponentShutdown args)
     {
+        // Erida start
+        if (TerminatingOrDeleted(ent.Owner))
+            return;
+        // Erida end
+
         Set(ent.Owner);
     }
 
