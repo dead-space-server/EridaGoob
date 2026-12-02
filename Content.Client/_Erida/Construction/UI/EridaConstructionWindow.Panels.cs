@@ -18,6 +18,7 @@ public sealed partial class EridaConstructionWindow
     private float _fullWindowWidth;
 
     internal bool RecipePanelVisible => RecipeColumn.Visible;
+    internal event Action? RecipePanelShown;
 
     private PanelToggle[] CreatePanelToggles()
     {
@@ -115,6 +116,14 @@ public sealed partial class EridaConstructionWindow
         {
             var maxX = Math.Max(0, windowLayer.Width - SetWidth);
             LayoutContainer.SetPosition(this, new Vector2(Math.Clamp(Position.X, 0, maxX), Position.Y));
+        }
+
+        if (toggle.Panel == RecipeColumn)
+        {
+            if (RecipePanelVisible)
+                RecipePanelShown?.Invoke();
+            else
+                ClearRecipeInfo();
         }
     }
 

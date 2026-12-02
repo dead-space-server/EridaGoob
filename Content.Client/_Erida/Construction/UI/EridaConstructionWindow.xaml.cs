@@ -85,6 +85,7 @@ public sealed partial class EridaConstructionWindow : FancyWindow
         {
             _searchDelay = 0;
             Catalog.SetViewport(0, 0);
+            ClearRecipeInfo();
         };
         GridButton.OnToggled += _ => UpdateCatalogMode();
         DetailScroll.LayoutUpdating += ReorderDescription;
@@ -123,6 +124,13 @@ public sealed partial class EridaConstructionWindow : FancyWindow
             _categoryButtons.Add(category, button);
             (pinned ? QuickCategories : CategoryList).AddChild(button);
         }
+
+        _selectedCategories.RemoveWhere(id => !_categoryButtons.ContainsKey(id));
+        if (_selectedCategories.Count == 0)
+        {
+            _selectedCategories.Add(AllCategory);
+            _categoryButtons[AllCategory].Pressed = true;
+        }
     }
 
     private void ToggleCategory(string category, bool pinned)
@@ -159,6 +167,9 @@ public sealed partial class EridaConstructionWindow : FancyWindow
         _recipes = recipes;
         _favorites = favorites;
         _cardHeights.Clear();
+        _filteredRecipes.Clear();
+        Catalog.SetItemCount(0);
+        CatalogScroll.RefreshLayout();
     }
 
     internal bool FilterRecipes(Func<RecipeEntry, bool> matches, string emptyMessage)
@@ -324,6 +335,8 @@ public sealed partial class EridaConstructionWindow : FancyWindow
         RecipePrompt.Visible = true;
         DetailScroll.Visible = false;
         TargetIcon.SetPrototype(null);
+        _guideWait = 0;
+        GuideStatus.Visible = false;
         Steps.RemoveAllChildren();
         RecipeBody.InvalidateMeasure();
         DetailScroll.RefreshLayout();
@@ -334,6 +347,7 @@ public sealed partial class EridaConstructionWindow : FancyWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        UpdateGuideTimeout(args.DeltaSeconds);
 
         if (_refreshPlacement)
         {

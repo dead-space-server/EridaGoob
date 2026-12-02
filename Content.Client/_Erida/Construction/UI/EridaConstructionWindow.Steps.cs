@@ -17,22 +17,48 @@ public sealed partial class EridaConstructionWindow
     private const int MaterialIconSize = 28;
     private const int NoteIconSize = 20;
     private const int BaseConditionIndent = 4;
+    private const float GuideResponseTimeout = 5f;
     private static readonly Color RecipeTextBackground = Color.FromHex("#252631");
     private static readonly Color GuideAccentBackground = Color.FromHex("#393344");
     private static readonly Color TimelineRailColor = StyleNano.NanoGold.WithAlpha(0.42f);
+    private float _guideWait;
+
+    internal void ShowGuideLoading()
+    {
+        _guideWait = GuideResponseTimeout;
+        Steps.RemoveAllChildren();
+        SetGuideStatus("erida-construction-guide-loading");
+    }
+
+    private void UpdateGuideTimeout(float deltaSeconds)
+    {
+        if (_guideWait <= 0)
+            return;
+
+        _guideWait -= deltaSeconds;
+        if (_guideWait <= 0)
+            SetGuideStatus("erida-construction-guide-no-response");
+    }
+
+    private void SetGuideStatus(LocId status)
+    {
+        GuideStatus.Visible = true;
+        GuideStatus.SetMessage(Loc.GetString(status));
+        RecipeBody.InvalidateMeasure();
+        DetailScroll.RefreshLayout();
+    }
 
     internal void SetSteps(IReadOnlyList<RecipeStep> preparation, IReadOnlyList<RecipeStep> steps)
     {
+        _guideWait = 0;
         Steps.RemoveAllChildren();
-        RecipeBody.InvalidateMeasure();
-        DetailScroll.RefreshLayout();
-        GuideStatus.Visible = preparation.Count == 0 && steps.Count == 0;
-        if (GuideStatus.Visible)
+        if (preparation.Count == 0 && steps.Count == 0)
         {
-            GuideStatus.SetMessage(Loc.GetString("erida-construction-guide-unavailable"));
+            SetGuideStatus("erida-construction-guide-unavailable");
             return;
         }
 
+        GuideStatus.Visible = false;
         var timeline = new GuideTimeline();
         Steps.AddChild(timeline);
         if (preparation.Count > 0)
@@ -60,6 +86,9 @@ public sealed partial class EridaConstructionWindow
 
         if (notes.ChildCount > 0)
             timeline.AddRow(MakeGuideRow(null, notes, ActionIconSize));
+
+        RecipeBody.InvalidateMeasure();
+        DetailScroll.RefreshLayout();
     }
 
     private static PanelContainer MakePreparation(IReadOnlyList<RecipeStep> preparation)

@@ -177,10 +177,7 @@ namespace Content.Client.Construction.UI
         {
             _constructionSystem = system;
 
-            // Erida start
-            if (_constructionView.IsOpen)
-                RefreshRecipes();
-            // Erida end
+            BindRecipeCatalog(system); // Erida edit
 
             system.ToggleCraftingWindow += SystemOnToggleMenu;
             system.FlipConstructionPrototype += SystemFlipConstructionPrototype;
@@ -199,6 +196,7 @@ namespace Content.Client.Construction.UI
             if (system is null)
                 throw new InvalidOperationException();
 
+            system.RecipeCatalogChanged -= OnRecipeCatalogChanged; // Erida edit
             system.ToggleCraftingWindow -= SystemOnToggleMenu;
             system.FlipConstructionPrototype -= SystemFlipConstructionPrototype;
             system.CraftingAvailabilityChanged -= SystemCraftingAvailabilityChanged;

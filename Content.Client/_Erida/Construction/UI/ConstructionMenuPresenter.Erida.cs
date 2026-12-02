@@ -12,7 +12,7 @@ namespace Content.Client.Construction.UI;
 
 internal sealed partial class ConstructionMenuPresenter
 {
-    private List<EridaConstructionWindow.RecipeEntry> _catalog = [];
+    private List<EridaConstructionWindow.RecipeEntry>? _catalog;
     private readonly HashSet<ProtoId<ConstructionPrototype>> _favorites = new();
     private ConstructionPrototype? _placementVariant;
     private const string AtmosphericsCategory = "erida-construction-category-atmospherics";
@@ -35,12 +35,12 @@ internal sealed partial class ConstructionMenuPresenter
 
     private void BindConstructionView()
     {
-        PopulateCategories();
         _constructionView.ClearAllGhosts += () => _constructionSystem?.ClearAllGhosts();
         _constructionView.FiltersChanged += ApplyRecipeFilters;
         _constructionView.RecipeSelected += SelectRecipe;
         _constructionView.PlacementRefreshRequested += SyncPlacementButtons;
         _constructionView.OnOpen += SyncPlacementButtons;
+        _constructionView.RecipePanelShown += PopulateSelectedInfo;
         _constructionView.BuildButtonToggled += BuildButtonToggled;
         _constructionView.EraseButtonToggled += OnEraseButtonToggled;
         _constructionView.RecipeFavorited += ToggleFavorite;
@@ -132,7 +132,8 @@ internal sealed partial class ConstructionMenuPresenter
 
         _placementVariant = variant.ID == _selected?.ID ? null : variant;
         UpdateGhostPlacement();
-        PopulateSelectedInfo();
+        if (_constructionView.IsOpen)
+            PopulateSelectedInfo();
     }
 
     private void SelectRecipe(ConstructionPrototype? recipe)
@@ -163,14 +164,67 @@ internal sealed partial class ConstructionMenuPresenter
         if (_constructionSystem == null)
             return;
 
-        var recipes = GetAndSortRecipes(_constructionSystem);
-        if (!_catalog.SequenceEqual(recipes))
+        if (_catalog == null)
         {
-            _catalog = recipes;
+            _catalog = GetAndSortRecipes(_constructionSystem);
             _constructionView.SetRecipes(_catalog, _favorites);
         }
 
         ApplyRecipeFilters();
+    }
+
+    private void BindRecipeCatalog(ConstructionSystem system)
+    {
+        system.RecipeCatalogChanged += OnRecipeCatalogChanged;
+        OnRecipeCatalogChanged(null);
+    }
+
+    private void OnRecipeCatalogChanged(PrototypesReloadedEventArgs? changes)
+    {
+        _catalog = null;
+        PopulateCategories();
+
+        if (_selected is { } selected)
+        {
+            if (!_prototypeManager.TryIndex(selected.ID, out ConstructionPrototype? current) || current.Hide)
+            {
+                SelectRecipe(null);
+            }
+            else
+            {
+                _selected = current;
+                _placementVariant = _placementVariant is { } variant && current.Mirror == variant.ID &&
+                                    _prototypeManager.TryIndex(variant.ID, out ConstructionPrototype? currentVariant)
+                    ? currentVariant
+                    : null;
+            }
+        }
+
+        if (ActiveConstructionPlacement?.CurrentPrototype is { } placed &&
+            (!_prototypeManager.TryIndex(placed.ID, out ConstructionPrototype? currentPlacement) ||
+             !ReferenceEquals(placed, currentPlacement) ||
+             PlacementDependenciesChanged(placed, changes)))
+            _placementManager.Clear();
+
+        if (!_constructionView.IsOpen)
+            return;
+
+        RefreshRecipes();
+        _constructionView.ClearRecipeInfo();
+        PopulateSelectedInfo();
+    }
+
+    private bool PlacementDependenciesChanged(ConstructionPrototype placed, PrototypesReloadedEventArgs? changes)
+    {
+        if (changes == null)
+            return false;
+
+        if (changes.TryGetModified<ConstructionGraphPrototype>(out var graphs) && graphs.Contains(placed.Graph))
+            return true;
+
+        return changes.TryGetModified<EntityPrototype>(out var entities) &&
+               (_constructionSystem == null || !_constructionSystem.TryGetRecipePrototype(placed.ID, out var target) ||
+                entities.Contains(target));
     }
 
     private void ApplyRecipeFilters()
@@ -295,6 +349,10 @@ internal sealed partial class ConstructionMenuPresenter
         if (_selected == null || ActiveRecipe is not { } prototype)
             return;
 
+        _constructionView.SetSelectedRecipe(_selected.ID);
+        if (!_constructionView.RecipePanelVisible)
+            return;
+
         if (_constructionSystem == null ||
             !_constructionSystem.TryGetRecipePrototype(prototype.ID, out var targetProtoId) ||
             !_prototypeManager.TryIndex(targetProtoId, out EntityPrototype? target))
@@ -303,16 +361,18 @@ internal sealed partial class ConstructionMenuPresenter
             return;
         }
 
-        _constructionView.SetSelectedRecipe(_selected.ID);
         _constructionView.SetRecipeInfo(prototype, target, _favorites.Contains(_selected.ID));
         UpdateGuide(prototype);
     }
 
     private void UpdateGuide(ConstructionPrototype prototype)
     {
+        if (!_constructionView.RecipePanelVisible)
+            return;
+
         if (_constructionSystem?.GetGuide(prototype) is not { } guide)
         {
-            _constructionView.SetSteps([], []);
+            _constructionView.ShowGuideLoading();
             return;
         }
 
