@@ -229,7 +229,7 @@
     - !type:HasComponentCondition
       components:
       - type: HumanoidAppearance
-        species: Human # erida edit
+        species: Human # Erida edit
 
 - type: achievement
   id: Dormammu

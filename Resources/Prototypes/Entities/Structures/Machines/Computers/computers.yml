@@ -391,6 +391,18 @@
     color: "#1f8c28"
   - type: Computer
     board: MedicalRecordsComputerCircuitboard
+  # Erida start
+  - type: CharacterRecordConsole
+    consoleType: Medical
+  - type: UserInterface
+    interfaces:
+      enum.CharacterRecordConsoleKey.Key:
+        type: CharacterRecordConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActivatableUI
+    key: enum.CharacterRecordConsoleKey.Key
+  # Erida end
 
 - type: entity
   parent: BaseComputerAiAccess
@@ -403,10 +415,18 @@
     interfaces:
       enum.CriminalRecordsConsoleKey.Key:
         type: CriminalRecordsConsoleBoundUserInterface
+      # Erida start
+      enum.CharacterRecordConsoleKey.Key:
+        type: CharacterRecordConsoleBoundUserInterface
+      # Erida end
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: ActivatableUI
     key: enum.CriminalRecordsConsoleKey.Key
+  # Erida start
+  - type: CharacterRecordConsole
+    consoleType: Security
+  # Erida end
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -442,10 +462,18 @@
     interfaces:
         enum.GeneralStationRecordConsoleKey.Key:
           type: GeneralStationRecordConsoleBoundUserInterface
+        # Erida start
+        enum.CharacterRecordConsoleKey.Key:
+          type: CharacterRecordConsoleBoundUserInterface
+        # Erida end
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
   - type: ActivatableUI
     key: enum.GeneralStationRecordConsoleKey.Key
+  # Erida start
+  - type: CharacterRecordConsole
+    consoleType: Employment
+  # Erida end
   - type: PointLight
     radius: 1.5
     energy: 4.0
@@ -524,7 +552,7 @@
   - type: UserInterface
     interfaces:
       enum.ResearchConsoleUiKey.Key:
-        type: FancyResearchConsoleBoundUserInterface # R&D Console rework
+        type: EridaResearchConsoleBoundUserInterface # Erida edit
       enum.ResearchClientUiKey.Key:
         type: ResearchClientBoundUserInterface
       enum.WiresUiKey.Key:
@@ -599,6 +627,7 @@
   description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
   components:
   - type: IdCardConsole
+    includeJobAccess: true # Erida edit
     privilegedIdSlot:
       name: id-card-console-privileged-id
       ejectSound: /Audio/Machines/id_swipe.ogg
@@ -622,7 +651,7 @@
   - type: UserInterface
     interfaces:
       enum.IdCardConsoleUiKey.Key:
-        type: IdCardConsoleBoundUserInterface
+        type: EridaIdCardConsoleBoundUserInterface # Erida edit
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: CrewManifestViewer
@@ -950,7 +979,7 @@
   - type: UserInterface
     interfaces:
       enum.CargoConsoleUiKey.Orders:
-        type: CargoOrderConsoleBoundUserInterface
+        type: EridaCargoOrderBoundUserInterface # Erida edit
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: Computer

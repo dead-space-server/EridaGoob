@@ -348,7 +348,10 @@ namespace Content.Shared.Preferences
                 new Dictionary<string, RoleLoadout>(other.Loadouts),
                 other.BarkVoice) // Goob Station - Barks
         {
-            JobAlternateTitles = new(other.JobAlternateTitles); // Erida edit
+            // Erida start
+            JobAlternateTitles = new(other.JobAlternateTitles);
+            CDCharacterRecords = other.CDCharacterRecords;
+            // Erida end
         }
 
         /// <summary>
@@ -768,7 +771,10 @@ namespace Content.Shared.Preferences
             if (NsfwLinksFlavorText != other.NsfwLinksFlavorText) return false;
             if (NsfwTagsFlavorText != other.NsfwTagsFlavorText) return false;
             // Orion-End
-            if (!JobAltTitlesEqual(other)) return false; // Erida edit
+            // Erida start
+            if (!JobAltTitlesEqual(other)) return false;
+            if (!CharacterRecordsEqual(other)) return false;
+            // Erida end
             return Appearance.MemberwiseEquals(other.Appearance);
         }
 
@@ -1075,7 +1081,10 @@ namespace Content.Shared.Preferences
             }
 
             PreferenceUnavailable = prefsUnavailableMode;
-            ValidateJobAltTitles(prototypeManager); // Erida edit
+            // Erida start
+            ValidateJobAltTitles(prototypeManager);
+            ValidateCharacterRecords(prototypeManager);
+            // Erida end
 
             _antagPreferences.Clear();
             _antagPreferences.UnionWith(antags);

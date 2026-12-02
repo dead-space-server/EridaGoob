@@ -49,7 +49,7 @@ public sealed class FreezeContactsSystem : EntitySystem
         SubscribeLocalEvent<FrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<FrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<FrozenComponent, ComponentStartup>(MoveUpdate);
-        SubscribeLocalEvent<FrozenComponent, ComponentShutdown>(MoveUpdate);
+        SubscribeLocalEvent<FrozenComponent, ComponentShutdown>((Entity<FrozenComponent> ent, ref ComponentShutdown _) => _blocker.UpdateCanMove(ent));
         SubscribeLocalEvent<FrozenComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<FrozenComponent, ComponentRemove>(OnRemove);
         SubscribeLocalEvent<FrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);

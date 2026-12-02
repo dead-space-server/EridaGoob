@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared._Erida.Leash.Components;
-using Content.Shared._Erida._ForEvents.Viewcone;
+using Content.Shared._Erida.Viewcone;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CCVar;
 using Content.Shared.Friction;
@@ -173,6 +173,11 @@ public abstract partial class SharedMoverController : VirtualController
         {
             if (!MoverQuery.TryComp(relay.RelayEntity, out var relayTargetMover))
                 return;
+
+            // Erida start
+            if (relayTargetMover.LerpTarget < Timing.CurTime && XformQuery.TryComp(relay.RelayEntity, out var relayXform))
+                TryUpdateRelative(uid, mover, relayXform);
+            // Erida end
 
             // Always lerp rotation so relay entities aren't cooked.
             LerpRotation(uid, mover, frameTime);

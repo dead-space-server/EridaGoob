@@ -1282,6 +1282,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("char_name");
 
+                    b.Property<string>("CharacterRecords")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("character_records");
+
                     b.Property<string>("CustomSpecies")
                         .IsRequired()
                         .HasColumnType("text")

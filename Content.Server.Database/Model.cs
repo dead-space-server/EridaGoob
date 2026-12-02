@@ -473,7 +473,10 @@ namespace Content.Server.Database
         public string Species { get; set; } = null!;
         [Column("ttsvoice")] public string TTSVoice { get; set; } = null!; // CorvaxGoob-TTS
         public string CustomSpecies { get; set; } = null!; // Erida edit
-        public string JobAlternateTitles { get; set; } = "{}"; // Erida edit
+        // Erida start
+        public string JobAlternateTitles { get; set; } = "{}";
+        public string CharacterRecords { get; set; } = "";
+        // Erida end
         public float Height { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public float Width { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public string BarkVoice { get; set; } = null!; // Goob Station - Barks
@@ -912,7 +915,10 @@ namespace Content.Server.Database
         /// Results from rejected connections with external API checking tools
         IPChecks = 5,
         /// Results from rejected connections who are authenticated but have no modern hwid associated with them.
-        NoHwid = 6
+        NoHwid = 6,
+        // Erida start
+        DiscordLink = 100,
+        // Erida end
     }
 
     public class ServerBanHit
