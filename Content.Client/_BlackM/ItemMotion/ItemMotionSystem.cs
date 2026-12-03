@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client._BlackM.WalkBob;
 using Content.Shared._BlackM.WalkBob;
+using Content.Shared._Erida.CCVar;
 using Content.Shared.Hands;
 using Content.Shared.Item;
 using Content.Shared.Throwing;
@@ -9,6 +10,7 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Animations;
 using Robust.Shared.Containers;
+using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
@@ -25,6 +27,9 @@ public sealed class ItemMotionSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly WalkBobSystem _walkBob = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
+
+    private bool _enabled;
 
     private const string PlaceKey = "blackm-item-place";
     private const string LandKey = "blackm-item-land";
@@ -52,11 +57,28 @@ public sealed class ItemMotionSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<WalkBobComponent, DidUnequipHandEvent>(OnUnequipped);
+        _cfg.OnValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged, true);
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _cfg.UnsubValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged);
+    }
+
+    private void OnSmoothAnimationsChanged(bool enabled)
+    {
+        _enabled = enabled;
+        if (enabled)
+            return;
+
+        _pendingDrops.Clear();
+        _flying.Clear();
     }
 
     private void OnUnequipped(EntityUid uid, WalkBobComponent component, DidUnequipHandEvent args)
     {
-        if (!_timing.IsFirstTimePredicted || !HasComp<ItemComponent>(args.Unequipped))
+        if (!_enabled || !_timing.IsFirstTimePredicted || !HasComp<ItemComponent>(args.Unequipped))
             return;
 
         foreach (var pending in _pendingDrops)
@@ -71,6 +93,9 @@ public sealed class ItemMotionSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        if (!_enabled)
+            return;
 
         UpdatePendingDrops();
         UpdateThrown();

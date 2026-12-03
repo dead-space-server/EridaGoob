@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Goobstation.Shared.Sprinting;
 using Content.Shared._BlackM.WalkBob;
+using Content.Shared._Erida.CCVar;
 using Content.Shared.Damage.Components;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Mobs;
@@ -13,6 +14,7 @@ using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Shared.Configuration;
 using Robust.Shared.Maths;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
@@ -27,6 +29,7 @@ public sealed class WalkBobSystem : EntitySystem
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
 
     private const float KickCooldown = 0.05f;
     private const float FallbackSprintThreshold = 3.5f;
@@ -41,6 +44,8 @@ public sealed class WalkBobSystem : EntitySystem
     private EntityQuery<PullableComponent> _pullableQuery;
     private EntityQuery<BuckleComponent> _buckleQuery;
     private EntityQuery<MobStateComponent> _mobStateQuery;
+
+    private bool _enabled;
 
     public override void Initialize()
     {
@@ -58,6 +63,25 @@ public sealed class WalkBobSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, GunShotEvent>(OnGunShot);
         SubscribeNetworkEvent<MuzzleFlashEvent>(OnMuzzleFlash);
         SubscribeLocalEvent<PickupReachEvent>(OnPickupReach);
+
+        _cfg.OnValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged, true);
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _cfg.UnsubValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged);
+    }
+
+    private void OnSmoothAnimationsChanged(bool enabled)
+    {
+        _enabled = enabled;
+        if (enabled)
+            return;
+
+        var query = EntityQueryEnumerator<WalkBobComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out var bob, out var sprite))
+            Apply(uid, sprite, bob, Vector2.One, Vector2.Zero, Angle.Zero);
     }
 
     private void OnShutdown(EntityUid uid, WalkBobComponent component, ComponentShutdown args)
@@ -68,6 +92,9 @@ public sealed class WalkBobSystem : EntitySystem
 
     private void OnPickupReach(PickupReachEvent ev)
     {
+        if (!_enabled)
+            return;
+
         EntityUid? best = null;
         var bestDist = 0.5f;
 
@@ -91,6 +118,9 @@ public sealed class WalkBobSystem : EntitySystem
 
     public void Reach(EntityUid user, Vector2 userWorldPos, Vector2 targetWorldPos)
     {
+        if (!_enabled)
+            return;
+
         if (!TryComp<WalkBobComponent>(user, out var bob) || !CanAnimate(user))
             return;
 
@@ -101,6 +131,9 @@ public sealed class WalkBobSystem : EntitySystem
 
     public void Throw(EntityUid user, Vector2 worldDir)
     {
+        if (!_enabled)
+            return;
+
         if (!TryComp<WalkBobComponent>(user, out var bob) || !CanAnimate(user))
             return;
 
@@ -116,7 +149,7 @@ public sealed class WalkBobSystem : EntitySystem
 
     private void OnGunShot(EntityUid gunUid, GunComponent gun, ref GunShotEvent args)
     {
-        if (!_timing.IsFirstTimePredicted)
+        if (!_enabled || !_timing.IsFirstTimePredicted)
             return;
 
         var user = args.User;
@@ -135,6 +168,9 @@ public sealed class WalkBobSystem : EntitySystem
 
     private void OnMuzzleFlash(MuzzleFlashEvent ev)
     {
+        if (!_enabled)
+            return;
+
         var gun = GetEntity(ev.Uid);
         if (!Exists(gun))
             return;
@@ -157,6 +193,9 @@ public sealed class WalkBobSystem : EntitySystem
 
     private void Kick(EntityUid user, Vector2 worldDir, float strength)
     {
+        if (!_enabled)
+            return;
+
         if (!TryComp<WalkBobComponent>(user, out var bob) || !CanAnimate(user))
             return;
 
@@ -179,6 +218,9 @@ public sealed class WalkBobSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        if (!_enabled)
+            return;
 
         var dt = Math.Clamp(frameTime, 0.0001f, 0.1f);
 
