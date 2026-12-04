@@ -2549,3 +2549,33 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/132
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Fix] Minor fixes '
+- author: BerBer0s
+  changes:
+    - type: Tweak
+      message: >-
+        обновлено меню строительства и крафта, добавлены список и плитки,
+        мультивыбор категорий и вкладка «Атмос»
+    - type: Add
+      message: >-
+        избранные рецепты отмечаются в каталоге, а при скрытой карточке рецепт
+        запускается одним кликом
+    - type: Fix
+      message: >-
+        раскладка меню при сжатии, иконки атмосферных устройств и русские
+        переводы рецептов
+  id: 187
+  time: '2026-12-04T10:25:29.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/131
+  avatar_url: https://avatars.githubusercontent.com/u/224435325?v=4
+  title: Новая супер менюха крафта
+  media:
+    - >-
+      https://github.com/user-attachments/assets/d7081235-1974-431f-8a8b-953aa2e0f49b
+    - >-
+      https://github.com/user-attachments/assets/ec463ec3-9672-49af-a8ca-aaddd0bcda54
+    - >-
+      https://github.com/user-attachments/assets/b37a5f10-8bd4-4679-aae6-a7ba00e190d1
+    - >-
+      https://github.com/user-attachments/assets/90e74a55-d9f4-4f38-90b0-85bca030de78
+    - >-
+      https://github.com/user-attachments/assets/26040c63-9c1b-4da5-84e0-34d50e237141
