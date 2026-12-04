@@ -12,3 +12,6 @@ duffel-category-eg4-name = Набор револьвера EG-4
 duffel-category-eg4-description = Содержит револьвер EG-4 «Уравнитель», 2 летальных и 1 нелетальный энергоблок, дубинку DT-3 «Злодей».
 ent-TruncheonDT3Zlodey = дубинка DT-3 «Злодей»
     .desc = Телескопическая дубинка DT-3 «Злодей» — личное оружие офицера «Синего Щита».
+ent-BlueshieldPresetCustomIcon = пресет «Синего щита»: свой
+ent-BlueshieldPresetEridaIcon = пресет «Синего щита»: Erida
+ent-BlueshieldPresetGoobIcon = пресет «Синего щита»: Goob

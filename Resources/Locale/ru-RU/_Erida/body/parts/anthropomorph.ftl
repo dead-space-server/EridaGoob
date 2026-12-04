@@ -1,0 +1,11 @@
+ent-ChestAnthropomorph = грудь антропоморфа
+ent-GroinAnthropomorph = пах антропоморфа
+ent-HeadAnthropomorph = голова антропоморфа
+ent-LeftArmAnthropomorph = левая рука антропоморфа
+ent-LeftFootAnthropomorph = левая стопа антропоморфа
+ent-LeftHandAnthropomorph = левая кисть антропоморфа
+ent-LeftLegAnthropomorph = левая нога антропоморфа
+ent-RightArmAnthropomorph = правая рука антропоморфа
+ent-RightFootAnthropomorph = правая стопа антропоморфа
+ent-RightHandAnthropomorph = правая кисть антропоморфа
+ent-RightLegAnthropomorph = правая нога антропоморфа

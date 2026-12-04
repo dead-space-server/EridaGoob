@@ -80,3 +80,5 @@ ent-BorgChassisServiceRich = борг-официант "богатей"
     .desc = { ent-BorgChassisService.desc }
 ent-BorgChassisServiceRover = борг-официант "ровер"
     .desc = { ent-BorgChassisService.desc }
+ent-BorgChassisSEC = киборг С.Е.К.
+    .desc = Киборг правопорядка, созданный для соблюдения космического закона.

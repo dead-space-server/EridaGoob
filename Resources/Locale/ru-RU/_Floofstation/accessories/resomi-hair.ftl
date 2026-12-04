@@ -4,21 +4,21 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-marking-HairResomiBackstrafe = Назад Вихрем
-marking-HairResomiBurstShort = Короткий Всплеск
-marking-HairResomiDefault = Стандарт
+marking-HairResomiBackstrafe = Назад вихрем
+marking-HairResomiBurstShort = Короткий всплеск
+marking-HairResomiDefault = Стандартная
 marking-HairResomiDroopy = Свисающая
 marking-HairResomiEars = Ушастая
-marking-HairResomiFluffymohawk = Пушистый Ирокез
+marking-HairResomiFluffymohawk = Пушистый ирокез
 marking-HairResomiHedge = Ёжик
-marking-HairResomiLongway = Длинная Волна
+marking-HairResomiLongway = Длинная волна
 marking-HairResomiMane = Грива
-marking-HairResomiManeBeardless = Грива (Безбородая)
+marking-HairResomiManeBeardless = Грива (безбородая)
 marking-HairResomiMohawk = Ирокез
 marking-HairResomiMushroom = Грибок
-marking-HairResomiNotree = Безветвистые
-marking-HairResomiSpiky = Колючие
-marking-HairResomiPointy = Заострённые
+marking-HairResomiNotree = Безветвистая
+marking-HairResomiSpiky = Колючая
+marking-HairResomiPointy = Заострённая
 marking-HairResomiTwies = Скрутки
-marking-HairResomiUpright = Стоячие
-marking-HairResomiLong = Длинные
+marking-HairResomiUpright = Стоячая
+marking-HairResomiLong = Длинная

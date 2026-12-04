@@ -1,0 +1,14 @@
+ent-FloorHardCatwalkDarkIron = прочный мостик (тёмное железо)
+    .desc = { ent-FloorHardCatwalkIron.desc }
+ent-FloorHardCatwalkFlatwhite = прочный мостик (белый)
+    .desc = { ent-FloorHardCatwalkIron.desc }
+ent-FloorHardCatwalkMaint = прочный мостик (техтоннели)
+    .desc = { ent-FloorHardCatwalkIron.desc }
+ent-FloorHardCatwalkSmothIron = прочный мостик (гладкое железо)
+    .desc = { ent-FloorHardCatwalkIron.desc }
+ent-FloorHardCatwalkTitanium = прочный мостик (титан)
+    .desc = { ent-FloorHardCatwalkIron.desc }
+ent-FloorHardCatwalkWhiteIron = прочный мостик (белое железо)
+    .desc = { ent-FloorHardCatwalkIron.desc }
+ent-FloorHardCatwalkIron = прочный мостик (железо)
+    .desc = Мостик для удобного передвижения в открытом космосе и прокладки кабелей.

@@ -1,28 +1,14 @@
 marking-ADTAllShavedFemale = Organized
-marking-ADTAllShavedFemale-shaved_female = shaved female
-
 marking-ADTAllhonor = Honor
-marking-ADTAllhonor-honor = honor
-
 marking-Beholder = Beholder
-marking-Beholder-beholder = Beholder
-
 marking-BullishHorns = Bull Horns
-marking-BullishHorns-bullishhorns = Horns
-
 marking-BunnyEars = Bunny Ears
 marking-BunnyEars-bunnyearstone1 = Outer ear
 marking-BunnyEars-bunnyearstone2 = Inner ear
 
 marking-BunnyEarsAlt = Bunny Ears, Alternative
-marking-BunnyEarsAlt-bunnyearsalt = Bunny Ears, Alternative
-
 marking-BunnyTail = Bunny Tail
-marking-BunnyTail-bunnytail = Tail
-
 marking-BunnyTailAlt = Bunny Tail, Alternative
-marking-BunnyTailAlt-bunnytailalt = Bunny Tail, Alternative
-
 marking-DobleFur = Doble Tail
 marking-DobleFur-doblefurtailtone1 = Outer
 marking-DobleFur-doblefurtailtone2 = Inner
@@ -87,8 +73,6 @@ marking-EarsDeer2-m_ears_deer2_ADJ = Deer Ears MkII
 marking-EarsDeer2-m_ears_deer2_FRONT = Deer Ears MkII
 
 marking-EarsDragonLong = Dragon Long Ears
-marking-EarsDragonLong-dragonlong = dragonlong
-
 marking-EarsEasternD = Ears Eastern D
 marking-EarsEasternD-easternd_ears = easternd ears
 marking-EarsEasternD-easternd_horns = easternd horns
@@ -149,8 +133,6 @@ marking-EarsHawk-m_ears_hawk_FRONT_primary = Hawk Ears
 marking-EarsHawk-m_ears_hawk_ADJ_primary = Hawk Ears
 
 marking-EarsHorn1 = Horn
-marking-EarsHorn1-m_ears_horn1_FRONT = Horn
-
 marking-EarsJellyfish = Jellyfish Cap
 marking-EarsJellyfish-m_ears_jellyfish_FRONT = Jellyfish Cap
 marking-EarsJellyfish-m_ears_jellyfish_ADJ = Jellyfish Cap
@@ -261,8 +243,6 @@ marking-EarsSquirrel-m_ears_squirrel_ADJ_primary = Squirrel Ears (Primary)
 marking-EarsSquirrel-m_ears_squirrel_ADJ_secondary = Squirrel Ears (Secondary)
 
 marking-EarsVirtuasaurHorns = Virtuasaur Ears
-marking-EarsVirtuasaurHorns-m_horns_virtuasaur = Virtuasaur Ears
-
 marking-EarsWolf = Wolf Ears
 marking-EarsWolf-m_ears_wolf_FRONT_primary = Wolf Ears (Primary)
 marking-EarsWolf-m_ears_wolf_FRONT_tertiary = Wolf Ears (Secondary)
@@ -275,17 +255,9 @@ marking-FelinidTiger-m_tail_tiger_secondary = Tiger Tail secondary
 marking-FelinidTiger-m_tail_tiger_tertiary = Tiger Tail tertiary
 
 marking-FluffyTail = Fluffy Tail
-marking-FluffyTail-fluffytail = Tail
-
 marking-FootProstheticLeft = Prosthetic (Left Foot)
-marking-FootProstheticLeft-foot_l_prosthetic = Prosthetic (Left Foot)
-
 marking-FootProstheticRight = Prosthetic (Right Foot)
-marking-FootProstheticRight-foot_r_prosthetic = Prosthetic (Right Foot)
-
 marking-FoxEars = Fox Ears
-marking-FoxEars-foxears = Ears
-
 marking-FoxNineTails = Nine Tails
 marking-FoxNineTails-foxninetailstone1 = Inner
 marking-FoxNineTails-foxninetailstone2 = Outer
@@ -299,282 +271,106 @@ marking-GoatHorns-goathornstone1 = Ears
 marking-GoatHorns-goathornstone2 = Horns
 
 marking-HorseTailCulty = Culty Horse Tail
-marking-HorseTailCulty-horsetailculty = Tail
-
 marking-HorseTailLong = Long Horse Tail
-marking-HorseTailLong-horsetaillong = Tail
-
 marking-HumanFacialHairBristle = Beard (Bristle)
-marking-HumanFacialHairBristle-beard-bristle = beard bristle
-
 marking-HumanFacialHairChin2 = Beard (Chinstrap 2)
-marking-HumanFacialHairChin2-beard-beardchin = beard beardchin
-
 marking-HumanFacialHairHandlebar = Moustache (Handlebar 1)
-marking-HumanFacialHairHandlebar-handlebar = handlebar
-
 marking-HumanFacialHairSuperLong = Beard (Super Long)
-marking-HumanFacialHairSuperLong-beard-beardlong = beard beardlong
-
 marking-HumanFacialHairThick = Beard (Thick)
-marking-HumanFacialHairThick-beard-beardthick = beard beardthick
-
 marking-HumanFacialHairViking = Beard (Viking)
-marking-HumanFacialHairViking-beard-beardviking = beard beardviking
-
 marking-HumanFembun = Fembun
-marking-HumanFembun-hair-womenbun = hair womenbun
-
 marking-HumanHairAfricanPigtails = African Pigtails
-marking-HumanHairAfricanPigtails-africanpigtails = africanpigtails
-
 marking-HumanHairAfropuffDouble = Afropuff (Double)
-marking-HumanHairAfropuffDouble-afropuffdouble = afropuffdouble
-
 marking-HumanHairAfropuffLeft = Afropuff (Left)
-marking-HumanHairAfropuffLeft-afropuffleft = afropuffleft
-
 marking-HumanHairAfropuffRight = Afropuff (Right)
-marking-HumanHairAfropuffRight-afropuffright = afropuffright
-
 marking-HumanHairArabicGathered = Arabic Gathered
-marking-HumanHairArabicGathered-hair-arabicgatheredhair = hair arabicgatheredhair
-
 marking-HumanHairBobClassic = Bob Hair Classic
-marking-HumanHairBobClassic-classic_bob = classic bob
-
 marking-HumanHairBuzzhawk = Buzz Hawk
-marking-HumanHairBuzzhawk-buzzhawk = buzzhawk
-
 marking-HumanHairClassicGentle = Gentle Classic
-marking-HumanHairClassicGentle-classic_gentle = classic gentle
-
 marking-HumanHairClassicLong1 = Classic Long Hair 1
-marking-HumanHairClassicLong1-classiclong1 = classiclong1
-
 marking-HumanHairClassicOmbre = Ombre Classic
-marking-HumanHairClassicOmbre-classic_ombre = classic ombre
-
 marking-HumanHairFlyboy = Fly Boy
-marking-HumanHairFlyboy-flyboy = flyboy
-
 marking-HumanHairFullshave = Full Buzz Cut
-marking-HumanHairFullshave-fullshave = fullshave
-
 marking-HumanHairLong4 = Long Four
-marking-HumanHairLong4-hair-longhair = hair longhair
-
 marking-HumanHairMessyClassic = Messy Classic
-marking-HumanHairMessyClassic-classic_messy = classic messy
-
 marking-HumanHairModernFlipped = Modern (Flipped)
-marking-HumanHairModernFlipped-modern_flipped = modern flipped
-
 marking-HumanHairOutwardponytail = Outward Ponytail
-marking-HumanHairOutwardponytail-outwardponytail = outwardponytail
-
 marking-HumanHairOvereyeponytail = Outward Overeye Ponytail
-marking-HumanHairOvereyeponytail-overeyeponytail = overeyeponytail
-
 marking-HumanHairPigtailTajaran = Tajaran Pigtails
-marking-HumanHairPigtailTajaran-hair-pigtailtajaran = hair pigtailtajaran
-
 marking-HumanHairPolseSpecial = Human Hair Polse Special
-marking-HumanHairPolseSpecial-polsespecial = polsespecial
-
 marking-HumanHairSergeantcut = Drill Sergeant Cut
-marking-HumanHairSergeantcut-sergeantcut = sergeantcut
-
 marking-HumanHairShavedbun = Shaved Loose Bun
-marking-HumanHairShavedbun-loosebunshaved = loosebunshaved
-
 marking-HumanHairShortBedhead = Short Bedhead
-marking-HumanHairShortBedhead-short_bedhead = short bedhead
-
 marking-HumanHairShoulderLengthOverEye = Shoulder-length Over Eye
-marking-HumanHairShoulderLengthOverEye-shoulderlengthovereye = shoulderlengthovereye
-
 marking-HumanHairSideComb = Side Comb
-marking-HumanHairSideComb-hair-combedfromside = hair combedfromside
-
 marking-HumanTattooArmImheartmomL = "I Love Mom" Tattoo (Left Arm)
-marking-HumanTattooArmImheartmomL-tattoo_arm_imheartmom_l = tattoo arm imheartmom l
-
 marking-HumanTattooArmImheartmomR = "I Love Mom" Tattoo (Right Arm)
-marking-HumanTattooArmImheartmomR-tattoo_arm_imheartmom_r = tattoo arm imheartmom r
-
 marking-HumanTattooArmlazaL = Laza Tattoo (Left Arm)
-marking-HumanTattooArmlazaL-tattooarm-laza_l = tattooarm laza l
-
 marking-HumanTattooArmlazaR = Laza Tattoo (Right Arm)
-marking-HumanTattooArmlazaR-tattooarm-laza_r = tattooarm laza r
-
 marking-HumanTattooChurchdomes = Church Dome Tattoo
-marking-HumanTattooChurchdomes-tattoo_churchdomes = tattoo churchdomes
-
 marking-HumanTattooElysiumPatriotism = Elysium Tattoo
-marking-HumanTattooElysiumPatriotism-tattoo_elysium_patriotism = tattoo elysium patriotism
-
 marking-HumanTattooFullskelet = Full Skeleton Tattoo
-marking-HumanTattooFullskelet-tattoo_fullskelet = tattoo fullskelet
-
 marking-HumanTattooKarabel = Karabel Tattoo
-marking-HumanTattooKarabel-tattoo_karabel = tattoo karabel
-
 marking-HumanTattooKrenelMercenary = Mercenary's Teeth Tattoo
-marking-HumanTattooKrenelMercenary-tattoo_KrenelMercenary = tattoo Krenel Mercenary
-
 marking-HumanTattooLineArmL = Line Tattoo (Left Arm)
-marking-HumanTattooLineArmL-tattoo_line_arm_l = tattoo line arm l
-
 marking-HumanTattooLineArmR = Line Tattoo (Right Arm)
-marking-HumanTattooLineArmR-tattoo_line_arm_r = tattoo line arm r
-
 marking-HumanTattooNarsi = Nar'sie Tattoo
-marking-HumanTattooNarsi-tattoo_narsi = tattoo narsi
-
 marking-HumanTattooRose = Rose Tattoo
-marking-HumanTattooRose-tattoo_Rose = tattoo Rose
-
 marking-HumanTattooSerpentTemptation = Serpent of Temptation Tattoo
-marking-HumanTattooSerpentTemptation-tattoo_serpenttemptation = tattoo serpenttemptation
-
 marking-HumanTattooSkeletarmL = Skeleton Arm Tattoo (Left)
-marking-HumanTattooSkeletarmL-tattoo_skelet_arm_l = tattoo skelet arm l
-
 marking-HumanTattooSkeletarmR = Skeleton Arm Tattoo (Right)
-marking-HumanTattooSkeletarmR-tattoo_skelet_arm_r = tattoo skelet arm r
-
 marking-HumanTattooSkeletbody = Skeleton Body Tattoo
-marking-HumanTattooSkeletbody-tattoo_skelet_body = tattoo skelet body
-
 marking-HumanTattooSkeletfootL = Skeleton Foot Tattoo (Left)
-marking-HumanTattooSkeletfootL-tattoo_skelet_foot_l = tattoo skelet foot l
-
 marking-HumanTattooSkeletfootR = Skeleton Foot Tattoo (Right)
-marking-HumanTattooSkeletfootR-tattoo_skelet_foot_r = tattoo skelet foot r
-
 marking-HumanTattooSkeletlegL = Skeleton Leg Tattoo (Left)
-marking-HumanTattooSkeletlegL-tattoo_skelet_leg_l = tattoo skelet leg l
-
 marking-HumanTattooSkeletlegR = Skeleton Leg Tattoo (Right)
-marking-HumanTattooSkeletlegR-tattoo_skelet_leg_r = tattoo skelet leg r
-
 marking-HumanTattooSkull = Skull Tattoo
-marking-HumanTattooSkull-tattoo_skull = tattoo skull
-
 marking-HumanTattooSkullFace = Skull Face Tattoo
-marking-HumanTattooSkullFace-tattoo_skull_face = tattoo skull face
-
 marking-HumanTattooSymbolElysium = Elysium Symbol Tattoo
-marking-HumanTattooSymbolElysium-tattoo_symbol_elysium = tattoo symbol elysium
-
 marking-IronJaw = Iron Jaw
-marking-IronJaw-iron_jaw = Iron Jaw
-
 marking-LegProstheticLeft = Prosthetic (Left Leg)
-marking-LegProstheticLeft-leg_l_prosthetic = Prosthetic (Left Leg)
-
 marking-LegProstheticRight = Prosthetic (Right Leg)
-marking-LegProstheticRight-leg_r_prosthetic = Prosthetic (Right Leg)
-
 marking-LizardChestUnderbellyFeminine = Lizard Chest (Underbelly, Feminine)
-marking-LizardChestUnderbellyFeminine-body_underbelly = Lizard Chest (Underbelly, Feminine)
-
 marking-LizardCrestLargeTop = Crest (Large)
 marking-LizardCrestLargeTop-primary = Crest (Large) primary
 marking-LizardCrestLargeTop-secondary = Crest (Large) secondary
 
 marking-LizardFloofNeckfull = Neck Floof (Full)
-marking-LizardFloofNeckfull-floof_neckfull = Neck Floof
-
 marking-Malstrem = Malstrem
-marking-Malstrem-malstrem = Malstrem
-
 marking-NeckChestfluff = Vulpkanin chest fluff
-marking-NeckChestfluff-chestfloof = Primary
-
 marking-ReptilianDrawingKhar = "Khar" Drawing
-marking-ReptilianDrawingKhar-drawing_khar = drawing khar
-
 marking-ReptilianDrawingSkeletBody = Skeleton Body Drawing
-marking-ReptilianDrawingSkeletBody-drawing_skelet_body = drawing skelet body
-
 marking-ReptilianDrawingSkeleton = Skeleton Drawing
-marking-ReptilianDrawingSkeleton-drawing_skeleton = drawing skeleton
-
 marking-ReptilianDrawingSun = Sun Drawing
-marking-ReptilianDrawingSun-drawing_sun = drawing sun
-
 marking-ReptilianDrawingWarpaint = Warpaint Drawing
-marking-ReptilianDrawingWarpaint-drawing_warpaint = drawing warpaint
-
 marking-ReptilianHornsBaran = Ram Horns
-marking-ReptilianHornsBaran-horns_baran = horns baran
-
 marking-ReptilianHornsBullhorns = Bull Horns
-marking-ReptilianHornsBullhorns-horns_bullhorns = horns bullhorns
-
 marking-ReptilianHornsCrown = Crown
-marking-ReptilianHornsCrown-horns_crown = horns crown
-
 marking-ReptilianHornsFive = Five Horns
-marking-ReptilianHornsFive-horns_five = horns five
-
 marking-ReptilianHornsHighback = High Back
-marking-ReptilianHornsHighback-horns_highback = horns highback
-
 marking-ReptilianHornsJacksonchameleon = Chameleon Horns
-marking-ReptilianHornsJacksonchameleon-horns_jacksonchameleon = horns jacksonchameleon
-
 marking-ReptilianHornsLong = Long Horns
-marking-ReptilianHornsLong-horns_long = horns long
-
 marking-ReptilianHornsStagbeetle = Stag Beetle Horns
-marking-ReptilianHornsStagbeetle-horns_stagbeetle = horns stagbeetle
-
 marking-ReptilianHornsSuperlong = Very Long Horns
-marking-ReptilianHornsSuperlong-horns_superlong = horns superlong
-
 marking-ReptilianHornsTwoago = Two Horns
-marking-ReptilianHornsTwoago-horns_twoago = horns twoago
-
 marking-ReptilianLineEyes = Stripe Eyes
-marking-ReptilianLineEyes-lineeyes = lineeyes
-
 marking-ReptilianTattoSkeletArmL = Skeleton Tattoo Left Arm
-marking-ReptilianTattoSkeletArmL-tatto_skelet_arm_l = tatto skelet arm l
-
 marking-ReptilianTattoSkeletArmR = Skeleton Tattoo Right Arm
-marking-ReptilianTattoSkeletArmR-tatto_skelet_arm_r = tatto skelet arm r
-
 marking-ReptilianTattoSkeletLegL = Skeleton Tattoo Left Leg
-marking-ReptilianTattoSkeletLegL-tatto_skelet_leg_l = tatto skelet leg l
-
 marking-ReptilianTattoSkeletLegR = Skeleton Tattoo Right Leg
-marking-ReptilianTattoSkeletLegR-tatto_skelet_leg_r = tatto skelet leg r
-
 marking-SharkTail = Shark Tail
-marking-SharkTail-sharktail = Tail
-
 marking-SingleAntenna = Single Antenna
 marking-SingleAntenna-singleantennaprimary = Base
 marking-SingleAntenna-singleantennasecondary = Gradient
 
 marking-SnoutBigBeak = Big Beak
-marking-SnoutBigBeak-snout_bigbeak_primary = snout bigbeak primary
-
 marking-SnoutBigBeakShort = Big, Short Bird Beak
-marking-SnoutBigBeakShort-snout_bigbeakshort_primary = snout bigbeakshort primary
-
 marking-SnoutBird = Bird Beak
 marking-SnoutBird-snout_bird_primary = snout bird primary
 marking-SnoutBird-snout_bird_secondary = snout bird secondary
 marking-SnoutBird-snout_bird_tertiary = snout bird tertiary
 
 marking-SnoutBirdSkull = Snout Bird Skull
-marking-SnoutBirdSkull-skullbird = skullbird
-
 marking-SnoutBirdSmall = Small Bird Beak
 marking-SnoutBirdSmall-snout_birdsmall_primary = Small Bird Beak (Primary)
 marking-SnoutBirdSmall-snout_birdsmall_secondary = Small Bird Beak (Secondary)
@@ -585,8 +381,6 @@ marking-SnoutBug-snout_bug_primary = Bug Snout (Primary)
 marking-SnoutBug-snout_bug_secondary = Bug Snout (Secondary)
 
 marking-SnoutCanidAlt2 = Canid Snout ALT 2
-marking-SnoutCanidAlt2-snout_canid_alt2 = Canid Snout ALT 2
-
 marking-SnoutCheesegal = Sergal Snout (The Den)
 marking-SnoutCheesegal-sergsnoutredux-1 = Top trim
 marking-SnoutCheesegal-sergsnoutredux-2 = Muzzle
@@ -612,8 +406,6 @@ marking-SnoutHSpots-snout_hspots_primary = Spots Snout H (Primary)
 marking-SnoutHSpots-snout_hspots_secondary = Spots Snout H (Secondary)
 
 marking-SnoutHookBeak = Hooked Bird Beak
-marking-SnoutHookBeak-snout_hookbeak_primary = Hooked Bird Beak
-
 marking-SnoutHusky = Husky Snout
 marking-SnoutHusky-snout_husky_primary = Husky Snout (Primary)
 marking-SnoutHusky-snout_husky_secondary = Husky Snout (Secondary)
@@ -623,11 +415,7 @@ marking-SnoutLeporid-snout_leporid_primary = Leporid Snout (Primary)
 marking-SnoutLeporid-snout_leporid_secondary = Leporid Snout (Secondary)
 
 marking-SnoutMagusSkull = Snout Magus Skull
-marking-SnoutMagusSkull-extra_magus = extra magus
-
 marking-SnoutNTajaran = Tajaran Snout N
-marking-SnoutNTajaran-snout_ntajaran = Tajaran Snout N
-
 marking-SnoutOtie = Otie Snout
 marking-SnoutOtie-snout_otie_primary = Otie Snout (Primary)
 marking-SnoutOtie-snout_otie_secondary = Otie Snout (Secondary)
@@ -641,27 +429,15 @@ marking-SnoutRat-snout_rat_primary = Rat Snout (Primary)
 marking-SnoutRat-snout_rat_tertiary = Rat Snout (Tertiary)
 
 marking-SnoutRodent = Rodent Snout
-marking-SnoutRodent-snout_rodent_primary = Rodent Snout (Primary)
-
 marking-SnoutRound = Round Snout
-marking-SnoutRound-snout_round = Round Snout
-
 marking-SnoutShark = Shark Snout
-marking-SnoutShark-snout_shark_primary = Shark Snout (Primary)
-
 marking-SnoutSharkBlubber = Shark Blubber Snout
 marking-SnoutSharkBlubber-snout_sharkblubber_primary = Shark Blubber Snout (Primary)
 marking-SnoutSharkBlubber-snout_sharkblubber_secondary = Shark Blubber Snout (Secondary)
 
 marking-SnoutSharp = Sharp Snout
-marking-SnoutSharp-snout_sharp = Sharp Snout
-
 marking-SnoutSlimBeak = Slim Bird Beak
-marking-SnoutSlimBeak-snout_slimbeak_primary = Slim Bird Beak
-
 marking-SnoutSlimBeakShort = Slim Bird Beak Short
-marking-SnoutSlimBeakShort-snout_slimbeakshort_primary = Slim Bird Beak Short
-
 marking-SnoutToucan = Toucan Beak
 marking-SnoutToucan-snout_toucan_primary = Toucan Beak (Primary)
 marking-SnoutToucan-snout_toucan_tertiary = Toucan Break (Tertiary)
@@ -672,23 +448,11 @@ marking-SnoutWah-snout_wah_secondary = Red Panda Snout (Secondary)
 marking-SnoutWah-snout_wah_tertiary = Red Panda Snout (Secondary)
 
 marking-SpeciesAdaptorFeroxiTorsoFemale = Base Sprite - Feroxi Chest (Female)
-marking-SpeciesAdaptorFeroxiTorsoFemale-torso_f = torso f
-
 marking-SpeciesAdaptorReptilianLFoot = Base Sprite - Reptilian Left Foot
-marking-SpeciesAdaptorReptilianLFoot-l_foot = l foot
-
 marking-SpeciesAdaptorReptilianRFoot = Base Sprite - Reptilian Right Foot
-marking-SpeciesAdaptorReptilianRFoot-r_foot = r foot
-
 marking-SpeciesAdaptorReptilianTorsoMale = Base Sprite - Reptilian Chest (Female)
-marking-SpeciesAdaptorReptilianTorsoMale-torso_m = torso m
-
 marking-SpeciesAdaptorRodentiaTorsoFemale = Base Sprite - Rodentia Chest (Female)
-marking-SpeciesAdaptorRodentiaTorsoFemale-torso_f = torso f
-
 marking-SpeciesAdaptorVulpkaninTorsoMale = Base Sprite - Vulpkanin Chest (Female)
-marking-SpeciesAdaptorVulpkaninTorsoMale-torso_m = torso m
-
 marking-Tail9sune = Kitsune, 9 Tails
 marking-Tail9sune-m_tail_9sune_FRONT_primary = Kitsune, 9 Tails (Primary)
 marking-Tail9sune-m_tail_9sune_FRONT_secondary = Kitsune, 9 Tails (Secondary)
@@ -708,8 +472,6 @@ marking-TailAvian2-m_tail_avian2_BEHIND_primary = Avian Tailfeathers, Birb (Prim
 marking-TailAvian2-m_tail_avian2_BEHIND_secondary = Avian Tailfeathers, Birb (Secondary)
 
 marking-TailAxolotl = Axolotl Tail
-marking-TailAxolotl-axolotl = Axolotl
-
 marking-TailBee = Bee Abdomen
 marking-TailBee-m_tail_bee_FRONT_primary = Bee Abdomen (Primary)
 marking-TailBee-m_tail_bee_FRONT_secondary = Bee Abdomen (Secondary)
@@ -983,11 +745,7 @@ marking-TailStripe-m_tail_stripe_BEHIND_primary = Striped Fluffy Tail (Primary)
 marking-TailStripe-m_tail_stripe_BEHIND_secondary = Striped Fluffy Tail (Secondary)
 
 marking-TailSuccubus = Succubus Tail
-marking-TailSuccubus-succubus = Succubus Tail
-
 marking-TailTentacle = Tentacle Tail
-marking-TailTentacle-tentacle = Tentacle Tail
-
 marking-TailThreeCat = Cat, 3 Tails
 marking-TailThreeCat-m_tail_threecat_FRONT_primary = Cat, 3 Tails
 marking-TailThreeCat-m_tail_threecat_BEHIND_primary = Cat, 3 Tails
@@ -1037,153 +795,55 @@ marking-TasselTail-tasseltailtone1 = Inner
 marking-TasselTail-tasseltailtone2 = Outer
 
 marking-VulpPointsCrestArmL = Vulpkanin Points (Crest, Left Arm)
-marking-VulpPointsCrestArmL-points_crest-armsL = Color
-
 marking-VulpPointsCrestArmR = Vulpkanin Points (Crest, Right Arm)
-marking-VulpPointsCrestArmR-points_crest-armsR = Color
-
 marking-VulpPointsCrestLegL = Vulpkanin Points (Crest, Left Leg)
-marking-VulpPointsCrestLegL-points_crest-legsL = Color
-
 marking-VulpPointsCrestLegR = Vulpkanin Points (Crest, Right Leg)
-marking-VulpPointsCrestLegR-points_crest-legsR = Color
-
 marking-VulpPointsFadeArmL = Vulpkanin Points (Fade, Left Arm)
-marking-VulpPointsFadeArmL-points_fade-armsL = Color
-
 marking-VulpPointsFadeArmR = Vulpkanin Points (Fade, Right Arm)
-marking-VulpPointsFadeArmR-points_fade-armsR = Color
-
 marking-VulpPointsFadeLegL = Vulpkanin Points (Fade, Left Leg)
-marking-VulpPointsFadeLegL-points_fade-legsL = Color
-
 marking-VulpPointsFadeLegR = Vulpkanin Points (Fade, Right Leg)
-marking-VulpPointsFadeLegR-points_fade-legsR = Color
-
 marking-VulpPointsSharpArmL = Vulpkanin Points (Sharp, Left Arm)
-marking-VulpPointsSharpArmL-points_sharp-armsL = Color
-
 marking-VulpPointsSharpArmR = Vulpkanin Points (Sharp, Right Arm)
-marking-VulpPointsSharpArmR-points_sharp-armsR = Color
-
 marking-VulpPointsSharpLegL = Vulpkanin Points (Sharp, Left Leg)
-marking-VulpPointsSharpLegL-points_sharp-legsL = Color
-
 marking-VulpPointsSharpLegR = Vulpkanin Points (Sharp, Right Leg)
-marking-VulpPointsSharpLegR-points_sharp-legsR = Color
-
-
 marking-WingsDragon = Wings Dragon
-marking-WingsDragon-dragon = Wings
-
 marking-WingsHarpyBionic = Simple Bionic Wings (Harpy, Whitescale)
 marking-WingsHarpyBionic-bionic_wings_tone_1 = Wings
 marking-WingsHarpyBionic-bionic_wings_tone_2 = Lights (Unshaded)
 
 marking-WingsSkeleton = Skeletal Wings
-marking-WingsSkeleton-skeleton = Wings
-
 marking-ZetaEMWhiskers = Moustache (E.M. Whiskers)
-marking-ZetaEMWhiskers-emwhiskers = emwhiskers
-
 marking-ZetaHairFaded = Faded
-marking-ZetaHairFaded-faded = faded
-
 marking-ZetaHairFrontSpikes = Front Spikes
-marking-ZetaHairFrontSpikes-front_spikes = front spikes
-
 marking-ZetaHairHalfShavedBraids = Half-Shaved Braids
-marking-ZetaHairHalfShavedBraids-half_shaved_braids = half shaved braids
-
 marking-ZetaHairHalfsies = Halfsies
-marking-ZetaHairHalfsies-halfsies = halfsies
-
 marking-ZetaHairJohnny = The Johnny
-marking-ZetaHairJohnny-the_johnny = the johnny
-
 marking-ZetaHairLoneTail = Lone Tail
-marking-ZetaHairLoneTail-lone_tail = lone tail
-
 marking-ZetaHairLongSpikehair = Long Spikehair
-marking-ZetaHairLongSpikehair-long_spikehair = long spikehair
-
 marking-ZetaHairManageableMess = Manageable Mess
-marking-ZetaHairManageableMess-manageable_mess = manageable mess
-
 marking-ZetaHairMattedSpikes = Matted Spikes
-marking-ZetaHairMattedSpikes-matted_spikes = matted spikes
-
 marking-ZetaHairMessyPonytail = Messy Ponytail
-marking-ZetaHairMessyPonytail-messy_ponytail = messy ponytail
-
 marking-ZetaHairMiniMattedSpikes = Mini Matted Spikes
-marking-ZetaHairMiniMattedSpikes-mini_matted_spikes = mini matted spikes
-
 marking-ZetaHairMonk = Monk
-marking-ZetaHairMonk-monk = monk
-
 marking-ZetaHairNaturalMessLong = Natural Mess (Long)
-marking-ZetaHairNaturalMessLong-natural_mess_long = natural mess long
-
 marking-ZetaHairNaturalMessShort = Natural Mess (Short)
-marking-ZetaHairNaturalMessShort-natural_mess_short = natural mess short
-
 marking-ZetaHairNerfish = Nerfish
-marking-ZetaHairNerfish-nerfish = nerfish
-
 marking-ZetaHairOverShoulderBraids = Over-shoulder Braids
-marking-ZetaHairOverShoulderBraids-over_shoulder_braids = over shoulder braids
-
 marking-ZetaHairOverTheShoulder = Over the Shoulder
-marking-ZetaHairOverTheShoulder-over_the_shoulder = over the shoulder
-
 marking-ZetaHairPlantpoofs = Plantish Poofs
-marking-ZetaHairPlantpoofs-plantish_poofs = plantish poofs
-
 marking-ZetaHairPolitical = The Political
-marking-ZetaHairPolitical-the_political = the political
-
 marking-ZetaHairPorcupine = Porcupine
-marking-ZetaHairPorcupine-porcupine = porcupine
-
 marking-ZetaHairQuadspike = Quadspike
-marking-ZetaHairQuadspike-quadspike = quadspike
-
 marking-ZetaHairRattyRoyalty = Ratty Royalty
-marking-ZetaHairRattyRoyalty-ratty_royalty = ratty royalty
-
 marking-ZetaHairShortMessy = Short and Messy
-marking-ZetaHairShortMessy-short_and_messy = short and messy
-
 marking-ZetaHairShortSpikehair = Short Spikehair
-marking-ZetaHairShortSpikehair-short_spikehair = short spikehair
-
 marking-ZetaHairSpikehawk = Spikehawk
-marking-ZetaHairSpikehawk-spikehawk = spikehawk
-
 marking-ZetaHairStandardAsymmetry = Standard Asymmetry
-marking-ZetaHairStandardAsymmetry-standard_asymmetry = standard asymmetry
-
 marking-ZetaHairZetaBasicBraids = Basic Braids (Zeta)
-marking-ZetaHairZetaBasicBraids-zeta_basic_braids = zeta basic braids
-
 marking-ZetaOnTheChin = Beard (On the Chin)
-marking-ZetaOnTheChin-onthechin = onthechin
-
 marking-ZetaSpiderWhiskers = Moustache (Spider Whiskers)
-marking-ZetaSpiderWhiskers-spiderwhiskers = spiderwhiskers
-
 marking-ZetaTwirlable = Moustache (Twirlable)
-marking-ZetaTwirlable-twirlable = twirlable
-
 marking-ZetaVoluminous = Beard (Voluminous)
-marking-ZetaVoluminous-voluminous = voluminous
-
 marking-ZetaWalrus = Moustache (Walrus, Zeta)
-marking-ZetaWalrus-walrus = walrus
-
 marking-ZetaWizardous = Beard (Wizardous)
-marking-ZetaWizardous-wizardous = wizardous
-
 marking-ZetaWorkinMan = Beard (Workin' Man)
-marking-ZetaWorkinMan-workinman = workinman

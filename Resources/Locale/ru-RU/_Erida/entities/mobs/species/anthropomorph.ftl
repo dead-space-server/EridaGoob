@@ -1,0 +1,1 @@
+ent-MobAnthropomorphDummy = манекен антропоморфа

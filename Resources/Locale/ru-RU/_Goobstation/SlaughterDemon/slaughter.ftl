@@ -16,7 +16,7 @@ laughter-role-greeting =
     Вы двигаетесь быстро, выходя из лужи крови, но материальный мир вскоре высосет из вас все силы и превратит в вялого.
 # actions
 demonic-whisper-title = Демонический шёпот
-demonic-whisper-popup = Вдруг в вашей голове раздаётся странный демонический голос...
-demonic-whisper-whisper = Вы шепчете { $name }: { $message }
 # metadata
 name-format-slaughter = { $part1 }, { $part0 }
+demonic-whisper-flavor = Внезапно в вашей голове раздаётся странный демонический голос...
+demonic-whisper-self = Вы шепчете { $name }: { $message }

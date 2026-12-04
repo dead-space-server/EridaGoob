@@ -12,3 +12,8 @@ station-ai-earlyleave-announcement = { $character } (Станционный ИИ
 station-ai-earlyleave-announcement-sender = Ядро ИИ
 
 station-ai-hologram-horror = Ужасающий
+station-ai-hologram-queen = Облик королевы
+station-ai-hologram-performer = Облик артиста
+station-ai-icon-blank = Пустая оболочка
+station-ai-icon-bingle = Бингл
+station-ai-icon-performer = Всеобщий кумир

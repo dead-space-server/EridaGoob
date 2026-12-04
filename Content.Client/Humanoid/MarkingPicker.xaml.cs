@@ -645,7 +645,10 @@ public sealed partial class MarkingPicker : Control
                 var selector = new ColorSelectorSliders();
                 selector.SelectorType = ColorSelectorSliders.ColorSelectorType.Hsv; // defaults color selector to HSV
 
-                container.AddChild(new Label { Text = stateNames[i] });
+                // Erida start
+                if (_prototype.Sprites.Count > 1)
+                    container.AddChild(new Label { Text = stateNames[i] });
+                // Erida end
                 container.AddChild(selector);
 
                 selector.Color = i < marking.MarkingColors.Count ? marking.MarkingColors[i] : Color.White;
@@ -687,10 +690,10 @@ public sealed partial class MarkingPicker : Control
                 switch (markingState)
                 {
                     case SpriteSpecifier.Rsi rsi:
-                        result.Add(Loc.GetString($"marking-{marking.ID}-{rsi.RsiState}"));
+                        result.Add(Loc.TryGetString($"marking-{marking.ID}-{rsi.RsiState}", out var rsiName) ? rsiName : rsi.RsiState); // Erida edit
                         break;
                     case SpriteSpecifier.Texture texture:
-                        result.Add(Loc.GetString($"marking-{marking.ID}-{texture.TexturePath.Filename}"));
+                        result.Add(Loc.TryGetString($"marking-{marking.ID}-{texture.TexturePath.FilenameWithoutExtension}", out var textureName) ? textureName : texture.TexturePath.FilenameWithoutExtension); // Erida edit
                         break;
                 }
             }

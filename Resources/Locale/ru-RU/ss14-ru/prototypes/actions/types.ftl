@@ -72,3 +72,7 @@ ent-ActionShootWater = Пшикнуть водой!
 
 ent-ActionIntrinsicStore = Магазин
     .desc = Открыть магазин
+ent-ActionChangeVoiceMaskImplant = Изменить имя
+    .desc = Измените имя, которое все слышат, на другое.
+ent-ActionVulpkaninGravityJump = Прыгнуть
+    .desc = Используйте ловкие ноги, чтобы прыгнуть на небольшое расстояние. Постарайтесь ни во что не врезаться!

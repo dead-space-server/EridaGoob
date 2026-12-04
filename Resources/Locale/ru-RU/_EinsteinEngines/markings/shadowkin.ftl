@@ -1,8 +1,10 @@
 marking-EyesShadowkin = Тенекин
-marking-TailShadowkin = Тенекин
-marking-TailShadowkinBig = Тенекин (большой)
-marking-TailShadowkinShorter = Тенекин (короткий)
-marking-TailShadowkinMedium = Тенекин (средний)
-marking-TailShadowkinBigFluff = Тенекин (большой и пушистый)
-marking-EarsShadowkin = Тенекин
-marking-EarsShadowkinStriped = Тенекин (полосатый)
+marking-TailShadowkin = Сумеречник
+marking-TailShadowkinBig = Сумеречник (большой)
+marking-TailShadowkinShorter = Сумеречник (короткий)
+marking-TailShadowkinMedium = Сумеречник (средний)
+marking-TailShadowkinBigFluff = Сумеречник (большой и пушистый)
+marking-EarsShadowkin = Сумеречник
+marking-EarsShadowkinStriped = Сумеречник (полосатый)
+marking-EarsShadowkinStriped-shadowkin = Основа
+marking-EarsShadowkinStriped-shadowkin_stripes = Полосы

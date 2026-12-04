@@ -63,3 +63,5 @@ ent-BenchSofaCorpRight = { ent-BenchSofaCorpMiddle }
 ent-BenchSofaCorpCorner = серый диван
     .suffix = Угловой
     .desc = { "" }
+ent-BenchSofaCorpCornerOut = { ent-BenchSofaCorpMiddle }
+    .desc = { ent-BenchBaseMiddle.desc }

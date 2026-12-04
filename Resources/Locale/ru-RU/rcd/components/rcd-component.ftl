@@ -41,7 +41,6 @@ rcd-component-floor-corners-lattice = преоброзование решёто�
 
 rcd-component-piping = Трубы
 rcd-component-atmosphericutility = Атмос
-rcd-component-pumps = Насосы и клапаны
 rcd-component-vents = Вентиляция
 rcd-component-deconstruct = Демонтаж
 rcd-component-floor-steel = Стальной пол

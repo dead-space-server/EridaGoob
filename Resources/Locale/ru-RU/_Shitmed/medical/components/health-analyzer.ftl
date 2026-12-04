@@ -32,3 +32,5 @@ condition-body-bleeding-LeftFoot = • Кровотечение из левой 
 condition-body-bleeding-RightFoot = • Кровотечение из правой стопы у { $entity }.
 
 condition-body-low-blood = • У { $entity } [color=red]опасно низкий[/color] уровень крови.
+condition-body-trauma-Shrapnel = • В { $woundable } застряли осколки.
+condition-body-trauma-Braindeath = • [color=red]Мозг мёртв.[/color] Перед реанимацией его нужно восстановить хирургически.

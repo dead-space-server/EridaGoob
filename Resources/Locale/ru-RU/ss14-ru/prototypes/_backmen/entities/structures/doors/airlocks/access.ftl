@@ -1,0 +1,12 @@
+ent-AirlockHatchCentcommLocked = люк ЦК
+    .desc = { ent-AirlockHatchCentcomm.desc }
+    .suffix = ЦК, закрыт
+ent-AirlockHatchMaintLocked = люк техтоннелей
+    .desc = { ent-AirlockHatchMaint.desc }
+    .suffix = Техтоннели, закрыт
+ent-DoubleGlassAirlockCentcomLocked = двойной стеклянный шлюз
+    .desc = { ent-DoubleGlassAirlock.desc }
+    .suffix = ЦК, закрыт
+ent-DoubleGlassAirlockSyndicateLocked = двойной стеклянный шлюз
+    .desc = { ent-DoubleGlassAirlock.desc }
+    .suffix = Синдикат, закрыт

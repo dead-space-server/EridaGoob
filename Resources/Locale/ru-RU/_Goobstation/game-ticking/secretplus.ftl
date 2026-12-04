@@ -10,3 +10,5 @@ survivalplus-description = Начинается довольно спокойн�
 secretplus-lowpop-description = Активнее, но менее опасно. Для не спящих членов экипажа.
 
 secretplus-lowpop-title = Секрет+ лоупоп
+secretplus-high-title = Секрет+ (высокий)
+secretplus-high-description = Справьтесь с неизвестными, но сбалансированными угрозами.
