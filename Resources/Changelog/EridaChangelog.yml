@@ -2532,3 +2532,20 @@ Entries:
       https://github.com/user-attachments/assets/3ab23b4a-58e9-4e7c-9d4a-d59718accb67
     - >-
       https://github.com/user-attachments/assets/6a9c1df6-6bfa-422f-b551-c8c45e9bc54f
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: >-
+        Переносное убежище лавалэнда теперь удаляет траву и грибы под собой, не
+        учитывая их при расчёте свободного места для размещения 
+    - type: Fix
+      message: Исправлен баг с выпадением лишних вещей при спавне за ОСЩ и СИ
+    - type: Fix
+      message: Многим расам возращены звуки стонов
+    - type: Fix
+      message: 'Интеракция "Дать прикурить" появляется ТОЛЬКО на живых существах '
+  id: 186
+  time: '2026-12-04T10:04:00.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/132
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Minor fixes '
