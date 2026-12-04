@@ -7,7 +7,6 @@ using Robust.Client.Placement;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 
-#pragma warning disable IDE0130
 namespace Content.Client.Construction.UI;
 
 internal sealed partial class ConstructionMenuPresenter

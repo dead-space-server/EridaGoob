@@ -3,7 +3,6 @@
 using Content.Shared.Construction.Prototypes;
 using Robust.Shared.Prototypes;
 
-#pragma warning disable IDE0130
 namespace Content.Server.Construction;
 
 public sealed partial class ConstructionSystem

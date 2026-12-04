@@ -49,6 +49,12 @@ public sealed class EridaConstructionRecipeGrid : Container
         InvalidateMeasure();
     }
 
+    internal void RemeasureRows()
+    {
+        _measuredWidth = -1;
+        InvalidateMeasure();
+    }
+
     internal Control? GetCard(int index) => _cards.GetValueOrDefault(index);
 
     internal void SetViewport(float offset, float height)

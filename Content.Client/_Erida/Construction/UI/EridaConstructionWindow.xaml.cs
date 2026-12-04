@@ -22,6 +22,7 @@ public sealed partial class EridaConstructionWindow : FancyWindow
     internal const string FavoritesCategory = "construction-category-favorites";
     private const int CompactRecipeHeight = 282;
     private const float SearchDelay = 0.12f;
+    private const float RemeasureDelay = 0.15f;
     private static readonly Color IconBackground = Color.FromHex("#282b3c");
     private static readonly Color CatalogTitleText = Color.FromHex("#f4f4f8");
     private static readonly Color GuideNoteColor = Color.InterpolateBetween(CatalogTitleText, IconBackground, 0.26f);
@@ -37,6 +38,7 @@ public sealed partial class EridaConstructionWindow : FancyWindow
     private float _measuredCardWidth;
     private float _measuredCardScale;
     private float _searchDelay;
+    private float _remeasureDelay;
     private bool _refreshPlacement;
     private string? _selectedRecipe;
 
@@ -84,6 +86,7 @@ public sealed partial class EridaConstructionWindow : FancyWindow
         OnClose += () =>
         {
             _searchDelay = 0;
+            _remeasureDelay = 0;
             Catalog.SetViewport(0, 0);
             ClearRecipeInfo();
         };
@@ -201,11 +204,15 @@ public sealed partial class EridaConstructionWindow : FancyWindow
 
     private float MeasureCatalogCard(int index, float width)
     {
-        if (_measuredCardWidth != width || _measuredCardScale != Catalog.UIScale)
+        if (_measuredCardScale != Catalog.UIScale || _cardHeights.Count == 0)
         {
             _measuredCardWidth = width;
             _measuredCardScale = Catalog.UIScale;
             _cardHeights.Clear();
+        }
+        else if (_measuredCardWidth != width)
+        {
+            _remeasureDelay = RemeasureDelay;
         }
 
         var recipe = _filteredRecipes[index];
@@ -355,12 +362,28 @@ public sealed partial class EridaConstructionWindow : FancyWindow
             PlacementRefreshRequested?.Invoke();
         }
 
+        UpdateRemeasure(args.DeltaSeconds);
+
         if (_searchDelay <= 0)
             return;
 
         _searchDelay -= args.DeltaSeconds;
         if (_searchDelay <= 0)
             ChangeFilters();
+    }
+
+    private void UpdateRemeasure(float deltaSeconds)
+    {
+        if (_remeasureDelay <= 0)
+            return;
+
+        _remeasureDelay -= deltaSeconds;
+        if (_remeasureDelay > 0)
+            return;
+
+        _cardHeights.Clear();
+        Catalog.RemeasureRows();
+        CatalogScroll.RefreshLayout();
     }
 
     private void ChangeFilters()

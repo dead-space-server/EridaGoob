@@ -2,7 +2,6 @@
 
 using Robust.Client.UserInterface;
 
-#pragma warning disable IDE0130
 namespace Content.Client.UserInterface.Controls;
 
 public partial class FancyWindow
