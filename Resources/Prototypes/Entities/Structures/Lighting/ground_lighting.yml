@@ -34,9 +34,9 @@
         - BulletImpassable
   - type: PointLight
     radius: 10
-    energy: 2.5 # erida edit
-    softness: 0.9 # erida edit
-    color: "#EEEEFF" # erida edit
+    energy: 2.5
+    softness: 0.9
+    color: "#EEEEFF"
   - type: Anchorable
   - type: InteractionOutline
   - type: Damageable
@@ -154,9 +154,9 @@
   - type: PointLight
     enabled: true
     radius: 15
-    energy: 1 # erida edit
-    softness: 0.9 # erida edit
-    color: "#EEEEFF" # erida edit
+    energy: 1
+    softness: 0.9
+    color: "#EEEEFF"
   - type: PoweredLight
     hasLampOnSpawn: LedLightTube
   - type: AmbientOnPowered

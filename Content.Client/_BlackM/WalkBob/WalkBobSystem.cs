@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Goobstation.Shared.Sprinting;
 using Content.Shared._BlackM.WalkBob;
@@ -22,7 +23,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._BlackM.WalkBob;
 
-public sealed class WalkBobSystem : EntitySystem
+public sealed partial class WalkBobSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
@@ -30,12 +31,16 @@ public sealed class WalkBobSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly StandingStateSystem _standing = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly EntityLookupSystem _lookup = default!;
 
     private const float KickCooldown = 0.05f;
     private const float FallbackSprintThreshold = 3.5f;
     private const float SpringStep = 1f / 120f;
     // Entities further than this from the camera are not animated (they are off-screen).
     private const float CullDistance = 24f;
+    // Settled entities (only breathing) are updated at this rate instead of every frame.
+    private const float IdleStep = 1f / 30f;
+    private const float ReachSearchRange = 0.5f;
 
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<SprinterComponent> _sprinterQuery;
@@ -44,7 +49,10 @@ public sealed class WalkBobSystem : EntitySystem
     private EntityQuery<PullableComponent> _pullableQuery;
     private EntityQuery<BuckleComponent> _buckleQuery;
     private EntityQuery<MobStateComponent> _mobStateQuery;
+    private EntityQuery<SpriteComponent> _spriteQuery;
+    private EntityQuery<WalkBobStateComponent> _stateQuery;
 
+    private readonly HashSet<Entity<WalkBobComponent>> _inRange = [];
     private bool _enabled;
 
     public override void Initialize()
@@ -58,19 +66,10 @@ public sealed class WalkBobSystem : EntitySystem
         _pullableQuery = GetEntityQuery<PullableComponent>();
         _buckleQuery = GetEntityQuery<BuckleComponent>();
         _mobStateQuery = GetEntityQuery<MobStateComponent>();
+        _spriteQuery = GetEntityQuery<SpriteComponent>();
+        _stateQuery = GetEntityQuery<WalkBobStateComponent>();
 
-        SubscribeLocalEvent<WalkBobComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<GunComponent, GunShotEvent>(OnGunShot);
-        SubscribeNetworkEvent<MuzzleFlashEvent>(OnMuzzleFlash);
-        SubscribeLocalEvent<PickupReachEvent>(OnPickupReach);
-
-        _cfg.OnValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged, true);
-    }
-
-    public override void Shutdown()
-    {
-        base.Shutdown();
-        _cfg.UnsubValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged);
+        Subs.CVar(_cfg, ECCVars.SmoothAnimations, OnSmoothAnimationsChanged, true);
     }
 
     private void OnSmoothAnimationsChanged(bool enabled)
@@ -79,32 +78,43 @@ public sealed class WalkBobSystem : EntitySystem
         if (enabled)
             return;
 
-        var query = EntityQueryEnumerator<WalkBobComponent, SpriteComponent>();
-        while (query.MoveNext(out var uid, out var bob, out var sprite))
-            Apply(uid, sprite, bob, Vector2.One, Vector2.Zero, Angle.Zero);
+        var query = EntityQueryEnumerator<WalkBobStateComponent, WalkBobComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out var state, out var bob, out var sprite))
+            Apply(uid, sprite, bob, state, Vector2.One, Vector2.Zero, Angle.Zero);
     }
 
-    private void OnShutdown(EntityUid uid, WalkBobComponent component, ComponentShutdown args)
+    [SubscribeLocalEvent]
+    private void OnStartup(Entity<WalkBobComponent> ent, ref ComponentStartup args)
     {
-        if (TryComp<SpriteComponent>(uid, out var sprite))
-            Apply(uid, sprite, component, Vector2.One, Vector2.Zero, Angle.Zero);
+        EnsureComp<WalkBobStateComponent>(ent);
     }
 
+    [SubscribeLocalEvent]
+    private void OnShutdown(Entity<WalkBobComponent> ent, ref ComponentShutdown args)
+    {
+        if (!_stateQuery.TryComp(ent, out var state))
+            return;
+
+        if (_spriteQuery.TryComp(ent, out var sprite))
+            Apply(ent, sprite, ent.Comp, state, Vector2.One, Vector2.Zero, Angle.Zero);
+
+        RemCompDeferred<WalkBobStateComponent>(ent);
+    }
+
+    [SubscribeLocalEvent]
     private void OnPickupReach(PickupReachEvent ev)
     {
         if (!_enabled)
             return;
 
         EntityUid? best = null;
-        var bestDist = 0.5f;
+        var bestDist = ReachSearchRange;
 
-        var query = EntityQueryEnumerator<WalkBobComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var xform))
+        _inRange.Clear();
+        _lookup.GetEntitiesInRange(ev.MapId, ev.To, ReachSearchRange, _inRange, LookupFlags.Dynamic | LookupFlags.Approximate);
+        foreach (var (uid, _) in _inRange)
         {
-            if (xform.MapID != ev.MapId)
-                continue;
-
-            var dist = (_transform.GetWorldPosition(xform) - ev.To).Length();
+            var dist = (_transform.GetWorldPosition(uid) - ev.To).Length();
             if (dist >= bestDist)
                 continue;
 
@@ -121,12 +131,12 @@ public sealed class WalkBobSystem : EntitySystem
         if (!_enabled)
             return;
 
-        if (!TryComp<WalkBobComponent>(user, out var bob) || !CanAnimate(user))
+        if (!TryGetBob(user, out var bob, out var state) || !CanAnimate(user))
             return;
 
         var dir = WorldToScreen(new MapCoordinates(userWorldPos, Transform(user).MapID), targetWorldPos - userWorldPos);
-        bob.ReachDirection = dir.LengthSquared() > 0.0225f ? Vector2.Normalize(dir) : Vector2.Zero;
-        bob.ReachTimeLeft = bob.ReachDuration;
+        state.ReachDirection = dir.LengthSquared() > 0.0225f ? Vector2.Normalize(dir) : Vector2.Zero;
+        state.ReachTimeLeft = bob.ReachDuration;
     }
 
     public void Throw(EntityUid user, Vector2 worldDir)
@@ -134,21 +144,23 @@ public sealed class WalkBobSystem : EntitySystem
         if (!_enabled)
             return;
 
-        if (!TryComp<WalkBobComponent>(user, out var bob) || !CanAnimate(user))
+        if (!TryGetBob(user, out var bob, out var state) || !CanAnimate(user))
             return;
 
         var dir = WorldToScreen(_transform.GetMapCoordinates(user), worldDir);
         if (dir.LengthSquared() < 0.0001f)
             return;
 
-        bob.ThrowDirection = Vector2.Normalize(dir);
-        bob.ThrowTimeLeft = bob.ThrowDuration;
+        state.ThrowDirection = Vector2.Normalize(dir);
+        state.ThrowTimeLeft = bob.ThrowDuration;
     }
 
     #region Recoil
 
-    private void OnGunShot(EntityUid gunUid, GunComponent gun, ref GunShotEvent args)
+    [SubscribeLocalEvent]
+    private void OnGunShot(Entity<GunComponent> ent, ref GunShotEvent args)
     {
+        var gun = ent.Comp;
         if (!_enabled || !_timing.IsFirstTimePredicted)
             return;
 
@@ -166,6 +178,7 @@ public sealed class WalkBobSystem : EntitySystem
         Kick(user, Vector2.Normalize(dir), GunStrength(gun));
     }
 
+    [SubscribeNetworkEvent]
     private void OnMuzzleFlash(MuzzleFlashEvent ev)
     {
         if (!_enabled)
@@ -196,12 +209,12 @@ public sealed class WalkBobSystem : EntitySystem
         if (!_enabled)
             return;
 
-        if (!TryComp<WalkBobComponent>(user, out var bob) || !CanAnimate(user))
+        if (!TryGetBob(user, out var bob, out var state) || !CanAnimate(user))
             return;
 
-        if (_timing.CurTime < bob.NextKickTime)
+        if (_timing.CurTime < state.NextKickTime)
             return;
-        bob.NextKickTime = _timing.CurTime + TimeSpan.FromSeconds(KickCooldown);
+        state.NextKickTime = _timing.CurTime + TimeSpan.FromSeconds(KickCooldown);
 
         var dir = WorldToScreen(_transform.GetMapCoordinates(user), worldDir);
         if (dir.LengthSquared() < 0.0001f)
@@ -209,8 +222,8 @@ public sealed class WalkBobSystem : EntitySystem
         dir = Vector2.Normalize(dir);
 
         var boost = MathF.Tau * bob.RecoilReturn * MathF.E;
-        bob.RecoilVelocity -= dir * bob.RecoilKick * strength * boost;
-        bob.RecoilRotationVelocity += dir.X * bob.RecoilTilt * strength * boost;
+        state.RecoilVelocity -= dir * bob.RecoilKick * strength * boost;
+        state.RecoilRotationVelocity += dir.X * bob.RecoilTilt * strength * boost;
     }
 
     #endregion
@@ -225,22 +238,58 @@ public sealed class WalkBobSystem : EntitySystem
         var dt = Math.Clamp(frameTime, 0.0001f, 0.1f);
 
         var eye = _eye.CurrentEye;
-        var eyePos = eye.Position;
-        var cull = CullDistance * MathF.Max(1f, MathF.Max(eye.Zoom.X, eye.Zoom.Y));
-        var cullSq = cull * cull;
+        if (eye.Position.MapId == MapId.Nullspace)
+            return;
 
-        var query = EntityQueryEnumerator<WalkBobComponent, SpriteComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var bob, out var sprite, out var xform))
+        var cull = CullDistance * MathF.Max(1f, MathF.Max(eye.Zoom.X, eye.Zoom.Y));
+
+        _inRange.Clear();
+        _lookup.GetEntitiesInRange(eye.Position, cull, _inRange, LookupFlags.Dynamic | LookupFlags.Approximate);
+        foreach (var (uid, bob) in _inRange)
         {
-            if (xform.MapID != eyePos.MapId ||
-                (_transform.GetWorldPosition(xform) - eyePos.Position).LengthSquared() > cullSq)
+            if (!_spriteQuery.TryComp(uid, out var sprite) || !_stateQuery.TryComp(uid, out var state))
                 continue;
 
-            UpdateBob(uid, bob, sprite, xform, dt);
+            var step = dt;
+            if (IsSettled(uid, bob, state))
+            {
+                state.IdleAccumulator += dt;
+                if (state.IdleAccumulator < IdleStep)
+                    continue;
+
+                step = MathF.Min(state.IdleAccumulator, 0.1f);
+            }
+
+            state.IdleAccumulator = 0f;
+            UpdateBob(uid, bob, state, sprite, Transform(uid), step);
         }
     }
 
-    private void UpdateBob(EntityUid uid, WalkBobComponent bob, SpriteComponent sprite, TransformComponent xform, float dt)
+    /// <summary>
+    /// True when only breathing is left to animate, so the entity can be updated less often.
+    /// </summary>
+    private bool IsSettled(EntityUid uid, WalkBobComponent bob, WalkBobStateComponent state)
+    {
+        if (state.WasMoving
+            || state.MoveWeight > 0.02f
+            || state.ReachTimeLeft > 0f
+            || state.ThrowTimeLeft > 0f
+            || state.RecoilOffset != Vector2.Zero
+            || state.RecoilVelocity != Vector2.Zero
+            || state.RecoilRotation != 0f
+            || state.RecoilRotationVelocity != 0f
+            || MathF.Abs(state.Squash) > 1e-4f
+            || MathF.Abs(state.SquashVelocity) > 1e-3f
+            || MathF.Abs(state.ActiveWeight - MathF.Round(state.ActiveWeight)) > 0.01f)
+        {
+            return false;
+        }
+
+        return !_physicsQuery.TryComp(uid, out var physics)
+               || physics.LinearVelocity.LengthSquared() <= bob.MinSpeedThreshold * bob.MinSpeedThreshold;
+    }
+
+    private void UpdateBob(EntityUid uid, WalkBobComponent bob, WalkBobStateComponent state, SpriteComponent sprite, TransformComponent xform, float dt)
     {
         var alive = CanAnimate(uid);
         var k = 1f - MathF.Exp(-bob.Smoothing * dt);
@@ -248,11 +297,7 @@ public sealed class WalkBobSystem : EntitySystem
 
         var velocity = Vector2.Zero;
         var sprinting = false;
-        if (bob.VisualSpeedOverride is { } over)
-        {
-            velocity = WorldToScreen(mapCoords, FacingVector(uid)) * over;
-        }
-        else if (alive && IsSelfMoving(uid) && _physicsQuery.TryComp(uid, out var physics))
+        if (alive && IsSelfMoving(uid) && _physicsQuery.TryComp(uid, out var physics))
         {
             var parentRot = xform.ParentUid.IsValid() ? _transform.GetWorldRotation(xform.ParentUid) : Angle.Zero;
             velocity = WorldToScreen(mapCoords, parentRot.RotateVec(physics.LinearVelocity));
@@ -269,97 +314,97 @@ public sealed class WalkBobSystem : EntitySystem
         var moving = alive && speed > bob.MinSpeedThreshold;
         var gait = moving ? GetGait(uid, bob, speed, sprinting) : 0f;
 
-        bob.ActiveWeight = Lerp(bob.ActiveWeight, alive ? 1f : 0f, k);
-        bob.MoveWeight = Lerp(bob.MoveWeight, moving ? 1f : 0f, k);
-        bob.RunWeight = Lerp(bob.RunWeight, gait, k);
+        state.ActiveWeight = Lerp(state.ActiveWeight, alive ? 1f : 0f, k);
+        state.MoveWeight = Lerp(state.MoveWeight, moving ? 1f : 0f, k);
+        state.RunWeight = Lerp(state.RunWeight, gait, k);
 
         if (moving)
-            bob.Phase = (bob.Phase + speed * dt * bob.PhasePerMeter * Lerp(1f, bob.RunStrideMult, bob.RunWeight)) % MathF.Tau;
-        else if (bob.MoveWeight < 0.02f)
-            bob.Phase = 0f;
+            state.Phase = (state.Phase + speed * dt * bob.PhasePerMeter * Lerp(1f, bob.RunStrideMult, state.RunWeight)) % MathF.Tau;
+        else if (state.MoveWeight < 0.02f)
+            state.Phase = 0f;
 
         var kick = 0f;
-        if (moving != bob.WasMoving)
-            kick = bob.SquashStartStop * (moving ? 1f : 0.5f + 0.5f * bob.RunWeight);
-        bob.WasMoving = moving;
+        if (moving != state.WasMoving)
+            kick = bob.SquashStartStop * (moving ? 1f : 0.5f + 0.5f * state.RunWeight);
+        state.WasMoving = moving;
 
         // Soft start/stop settle.
-        bob.SquashVelocity += kick * MathF.Tau * bob.SquashFrequency;
-        Spring(ref bob.Squash, ref bob.SquashVelocity, 0f, bob.SquashFrequency, bob.SquashDamping, dt);
+        state.SquashVelocity += kick * MathF.Tau * bob.SquashFrequency;
+        Spring(ref state.Squash, ref state.SquashVelocity, 0f, bob.SquashFrequency, bob.SquashDamping, dt);
 
         // Smooth per-step wave, peak at footfall.
-        var stepWave = 0.5f - 0.5f * MathF.Cos(2f * bob.Phase);
-        var stepSquash = Lerp(bob.SquashWalk, bob.SquashRun, bob.RunWeight) * bob.MoveWeight * (stepWave - 0.3f);
-        var totalSquash = Math.Clamp(bob.Squash + stepSquash, -bob.SquashMax * 0.5f, bob.SquashMax);
+        var stepWave = 0.5f - 0.5f * MathF.Cos(2f * state.Phase);
+        var stepSquash = Lerp(bob.SquashWalk, bob.SquashRun, state.RunWeight) * state.MoveWeight * (stepWave - 0.3f);
+        var totalSquash = Math.Clamp(state.Squash + stepSquash, -bob.SquashMax * 0.5f, bob.SquashMax);
 
         if (gait > 0.5f)
-            bob.Exertion = MathF.Min(1f, bob.Exertion + dt * (gait - 0.4f) / 0.6f / MathF.Max(bob.ExertionBuildTime, 0.01f));
+            state.Exertion = MathF.Min(1f, state.Exertion + dt * (gait - 0.4f) / 0.6f / MathF.Max(bob.ExertionBuildTime, 0.01f));
         else
-            bob.Exertion = MathF.Max(0f, bob.Exertion - dt / MathF.Max(bob.ExertionRecoverTime, 0.01f));
+            state.Exertion = MathF.Max(0f, state.Exertion - dt / MathF.Max(bob.ExertionRecoverTime, 0.01f));
 
-        var exertion = bob.Exertion;
+        var exertion = state.Exertion;
         if (_staminaQuery.TryComp(uid, out var stamina) && stamina.CritThreshold > 0f)
             exertion = MathF.Max(exertion, Math.Clamp(stamina.StaminaDamage / stamina.CritThreshold * bob.StaminaExertion, 0f, 1f));
 
-        if (!bob.BreathSeeded)
+        if (!state.BreathSeeded)
         {
-            bob.BreathPhase = uid.Id * 0.7f % MathF.Tau;
-            bob.BreathSeeded = true;
+            state.BreathPhase = uid.Id * 0.7f % MathF.Tau;
+            state.BreathSeeded = true;
         }
 
-        bob.BreathPhase = (bob.BreathPhase + Lerp(bob.BreathRate, bob.BreathRateExerted, exertion) * dt) % MathF.Tau;
+        state.BreathPhase = (state.BreathPhase + Lerp(bob.BreathRate, bob.BreathRateExerted, exertion) * dt) % MathF.Tau;
 
         var omega = MathF.Tau * bob.RecoilReturn;
-        CriticalSpring(ref bob.RecoilOffset.X, ref bob.RecoilVelocity.X, omega, dt);
-        CriticalSpring(ref bob.RecoilOffset.Y, ref bob.RecoilVelocity.Y, omega, dt);
-        CriticalSpring(ref bob.RecoilRotation, ref bob.RecoilRotationVelocity, omega, dt);
+        CriticalSpring(ref state.RecoilOffset.X, ref state.RecoilVelocity.X, omega, dt);
+        CriticalSpring(ref state.RecoilOffset.Y, ref state.RecoilVelocity.Y, omega, dt);
+        CriticalSpring(ref state.RecoilRotation, ref state.RecoilRotationVelocity, omega, dt);
 
-        if (bob.RecoilOffset.LengthSquared() > bob.RecoilMax * bob.RecoilMax)
-            bob.RecoilOffset = Vector2.Normalize(bob.RecoilOffset) * bob.RecoilMax;
+        if (state.RecoilOffset.LengthSquared() > bob.RecoilMax * bob.RecoilMax)
+            state.RecoilOffset = Vector2.Normalize(state.RecoilOffset) * bob.RecoilMax;
 
         var reach = 0f;
-        if (bob.ReachTimeLeft > 0f)
+        if (state.ReachTimeLeft > 0f)
         {
-            bob.ReachTimeLeft = MathF.Max(0f, bob.ReachTimeLeft - dt);
-            var u = 1f - bob.ReachTimeLeft / MathF.Max(bob.ReachDuration, 0.01f);
-            reach = MathF.Sin(MathF.PI * MathF.Pow(u, 0.6f)) * bob.ActiveWeight;
+            state.ReachTimeLeft = MathF.Max(0f, state.ReachTimeLeft - dt);
+            var u = 1f - state.ReachTimeLeft / MathF.Max(bob.ReachDuration, 0.01f);
+            reach = MathF.Sin(MathF.PI * MathF.Pow(u, 0.6f)) * state.ActiveWeight;
         }
 
         var swing = 0f;
-        if (bob.ThrowTimeLeft > 0f)
+        if (state.ThrowTimeLeft > 0f)
         {
-            bob.ThrowTimeLeft = MathF.Max(0f, bob.ThrowTimeLeft - dt);
-            var u = 1f - bob.ThrowTimeLeft / MathF.Max(bob.ThrowDuration, 0.01f);
-            swing = MathF.Sin(MathF.PI * MathF.Pow(u, 0.35f)) * bob.ActiveWeight;
+            state.ThrowTimeLeft = MathF.Max(0f, state.ThrowTimeLeft - dt);
+            var u = 1f - state.ThrowTimeLeft / MathF.Max(bob.ThrowDuration, 0.01f);
+            swing = MathF.Sin(MathF.PI * MathF.Pow(u, 0.35f)) * state.ActiveWeight;
         }
 
-        var w = bob.MoveWeight;
-        var squash = totalSquash * bob.ActiveWeight;
+        var w = state.MoveWeight;
+        var squash = totalSquash * state.ActiveWeight;
 
-        var bp = bob.BreathPhase;
+        var bp = state.BreathPhase;
         var breath = 0.5f - 0.5f * MathF.Cos(bp + 0.35f * MathF.Sin(bp));
         var breathAmp = Lerp(bob.BreathAmplitude, bob.BreathAmplitudeExerted, exertion)
-                        * Lerp(1f, bob.BreathWhileMoving, w) * bob.ActiveWeight;
+                        * Lerp(1f, bob.BreathWhileMoving, w) * state.ActiveWeight;
 
         var scaleY = (1f + breath * breathAmp) * (1f - squash) * (1f - bob.ReachDip * reach);
         var scaleX = (1f + breath * breathAmp * 0.25f) * (1f + squash * 0.6f);
 
-        var rotDeg = bob.RecoilRotation
-                     - bob.ReachDirection.X * bob.ReachAngle * reach
-                     - bob.ThrowDirection.X * bob.ThrowAngle * swing;
+        var rotDeg = state.RecoilRotation
+                     - state.ReachDirection.X * bob.ReachAngle * reach
+                     - state.ThrowDirection.X * bob.ThrowAngle * swing;
         rotDeg = Math.Clamp(rotDeg, -bob.MaxRotation, bob.MaxRotation);
 
         var theta = rotDeg * MathF.PI / 180f;
         var foot = bob.FootOffset * scaleY;
 
-        var offset = bob.RecoilOffset
-                     + bob.ReachDirection * bob.ReachShift * reach
-                     + bob.ThrowDirection * bob.ThrowShift * swing
+        var offset = state.RecoilOffset
+                     + state.ReachDirection * bob.ReachShift * reach
+                     + state.ThrowDirection * bob.ThrowShift * swing
                      + new Vector2(
                          -foot * MathF.Sin(theta),
                          -bob.FootOffset + foot * MathF.Cos(theta));
 
-        Apply(uid, sprite, bob, new Vector2(scaleX, scaleY), offset, new Angle(theta));
+        Apply(uid, sprite, bob, state, new Vector2(scaleX, scaleY), offset, new Angle(theta));
     }
 
     // 0 walk, 0.6 run, 1 sprint
@@ -400,6 +445,14 @@ public sealed class WalkBobSystem : EntitySystem
         return true;
     }
 
+    private bool TryGetBob(EntityUid uid,
+        [NotNullWhen(true)] out WalkBobComponent? bob,
+        [NotNullWhen(true)] out WalkBobStateComponent? state)
+    {
+        state = null;
+        return TryComp(uid, out bob) && _stateQuery.TryComp(uid, out state);
+    }
+
     private bool CanAnimate(EntityUid uid)
     {
         if (_mobStateQuery.TryComp(uid, out var mobState) && mobState.CurrentState != MobState.Alive)
@@ -408,7 +461,7 @@ public sealed class WalkBobSystem : EntitySystem
         return !_standing.IsDown(uid);
     }
 
-    private void Apply(EntityUid uid, SpriteComponent sprite, WalkBobComponent bob,
+    private void Apply(EntityUid uid, SpriteComponent sprite, WalkBobComponent bob, WalkBobStateComponent state,
         Vector2 scale, Vector2 offset, Angle rotation)
     {
         int? layer = null;
@@ -416,20 +469,20 @@ public sealed class WalkBobSystem : EntitySystem
             layer = index;
 
         var onLayer = layer != null;
-        if (onLayer != bob.AppliedOnLayer)
+        if (onLayer != state.AppliedOnLayer)
         {
-            bob.AppliedScale = Vector2.One;
-            bob.AppliedOffset = Vector2.Zero;
-            bob.AppliedRotation = Angle.Zero;
-            bob.WrittenScale = Vector2.One;
-            bob.WrittenOffset = Vector2.Zero;
-            bob.WrittenRotation = Angle.Zero;
-            bob.AppliedOnLayer = onLayer;
+            state.AppliedScale = Vector2.One;
+            state.AppliedOffset = Vector2.Zero;
+            state.AppliedRotation = Angle.Zero;
+            state.WrittenScale = Vector2.One;
+            state.WrittenOffset = Vector2.Zero;
+            state.WrittenRotation = Angle.Zero;
+            state.AppliedOnLayer = onLayer;
         }
 
-        if (ApproxEq(scale, bob.AppliedScale)
-            && ApproxEq(offset, bob.AppliedOffset)
-            && MathF.Abs((float) (rotation - bob.AppliedRotation).Theta) < 0.0001f)
+        if (ApproxEq(scale, state.AppliedScale)
+            && ApproxEq(offset, state.AppliedOffset)
+            && MathF.Abs((float) (rotation - state.AppliedRotation).Theta) < 0.0001f)
         {
             return;
         }
@@ -452,12 +505,12 @@ public sealed class WalkBobSystem : EntitySystem
             curRotation = sprite.Rotation;
         }
 
-        var baseScale = ApproxEq(curScale, bob.WrittenScale)
-            ? new Vector2(SafeDiv(curScale.X, bob.AppliedScale.X), SafeDiv(curScale.Y, bob.AppliedScale.Y))
+        var baseScale = ApproxEq(curScale, state.WrittenScale)
+            ? new Vector2(SafeDiv(curScale.X, state.AppliedScale.X), SafeDiv(curScale.Y, state.AppliedScale.Y))
             : curScale;
-        var baseOffset = ApproxEq(curOffset, bob.WrittenOffset) ? curOffset - bob.AppliedOffset : curOffset;
-        var baseRotation = MathF.Abs((float) (curRotation - bob.WrittenRotation).Theta) < 0.0001f
-            ? curRotation - bob.AppliedRotation
+        var baseOffset = ApproxEq(curOffset, state.WrittenOffset) ? curOffset - state.AppliedOffset : curOffset;
+        var baseRotation = MathF.Abs((float) (curRotation - state.WrittenRotation).Theta) < 0.0001f
+            ? curRotation - state.AppliedRotation
             : curRotation;
 
         var newScale = baseScale * scale;
@@ -477,12 +530,12 @@ public sealed class WalkBobSystem : EntitySystem
             _sprite.SetRotation((uid, sprite), newRotation);
         }
 
-        bob.AppliedScale = scale;
-        bob.AppliedOffset = offset;
-        bob.AppliedRotation = rotation;
-        bob.WrittenScale = newScale;
-        bob.WrittenOffset = newOffset;
-        bob.WrittenRotation = newRotation;
+        state.AppliedScale = scale;
+        state.AppliedOffset = offset;
+        state.AppliedRotation = rotation;
+        state.WrittenScale = newScale;
+        state.WrittenOffset = newOffset;
+        state.WrittenRotation = newRotation;
     }
 
     #region Helpers

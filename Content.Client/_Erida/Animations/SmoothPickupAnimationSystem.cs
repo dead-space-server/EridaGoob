@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Client._BlackM.WalkBob;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
 using Robust.Shared.Animations;
 using Robust.Shared.Map;
 using static Robust.Client.Animations.AnimationTrackProperty;
@@ -14,6 +15,7 @@ namespace Content.Client._Erida.Animations;
 public sealed class SmoothPickupAnimationSystem : EntitySystem
 {
     [Dependency] private readonly AnimationPlayerSystem _animations = default!;
+    [Dependency] private readonly IEyeManager _eye = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
 
     private const float Length = 0.16f;
@@ -36,6 +38,8 @@ public sealed class SmoothPickupAnimationSystem : EntitySystem
         var baseRotation = sprite.Rotation;
         var spin = seed % 2 == 0 ? SpinDegrees : -SpinDegrees;
         var stepTime = Length / Steps;
+        // Screen up in the parent's local frame, so the arc stays upward on rotated grids and eyes.
+        var up = (-(_eye.CurrentEye.Rotation + _transform.GetWorldRotation(parent))).RotateVec(Vector2.UnitY);
 
         var position = new AnimationTrackComponentProperty
         {
@@ -64,7 +68,7 @@ public sealed class SmoothPickupAnimationSystem : EntitySystem
             var keyTime = i == 0 ? 0f : stepTime;
 
             position.KeyFrames.Add(new KeyFrame(
-                Vector2.Lerp(initial.Position, final, eased) + new Vector2(0f, arc), keyTime));
+                Vector2.Lerp(initial.Position, final, eased) + up * arc, keyTime));
             scale.KeyFrames.Add(new KeyFrame(baseScale * (1f + (EndScale - 1f) * eased), keyTime));
             rotation.KeyFrames.Add(new KeyFrame(baseRotation + Angle.FromDegrees(spin * eased), keyTime));
         }

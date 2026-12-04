@@ -18,7 +18,7 @@ using static Robust.Client.Animations.AnimationTrackProperty;
 
 namespace Content.Client._BlackM.ItemMotion;
 
-public sealed class ItemMotionSystem : EntitySystem
+public sealed partial class ItemMotionSystem : EntitySystem
 {
     [Dependency] private readonly AnimationPlayerSystem _anim = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
@@ -43,11 +43,11 @@ public sealed class ItemMotionSystem : EntitySystem
     private const float LandHop = 0.07f;
     private const float LandSquash = 0.14f;
 
-    private readonly List<PendingDrop> _pendingDrops = new();
-    private readonly Dictionary<EntityUid, Running> _running = new();
-    private readonly HashSet<EntityUid> _flying = new();
-    private readonly HashSet<EntityUid> _flyingNow = new();
-    private readonly List<EntityUid> _toRemove = new();
+    private readonly List<PendingDrop> _pendingDrops = [];
+    private readonly Dictionary<EntityUid, Running> _running = [];
+    private readonly HashSet<EntityUid> _flying = [];
+    private readonly HashSet<EntityUid> _flyingNow = [];
+    private readonly List<EntityUid> _toRemove = [];
 
     private record struct PendingDrop(EntityUid Item, EntityUid User, MapCoordinates From, int Frames);
 
@@ -56,14 +56,7 @@ public sealed class ItemMotionSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<WalkBobComponent, DidUnequipHandEvent>(OnUnequipped);
-        _cfg.OnValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged, true);
-    }
-
-    public override void Shutdown()
-    {
-        base.Shutdown();
-        _cfg.UnsubValueChanged(ECCVars.SmoothAnimations, OnSmoothAnimationsChanged);
+        Subs.CVar(_cfg, ECCVars.SmoothAnimations, OnSmoothAnimationsChanged, true);
     }
 
     private void OnSmoothAnimationsChanged(bool enabled)
@@ -76,8 +69,10 @@ public sealed class ItemMotionSystem : EntitySystem
         _flying.Clear();
     }
 
-    private void OnUnequipped(EntityUid uid, WalkBobComponent component, DidUnequipHandEvent args)
+    [SubscribeLocalEvent]
+    private void OnUnequipped(Entity<WalkBobComponent> ent, ref DidUnequipHandEvent args)
     {
+        var uid = ent.Owner;
         if (!_enabled || !_timing.IsFirstTimePredicted || !HasComp<ItemComponent>(args.Unequipped))
             return;
 

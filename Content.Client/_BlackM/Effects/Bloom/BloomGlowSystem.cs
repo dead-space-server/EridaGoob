@@ -14,6 +14,7 @@ public sealed class BloomGlowSystem : EntitySystem
     [Dependency] private readonly BloomLightLookupSystem _lightLookup = default!;
     [Dependency] private readonly ILightManager _lightManager = default!;
     [Dependency] private readonly IOverlayManager _overlay = default!;
+    [Dependency] private readonly OccluderSystem _occluder = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
@@ -53,6 +54,7 @@ public sealed class BloomGlowSystem : EntitySystem
             _overlayInstance = new BloomGlowOverlay(
                 _lightLookup,
                 _lightManager,
+                _occluder,
                 _prototype,
                 _sprite,
                 _transform,

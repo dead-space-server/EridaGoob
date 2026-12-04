@@ -22,8 +22,10 @@ public sealed class EntityPickupAnimationSystem : EntitySystem
     [Dependency] private readonly MetaDataSystem _metaData = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    // Erida start
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly SmoothPickupAnimationSystem _smoothPickup = default!;
+    // Erida end
 
     public override void Initialize()
     {
@@ -73,11 +75,13 @@ public sealed class EntityPickupAnimationSystem : EntitySystem
         despawn.Lifetime = 0.25f;
         _transform.SetLocalRotationNoLerp(animatableClone, initialAngle);
 
+        // Erida start
         if (_cfg.GetCVar(ECCVars.SmoothAnimations))
         {
             _smoothPickup.Play(animatableClone, animations, sprite, initial, final, uid.Id);
             return;
         }
+        // Erida end
 
         _animations.Play(new Entity<AnimationPlayerComponent>(animatableClone, animations), new Animation
         {
