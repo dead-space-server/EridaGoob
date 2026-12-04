@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
+using Content.Client._Erida.Animations;
+using Content.Shared._Erida.CCVar;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Shared.Animations;
+using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Spawners;
 using static Robust.Client.Animations.AnimationTrackProperty;
@@ -19,6 +22,10 @@ public sealed class EntityPickupAnimationSystem : EntitySystem
     [Dependency] private readonly MetaDataSystem _metaData = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
+    // Erida start
+    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private readonly SmoothPickupAnimationSystem _smoothPickup = default!;
+    // Erida end
 
     public override void Initialize()
     {
@@ -67,6 +74,14 @@ public sealed class EntityPickupAnimationSystem : EntitySystem
         var despawn = EnsureComp<TimedDespawnComponent>(animatableClone);
         despawn.Lifetime = 0.25f;
         _transform.SetLocalRotationNoLerp(animatableClone, initialAngle);
+
+        // Erida start
+        if (_cfg.GetCVar(ECCVars.SmoothAnimations))
+        {
+            _smoothPickup.Play(animatableClone, animations, sprite, initial, final, uid.Id);
+            return;
+        }
+        // Erida end
 
         _animations.Play(new Entity<AnimationPlayerComponent>(animatableClone, animations), new Animation
         {

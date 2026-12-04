@@ -2532,3 +2532,70 @@ Entries:
       https://github.com/user-attachments/assets/3ab23b4a-58e9-4e7c-9d4a-d59718accb67
     - >-
       https://github.com/user-attachments/assets/6a9c1df6-6bfa-422f-b551-c8c45e9bc54f
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: >-
+        Переносное убежище лавалэнда теперь удаляет траву и грибы под собой, не
+        учитывая их при расчёте свободного места для размещения 
+    - type: Fix
+      message: Исправлен баг с выпадением лишних вещей при спавне за ОСЩ и СИ
+    - type: Fix
+      message: Многим расам возращены звуки стонов
+    - type: Fix
+      message: 'Интеракция "Дать прикурить" появляется ТОЛЬКО на живых существах '
+  id: 186
+  time: '2026-12-04T10:04:00.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/132
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Minor fixes '
+- author: BerBer0s
+  changes:
+    - type: Tweak
+      message: >-
+        обновлено меню строительства и крафта, добавлены список и плитки,
+        мультивыбор категорий и вкладка «Атмос»
+    - type: Add
+      message: >-
+        избранные рецепты отмечаются в каталоге, а при скрытой карточке рецепт
+        запускается одним кликом
+    - type: Fix
+      message: >-
+        раскладка меню при сжатии, иконки атмосферных устройств и русские
+        переводы рецептов
+  id: 187
+  time: '2026-12-04T10:25:29.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/131
+  avatar_url: https://avatars.githubusercontent.com/u/224435325?v=4
+  title: Новая супер менюха крафта
+  media:
+    - >-
+      https://github.com/user-attachments/assets/d7081235-1974-431f-8a8b-953aa2e0f49b
+    - >-
+      https://github.com/user-attachments/assets/ec463ec3-9672-49af-a8ca-aaddd0bcda54
+    - >-
+      https://github.com/user-attachments/assets/b37a5f10-8bd4-4679-aae6-a7ba00e190d1
+    - >-
+      https://github.com/user-attachments/assets/90e74a55-d9f4-4f38-90b0-85bca030de78
+    - >-
+      https://github.com/user-attachments/assets/26040c63-9c1b-4da5-84e0-34d50e237141
+- author: Wendor
+  changes:
+    - type: Add
+      message: Свечение у ламп
+    - type: Add
+      message: >-
+        Покачивание при передвижении, дыхание, отдача от выстрелов  (включается
+        в настройках)
+    - type: Add
+      message: >-
+        Анимации броска, выкладывания и подбора предметов (включается в
+        настройках)
+  id: 188
+  time: '2026-12-04T11:35:48.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/109
+  avatar_url: https://avatars.githubusercontent.com/u/178937366?v=4
+  title: '[Add] Sprite and light changes. Goob animation updates'
+  media:
+    - >-
+      https://github.com/user-attachments/assets/d82ebb54-3969-4bd8-96b4-4a841d453511

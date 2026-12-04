@@ -85,7 +85,7 @@
 - type: loadout
   id: BlueEnvirohelm
   equipment:
-    jumpsuit: ClothingHeadEnvirohelmColorBlue
+    head: ClothingHeadEnvirohelmColorBlue # Erida edit
   effects:
   - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
     species:
@@ -112,7 +112,7 @@
 - type: loadout
   id: DarkBlueEnvirosuit
   equipment:
-    head: ClothingUniformEnvirosuitColorDarkBlue
+    jumpsuit: ClothingUniformEnvirosuitColorDarkBlue # Erida edit
   effects:
   - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
     species:
@@ -463,7 +463,7 @@
 - type: loadout
   id: EnviroslacksHelmGreen
   equipment:
-    jumpsuit: ClothingHeadEnvirohelmEnviroslacksColorGreen
+    head: ClothingHeadEnvirohelmEnviroslacksColorGreen # Erida edit
   effects:
   - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
     species:
@@ -472,7 +472,7 @@
 - type: loadout
   id: EnviroslacksHelmBlue
   equipment:
-    jumpsuit: ClothingHeadEnvirohelmEnviroslacksColorBlue
+    head: ClothingHeadEnvirohelmEnviroslacksColorBlue # Erida edit
   effects:
   - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
     species:
@@ -481,7 +481,7 @@
 - type: loadout
   id: EnviroslacksHelmRed
   equipment:
-    jumpsuit: ClothingHeadEnvirohelmEnviroslacksColorRed
+    head: ClothingHeadEnvirohelmEnviroslacksColorRed # Erida edit
   effects:
   - !type:SpeciesLoadoutEffect # Goobstation - EE Plasmeme Change.
     species:

@@ -226,10 +226,9 @@
     requirements:
     - !type:NoLimbsCondition
     targetRequirements:
-    - !type:HasComponentCondition
-      components:
-      - type: HumanoidAppearance
-        species: Human # Erida edit
+    - !type:SpeciesCondition
+      species:
+      - Human # Erida edit
 
 - type: achievement
   id: Dormammu
