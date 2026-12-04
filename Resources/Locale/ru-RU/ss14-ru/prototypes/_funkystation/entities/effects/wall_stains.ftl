@@ -1,0 +1,1 @@
+ent-WallStainSparkle = { ent-PuddleSparkle }

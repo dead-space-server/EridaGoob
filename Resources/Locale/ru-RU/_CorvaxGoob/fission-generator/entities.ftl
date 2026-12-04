@@ -244,9 +244,6 @@ ent-NuclearCentrifuge = ядерная центрифуга
 ent-NuclearCentrifugeMachineCircuitboard = ядерная центрифуга (машинная плата)
     .desc = Печатная плата для ядерной центрифуги.
 
-ent-NuclearFabricator = ядерный фабрикатор
-    .desc = Производит детали для ядерного реактора.
-
 # === Газовые турбины (конструкции) ===
 
 ent-Turbine = газовая турбина
@@ -310,4 +307,6 @@ ent-HolosignRadiationBlocking = голографический радиацио�
 # === Стаки ===
 
 stack-plutonium = плутоний
-
+ent-NuclearDebrisChunk = ядерный обломок
+    .desc = Вы не видите графита на полу. Вы в шоке. Немедленно обратитесь в медпункт.
+ent-BaseReactorItem = предмет

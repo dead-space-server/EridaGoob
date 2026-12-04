@@ -12,3 +12,6 @@ signal-port-name-material-silo = Сило материалов
 signal-port-description-material-silo = Пространственное хранилище материалов станции
 signal-port-name-material-silo-utilizer = Использователь сило
 signal-port-description-material-silo-utilizer = Использователь материалного сило станции
+lathe-menu-mining-points-silo-not-on-same-map = [bold][color=red]ВНИМАНИЕ:[/color][/bold] Это устройство находится не на той же карте, что и его хранилище. Сбрасывая руду, вы НЕ получите очки руды.
+lathe-menu-mining-points-silo-out-of-range = [bold][color=red]ВНИМАНИЕ:[/color][/bold] Привязанное хранилище вне досягаемости! Сбрасывая руду, вы НЕ получите очки руды.
+lathe-menu-mining-points-silo-invalid = [bold][color=red]ВНИМАНИЕ:[/color][/bold] Привязанное хранилище недействительно! Сбрасывая руду, вы НЕ получите очки руды.

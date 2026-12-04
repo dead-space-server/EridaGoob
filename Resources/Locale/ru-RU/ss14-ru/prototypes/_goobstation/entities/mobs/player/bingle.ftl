@@ -1,6 +1,3 @@
-ent-MobBingleRandom = бингл
-    .suffix = Случайный
-    .desc = { ent-MarkerBase.desc }
 ent-MobBingle = бингл
     .desc = бингл
 ent-MobBinglePrime = { ent-MobBingle }

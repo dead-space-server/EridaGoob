@@ -172,9 +172,6 @@ loadout-group-paramedic-shoes = Парамедик, обувь
 loadout-group-reporter-jumpsuit = Репортёр, комбинезон
 loadout-group-medical-glasses = Медицинский отдел, очки
 loadout-group-psychologist-jumpsuit = Психолог, комбинезон
-loadout-group-boxer-jumpsuit = Боксёр, комбинезон
-loadout-group-boxer-gloves = Боксёр, перчатки
-
 loadout-group-jobtrinkets = Безделушки должности
 
 loadout-group-survival-military = См. строку 14, никто не увидит это, так что :3

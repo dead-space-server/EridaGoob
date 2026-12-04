@@ -1,0 +1,11 @@
+ui-options-interaction-outline-header = Настройки обводки взаимодействия
+ui-options-use-custom-interaction-outline-color = Свои цвета обводки взаимодействия
+ui-options-interaction-outline-color-expand = Показать настройки цвета обводки
+ui-options-interaction-outline-color-valid = Цвет обводки объектов в радиусе взаимодействия
+ui-options-interaction-outline-color-invalid = Цвет обводки объектов вне радиуса взаимодействия
+ui-options-interaction-outline-color-example = Так выглядит цвет обводки.
+ui-options-color-slider-default-button = Сбросить
+ui-options-radio-channel-colors-header = Цвета радиоканалов
+ui-options-use-custom-radio-channel-colors = Свои цвета радиоканалов
+ui-options-radio-channel-colors-expand = Показать настройки цветов радиоканалов
+ui-options-radio-channel-colors-example = [{ $channel }] Так выглядит цвет канала.

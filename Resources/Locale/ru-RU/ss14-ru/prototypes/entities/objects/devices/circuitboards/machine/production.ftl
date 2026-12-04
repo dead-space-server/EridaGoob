@@ -254,3 +254,5 @@ ent-CutterMachineCircuitboard = резательный станок (машин�
 ent-SmartFridgeCircuitboard = умный холодильник (машинная плата)
     .desc = Печатная плата для умного холодильника.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-SurveillanceCameraWirelessRouterXenoborgCircuitboard = маршрутизатор беспроводных камер наблюдения ксеноборгов (машинная плата)
+    .desc = Печатная плата маршрутизатора беспроводных камер наблюдения ксеноборгов.

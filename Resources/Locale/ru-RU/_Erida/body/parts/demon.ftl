@@ -1,0 +1,11 @@
+ent-ChestDemon = грудь демона
+ent-GroinDemon = пах демона
+ent-HeadDemon = голова демона
+ent-LeftArmDemon = левая рука демона
+ent-LeftFootDemon = левая стопа демона
+ent-LeftHandDemon = левая кисть демона
+ent-LeftLegDemon = левая нога демона
+ent-RightArmDemon = правая рука демона
+ent-RightFootDemon = правая стопа демона
+ent-RightHandDemon = правая кисть демона
+ent-RightLegDemon = правая нога демона

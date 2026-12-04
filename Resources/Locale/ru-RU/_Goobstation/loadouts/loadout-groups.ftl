@@ -184,3 +184,7 @@ loadout-group-plasma-tank = Баллон с плазмой
 loadout-group-shaft-miner-jumpsuit = Комбинезон шахтёра
 
 loadout-group-captain-shoes = Captain shoes
+loadout-group-atmospheric-technician-belt = Пояс атмосферного техника
+loadout-group-mime-shoes = Обувь мима
+loadout-group-boxer-helmet = Шлем боксёра
+loadout-group-security-gloves = Перчатки охраны

@@ -102,10 +102,6 @@ ent-PsychologistIDCard = ID-карта психолога
     .desc = { ent-IDCardStandard.desc }
 ent-ReporterIDCard = ID-карта репортёра
     .desc = { ent-IDCardStandard.desc }
-ent-BoxerIDCard = ID-карта боксёра
-    .desc = { ent-IDCardStandard.desc }
-ent-ZookeeperIDCard = ID-карта зоотехника
-    .desc = { ent-IDCardStandard.desc }
 ent-DetectiveIDCard = ID-карта детектива
     .desc = { ent-IDCardStandard.desc }
 ent-PrisonerIDCard = ID-карта заключённого
@@ -138,4 +134,6 @@ ent-SyndiCommanderIDCard = ID-карта командира Синдиката
     .desc = { ent-SyndiOperativeIDCard.desc }
 
 ent-XenoborgIDCard = ID-карта ксеноборг
+    .desc = { ent-IDCardStandard.desc }
+ent-IAAIDCard = ID-карта агента внутренних дел
     .desc = { ent-IDCardStandard.desc }

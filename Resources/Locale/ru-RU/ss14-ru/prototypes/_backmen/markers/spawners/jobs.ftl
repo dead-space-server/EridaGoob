@@ -1,0 +1,1 @@
+ent-SpawnPointBlueShield = «Синий щит»

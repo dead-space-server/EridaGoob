@@ -1,6 +1,5 @@
 directional-emote-title = Направленный Эмоут -> { $target }
 directional-emote-button = Отправить
-directional-last-emote-button = Прошлый Эмоут
 directional-emote-hide-name = Скрыть имя
 
 directional-emote-unknown-target = Неизвестная Сущность
@@ -12,3 +11,5 @@ directional-emote-length-error = Ваше сообщение превышает 
 
 directional-emote-wrap-message = [italic]{ $source }:[/italic]
     { $message }
+directional-emote-verb-name = Направленная эмоция
+directional-emote-range-error = [bolditalic]Чтобы отправить направленную эмоцию, нужно быть рядом с целью![/bolditalic]

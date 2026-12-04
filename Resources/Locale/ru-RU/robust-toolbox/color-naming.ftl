@@ -26,7 +26,6 @@ color-unknown = неизвестный цвет
 color-pink-color-red = розовато-красный
 color-red-color-orange = красновато-оранжевый
 color-orange-color-yellow = оранжево-жёлтый
-color-brown-color-yellow = коричневато-жёлтый
 color-yellow-color-green = желтовато-зелёный
 color-green-color-cyan = зеленовато-голубой
 color-cyan-color-blue = голубовато-синий

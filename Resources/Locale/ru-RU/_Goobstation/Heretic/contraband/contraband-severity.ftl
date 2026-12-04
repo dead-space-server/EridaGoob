@@ -4,5 +4,3 @@
 # SPDX-FileCopyrightText: 2025 Aiden <aiden@djkraz.com>
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-contraband-examine-text-magic = [color=purple]Этот предмет — строго запрещённый контрабандный артефакт с магическими свойствами![/color]
