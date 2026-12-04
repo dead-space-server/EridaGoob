@@ -73,6 +73,10 @@
       collection: CatGrowls
     Hew: # Goob
       collection: Hew
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: FemaleAvaliEmote
@@ -137,3 +141,7 @@
       collection: CatGrowls
     Hew: # Goob
       collection: Hew
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end
