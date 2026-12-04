@@ -1,2 +1,2 @@
-ent-FloorTileItemCanvas = canvas floor
-    .desc = { ent-FloorTileItemBase.desc }
+ent-FloorTileItemCanvas = { tiles-canvas-floor }
+    .desc = Напольная плитка с холстовым покрытием.

@@ -260,7 +260,7 @@
   graph: AirSensor
   startNode: start
   targetNode: sensor
-  category: construction-category-structures
+  category: erida-construction-category-sensors # Erida edit
   placementMode: SnapgridCenter
   objectType: Structure
   canRotate: true
@@ -270,7 +270,7 @@
   graph: GasPipeSensor
   startNode: start
   targetNode: sensor
-  category: construction-category-structures
+  category: erida-construction-category-sensors # Erida edit
   placementMode: AlignAtmosPipeLayers
   objectType: Structure
   canRotate: true
@@ -975,7 +975,7 @@
   graph: Timer
   startNode: start
   targetNode: signal
-  category: construction-category-utilities
+  category: erida-construction-category-signals # Erida edit
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: true
@@ -987,7 +987,7 @@
   graph: Timer
   startNode: start
   targetNode: screen
-  category: construction-category-utilities
+  category: erida-construction-category-signals # Erida edit
   objectType: Structure
   canRotate: false
   placementMode: SnapgridCenter
