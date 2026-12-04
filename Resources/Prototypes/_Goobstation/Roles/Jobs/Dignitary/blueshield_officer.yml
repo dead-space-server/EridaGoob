@@ -85,14 +85,14 @@
 - type: startingGear
   id: BlueshieldOfficerGear
   equipment:
-    eyes: ClothingEyesGlassesBSO
-    gloves: ClothingHandsGlovesCombat
+    # eyes: ClothingEyesGlassesBSO # Erida edit
+    # gloves: ClothingHandsGlovesCombat # Erida edit
     id: BlueshieldPDA
     ears: ClothingHeadsetAltBlueshield
     belt: ClothingBeltBlueshieldWebbingFilled
     pocket1: UniqueBlueshieldOfficerLockerTeleporter
-    back: ClothingBackpackBlueshield
-    shoes: ClothingShoesBootsCombat
+    # back: ClothingBackpackBlueshield # Erida edit
+    # shoes: ClothingShoesBootsCombat # Erida edit
   storage:
     back:
     - Flash

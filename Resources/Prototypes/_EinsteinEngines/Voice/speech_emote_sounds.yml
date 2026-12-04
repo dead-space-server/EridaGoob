@@ -131,6 +131,10 @@
       collection: MaleDeathGasp
     Hew: # Goob
       collection: Hew
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: FemaleShadowkin
@@ -185,3 +189,7 @@
       collection: FemaleDeathGasp
     Hew: # Goob
       collection: Hew
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end

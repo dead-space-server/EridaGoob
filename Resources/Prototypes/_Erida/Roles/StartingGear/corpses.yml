@@ -1,0 +1,17 @@
+- type: startingGear
+  id: HoPGearCorpse
+  parent: HoPGear
+  equipment:
+    eyes: ClothingEyesHudCommand
+
+- type: startingGear
+  id: MusicianGearCorpse
+  parent: MusicianGear
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses
+
+- type: startingGear
+  id: ChiefEngineerGearCorpse
+  parent: ChiefEngineerGear
+  equipment:
+    neck: ClothingNeckCloakCe
