@@ -2599,3 +2599,14 @@ Entries:
   media:
     - >-
       https://github.com/user-attachments/assets/d82ebb54-3969-4bd8-96b4-4a841d453511
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: Добавлены тесты на локализацию
+    - type: Fix
+      message: Актуализация локализации
+  id: 189
+  time: '2026-12-04T13:35:51.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/133
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Tweak] Locale cleanup and tests'
