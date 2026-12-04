@@ -47,6 +47,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ui:OptionDropDown Name="RoundJoinAnimationDropDown" Title="{Loc 'ui-options-round-join-animation'}" />
                 <CheckBox Name="InteractionParticlesCheckBox" Text="{Loc 'ui-options-interaction-particles'}" />
                 <CheckBox Name="InHandInteractionParticlesCheckBox" Text="{Loc 'ui-options-inhand-interaction-particles'}" />
+                <CheckBox Name="SmoothAnimationsCheckBox" Text="{Loc 'ui-options-smooth-animations'}" />
                 <!-- Erida end -->
                 <!-- Goobstation Edit Start -->
                 <Label Text="{Loc 'ui-options-preferences'}"
