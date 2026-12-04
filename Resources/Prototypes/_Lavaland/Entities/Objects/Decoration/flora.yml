@@ -2,6 +2,7 @@
   id: BaseLavalandFlora
   abstract: true
   components:
+  - type: DeployableGridClearable # Erida edit
   - type: Transform
     anchored: true
   - type: Physics

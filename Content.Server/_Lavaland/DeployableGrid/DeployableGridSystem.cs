@@ -2,6 +2,7 @@
 
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.GridPreloader;
+using Content.Shared._Erida.DeployableGrid;
 using Content.Shared._Lavaland.DeployableGrid;
 using Content.Shared.Chemistry.Components;
 using Robust.Server.GameObjects;
@@ -19,6 +20,7 @@ public sealed class DeployableGridSystem : SharedDeployableGridSystem
     [Dependency] private readonly SmokeSystem _smoke = default!;
     [Dependency] private readonly TransformSystem _transform = default!;
     [Dependency] private readonly IPrototypeManager _protoMan = default!;
+    [Dependency] private readonly DeployableGridClearanceSystem _clearance = default!; // Erida edit
 
     public override void Initialize()
     {
@@ -56,6 +58,8 @@ public sealed class DeployableGridSystem : SharedDeployableGridSystem
         var mapEnt = xform.MapUid.Value;
         var posFixed = new MapCoordinates((worldPos.Position + comp.Offset).Rounded(), worldPos.MapId);
 
+        var deployBox = _clearance.GetDeployBox(comp, worldPos.Position); // Erida edit
+
         // Smoke
         var foamEnt = Spawn("Smoke", worldPos);
         var spreadAmount = (int) Math.Round(comp.BoxSize.Length() * 2);
@@ -71,11 +75,13 @@ public sealed class DeployableGridSystem : SharedDeployableGridSystem
             }
 
             SetupShelter(shelterEnt.Value.Owner, new EntityCoordinates(mapEnt, posFixed.Position));
+            _clearance.ClearDecor(mapEnt, deployBox); // Erida edit
             _mapSystem.DeleteMap(dummyMap);
             return true;
         }
 
         SetupShelter(shelter.Value, new EntityCoordinates(mapEnt, posFixed.Position));
+        _clearance.ClearDecor(mapEnt, deployBox); // Erida edit
         return true;
     }
 
