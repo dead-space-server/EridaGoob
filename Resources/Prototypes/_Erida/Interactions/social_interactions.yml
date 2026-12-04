@@ -76,5 +76,9 @@
   priority: 2
   effectSuccess:
     popup: Obvious
+  hideByRequirement: true
+  requirement:
+    !type:MobStateRequirement
+    inverted: true
   action:
     !type:LightCigaretteAction
