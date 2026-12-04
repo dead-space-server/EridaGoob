@@ -28,6 +28,10 @@
       collection: HydrakinDeathgasp
     Belch: # Frontier
       collection: Belch # Frontier
+    # Erida start
+    Moan:
+      collection: HydrakinSigh
+    # Erida end
 
 - type: speechSounds
   id: Hydrakin
