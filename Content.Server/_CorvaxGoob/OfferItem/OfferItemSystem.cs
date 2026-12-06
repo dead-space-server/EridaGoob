@@ -26,12 +26,10 @@ public sealed class OfferItemSystem : SharedOfferItemSystem
         var query = EntityQueryEnumerator<OfferItemComponent, HandsComponent>();
         while (query.MoveNext(out var uid, out var offerItem, out var hands))
         {
-            if (_hands.GetActiveHand(uid) == null)
-                continue;
+            ClearDeleted((uid, offerItem));
 
-            // TODO implement a normal fix. More info on this:
-            // https://github.com/space-syndicate/space-station-14-next/blob/27f6125c828b5ad051f67a5f557bf67bd1d3c2be/Content.Server/_CorvaxNext/OfferItem/OfferItemSystem.cs#L31
-            if (offerItem.Hand is not null && hands.Hands[offerItem.Hand] == null)
+            if (offerItem.Hand is { } hand &&
+                (offerItem.Item is not { } item || _hands.GetHeldItem((uid, hands), hand) != item))
             {
                 if (offerItem.Target is not null)
                 {
