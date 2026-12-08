@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- files: ["round_start.ogg", "ui_press.ogg", "rack.ogg", "shot_live.ogg", "shot_blank.ogg", "use_magnifier.ogg", "use_beer.ogg", "use_cigarettes.ogg", "use_saw.ogg", "use_handcuffs.ogg", "victory.ogg", "music_room.ogg", "music_techno.ogg", "music_jungle.ogg", "death.ogg", "revive.ogg", "gun_pass.ogg"]
+  license: "Custom"
+  copyright: "Buckshot Roulette by Mike Klubnika. Extracted from the user's local Steam copy and re-encoded to mono Ogg Vorbis, 32 kHz. Item clips use 1.25x tempo; revive combines defib console beep and defib discharge. Original redistribution terms have not been verified; no open-content license is claimed."
+  source: "https://store.steampowered.com/app/2835570/Buckshot_Roulette/"
+
+- files: ["music_overdose.ogg", "music_70k.ogg", "music_koni.ogg"]
+  license: "Custom"
+  copyright: "Mike Klubnika. Original Soundtrack Vol. I (70K) and Vol. II (Overdose Casino, Koni). Re-encoded from the Steam soundtrack to mono Ogg Vorbis at 32 kHz."
+  source: "https://store.steampowered.com/app/2835570/Buckshot_Roulette/"

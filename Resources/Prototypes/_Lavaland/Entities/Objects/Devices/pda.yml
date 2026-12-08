@@ -28,6 +28,7 @@
       - NewsReaderCartridge
       - AstroNavCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
