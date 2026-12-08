@@ -6,7 +6,6 @@ roulette-invite = Пригласить игрока
 roulette-invite-contact = Пригласить
 roulette-invite-pending = Приглашение отправлено
 roulette-again = Ещё раз
-roulette-result-cancelled = Партия отменена
 roulette-result-header = Итог партии
 roulette-shells-live = Боевые: { $count }
 roulette-shells-blank = Холостые: { $count }

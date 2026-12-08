@@ -372,11 +372,14 @@ public sealed partial class RouletteFragment
         Result.Visible = _resultPresented;
         AgainButton.Visible = state.Solo && state.CanControl;
         AgainButton.Disabled = BackButton.Disabled = _pending;
-        ResultTitle.Text = Loc.GetString(state.Winner < 0 ? "roulette-result-cancelled" :
-            state.Winner == state.Seat ? "roulette-won" : "roulette-lost");
-        ResultTitle.FontColorOverride = state.Winner < 0 ? Color.White : state.Winner == state.Seat ? RoulettePalette.Heal : RoulettePalette.Damage;
-        ResultScore.Text = $"{_shownWins[state.Seat]} : {_shownWins[1 - state.Seat]}";
-        ResultScore.FontColorOverride = Color.White;
+        if (_resultPresented)
+        {
+            var won = state.Winner == state.Seat;
+            ResultTitle.Text = Loc.GetString(won ? "roulette-won" : "roulette-lost");
+            ResultTitle.FontColorOverride = won ? RoulettePalette.Heal : RoulettePalette.Damage;
+            ResultScore.Text = $"{_shownWins[state.Seat]} : {_shownWins[1 - state.Seat]}";
+            ResultScore.FontColorOverride = Color.White;
+        }
         foreach (var (item, controls) in _itemButtons)
         {
             var count = state.Items[state.Seat].Count(i => i == item);

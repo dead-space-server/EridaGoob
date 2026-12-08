@@ -6,7 +6,6 @@ roulette-invite = Invite a player
 roulette-invite-contact = Invite
 roulette-invite-pending = Invitation sent
 roulette-again = Play again
-roulette-result-cancelled = Match cancelled
 roulette-result-header = Match result
 roulette-shells-live = Live: { $count }
 roulette-shells-blank = Blanks: { $count }
