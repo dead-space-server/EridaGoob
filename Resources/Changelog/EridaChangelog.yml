@@ -2610,3 +2610,25 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/133
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Tweak] Locale cleanup and tests'
+- author: Evgenimation, Wendor
+  changes:
+    - type: Add
+      message: Комната ПНТ
+    - type: Add
+      message: Пистолет ГСБ в его каюте
+    - type: Add
+      message: Ксенобиология
+    - type: Add
+      message: Фабы отделов
+    - type: Add
+      message: Сервер вирусолога и его спавн
+    - type: Add
+      message: Шахтёрский шаттл
+    - type: Remove
+      message: Бар командования на мостике
+  id: 190
+  time: '2026-12-11T07:38:49.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/134
+  avatar_url: https://avatars.githubusercontent.com/u/178937366?v=4
+  title: '[Re-map] Shoko'
+  highlight: true
