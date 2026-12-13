@@ -4,7 +4,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformLolitaDressBlue
+  id: EridaELClothingUniformLolitaDressBlueevgen
   name: Платье лолита синее
   suffix: Прото (Evgenimation)
   description: "Это точно не школьная форма?"
@@ -27,7 +27,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformLolitaDressGothic
+  id: EridaELClothingUniformLolitaDressGothicevgen
   name: Платье лолита готическое
   suffix: Прото (Evgenimation)
   description: "Вы принцесса ночи."
@@ -50,7 +50,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformLolitaDressRed
+  id: EridaELClothingUniformLolitaDressRedevgen
   name: Платье лолита красное
   suffix: Прото (Evgenimation)
   description: "Пахнет восточной культурой."
@@ -73,7 +73,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformLolitaDressYellow
+  id: EridaELClothingUniformLolitaDressYellowevgen
   name: Платье лолита жёлтое
   suffix: Прото (Evgenimation)
   description: "Весьма лёгкое и милое."
@@ -96,7 +96,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformelegantsweaterblack
+  id: EridaELClothingUniformelegantsweaterblackevgen
   name: Элегантный чёрный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, элегантный чёрный свитер, притягивающий внимание."
@@ -108,7 +108,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformelegantsweaterblue
+  id: EridaELClothingUniformelegantsweaterblueevgen
   name: Элегантный синий свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, синий свитер, покажет вашу спокойную натуру."
@@ -120,7 +120,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformelegantsweatergreen
+  id: EridaELClothingUniformelegantsweatergreenevgen
   name: Элегантный зелёный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, зелёный свитер, покажет ваш статус в компании."
@@ -132,7 +132,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformelegantsweaterrainbow
+  id: EridaELClothingUniformelegantsweaterrainbowevgen
   name: Элегантный радужный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, радужный свитер, покажет вас как самого привлекательного клоуна станции."
@@ -144,7 +144,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformelegantsweaterred
+  id: EridaELClothingUniformelegantsweaterredevgen
   name: Элегантный красный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, красный свитер, привлечёт любого к такой яркой персоне."
@@ -156,7 +156,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformelegantsweaterviolet
+  id: EridaELClothingUniformelegantsweatervioletevgen
   name: Элегантный фиолетовый свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, фиолетовый свитер, покажет вашь ум и статус."
@@ -168,7 +168,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformsweaterblack
+  id: EridaELClothingUniformsweaterblackevgen
   name: Чёрный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, чёрный свитер, который всегда в моде."
@@ -180,7 +180,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformsweaterblue
+  id: EridaELClothingUniformsweaterblueevgen
   name: Синий свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, синий  свитер, который всегда в моде."
@@ -192,7 +192,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformsweatergreen
+  id: EridaELClothingUniformsweatergreenevgen
   name: Зелёный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, зелёный свитер, который всегда в моде."
@@ -204,7 +204,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformsweaterred
+  id: EridaELClothingUniformsweaterredevgen
   name: Красный свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, красный свитер, который всегда в моде."
@@ -216,7 +216,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformsweaterviolet
+  id: EridaELClothingUniformsweatervioletevgen
   name: Фиолетовый свитер
   suffix: Прото (Evgenimation)
   description: "Прекрасный, фиолетовый свитер, который всегда в моде."
@@ -228,7 +228,7 @@
 
 - type: entity
   parent: [ClothingOuterBaseMedium, ClothingOuterStorageBase, AllowSuitStorageClothing]
-  id: EridaELClothingOuterArmorBeigeAmericanArmoredCoat
+  id: EridaELClothingOuterArmorBeigeAmericanArmoredCoatevgen
   name: Бежевое пальто ганстера
   suffix: Прото (Evgenimation)
   description: "Красивое бежевое пальто скрывающее броню."
@@ -268,7 +268,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBase]
-  id: EridaELClothingOuterBeigeAmericanCoat
+  id: EridaELClothingOuterBeigeAmericanCoatevgen
   name: Бежевое американское пальто
   suffix: Прото (Evgenimation)
   description: "Красивое бежевое пальто."
@@ -279,8 +279,8 @@
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/americancoat/beigeamericancoat.rsi
 
 - type: entity
-  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoat]
-  id: EridaELClothingOuterArmorBlackAmericanArmoredCoat
+  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoatevgen]
+  id: EridaELClothingOuterArmorBlackAmericanArmoredCoatevgen
   name: Чёрное пальто ганстера
   suffix: Прото (Evgenimation)
   description: "Красивое чёрное пальто скрывающее броню."
@@ -292,7 +292,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBase]
-  id: EridaELClothingOuterBlackAmericanCoat
+  id: EridaELClothingOuterBlackAmericanCoatevgen
   name: Чёрное американское пальто
   suffix: Прото (Evgenimation)
   description: "Красивое чёрное пальто."
@@ -303,8 +303,8 @@
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/americancoat/blackamericancoat.rsi
 
 - type: entity
-  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoat]
-  id: EridaELClothingOuterArmorBrownAmericanArmoredCoat
+  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoatevgen]
+  id: EridaELClothingOuterArmorBrownAmericanArmoredCoatevgen
   name: Коричневое пальто ганстера
   suffix: Прото (Evgenimation)
   description: "Красивое коричневое пальто скрывающее броню."
@@ -316,7 +316,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBase]
-  id: EridaELClothingOuterBrownAmericanCoat
+  id: EridaELClothingOuterBrownAmericanCoatevgen
   name: Коричневоее американское пальто
   suffix: Прото (Evgenimation)
   description: "Красивое коричневое пальто."
@@ -327,8 +327,8 @@
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/americancoat/brownamericancoat.rsi
 
 - type: entity
-  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoat]
-  id: EridaELClothingOuterArmorGrayAmericanArmoredCoat
+  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoatevgen]
+  id: EridaELClothingOuterArmorGrayAmericanArmoredCoatevgen
   name: Серое пальто ганстера
   suffix: Прото (Evgenimation)
   description: "Красивое серое пальто скрывающее броню."
@@ -340,7 +340,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBase]
-  id: EridaELClothingOuterGrayAmericanCoat
+  id: EridaELClothingOuterGrayAmericanCoatevgen
   name: Серое американское пальто
   suffix: Прото (Evgenimation)
   description: "Красивое серое пальто."
@@ -352,7 +352,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageBase]
-  id: EridaELClothingOuterCyberpunkJacketRed
+  id: EridaELClothingOuterCyberpunkJacketRedevgen
   name: Красная свето-куртка
   suffix: Прото (Evgenimation)
   description: "Вы сияете в ретрофутуризме."
@@ -373,7 +373,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageBase]
-  id: EridaELClothingOuterCyberpunkJacketYellow
+  id: EridaELClothingOuterCyberpunkJacketYellowevgen
   name: Жёлтая свето-куртка
   suffix: Прото (Evgenimation)
   description: "Вы сияете в ретрофутуризме."
@@ -394,7 +394,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageBase]
-  id: EridaELClothingOuterCyberpunkJacketBlue
+  id: EridaELClothingOuterCyberpunkJacketBlueevgen
   name: Синяя свето-куртка
   suffix: Прото (Evgenimation)
   description: "Вы сияете в ретрофутуризме."
@@ -415,7 +415,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageBase]
-  id: EridaELClothingOuterCyberpunkJacketBlack
+  id: EridaELClothingOuterCyberpunkJacketBlackevgen
   name: Чёрная свето-куртка
   suffix: Прото (Evgenimation)
   description: "Вы сияете в ретрофутуризме."
@@ -436,7 +436,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageBase]
-  id: EridaELClothingOuterCyberpunkCoatBlack
+  id: EridaELClothingOuterCyberpunkCoatBlackevgen
   name: Чёрное свето-пальто
   suffix: Прото (Evgenimation)
   description: "Вы сияете в ретрофутуризме."
@@ -457,7 +457,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageBase]
-  id: EridaELClothingOuterCyberpunkCoatBeige
+  id: EridaELClothingOuterCyberpunkCoatBeigeevgen
   name: Бежевое свето-пальто
   suffix: Прото (Evgenimation)
   description: "Вы сияете в ретрофутуризме."
@@ -478,7 +478,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformCyberpunkTopJeans
+  id: EridaELClothingUniformCyberpunkTopJeansevgen
   name: Топ с джинсами
   suffix: Прото (Evgenimation)
   description: "Старомодные дырки на коленях?"
@@ -490,7 +490,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformevEningDressBlack
+  id: EridaELClothingUniformevEningDressBlackevgen
   name: Чёрное вечернее платье
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт вашу элегантность и богатства."
@@ -502,7 +502,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformevEningDressBlue
+  id: EridaELClothingUniformevEningDressBlueevgen
   name: Синее вечернее платье
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт вашу элегантность и богатства."
@@ -514,7 +514,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformevEningDressGreen
+  id: EridaELClothingUniformevEningDressGreenevgen
   name: Зелёное вечернее платье
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт вашу элегантность и богатства."
@@ -526,7 +526,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformevEningDressRed
+  id: EridaELClothingUniformevEningDressRedevgen
   name: Красное вечернее платье
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт вашу элегантность и богатства."
@@ -538,7 +538,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformevEningDressViolet
+  id: EridaELClothingUniformevEningDressVioletevgen
   name: Фиолетовое вечернее платье
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт вашу элегантность и богатства."
@@ -550,7 +550,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformSwimsuitWhiteBra
+  id: EridaELClothingUniformSwimsuitWhiteBraevgen
   name: Белый купальник верх
   suffix: Прото (Evgenimation)
   description: "Белый купальник для приятной девушки."
@@ -566,7 +566,7 @@
 
 - type: entity
   parent: [ClothingUnderwearBase]
-  id: EridaELClothingUniformSwimsuitWhitePanties
+  id: EridaELClothingUniformSwimsuitWhitePantiesevgen
   name: Белый купальник низ
   suffix: Прото (Evgenimation)
   description: "Белый купальник для приятной девушки."
@@ -582,7 +582,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformSwimsuitBlueBra
+  id: EridaELClothingUniformSwimsuitBlueBraevgen
   name: Синий купальник
   suffix: Прото (Evgenimation)
   description: "Синий обтягивающий купальник подчеркнёт ваши формы."
@@ -598,7 +598,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformSwimsuitRedBra
+  id: EridaELClothingUniformSwimsuitRedBraevgen
   name: Красный купальник верх
   suffix: Прото (Evgenimation)
   description: "Красный купальник для сексуальной девушки."
@@ -614,7 +614,7 @@
 
 - type: entity
   parent: [ClothingUnderwearBase]
-  id: EridaELClothingUniformSwimsuitRedPanties
+  id: EridaELClothingUniformSwimsuitRedPantiesevgen
   name: Красный купальник низ
   suffix: Прото (Evgenimation)
   description: "Красный купальник для сексуальной девушки."
@@ -630,7 +630,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformCyberpunkTopBlack
+  id: EridaELClothingUniformCyberpunkTopBlackevgen
   name: Чёрный топ с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши формы, даже если у вас их нет."
@@ -645,7 +645,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformCyberpunkSkirtBlack
+  id: EridaELClothingUniformCyberpunkSkirtBlackevgen
   name: Чёрная юбка с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши бёдра, даже если у вас их нет."
@@ -657,7 +657,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformCyberpunkTopBlue
+  id: EridaELClothingUniformCyberpunkTopBlueevgen
   name: Синий топ с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши формы, даже если у вас их нет."
@@ -672,7 +672,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformCyberpunkSkirtBlue
+  id: EridaELClothingUniformCyberpunkSkirtBlueevgen
   name: Синяя юбка с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши бёдра, даже если у вас их нет."
@@ -684,7 +684,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformCyberpunkTopRed
+  id: EridaELClothingUniformCyberpunkTopRedevgen
   name: Красный топ с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши формы, даже если у вас их нет."
@@ -699,7 +699,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformCyberpunkSkirtRed
+  id: EridaELClothingUniformCyberpunkSkirtRedevgen
   name: Красная юбка с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши бёдра, даже если у вас их нет."
@@ -711,7 +711,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformCyberpunkTopViolet
+  id: EridaELClothingUniformCyberpunkTopVioletevgen
   name: Фиолетовый топ с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши формы, даже если у вас их нет."
@@ -726,7 +726,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformCyberpunkSkirtViolet
+  id: EridaELClothingUniformCyberpunkSkirtVioletevgen
   name: Фиолетовая юбка с ремнями
   suffix: Прото (Evgenimation)
   description: "Подчеркнёт ваши бёдра, даже если у вас их нет."
@@ -738,7 +738,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformBunnysuitPurple
+  id: EridaELClothingUniformBunnysuitPurpleevgen
   name: баннисьют
   suffix: Пурпурный, Прото (Evgenimation)
   description: "Прыгай скорей в эту кроличью нору."
@@ -761,7 +761,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformBunnysuitGreen
+  id: EridaELClothingUniformBunnysuitGreenevgen
   name: баннисьют
   suffix: Зелёный, Прото (Evgenimation)
   description: "Прыгай скорей в эту кроличью нору."
@@ -784,7 +784,7 @@
 
 - type: entity
   parent: [ClothingUniformBase]
-  id: EridaELClothingUniformBunnysuitPink
+  id: EridaELClothingUniformBunnysuitPinkevgen
   name: баннисьют
   suffix: Розовый, Прото (Evgenimation)
   description: "Прыгай скорей в эту кроличью нору."
@@ -807,7 +807,7 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: EridaELClothingHeadBunnysuitBunny
+  id: EridaELClothingHeadBunnysuitBunnyevgen
   name: Ушки
   suffix: Прото (Evgenimation)
   description: Ну и конечно ушки!
@@ -824,7 +824,7 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: EridaELClothingHeadBunnysuitFox
+  id: EridaELClothingHeadBunnysuitFoxevgen
   name: Ушки
   suffix: Прото (Evgenimation)
   description: Ну и конечно ушки!
@@ -841,7 +841,7 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: EridaELClothingHeadBunnysuitCat
+  id: EridaELClothingHeadBunnysuitCatevgen
   name: Ушки
   suffix: Прото (Evgenimation)
   description: Ну и конечно ушки!
@@ -858,7 +858,7 @@
 
 - type: entity
   parent: [ClothingBraBase]
-  id: EridaELClothingUniformBlackAngelBra
+  id: EridaELClothingUniformBlackAngelBraevgen
   name: Чёрная бра
   description: "Бра на запах под заказ"
   components:
@@ -873,7 +873,7 @@
 
 - type: entity
   parent: [ClothingUnderwearBase]
-  id: EridaELClothingUniformBlackAngelPanties
+  id: EridaELClothingUniformBlackAngelPantiesevgen
   name: Чёрные стринги
   description: "Стринги под заказ."
   components:
@@ -888,7 +888,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
-  id: EridaELClothingUniformJumpPencilSkirtLawyerBlue
+  id: EridaELClothingUniformJumpPencilSkirtLawyerBlueevgen
   name: синяя адвокатская юбка-карандаш
   suffix: Прото (Evgenimation)
   description: Яркий синий костюм с юбкой, который носят адвокаты и хвастуны.
@@ -900,7 +900,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
-  id: EridaELClothingUniformJumpPencilSkirtLawyerRed
+  id: EridaELClothingUniformJumpPencilSkirtLawyerRedevgen
   name: красная адвокатская юбка-карандаш
   suffix: Прото (Evgenimation)
   description: Яркий красный костюм с юбкой, который носят адвокаты и хвастуны.
@@ -912,7 +912,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
-  id: EridaELClothingUniformJumpPencilSkirtLawyerPurple
+  id: EridaELClothingUniformJumpPencilSkirtLawyerPurpleevgen
   name: фиолетовая адвокатская юбка-карандаш
   suffix: Прото (Evgenimation)
   description: Стильный фиолетовый костюм с юбкой, который носят адвокаты и шоумены.
@@ -924,7 +924,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
-  id: EridaELClothingUniformJumpPencilSkirtPsychologist
+  id: EridaELClothingUniformJumpPencilSkirtPsychologistevgen
   name: юбка-карандаш психолога
   suffix: Прото (Evgenimation)
   description: Я ничего не теряю. Я размещаю вещи в местах, которые позже ускользают от меня.
@@ -936,7 +936,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, BaseCentcommContraband]
-  id: EridaELClothingUniformJumpPencilSkirtCentcom
+  id: EridaELClothingUniformJumpPencilSkirtCentcomevgen
   name: юбка-карандаш Центкома
   suffix: Прото (Evgenimation)
   description: Стильный костюм с юбкой, который носят только самые элитные шлюхи НТ.
@@ -948,7 +948,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, BaseCentcommContraband]
-  id: EridaELClothingUniformJumpSkirtBlueEl
+  id: EridaELClothingUniformJumpSkirtBlueElevgen
   name: синяя юбка с рубашкой
   suffix: Прото (Evgenimation)
   description: Простенькая, короткая юбка с тонкой рубашкой.
@@ -960,7 +960,7 @@
 
 - type: entity
   parent: ClothingBraBase
-  id: EridaELClothingUniformEroticLingerie5Top
+  id: EridaELClothingUniformEroticLingerie5Topevgen
   name: Египетское белье
   suffix: Топ, Прото (Evgenimation)
   components:
@@ -975,7 +975,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUniformEroticLingerie5Bottom
+  id: EridaELClothingUniformEroticLingerie5Bottomevgen
   name: Египетское белье
   suffix: Низ, Прото (Evgenimation)
   components:
@@ -990,7 +990,7 @@
 
 - type: entity
   parent: ClothingBraBase
-  id: EridaELClothingUniformEroticLingerie6Top
+  id: EridaELClothingUniformEroticLingerie6Topevgen
   name: Египетское белье
   suffix: Топ, Прото (Evgenimation)
   components:
@@ -1005,7 +1005,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUniformEroticLingerie6Bottom
+  id: EridaELClothingUniformEroticLingerie6Bottomevgen
   name: Египетское белье
   suffix: Низ, Прото (Evgenimation)
   components:
@@ -1020,7 +1020,7 @@
 
 - type: entity
   parent: ClothingBraBase
-  id: EridaELClothingUniformEroticLingerie7Top
+  id: EridaELClothingUniformEroticLingerie7Topevgen
   name: Неко белье
   suffix: Топ, Прото (Evgenimation)
   components:
@@ -1031,7 +1031,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUniformEroticLingerie7Bottom
+  id: EridaELClothingUniformEroticLingerie7Bottomevgen
   name: Неко белье
   suffix: Низ, Прото (Evgenimation)
   components:
@@ -1041,7 +1041,7 @@
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack3/neko_panties.rsi
 
 - type: entity
-  id: EridaELHandcuffsGold
+  id: EridaELHandcuffsGoldevgen
   name: Египетские браслеты
   suffix: Прото (Evgenimation)
   parent: [Handcuffs, ClothingHandsBase]
@@ -1072,7 +1072,7 @@
 
 - type: entity
   parent: ClothingSocksBase
-  id: EridaELClothingUniformEroticLingerie1Garter
+  id: EridaELClothingUniformEroticLingerie1Garterevgen
   name: Эротические чулки
   suffix: Прото (Evgenimation)
   description: Чёрные кружевные чулочки.
@@ -1084,7 +1084,7 @@
 
 - type: entity
   parent: ClothingSocksBase
-  id: EridaELClothingUniformEroticLingerie2Garter
+  id: EridaELClothingUniformEroticLingerie2Garterevgen
   name: Эротические чулки
   suffix: Прото (Evgenimation)
   description: Коричневые кружевные чулочки.
@@ -1097,7 +1097,7 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: EridaELClothingHeadEnglishHatBlue
+  id: EridaELClothingHeadEnglishHatBlueevgen
   name: синяя английская шляпа
   suffix: Прото (Evgenimation)
   description:
@@ -1113,7 +1113,7 @@
 
 - type: entity
   parent: ClothingNeckBase
-  id: EridaELClothingNeckCloakEnglishBlue
+  id: EridaELClothingNeckCloakEnglishBlueevgen
   name: синяя английский плащ
   suffix: Прото (Evgenimation)
   description:
@@ -1123,7 +1123,7 @@
 
 - type: entity
   parent: ClothingOuterStorageBase
-  id: EridaELClothingOuterCoatEnglishBlue
+  id: EridaELClothingOuterCoatEnglishBlueevgen
   name: синее английское пальто
   suffix: Прото (Evgenimation)
   description:
@@ -1135,7 +1135,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpsuitEnglishBlue
+  id: EridaELClothingUniformJumpsuitEnglishBlueevgen
   name: синий английский костюм
   suffix: Прото (Evgenimation)
   description:
@@ -1147,7 +1147,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: EridaELClothingShoesBootsEnglishBlue
+  id: EridaELClothingShoesBootsEnglishBlueevgen
   name: синии английские туфли
   suffix: Прото (Evgenimation)
   description:
@@ -1160,7 +1160,7 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: EridaELClothingHeadEnglishHatRed
+  id: EridaELClothingHeadEnglishHatRedevgen
   name: красная английская шляпа
   suffix: Прото (Evgenimation)
   description:
@@ -1176,7 +1176,7 @@
 
 - type: entity
   parent: ClothingNeckBase
-  id: EridaELClothingNeckCloakEnglishRed
+  id: EridaELClothingNeckCloakEnglishRedevgen
   name: красный английский плащ
   suffix: Прото (Evgenimation)
   description:
@@ -1186,7 +1186,7 @@
 
 - type: entity
   parent: ClothingOuterStorageBase
-  id: EridaELClothingOuterCoatEnglishRed
+  id: EridaELClothingOuterCoatEnglishRedevgen
   name: красное английское пальто
   suffix: Прото (Evgenimation)
   description:
@@ -1198,7 +1198,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpsuitEnglishRed
+  id: EridaELClothingUniformJumpsuitEnglishRedevgen
   name: красный английский костюм
   suffix: Прото (Evgenimation)
   description:
@@ -1210,7 +1210,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: EridaELClothingShoesBootsEnglishRed
+  id: EridaELClothingShoesBootsEnglishRedevgen
   name: красные английские туфли
   suffix: Прото (Evgenimation)
   description:
@@ -1223,7 +1223,7 @@
 
 - type: entity
   parent: ClothingHeadBase
-  id: EridaELClothingHeadEnglishHatViolet
+  id: EridaELClothingHeadEnglishHatVioletevgen
   name: фиолетовая английская шляпа
   suffix: Прото (Evgenimation)
   description:
@@ -1239,7 +1239,7 @@
 
 - type: entity
   parent: ClothingNeckBase
-  id: EridaELClothingNeckCloakEnglishViolet
+  id: EridaELClothingNeckCloakEnglishVioletevgen
   name: фиолетовый английский плащ
   suffix: Прото (Evgenimation)
   description:
@@ -1249,7 +1249,7 @@
 
 - type: entity
   parent: ClothingOuterStorageBase
-  id: EridaELClothingOuterCoatEnglishViolet
+  id: EridaELClothingOuterCoatEnglishVioletevgen
   name: фиолетовое английское пальто
   suffix: Прото (Evgenimation)
   description:
@@ -1261,7 +1261,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpsuitEnglishViolet
+  id: EridaELClothingUniformJumpsuitEnglishVioletevgen
   name: фиолетовый английский костюм
   suffix: Прото (Evgenimation)
   description:
@@ -1273,7 +1273,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: EridaELClothingShoesBootsEnglishViolet
+  id: EridaELClothingShoesBootsEnglishVioletevgen
   name: фиолетовые английские туфли
   suffix: Прото (Evgenimation)
   description:
@@ -1286,7 +1286,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataAquamarine
+  id: EridaELClothingUniformJumpskirtYukataAquamarineevgen
   name: аквамариновая юката
   description:
   components:
@@ -1297,7 +1297,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataBlack
+  id: EridaELClothingUniformJumpskirtYukataBlackevgen
   name: чёрная юката
   description:
   components:
@@ -1308,7 +1308,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataBlue
+  id: EridaELClothingUniformJumpskirtYukataBlueevgen
   name: синяя юката
   description:
   components:
@@ -1319,7 +1319,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataGreen
+  id: EridaELClothingUniformJumpskirtYukataGreenevgen
   name: зелёная юката
   description:
   components:
@@ -1330,7 +1330,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataLightblue
+  id: EridaELClothingUniformJumpskirtYukataLightblueevgen
   name: голубая юката
   description:
   components:
@@ -1341,7 +1341,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataOrange
+  id: EridaELClothingUniformJumpskirtYukataOrangeevgen
   name: оранжевая юката
   description:
   components:
@@ -1352,7 +1352,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataPink
+  id: EridaELClothingUniformJumpskirtYukataPinkevgen
   name: розовая юката
   description:
   components:
@@ -1363,7 +1363,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataRed
+  id: EridaELClothingUniformJumpskirtYukataRedevgen
   name: красная юката
   description:
   components:
@@ -1374,7 +1374,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataViolet
+  id: EridaELClothingUniformJumpskirtYukataVioletevgen
   name: фиолетовая юката
   description:
   components:
@@ -1385,7 +1385,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtYukataYellow
+  id: EridaELClothingUniformJumpskirtYukataYellowevgen
   name: жёлтая юката
   description:
   components:
@@ -1396,7 +1396,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformJumpskirtKimonoMiku
+  id: EridaELClothingUniformJumpskirtKimonoMikuevgen
   name: кимоно мику
   description:
   components:
@@ -1482,82 +1482,82 @@
     ClothingHeadHatOrangesoft: 2
     ClothingHeadHatRedsoft: 2
     # DO NOT ADD MORE, USE UNIFORM DYING
-    EridaELClothingUniformelegantsweaterblack: 2 # Erida
-    EridaELClothingUniformelegantsweaterblue: 2 # Erida
-    EridaELClothingUniformelegantsweaterred: 2 # Erida
-    EridaELClothingUniformelegantsweaterviolet: 2 # Erida
-    EridaELClothingUniformelegantsweatergreen: 2 # Erida
-    EridaELClothingUniformelegantsweaterrainbow: 2 # Erida
-    EridaELClothingUniformsweaterblack: 2 # Erida
-    EridaELClothingUniformsweaterblue: 2 # Erida
-    EridaELClothingUniformsweaterred: 2 # Erida
-    EridaELClothingUniformsweaterviolet: 2 # Erida
-    EridaELClothingUniformsweatergreen: 2 # Erida
-    EridaELClothingOuterBeigeAmericanCoat: 2 # Erida
-    EridaELClothingOuterBlackAmericanCoat: 2 # Erida
-    EridaELClothingOuterBrownAmericanCoat: 2 # Erida
-    EridaELClothingOuterGrayAmericanCoat: 2 # Erida
+    EridaELClothingUniformelegantsweaterblackevgen: 2 # Erida
+    EridaELClothingUniformelegantsweaterblueevgen: 2 # Erida
+    EridaELClothingUniformelegantsweaterredevgen: 2 # Erida
+    EridaELClothingUniformelegantsweatervioletevgen: 2 # Erida
+    EridaELClothingUniformelegantsweatergreenevgen: 2 # Erida
+    EridaELClothingUniformelegantsweaterrainbowevgen: 2 # Erida
+    EridaELClothingUniformsweaterblackevgen: 2 # Erida
+    EridaELClothingUniformsweaterblueevgen: 2 # Erida
+    EridaELClothingUniformsweaterredevgen: 2 # Erida
+    EridaELClothingUniformsweatervioletevgen: 2 # Erida
+    EridaELClothingUniformsweatergreenevgen: 2 # Erida
+    EridaELClothingOuterBeigeAmericanCoatevgen: 2 # Erida
+    EridaELClothingOuterBlackAmericanCoatevgen: 2 # Erida
+    EridaELClothingOuterBrownAmericanCoatevgen: 2 # Erida
+    EridaELClothingOuterGrayAmericanCoatevgen: 2 # Erida
     # DO NOT ADD MORE, USE UNIFORM DYING
-    EridaELClothingUniformCyberpunkTopBlue: 2 # Erida
-    EridaELClothingUniformCyberpunkSkirtBlue: 2 # Erida
-    EridaELClothingUniformCyberpunkTopRed: 2 # Erida
-    EridaELClothingUniformCyberpunkSkirtRed: 2 # Erida
-    EridaELClothingUniformCyberpunkTopBlack: 2 # Erida
-    EridaELClothingUniformCyberpunkSkirtBlack: 2 # Erida
-    EridaELClothingUniformCyberpunkTopViolet: 2 # Erida
-    EridaELClothingUniformCyberpunkSkirtViolet: 2 # Erida
+    EridaELClothingUniformCyberpunkTopBlueevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkSkirtBlueevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkTopRedevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkSkirtRedevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkTopBlackevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkSkirtBlackevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkTopVioletevgen: 2 # Erida
+    EridaELClothingUniformCyberpunkSkirtVioletevgen: 2 # Erida
     # DO NOT ADD MORE, USE UNIFORM DYING
-    EridaELClothingUniformLolitaDressBlue: 2 # Erida
-    EridaELClothingUniformLolitaDressRed: 2 # Erida
-    EridaELClothingUniformLolitaDressGothic: 2 # Erida
-    EridaELClothingUniformevEningDressBlue: 2 # Erida
-    EridaELClothingUniformevEningDressRed: 2 # Erida
-    EridaELClothingUniformevEningDressBlack: 2 # Erida
-    EridaELClothingUniformevEningDressGreen: 2 # Erida
-    EridaELClothingUniformevEningDressViolet: 2 # Erida
+    EridaELClothingUniformLolitaDressBlueevgen: 2 # Erida
+    EridaELClothingUniformLolitaDressRedevgen: 2 # Erida
+    EridaELClothingUniformLolitaDressGothicevgen: 2 # Erida
+    EridaELClothingUniformevEningDressBlueevgen: 2 # Erida
+    EridaELClothingUniformevEningDressRedevgen: 2 # Erida
+    EridaELClothingUniformevEningDressBlackevgen: 2 # Erida
+    EridaELClothingUniformevEningDressGreenevgen: 2 # Erida
+    EridaELClothingUniformevEningDressVioletevgen: 2 # Erida
     # DO NOT ADD MORE, USE UNIFORM DYING
-    EridaELClothingHeadEnglishHatBlue: 2 # Erida
-    EridaELClothingNeckCloakEnglishBlue: 2 # Erida
-    EridaELClothingOuterCoatEnglishBlue: 2 # Erida
-    EridaELClothingUniformJumpsuitEnglishBlue: 2 # Erida
-    EridaELClothingShoesBootsEnglishBlue: 2 # Erida
-    EridaELClothingHeadEnglishHatRed: 2 # Erida
-    EridaELClothingNeckCloakEnglishRed: 2 # Erida
-    EridaELClothingOuterCoatEnglishRed: 2 # Erida
-    EridaELClothingUniformJumpsuitEnglishRed: 2 # Erida
-    EridaELClothingShoesBootsEnglishRed: 2 # Erida
-    EridaELClothingHeadEnglishHatViolet: 2 # Erida
-    EridaELClothingNeckCloakEnglishViolet: 2 # Erida
-    EridaELClothingOuterCoatEnglishViolet: 2 # Erida
-    EridaELClothingUniformJumpsuitEnglishViolet: 2 # Erida
-    EridaELClothingShoesBootsEnglishViolet: 2 # Erida
+    EridaELClothingHeadEnglishHatBlueevgen: 2 # Erida
+    EridaELClothingNeckCloakEnglishBlueevgen: 2 # Erida
+    EridaELClothingOuterCoatEnglishBlueevgen: 2 # Erida
+    EridaELClothingUniformJumpsuitEnglishBlueevgen: 2 # Erida
+    EridaELClothingShoesBootsEnglishBlueevgen: 2 # Erida
+    EridaELClothingHeadEnglishHatRedevgen: 2 # Erida
+    EridaELClothingNeckCloakEnglishRedevgen: 2 # Erida
+    EridaELClothingOuterCoatEnglishRedevgen: 2 # Erida
+    EridaELClothingUniformJumpsuitEnglishRedevgen: 2 # Erida
+    EridaELClothingShoesBootsEnglishRedevgen: 2 # Erida
+    EridaELClothingHeadEnglishHatVioletevgen: 2 # Erida
+    EridaELClothingNeckCloakEnglishVioletevgen: 2 # Erida
+    EridaELClothingOuterCoatEnglishVioletevgen: 2 # Erida
+    EridaELClothingUniformJumpsuitEnglishVioletevgen: 2 # Erida
+    EridaELClothingShoesBootsEnglishVioletevgen: 2 # Erida
     # DO NOT ADD MORE, USE UNIFORM DYING
-    EridaELClothingUniformJumpskirtYukataAquamarine: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataBlack: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataBlue: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataGreen: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataLightblue: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataOrange: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataPink: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataRed: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataViolet: 2 # Erida
-    EridaELClothingUniformJumpskirtYukataYellow: 2 # Erida
-    EridaELClothingUniformJumpskirtKimonoMiku: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataAquamarineevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataBlackevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataBlueevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataGreenevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataLightblueevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataOrangeevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataPinkevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataRedevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataVioletevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtYukataYellowevgen: 2 # Erida
+    EridaELClothingUniformJumpskirtKimonoMikuevgen: 2 # Erida
    # DO NOT ADD MORE, USE UNIFORM DYING
-    EridaELClothingUniformJumpPencilSkirtLawyerBlue: 2 # Erida
-    EridaELClothingUniformJumpPencilSkirtLawyerRed: 2 # Erida
-    EridaELClothingUniformJumpPencilSkirtLawyerPurple: 2 # Erida
-    EridaELClothingUniformJumpPencilSkirtPsychologist: 2 # Erida
-    EridaELClothingUniformBunnysuitPurple: 1
-    EridaELClothingUniformBunnysuitGreen: 1
-    EridaELClothingUniformBunnysuitPink: 1
-    EridaELClothingHeadBunnysuitBunny: 1
-    EridaELClothingHeadBunnysuitFox: 1
-    EridaELClothingHeadBunnysuitCat: 1
-    EridaELClothingShoesBootsHeelsBlack: 2
-    EridaELClothingShoesBootsHeelsBlue: 2
-    EridaELClothingShoesBootsHeelsRed: 2
-    EridaELClothingShoesBootsHeelsWhite: 2
+    EridaELClothingUniformJumpPencilSkirtLawyerBlueevgen: 2 # Erida
+    EridaELClothingUniformJumpPencilSkirtLawyerRedevgen: 2 # Erida
+    EridaELClothingUniformJumpPencilSkirtLawyerPurpleevgen: 2 # Erida
+    EridaELClothingUniformJumpPencilSkirtPsychologistevgen: 2 # Erida
+    EridaELClothingUniformBunnysuitPurpleevgen: 1
+    EridaELClothingUniformBunnysuitGreenevgen: 1
+    EridaELClothingUniformBunnysuitPinkevgen: 1
+    EridaELClothingHeadBunnysuitBunnyevgen: 1
+    EridaELClothingHeadBunnysuitFoxevgen: 1
+    EridaELClothingHeadBunnysuitCatevgen: 1
+    EridaELClothingShoesBootsHeelsBlackevgen: 2
+    EridaELClothingShoesBootsHeelsBlueevgen: 2
+    EridaELClothingShoesBootsHeelsRedevgen: 2
+    EridaELClothingShoesBootsHeelsWhiteevgen: 2
     # DO NOT ADD MORE, USE UNIFORM DYING
     ClothingHeadHatBlacksoft: 2
     ClothingHeadHatPurplesoft: 2
@@ -1621,7 +1621,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
-  id: EridaELClothingUniformHeadRealWare
+  id: EridaELClothingUniformHeadRealWareevgen
   name: блузка с короткой юбкой Легата Безопастности "RealWare"
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   description: Довольно мягкая, белоснежная чистая блузка. Идеально подходит для того, чтобы вести переговоры, а так же для повседневного ношения.
@@ -1633,7 +1633,7 @@
 
 - type: entity
   parent: ClothingNeckBase
-  id: EridaELClothingNeckCloakHeadRealWare
+  id: EridaELClothingNeckCloakHeadRealWareevgen
   name: плащ Легата Безопастности Корпорации "RealWare"
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   description: Тёмно-красный плащ с мехом на плечах, золотыми пуговицами и медалями, а так же логотип корпорации на спине подтверждающий, что вы - абсолютная власть.
@@ -1645,7 +1645,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable
-  id: EridaELClothingShoesHeadRealWare
+  id: EridaELClothingShoesHeadRealWareevgen
   name: туфли Легата Безопастности Корпорации "RealWare"
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   description: Тёмные туфли на высоком каблуке. Покажут вашу доминацию, а украшение в виде цветов - женскую натуру.
@@ -1663,7 +1663,7 @@
 
 - type: entity
   parent: ClothingSocksBase
-  id: EridaELClothingStockingsHeadRealWare
+  id: EridaELClothingStockingsHeadRealWareevgen
   name: колготки Легата Безопастности Корпорации "RealWare"
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   description: Тонкие, кружевные колготки, защитят ноги от холода, но не от взглядов направленных на вас.
@@ -1675,7 +1675,7 @@
 
 - type: entity
   parent: ClothingBraBase
-  id: EridaELClothingUnderShirtHeadRealWare
+  id: EridaELClothingUnderShirtHeadRealWareevgen
   name: лиф Легата Безопастности Корпорации "RealWare"
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   components:
@@ -1690,7 +1690,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderPantsHeadRealWare
+  id: EridaELClothingUnderPantsHeadRealWareevgen
   name: трусы Легата Безопастности Корпорации "RealWare"
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   components:
@@ -1705,7 +1705,7 @@
 
 - type: entity
   parent: BasePlushie
-  id: EridaELPlushieArcanaIriel
+  id: EridaELPlushieArcanaIrielevgen
   name: плюшевый Ириэль
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   description: Мягкая плюшевая игрушка Ириэля Эверсора, одетая в форму Главы Службы Безопастности. Его фиолетовые глаза будто смотрит в вашу душу, а ехидная улыбка даёт понять, что он что-то задумал... На одном из пальцев имеется обручальное кольцо. От него пахнет приятным вкусом Мохито и Кармотрина.
@@ -1725,7 +1725,7 @@
 
 - type: entity
   parent: BasePlushie
-  id: EridaELPlushieVupcanineArya
+  id: EridaELPlushieVupcanineAryaevgen
   name: плюшевая Арья
   suffix: Прото (Evgenimation, Reimupmc), не спавнить
   description: Очаровательная мягкая игрушка Арьи, одетая в защищенный скафандр Старшего Инженера. Её светло серые глаза смотрят на вас с полной серьезностью. На одном из пальцев ее лапки наблюдается обручальное кольцо и в воздухе веет легкий запах мохито рядом с ней. С боку видно текст "Не сувать пальцы в пасть, ОТКУСИТ!"
@@ -1745,15 +1745,15 @@
 
 - type: entity
   parent: AirlockCommand # if you get centcom door somehow it counts as command, also inherit panel
-  id: EridaELAirlockBlueshieldOfficer
+  id: EridaELAirlockBlueshieldOfficerevgen
   suffix: Синий Щит
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack4/blueshield.rsi
 
 - type: entity
-  parent: EridaELAirlockBlueshieldOfficer
-  id: EridaELAirlockBlueshieldOfficerCommandLocked
+  parent: EridaELAirlockBlueshieldOfficerevgen
+  id: EridaELAirlockBlueshieldOfficerCommandLockedevgen
   components:
   - type: ContainerFill
     containers:
@@ -1761,15 +1761,15 @@
 
 - type: entity
   parent: AirlockCommandGlass # see standard
-  id: EridaELAirlockBlueshieldOfficerGlass
+  id: EridaELAirlockBlueshieldOfficerGlassevgen
   suffix: Синий Щит
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack4/blueshield_glass.rsi
 
 - type: entity
-  parent: EridaELAirlockBlueshieldOfficerGlass
-  id: EridaELAirlockBlueshieldOfficerCommandGlassLocked
+  parent: EridaELAirlockBlueshieldOfficerGlassevgen
+  id: EridaELAirlockBlueshieldOfficerCommandGlassLockedevgen
   components:
   - type: ContainerFill
     containers:
@@ -1778,7 +1778,7 @@
 
 - type: entity
   parent: ClothingSocksBase
-  id: EridaELClothingUniformSpaceSocksGarter
+  id: EridaELClothingUniformSpaceSocksGarterevgen
   name: космические чулки
   suffix: Прото (Evgenimation)
   components:
@@ -1789,7 +1789,7 @@
 
 - type: entity
   parent: ClothingBraBase
-  id: EridaELClothingUniformSpaceTShirtTop
+  id: EridaELClothingUniformSpaceTShirtTopevgen
   name: космическая футболка
   suffix: Прото (Evgenimation)
   components:
@@ -1810,7 +1810,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformSpaceSkirt
+  id: EridaELClothingUniformSpaceSkirtevgen
   name: космическая юбка
   suffix: Прото (Evgenimation)
   components:
@@ -1821,7 +1821,7 @@
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBase]
-  id: EridaELClothingOuterSpaceSweatshirt
+  id: EridaELClothingOuterSpaceSweatshirtevgen
   name: космический свитшорт
   suffix: Прото (Evgenimation)
   components:
@@ -1832,7 +1832,7 @@
 
 - type: entity
   parent: ClothingSocksBase
-  id: EridaELClothingUniformCryoSocksGarter
+  id: EridaELClothingUniformCryoSocksGarterevgen
   name: ледяные чулки
   suffix: Прото (Evgenimation)
   components:
@@ -1843,7 +1843,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase]
-  id: EridaELClothingUniformCryoSkirt
+  id: EridaELClothingUniformCryoSkirtevgen
   name: ледяное платье
   suffix: Прото (Evgenimation)
   components:
@@ -1854,7 +1854,7 @@
 
 - type: entity
   parent: ClothingHeadEyeBaseFlippable
-  id: EridaELClothingEyesEyepatchEL
+  id: EridaELClothingEyesEyepatchELevgen
   name: медицинская повязка на глаз
   suffix: Прото (Evgenimation)
   description: Используется космическими виабу, чтобы притвориться, что у них нет глаза, и членами экипажа, которые реально потеряли глаз, чтобы притвориться, что он у них есть.
@@ -1872,7 +1872,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable #Goobstation
-  id: EridaELClothingShoesBootsHeelsWhite
+  id: EridaELClothingShoesBootsHeelsWhiteevgen
   name: туфли на каблуке
   suffix: Прото (Evgenimation)
   components:
@@ -1900,7 +1900,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable #Goobstation
-  id: EridaELClothingShoesBootsHeelsBlack
+  id: EridaELClothingShoesBootsHeelsBlackevgen
   name: туфли на каблуке
   suffix: Прото (Evgenimation)
   components:
@@ -1930,7 +1930,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable #Goobstation
-  id: EridaELClothingShoesBootsHeelsBlue
+  id: EridaELClothingShoesBootsHeelsBlueevgen
   name: туфли на каблуке
   suffix: Прото (Evgenimation)
   components:
@@ -1960,7 +1960,7 @@
 
 - type: entity
   parent: ClothingShoesBaseButcherable #Goobstation
-  id: EridaELClothingShoesBootsHeelsRed
+  id: EridaELClothingShoesBootsHeelsRedevgen
   name: туфли на каблуке
   suffix: Прото (Evgenimation)
   components:
@@ -1990,7 +1990,7 @@
 
 - type: entity
   parent: BaseWeaponBatterySmall
-  id: EridaELWeaponMiniatureEnergyGun
+  id: EridaELWeaponMiniatureEnergyGunevgen
   name: миниатюрный лазерный пистолет
   suffix: Прото (Evgenimation)
   description: Специальный пистолет для кармана, его использование разрешено только в красный код и только в случае прямой угрозы главе.
@@ -2011,11 +2011,11 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser.ogg
   - type: BatteryAmmoProvider
-    proto: EridaELRedMiniLaser
+    proto: EridaELRedMiniLaserevgen
     fireCost: 62.5
   - type: BatteryWeaponFireModes
     fireModes:
-    - proto: EridaELRedMiniLaser
+    - proto: EridaELRedMiniLaserevgen
       fireCost: 62.5
     - proto: BulletDisabler
       fireCost: 62.5
@@ -2029,7 +2029,7 @@
 
 - type: entity
   parent: BasicHitscan
-  id: EridaELRedMiniLaser
+  id: EridaELRedMiniLaserevgen
   name: лазерный средний заряд
   categories: [ HideSpawnMenu ]
   components:
@@ -2040,7 +2040,7 @@
 
 - type: entity
   parent: [BaseWeaponBatterySmall, BaseSecurityContraband]
-  id: EridaELPistolDominator
+  id: EridaELPistolDominatorevgen
   name: доминатор
   suffix: Прото (Evgenimation)
   description: Высокотехнологичное оружие, созданное правоохранительной организацией Sibyl System.
@@ -2085,7 +2085,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
-  id: EridaELClothingUniformJumpSkirtPastelGoth
+  id: EridaELClothingUniformJumpSkirtPastelGothevgen
   name: пастель-готика
   suffix: Прото (Evgenimation)
   description: Розовый наряд в стиле 'Пастель-готика' (Pastel Goth) с открытым верхом.
@@ -2097,7 +2097,7 @@
 
 - type: entity
   parent: ClothingSocksBase
-  id: EridaELClothingUniformPastelGothGarter
+  id: EridaELClothingUniformPastelGothGarterevgen
   name: пастель-готические чулки
   suffix: Прото (Evgenimation)
   description: Чёрные кружевные чулочки.

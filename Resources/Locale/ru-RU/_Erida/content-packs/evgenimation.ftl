@@ -2,914 +2,914 @@
 # SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-ent-EridaELAirlockBlueshieldOfficer = { ent-AirlockCommand }
+ent-EridaELAirlockBlueshieldOfficerevgen = { ent-AirlockCommand }
     .desc = { ent-AirlockCommand.desc }
 
-ent-EridaELAirlockBlueshieldOfficerCommandGlassLocked = { ent-EridaELAirlockBlueshieldOfficerGlass }
-    .desc = { ent-EridaELAirlockBlueshieldOfficerGlass.desc }
+ent-EridaELAirlockBlueshieldOfficerCommandGlassLockedevgen = { ent-EridaELAirlockBlueshieldOfficerGlassevgen }
+    .desc = { ent-EridaELAirlockBlueshieldOfficerGlassevgen.desc }
 
-ent-EridaELAirlockBlueshieldOfficerCommandLocked = { ent-EridaELAirlockBlueshieldOfficer }
-    .desc = { ent-EridaELAirlockBlueshieldOfficer.desc }
+ent-EridaELAirlockBlueshieldOfficerCommandLockedevgen = { ent-EridaELAirlockBlueshieldOfficerevgen }
+    .desc = { ent-EridaELAirlockBlueshieldOfficerevgen.desc }
 
-ent-EridaELAirlockBlueshieldOfficerGlass = { ent-AirlockCommandGlass }
+ent-EridaELAirlockBlueshieldOfficerGlassevgen = { ent-AirlockCommandGlass }
     .desc = { ent-AirlockCommandGlass.desc }
 
-ent-EridaELAirlockExternalGlassShuttleInteQLocked = { ent-EridaELAirlockGlassShuttleInteQ }
-    .desc = { ent-EridaELAirlockGlassShuttleInteQ.desc }
+ent-EridaELAirlockExternalGlassShuttleInteQLockedevgen = { ent-EridaELAirlockGlassShuttleInteQevgen }
+    .desc = { ent-EridaELAirlockGlassShuttleInteQevgen.desc }
 
-ent-EridaELAirlockExternalShuttleInteQLocked = { ent-EridaELAirlockShuttleInteQ }
-    .desc = { ent-EridaELAirlockShuttleInteQ.desc }
+ent-EridaELAirlockExternalShuttleInteQLockedevgen = { ent-EridaELAirlockShuttleInteQevgen }
+    .desc = { ent-EridaELAirlockShuttleInteQevgen.desc }
 
-ent-EridaELAirlockGlassShuttleInteQ = стыковочный шлюз
+ent-EridaELAirlockGlassShuttleInteQevgen = стыковочный шлюз
     .desc = { ent-AirlockGlassShuttle.desc }
 
-ent-EridaELAirlockHatchInteQ = коричневый герметичный люк
+ent-EridaELAirlockHatchInteQevgen = коричневый герметичный люк
     .desc = Защищает, довольно хорошо.
 
-ent-EridaELAirlockHatchInteQGlass = коричневый стеклянный люк
+ent-EridaELAirlockHatchInteQGlassevgen = коричневый стеклянный люк
     .desc = { ent-AirlockGlass.desc }
 
-ent-EridaELAirlockHatchInteQGlassLeader = коричневый стеклянный люк
+ent-EridaELAirlockHatchInteQGlassLeaderevgen = коричневый стеклянный люк
     .desc = { ent-AirlockGlass.desc }
 
-ent-EridaELAirlockHatchInteQGlassVanguardLeaderLocked = { ent-EridaELAirlockHatchInteQGlassLeader }
-    .desc = { ent-EridaELAirlockHatchInteQGlassLeader.desc }
+ent-EridaELAirlockHatchInteQGlassVanguardLeaderLockedevgen = { ent-EridaELAirlockHatchInteQGlassLeaderevgen }
+    .desc = { ent-EridaELAirlockHatchInteQGlassLeaderevgen.desc }
 
-ent-EridaELAirlockHatchInteQLeader = коричневый герметичный люк
+ent-EridaELAirlockHatchInteQLeaderevgen = коричневый герметичный люк
     .desc = Защищает, довольно хорошо.
 
-ent-EridaELAirlockHatchInteQMedical = коричневый герметичный люк
+ent-EridaELAirlockHatchInteQMedicalevgen = коричневый герметичный люк
     .desc = Защищает, довольно хорошо.
 
-ent-EridaELAirlockHatchInteQMedicalGlass = коричневый стеклянный люк
+ent-EridaELAirlockHatchInteQMedicalGlassevgen = коричневый стеклянный люк
     .desc = Интек Медицинский, Прото (Evgenimation)
 
-ent-EridaELAirlockHatchInteQMedicalGlassVanguardLocked = { ent-EridaELAirlockHatchInteQMedicalGlass }
-    .desc = { ent-EridaELAirlockHatchInteQMedicalGlass.desc }
+ent-EridaELAirlockHatchInteQMedicalGlassVanguardLockedevgen = { ent-EridaELAirlockHatchInteQMedicalGlassevgen }
+    .desc = { ent-EridaELAirlockHatchInteQMedicalGlassevgen.desc }
 
-ent-EridaELAirlockHatchInteQMedicalVanguardLocked = { ent-EridaELAirlockHatchInteQMedical }
-    .desc = { ent-EridaELAirlockHatchInteQMedical.desc }
+ent-EridaELAirlockHatchInteQMedicalVanguardLockedevgen = { ent-EridaELAirlockHatchInteQMedicalevgen }
+    .desc = { ent-EridaELAirlockHatchInteQMedicalevgen.desc }
 
-ent-EridaELAirlockHatchInteQVanguardLeaderLocked = { ent-EridaELAirlockHatchInteQLeader }
-    .desc = { ent-EridaELAirlockHatchInteQLeader.desc }
+ent-EridaELAirlockHatchInteQVanguardLeaderLockedevgen = { ent-EridaELAirlockHatchInteQLeaderevgen }
+    .desc = { ent-EridaELAirlockHatchInteQLeaderevgen.desc }
 
-ent-EridaELAirlockMiningGlassSyndicateLocked = { ent-AirlockMiningGlass }
+ent-EridaELAirlockMiningGlassSyndicateLockedevgen = { ent-AirlockMiningGlass }
     .desc = { ent-AirlockMiningGlass.desc }
 
-ent-EridaELAirlockMiningSyndicateLocked = { ent-AirlockMining }
+ent-EridaELAirlockMiningSyndicateLockedevgen = { ent-AirlockMining }
     .desc = { ent-AirlockMining.desc }
 
-ent-EridaELAirlockShuttleInteQ = стыковочный шлюз
+ent-EridaELAirlockShuttleInteQevgen = стыковочный шлюз
     .desc = { ent-AirlockShuttle.desc }
 
-ent-EridaELBaseMechPod = { "" }
+ent-EridaELBaseMechPodevgen = { "" }
     .desc = { "" }
 
-ent-EridaELBulletImpactEffectSyndLaser = { "" }
+ent-EridaELBulletImpactEffectSyndLaserevgen = { "" }
     .desc = { "" }
 
-ent-EridaELCaseInteQAKM = { ent-CaseInteQ }
+ent-EridaELCaseInteQAKMevgen = { ent-CaseInteQ }
     .desc = { ent-CaseInteQ.desc }
 
-ent-EridaELCaseInteQSMG = { ent-CaseInteQ }
+ent-EridaELCaseInteQSMGevgen = { ent-CaseInteQ }
     .desc = { ent-CaseInteQ.desc }
 
-ent-EridaELCigPackInteQ = пачка сигарет Интек
+ent-EridaELCigPackInteQevgen = пачка сигарет Интек
     .desc = Пачка элитных сигарет. На сигаретах есть кнопки с запахом виски и пороха.
 
-ent-EridaELClothingBeltInteQNavyWebbingFilled = { ent-ClothingBeltInteQWebbing }
+ent-EridaELClothingBeltInteQNavyWebbingFilledevgen = { ent-ClothingBeltInteQWebbing }
     .desc = { ent-ClothingBeltInteQWebbing.desc }
 
-ent-EridaELClothingBeltSyndicateNavyWebbingFilled = { ent-ClothingBeltMilitaryWebbing }
+ent-EridaELClothingBeltSyndicateNavyWebbingFilledevgen = { ent-ClothingBeltMilitaryWebbing }
     .desc = { ent-ClothingBeltMilitaryWebbing.desc }
 
-ent-EridaELClothingEyesEyepatchEL = медицинская повязка на глаз
+ent-EridaELClothingEyesEyepatchELevgen = медицинская повязка на глаз
     .desc = Используется космическими виабу, чтобы притвориться, что у них нет глаза, и членами экипажа, которые реально потеряли глаз, чтобы притвориться, что он у них есть.
 
-ent-EridaELClothingEyesGogglessMedInteQ = жёлтый медицинский визор InteQ
+ent-EridaELClothingEyesGogglessMedInteQevgen = жёлтый медицинский визор InteQ
     .desc = Используется для обеспечения элементарного прикрытия глаз. Улучшенная защита блокирует многие вспышки.
 
-ent-EridaELClothingHeadBunnysuitBunny = Ушки
+ent-EridaELClothingHeadBunnysuitBunnyevgen = Ушки
     .desc = Ну и конечно ушки!
 
-ent-EridaELClothingHeadBunnysuitCat = Ушки
+ent-EridaELClothingHeadBunnysuitCatevgen = Ушки
     .desc = Ну и конечно ушки!
 
-ent-EridaELClothingHeadBunnysuitFox = Ушки
+ent-EridaELClothingHeadBunnysuitFoxevgen = Ушки
     .desc = Ну и конечно ушки!
 
-ent-EridaELClothingHeadEnglishHatBlue = синяя английская шляпа
+ent-EridaELClothingHeadEnglishHatBlueevgen = синяя английская шляпа
     .desc = { ent-ClothingHeadBase.desc }
 
-ent-EridaELClothingHeadEnglishHatRed = красная английская шляпа
+ent-EridaELClothingHeadEnglishHatRedevgen = красная английская шляпа
     .desc = { ent-ClothingHeadBase.desc }
 
-ent-EridaELClothingHeadEnglishHatViolet = фиолетовая английская шляпа
+ent-EridaELClothingHeadEnglishHatVioletevgen = фиолетовая английская шляпа
     .desc = { ent-ClothingHeadBase.desc }
 
-ent-EridaELClothingHeadHelmetCBURNelLeader = шлем лидера РХБЗЗ
+ent-EridaELClothingHeadHelmetCBURNelLeaderevgen = шлем лидера РХБЗЗ
     .desc = Устойчивый к давлению и ударостойкий шлем РХБЗЗ.
 
-ent-EridaELClothingHeadHelmetCBURNelSoldier = шлем солдата РХБЗЗ
+ent-EridaELClothingHeadHelmetCBURNelSoldierevgen = шлем солдата РХБЗЗ
     .desc = Устойчивый к давлению и ударостойкий шлем РХБЗЗ.
 
-ent-EridaELClothingHeadHelmetHardsuitDeathsquad = шлем скафандра эскадрона смерти
+ent-EridaELClothingHeadHelmetHardsuitDeathsquadevgen = шлем скафандра эскадрона смерти
     .desc = Надёжный шлем для специальных операций.
 
-ent-EridaELClothingHeadHelmetHardsuitSyndicateInteQ = шлем скафандра синдиката InteQ
+ent-EridaELClothingHeadHelmetHardsuitSyndicateInteQevgen = шлем скафандра синдиката InteQ
     .desc = Вариант шлема скафандра синдиката, перекрашенный в цвета InteQ для обеспечения исключительной огнестойкости и защиты от давления.
 
-ent-EridaELClothingHeadSyndicateAdmiralCap = фуражка адмирала синдиката
+ent-EridaELClothingHeadSyndicateAdmiralCapevgen = фуражка адмирала синдиката
     .desc = { ent-ClothingHeadBase.desc }
 
-ent-EridaELClothingNeckCloakEnglishBlue = синяя английский плащ
+ent-EridaELClothingNeckCloakEnglishBlueevgen = синяя английский плащ
     .desc = { ent-ClothingNeckBase.desc }
 
-ent-EridaELClothingNeckCloakEnglishRed = красный английский плащ
+ent-EridaELClothingNeckCloakEnglishRedevgen = красный английский плащ
     .desc = { ent-ClothingNeckBase.desc }
 
-ent-EridaELClothingNeckCloakEnglishViolet = фиолетовый английский плащ
+ent-EridaELClothingNeckCloakEnglishVioletevgen = фиолетовый английский плащ
     .desc = { ent-ClothingNeckBase.desc }
 
-ent-EridaELClothingNeckCloakHeadRealWare = плащ Легата Безопастности Корпорации "RealWare"
+ent-EridaELClothingNeckCloakHeadRealWareevgen = плащ Легата Безопастности Корпорации "RealWare"
     .desc = Тёмно-красный плащ с мехом на плечах, золотыми пуговицами и медалями, а так же логотип корпорации на спине подтверждающий, что вы - абсолютная власть.
 
-ent-EridaELClothingNeckCloakInteQFormal = торжественный плащ InteQ
+ent-EridaELClothingNeckCloakInteQFormalevgen = торжественный плащ InteQ
     .desc = { ent-ClothingNeckBase.desc }
 
-ent-EridaELClothingNeckCloakSyndOfficer = плащ офицера Синдиката
+ent-EridaELClothingNeckCloakSyndOfficerevgen = плащ офицера Синдиката
     .desc = { ent-ClothingNeckBase.desc }
 
-ent-EridaELClothingNeckCloakSyndicateAdmiral = плащ адмирала Синдиката
+ent-EridaELClothingNeckCloakSyndicateAdmiralevgen = плащ адмирала Синдиката
     .desc = { ent-ClothingNeckBase.desc }
 
-ent-EridaELClothingOuterArmorBeigeAmericanArmoredCoat = Бежевое пальто ганстера
+ent-EridaELClothingOuterArmorBeigeAmericanArmoredCoatevgen = Бежевое пальто ганстера
     .desc = Красивое бежевое пальто скрывающее броню.
 
-ent-EridaELClothingOuterArmorBlackAmericanArmoredCoat = Чёрное пальто ганстера
+ent-EridaELClothingOuterArmorBlackAmericanArmoredCoatevgen = Чёрное пальто ганстера
     .desc = Красивое чёрное пальто скрывающее броню.
 
-ent-EridaELClothingOuterArmorBrownAmericanArmoredCoat = Коричневое пальто ганстера
+ent-EridaELClothingOuterArmorBrownAmericanArmoredCoatevgen = Коричневое пальто ганстера
     .desc = Красивое коричневое пальто скрывающее броню.
 
-ent-EridaELClothingOuterArmorGrayAmericanArmoredCoat = Серое пальто ганстера
+ent-EridaELClothingOuterArmorGrayAmericanArmoredCoatevgen = Серое пальто ганстера
     .desc = Красивое серое пальто скрывающее броню.
 
-ent-EridaELClothingOuterBeigeAmericanCoat = Бежевое американское пальто
+ent-EridaELClothingOuterBeigeAmericanCoatevgen = Бежевое американское пальто
     .desc = Красивое бежевое пальто.
 
-ent-EridaELClothingOuterBlackAmericanCoat = Чёрное американское пальто
+ent-EridaELClothingOuterBlackAmericanCoatevgen = Чёрное американское пальто
     .desc = Красивое чёрное пальто.
 
-ent-EridaELClothingOuterBrownAmericanCoat = Коричневоее американское пальто
+ent-EridaELClothingOuterBrownAmericanCoatevgen = Коричневоее американское пальто
     .desc = Красивое коричневое пальто.
 
-ent-EridaELClothingOuterCoatEnglishBlue = синее английское пальто
+ent-EridaELClothingOuterCoatEnglishBlueevgen = синее английское пальто
     .desc = { ent-ClothingOuterStorageBase.desc }
 
-ent-EridaELClothingOuterCoatEnglishRed = красное английское пальто
+ent-EridaELClothingOuterCoatEnglishRedevgen = красное английское пальто
     .desc = { ent-ClothingOuterStorageBase.desc }
 
-ent-EridaELClothingOuterCoatEnglishViolet = фиолетовое английское пальто
+ent-EridaELClothingOuterCoatEnglishVioletevgen = фиолетовое английское пальто
     .desc = { ent-ClothingOuterStorageBase.desc }
 
-ent-EridaELClothingOuterCyberpunkCoatBeige = Бежевое свето-пальто
+ent-EridaELClothingOuterCyberpunkCoatBeigeevgen = Бежевое свето-пальто
     .desc = Вы сияете в ретрофутуризме.
 
-ent-EridaELClothingOuterCyberpunkCoatBlack = Чёрное свето-пальто
+ent-EridaELClothingOuterCyberpunkCoatBlackevgen = Чёрное свето-пальто
     .desc = Вы сияете в ретрофутуризме.
 
-ent-EridaELClothingOuterCyberpunkJacketBlack = Чёрная свето-куртка
+ent-EridaELClothingOuterCyberpunkJacketBlackevgen = Чёрная свето-куртка
     .desc = Вы сияете в ретрофутуризме.
 
-ent-EridaELClothingOuterCyberpunkJacketBlue = Синяя свето-куртка
+ent-EridaELClothingOuterCyberpunkJacketBlueevgen = Синяя свето-куртка
     .desc = Вы сияете в ретрофутуризме.
 
-ent-EridaELClothingOuterCyberpunkJacketRed = Красная свето-куртка
+ent-EridaELClothingOuterCyberpunkJacketRedevgen = Красная свето-куртка
     .desc = Вы сияете в ретрофутуризме.
 
-ent-EridaELClothingOuterCyberpunkJacketYellow = Жёлтая свето-куртка
+ent-EridaELClothingOuterCyberpunkJacketYellowevgen = Жёлтая свето-куртка
     .desc = Вы сияете в ретрофутуризме.
 
-ent-EridaELClothingOuterGrayAmericanCoat = Серое американское пальто
+ent-EridaELClothingOuterGrayAmericanCoatevgen = Серое американское пальто
     .desc = Красивое серое пальто.
 
-ent-EridaELClothingOuterHardsuitCBURNelLeader = скафандр лидера РХБЗЗ
+ent-EridaELClothingOuterHardsuitCBURNelLeaderevgen = скафандр лидера РХБЗЗ
     .desc = Легкий, но прочный экзокостюм, используемый для специальных операций по устранению фауны.
 
-ent-EridaELClothingOuterHardsuitCBURNelSoldier = скафандр солдата РХБЗЗ
+ent-EridaELClothingOuterHardsuitCBURNelSoldierevgen = скафандр солдата РХБЗЗ
     .desc = Легкий, но прочный экзокостюм, используемый для специальных операций по устранению фауны.
 
-ent-EridaELClothingOuterHardsuitDeathsquad = скафандр PI-52 «Люцифер»
+ent-EridaELClothingOuterHardsuitDeathsquadevgen = скафандр PI-52 «Люцифер»
     .desc = Знаменитый скафандр эскадронов смерти Центрального командования. Часто появляется в фильмах Nanotrasen, призванных привлечь новых сотрудников.
 
-ent-EridaELClothingOuterHardsuitSyndicateInteQ = скафандр синдиката InteQ
+ent-EridaELClothingOuterHardsuitSyndicateInteQevgen = скафандр синдиката InteQ
     .desc = Старый добрый скафандр ядерного оперативника в цветах InteQ.
 
-ent-EridaELClothingOuterRibbonRed = красный бант
+ent-EridaELClothingOuterRibbonRedevgen = красный бант
     .desc = { ent-ClothingOuterBase.desc }
 
-ent-EridaELClothingOuterSpaceSweatshirt = космический свитшорт
+ent-EridaELClothingOuterSpaceSweatshirtevgen = космический свитшорт
     .desc = { ent-ClothingOuterStorageFoldableBase.desc }
 
-ent-EridaELClothingShoesBootsEnglishBlue = синии английские туфли
+ent-EridaELClothingShoesBootsEnglishBlueevgen = синии английские туфли
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsEnglishRed = красные английские туфли
+ent-EridaELClothingShoesBootsEnglishRedevgen = красные английские туфли
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsEnglishViolet = фиолетовые английские туфли
+ent-EridaELClothingShoesBootsEnglishVioletevgen = фиолетовые английские туфли
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsHeelsBlack = туфли на каблуке
+ent-EridaELClothingShoesBootsHeelsBlackevgen = туфли на каблуке
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsHeelsBlue = туфли на каблуке
+ent-EridaELClothingShoesBootsHeelsBlueevgen = туфли на каблуке
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsHeelsRed = туфли на каблуке
+ent-EridaELClothingShoesBootsHeelsRedevgen = туфли на каблуке
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsHeelsWhite = туфли на каблуке
+ent-EridaELClothingShoesBootsHeelsWhiteevgen = туфли на каблуке
     .desc = { ent-ClothingShoesBaseButcherable.desc }
 
-ent-EridaELClothingShoesBootsMagInteQ = оранжево-чёрные магнитные сапоги
+ent-EridaELClothingShoesBootsMagInteQevgen = оранжево-чёрные магнитные сапоги
     .desc = Созданные по технологии реверс-инжиниринга магнитные сапоги с встроенными ускорителями. Вмещают 0,75 Л газа.
 
-ent-EridaELClothingShoesHeadRealWare = туфли Легата Безопастности Корпорации "RealWare"
+ent-EridaELClothingShoesHeadRealWareevgen = туфли Легата Безопастности Корпорации "RealWare"
     .desc = Тёмные туфли на высоком каблуке. Покажут вашу доминацию, а украшение в виде цветов - женскую натуру.
 
-ent-EridaELClothingStockingsHeadRealWare = колготки Легата Безопастности Корпорации "RealWare"
+ent-EridaELClothingStockingsHeadRealWareevgen = колготки Легата Безопастности Корпорации "RealWare"
     .desc = Тонкие, кружевные колготки, защитят ноги от холода, но не от взглядов направленных на вас.
 
-ent-EridaELClothingUnderPantsHeadRealWare = трусы Легата Безопастности Корпорации "RealWare"
+ent-EridaELClothingUnderPantsHeadRealWareevgen = трусы Легата Безопастности Корпорации "RealWare"
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUnderShirtHeadRealWare = лиф Легата Безопастности Корпорации "RealWare"
+ent-EridaELClothingUnderShirtHeadRealWareevgen = лиф Легата Безопастности Корпорации "RealWare"
     .desc = Бюстгальтер.
 
-ent-EridaELClothingUnderwearBodysuitBunny = боди «Зайчик»
+ent-EridaELClothingUnderwearBodysuitBunnyevgen = боди «Зайчик»
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUnderwearBodysuitCat = боди «Кошечка»
+ent-EridaELClothingUnderwearBodysuitCatevgen = боди «Кошечка»
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUnderwearBodysuitFox = боди «Лисичка»
+ent-EridaELClothingUnderwearBodysuitFoxevgen = боди «Лисичка»
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUniformBlackAngelBra = Чёрная бра
+ent-EridaELClothingUniformBlackAngelBraevgen = Чёрная бра
     .desc = Бра на запах под заказ
 
-ent-EridaELClothingUniformBlackAngelPanties = Чёрные стринги
+ent-EridaELClothingUniformBlackAngelPantiesevgen = Чёрные стринги
     .desc = Стринги под заказ.
 
-ent-EridaELClothingUniformBunnysuitGreen = баннисьют
+ent-EridaELClothingUniformBunnysuitGreenevgen = баннисьют
     .desc = Прыгай скорей в эту кроличью нору.
 
-ent-EridaELClothingUniformBunnysuitPink = баннисьют
+ent-EridaELClothingUniformBunnysuitPinkevgen = баннисьют
     .desc = Прыгай скорей в эту кроличью нору.
 
-ent-EridaELClothingUniformBunnysuitPurple = баннисьют
+ent-EridaELClothingUniformBunnysuitPurpleevgen = баннисьют
     .desc = Прыгай скорей в эту кроличью нору.
 
-ent-EridaELClothingUniformCryoSkirt = ледяное платье
+ent-EridaELClothingUniformCryoSkirtevgen = ледяное платье
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformCryoSocksGarter = ледяные чулки
+ent-EridaELClothingUniformCryoSocksGarterevgen = ледяные чулки
     .desc = Носки.
 
-ent-EridaELClothingUniformCyberpunkSkirtBlack = Чёрная юбка с ремнями
+ent-EridaELClothingUniformCyberpunkSkirtBlackevgen = Чёрная юбка с ремнями
     .desc = Подчеркнёт ваши бёдра, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkSkirtBlue = Синяя юбка с ремнями
+ent-EridaELClothingUniformCyberpunkSkirtBlueevgen = Синяя юбка с ремнями
     .desc = Подчеркнёт ваши бёдра, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkSkirtRed = Красная юбка с ремнями
+ent-EridaELClothingUniformCyberpunkSkirtRedevgen = Красная юбка с ремнями
     .desc = Подчеркнёт ваши бёдра, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkSkirtViolet = Фиолетовая юбка с ремнями
+ent-EridaELClothingUniformCyberpunkSkirtVioletevgen = Фиолетовая юбка с ремнями
     .desc = Подчеркнёт ваши бёдра, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkTopBlack = Чёрный топ с ремнями
+ent-EridaELClothingUniformCyberpunkTopBlackevgen = Чёрный топ с ремнями
     .desc = Подчеркнёт ваши формы, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkTopBlue = Синий топ с ремнями
+ent-EridaELClothingUniformCyberpunkTopBlueevgen = Синий топ с ремнями
     .desc = Подчеркнёт ваши формы, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkTopJeans = Топ с джинсами
+ent-EridaELClothingUniformCyberpunkTopJeansevgen = Топ с джинсами
     .desc = Старомодные дырки на коленях?
 
-ent-EridaELClothingUniformCyberpunkTopRed = Красный топ с ремнями
+ent-EridaELClothingUniformCyberpunkTopRedevgen = Красный топ с ремнями
     .desc = Подчеркнёт ваши формы, даже если у вас их нет.
 
-ent-EridaELClothingUniformCyberpunkTopViolet = Фиолетовый топ с ремнями
+ent-EridaELClothingUniformCyberpunkTopVioletevgen = Фиолетовый топ с ремнями
     .desc = Подчеркнёт ваши формы, даже если у вас их нет.
 
-ent-EridaELClothingUniformEroticLingerie1Garter = Эротические чулки
+ent-EridaELClothingUniformEroticLingerie1Garterevgen = Эротические чулки
     .desc = Чёрные кружевные чулочки.
 
-ent-EridaELClothingUniformEroticLingerie2Garter = Эротические чулки
+ent-EridaELClothingUniformEroticLingerie2Garterevgen = Эротические чулки
     .desc = Коричневые кружевные чулочки.
 
-ent-EridaELClothingUniformEroticLingerie5Bottom = Египетское белье
+ent-EridaELClothingUniformEroticLingerie5Bottomevgen = Египетское белье
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUniformEroticLingerie5Top = Египетское белье
+ent-EridaELClothingUniformEroticLingerie5Topevgen = Египетское белье
     .desc = Бюстгальтер.
 
-ent-EridaELClothingUniformEroticLingerie6Bottom = Египетское белье
+ent-EridaELClothingUniformEroticLingerie6Bottomevgen = Египетское белье
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUniformEroticLingerie6Top = Египетское белье
+ent-EridaELClothingUniformEroticLingerie6Topevgen = Египетское белье
     .desc = Бюстгальтер.
 
-ent-EridaELClothingUniformEroticLingerie7Bottom = Неко белье
+ent-EridaELClothingUniformEroticLingerie7Bottomevgen = Неко белье
     .desc = Нижнее бельё.
 
-ent-EridaELClothingUniformEroticLingerie7Top = Неко белье
+ent-EridaELClothingUniformEroticLingerie7Topevgen = Неко белье
     .desc = Бюстгальтер.
 
-ent-EridaELClothingUniformHeadRealWare = блузка с короткой юбкой Легата Безопастности "RealWare"
+ent-EridaELClothingUniformHeadRealWareevgen = блузка с короткой юбкой Легата Безопастности "RealWare"
     .desc = Довольно мягкая, белоснежная чистая блузка. Идеально подходит для того, чтобы вести переговоры, а так же для повседневного ношения.
 
-ent-EridaELClothingUniformJumpPencilSkirtCentcom = юбка-карандаш Центкома
+ent-EridaELClothingUniformJumpPencilSkirtCentcomevgen = юбка-карандаш Центкома
     .desc = Стильный костюм с юбкой, который носят только самые элитные шлюхи НТ.
 
-ent-EridaELClothingUniformJumpPencilSkirtLawyerBlue = синяя адвокатская юбка-карандаш
+ent-EridaELClothingUniformJumpPencilSkirtLawyerBlueevgen = синяя адвокатская юбка-карандаш
     .desc = Яркий синий костюм с юбкой, который носят адвокаты и хвастуны.
 
-ent-EridaELClothingUniformJumpPencilSkirtLawyerPurple = фиолетовая адвокатская юбка-карандаш
+ent-EridaELClothingUniformJumpPencilSkirtLawyerPurpleevgen = фиолетовая адвокатская юбка-карандаш
     .desc = Стильный фиолетовый костюм с юбкой, который носят адвокаты и шоумены.
 
-ent-EridaELClothingUniformJumpPencilSkirtLawyerRed = красная адвокатская юбка-карандаш
+ent-EridaELClothingUniformJumpPencilSkirtLawyerRedevgen = красная адвокатская юбка-карандаш
     .desc = Яркий красный костюм с юбкой, который носят адвокаты и хвастуны.
 
-ent-EridaELClothingUniformJumpPencilSkirtPsychologist = юбка-карандаш психолога
+ent-EridaELClothingUniformJumpPencilSkirtPsychologistevgen = юбка-карандаш психолога
     .desc = Я ничего не теряю. Я размещаю вещи в местах, которые позже ускользают от меня.
 
-ent-EridaELClothingUniformJumpSkirtBlueEl = синяя юбка с рубашкой
+ent-EridaELClothingUniformJumpSkirtBlueElevgen = синяя юбка с рубашкой
     .desc = Простенькая, короткая юбка с тонкой рубашкой.
 
-ent-EridaELClothingUniformJumpSkirtPastelGoth = пастель-готика
+ent-EridaELClothingUniformJumpSkirtPastelGothevgen = пастель-готика
     .desc = Розовый наряд в стиле 'Пастель-готика' (Pastel Goth) с открытым верхом.
 
-ent-EridaELClothingUniformJumpskirtKimonoMiku = кимоно мику
+ent-EridaELClothingUniformJumpskirtKimonoMikuevgen = кимоно мику
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataAquamarine = аквамариновая юката
+ent-EridaELClothingUniformJumpskirtYukataAquamarineevgen = аквамариновая юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataBlack = чёрная юката
+ent-EridaELClothingUniformJumpskirtYukataBlackevgen = чёрная юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataBlue = синяя юката
+ent-EridaELClothingUniformJumpskirtYukataBlueevgen = синяя юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataGreen = зелёная юката
+ent-EridaELClothingUniformJumpskirtYukataGreenevgen = зелёная юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataLightblue = голубая юката
+ent-EridaELClothingUniformJumpskirtYukataLightblueevgen = голубая юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataOrange = оранжевая юката
+ent-EridaELClothingUniformJumpskirtYukataOrangeevgen = оранжевая юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataPink = розовая юката
+ent-EridaELClothingUniformJumpskirtYukataPinkevgen = розовая юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataRed = красная юката
+ent-EridaELClothingUniformJumpskirtYukataRedevgen = красная юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataViolet = фиолетовая юката
+ent-EridaELClothingUniformJumpskirtYukataVioletevgen = фиолетовая юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpskirtYukataYellow = жёлтая юката
+ent-EridaELClothingUniformJumpskirtYukataYellowevgen = жёлтая юката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpsuitEnglishBlue = синий английский костюм
+ent-EridaELClothingUniformJumpsuitEnglishBlueevgen = синий английский костюм
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpsuitEnglishRed = красный английский костюм
+ent-EridaELClothingUniformJumpsuitEnglishRedevgen = красный английский костюм
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformJumpsuitEnglishViolet = фиолетовый английский костюм
+ent-EridaELClothingUniformJumpsuitEnglishVioletevgen = фиолетовый английский костюм
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformLolitaDressBlue = Платье лолита синее
+ent-EridaELClothingUniformLolitaDressBlueevgen = Платье лолита синее
     .desc = Это точно не школьная форма?
 
-ent-EridaELClothingUniformLolitaDressGothic = Платье лолита готическое
+ent-EridaELClothingUniformLolitaDressGothicevgen = Платье лолита готическое
     .desc = Вы принцесса ночи.
 
-ent-EridaELClothingUniformLolitaDressRed = Платье лолита красное
+ent-EridaELClothingUniformLolitaDressRedevgen = Платье лолита красное
     .desc = Пахнет восточной культурой.
 
-ent-EridaELClothingUniformLolitaDressYellow = Платье лолита жёлтое
+ent-EridaELClothingUniformLolitaDressYellowevgen = Платье лолита жёлтое
     .desc = Весьма лёгкое и милое.
 
-ent-EridaELClothingUniformPastelGothGarter = пастель-готические чулки
+ent-EridaELClothingUniformPastelGothGarterevgen = пастель-готические чулки
     .desc = Чёрные кружевные чулочки.
 
-ent-EridaELClothingUniformSpaceSkirt = космическая юбка
+ent-EridaELClothingUniformSpaceSkirtevgen = космическая юбка
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformSpaceSocksGarter = космические чулки
+ent-EridaELClothingUniformSpaceSocksGarterevgen = космические чулки
     .desc = Носки.
 
-ent-EridaELClothingUniformSpaceTShirtTop = космическая футболка
+ent-EridaELClothingUniformSpaceTShirtTopevgen = космическая футболка
     .desc = Бюстгальтер.
 
-ent-EridaELClothingUniformSweaterRainbow = радужный свитер
+ent-EridaELClothingUniformSweaterRainbowevgen = радужный свитер
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformSwimsuitBlueBra = Синий купальник
+ent-EridaELClothingUniformSwimsuitBlueBraevgen = Синий купальник
     .desc = Синий обтягивающий купальник подчеркнёт ваши формы.
 
-ent-EridaELClothingUniformSwimsuitRedBra = Красный купальник верх
+ent-EridaELClothingUniformSwimsuitRedBraevgen = Красный купальник верх
     .desc = Красный купальник для сексуальной девушки.
 
-ent-EridaELClothingUniformSwimsuitRedPanties = Красный купальник низ
+ent-EridaELClothingUniformSwimsuitRedPantiesevgen = Красный купальник низ
     .desc = Красный купальник для сексуальной девушки.
 
-ent-EridaELClothingUniformSwimsuitWhiteBra = Белый купальник верх
+ent-EridaELClothingUniformSwimsuitWhiteBraevgen = Белый купальник верх
     .desc = Белый купальник для приятной девушки.
 
-ent-EridaELClothingUniformSwimsuitWhitePanties = Белый купальник низ
+ent-EridaELClothingUniformSwimsuitWhitePantiesevgen = Белый купальник низ
     .desc = Белый купальник для приятной девушки.
 
-ent-EridaELClothingUniformelegantsweaterblack = Элегантный чёрный свитер
+ent-EridaELClothingUniformelegantsweaterblackevgen = Элегантный чёрный свитер
     .desc = Прекрасный, элегантный чёрный свитер, притягивающий внимание.
 
-ent-EridaELClothingUniformelegantsweaterblue = Элегантный синий свитер
+ent-EridaELClothingUniformelegantsweaterblueevgen = Элегантный синий свитер
     .desc = Прекрасный, синий свитер, покажет вашу спокойную натуру.
 
-ent-EridaELClothingUniformelegantsweatergreen = Элегантный зелёный свитер
+ent-EridaELClothingUniformelegantsweatergreenevgen = Элегантный зелёный свитер
     .desc = Прекрасный, зелёный свитер, покажет ваш статус в компании.
 
-ent-EridaELClothingUniformelegantsweaterrainbow = Элегантный радужный свитер
+ent-EridaELClothingUniformelegantsweaterrainbowevgen = Элегантный радужный свитер
     .desc = Прекрасный, радужный свитер, покажет вас как самого привлекательного клоуна станции.
 
-ent-EridaELClothingUniformelegantsweaterred = Элегантный красный свитер
+ent-EridaELClothingUniformelegantsweaterredevgen = Элегантный красный свитер
     .desc = Прекрасный, красный свитер, привлечёт любого к такой яркой персоне.
 
-ent-EridaELClothingUniformelegantsweaterviolet = Элегантный фиолетовый свитер
+ent-EridaELClothingUniformelegantsweatervioletevgen = Элегантный фиолетовый свитер
     .desc = Прекрасный, фиолетовый свитер, покажет вашь ум и статус.
 
-ent-EridaELClothingUniformevEningDressBlack = Чёрное вечернее платье
+ent-EridaELClothingUniformevEningDressBlackevgen = Чёрное вечернее платье
     .desc = Подчеркнёт вашу элегантность и богатства.
 
-ent-EridaELClothingUniformevEningDressBlue = Синее вечернее платье
+ent-EridaELClothingUniformevEningDressBlueevgen = Синее вечернее платье
     .desc = Подчеркнёт вашу элегантность и богатства.
 
-ent-EridaELClothingUniformevEningDressGreen = Зелёное вечернее платье
+ent-EridaELClothingUniformevEningDressGreenevgen = Зелёное вечернее платье
     .desc = Подчеркнёт вашу элегантность и богатства.
 
-ent-EridaELClothingUniformevEningDressRed = Красное вечернее платье
+ent-EridaELClothingUniformevEningDressRedevgen = Красное вечернее платье
     .desc = Подчеркнёт вашу элегантность и богатства.
 
-ent-EridaELClothingUniformevEningDressViolet = Фиолетовое вечернее платье
+ent-EridaELClothingUniformevEningDressVioletevgen = Фиолетовое вечернее платье
     .desc = Подчеркнёт вашу элегантность и богатства.
 
-ent-EridaELClothingUniformsSyndAtmosSkirt = юбка-комбинезон атмосферного техника Синдиката
+ent-EridaELClothingUniformsSyndAtmosSkirtevgen = юбка-комбинезон атмосферного техника Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndAtmosSuits = комбинезон атмосферного техника Синдиката
+ent-EridaELClothingUniformsSyndAtmosSuitsevgen = комбинезон атмосферного техника Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndCargoSuits = комбинезон утилизатора Синдиката
+ent-EridaELClothingUniformsSyndCargoSuitsevgen = комбинезон утилизатора Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndChemSkirt = юбка-комбинезон химика Синдиката
+ent-EridaELClothingUniformsSyndChemSkirtevgen = юбка-комбинезон химика Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndChemSuits = комбинезон химика Синдиката
+ent-EridaELClothingUniformsSyndChemSuitsevgen = комбинезон химика Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndEngiSkirt = юбка-комбинезон инженера Синдиката
+ent-EridaELClothingUniformsSyndEngiSkirtevgen = юбка-комбинезон инженера Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndEngiSuits = комбинезон инженера Синдиката
+ent-EridaELClothingUniformsSyndEngiSuitsevgen = комбинезон инженера Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndMedSkirt = юбка-комбинезон врача Синдиката
+ent-EridaELClothingUniformsSyndMedSkirtevgen = юбка-комбинезон врача Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndMedSuits = комбинезон врача Синдиката
+ent-EridaELClothingUniformsSyndMedSuitsevgen = комбинезон врача Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndOfficerSkirt = юбка-комбинезон офицера Синдиката
+ent-EridaELClothingUniformsSyndOfficerSkirtevgen = юбка-комбинезон офицера Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndOfficerSuits = комбинезон офицера Синдиката
+ent-EridaELClothingUniformsSyndOfficerSuitsevgen = комбинезон офицера Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndParaSkirt = юбка-комбинезон парамедика Синдиката
+ent-EridaELClothingUniformsSyndParaSkirtevgen = юбка-комбинезон парамедика Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndParaSuits = комбинезон парамедика Синдиката
+ent-EridaELClothingUniformsSyndParaSuitsevgen = комбинезон парамедика Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndRoboSkirt = юбка-комбинезон робототехника Синдиката
+ent-EridaELClothingUniformsSyndRoboSkirtevgen = юбка-комбинезон робототехника Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndRoboSuits = комбинезон робототехника Синдиката
+ent-EridaELClothingUniformsSyndRoboSuitsevgen = комбинезон робототехника Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsSyndSciSkirt = юбка-комбинезон учёного Синдиката
+ent-EridaELClothingUniformsSyndSciSkirtevgen = юбка-комбинезон учёного Синдиката
     .desc = { ent-ClothingUniformSkirtBase.desc }
 
-ent-EridaELClothingUniformsSyndSciSuits = комбинезон учёного Синдиката
+ent-EridaELClothingUniformsSyndSciSuitsevgen = комбинезон учёного Синдиката
     .desc = { ent-ClothingUniformBase.desc }
 
-ent-EridaELClothingUniformsweaterblack = Чёрный свитер
+ent-EridaELClothingUniformsweaterblackevgen = Чёрный свитер
     .desc = Прекрасный, чёрный свитер, который всегда в моде.
 
-ent-EridaELClothingUniformsweaterblue = Синий свитер
+ent-EridaELClothingUniformsweaterblueevgen = Синий свитер
     .desc = Прекрасный, синий  свитер, который всегда в моде.
 
-ent-EridaELClothingUniformsweatergreen = Зелёный свитер
+ent-EridaELClothingUniformsweatergreenevgen = Зелёный свитер
     .desc = Прекрасный, зелёный свитер, который всегда в моде.
 
-ent-EridaELClothingUniformsweaterred = Красный свитер
+ent-EridaELClothingUniformsweaterredevgen = Красный свитер
     .desc = Прекрасный, красный свитер, который всегда в моде.
 
-ent-EridaELClothingUniformsweaterviolet = Фиолетовый свитер
+ent-EridaELClothingUniformsweatervioletevgen = Фиолетовый свитер
     .desc = Прекрасный, фиолетовый свитер, который всегда в моде.
 
-ent-EridaELComputerShuttleInteQ = консоль управления шаттлом InteQ
+ent-EridaELComputerShuttleInteQevgen = консоль управления шаттлом InteQ
     .desc = Используется для пилотирования корабля InteQ.
 
-ent-EridaELELGyroscope = продвинутый гироскоп
+ent-EridaELELGyroscopeevgen = продвинутый гироскоп
     .desc = { ent-Gyroscope.desc }
 
-ent-EridaELELGyroscopeMachineCircuitboard = продвинутый гироскоп
+ent-EridaELELGyroscopeMachineCircuitboardevgen = продвинутый гироскоп
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELELWeaponRifleM90GrenadeLauncher = М-90gl
+ent-EridaELELWeaponRifleM90GrenadeLauncherevgen = М-90gl
     .desc = Карабин старой модели, выполненный по схеме булл-пап, с подствольным гранатомётом. Использует патроны калибра .20 винтовочный.
 
-ent-EridaELGunneryServerEl = сервер контроля артиллерийских орудий
+ent-EridaELGunneryServerElevgen = сервер контроля артиллерийских орудий
     .desc = { ent-GunneryServerBase.desc }
 
-ent-EridaELGunneryServerElCircuitboard = сервер контроля артиллерийских орудий
+ent-EridaELGunneryServerElCircuitboardevgen = сервер контроля артиллерийских орудий
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELHandcuffsGold = Египетские браслеты
+ent-EridaELHandcuffsGoldevgen = Египетские браслеты
     .desc = { ent-Handcuffs.desc }
 
-ent-EridaELInteQGyroscope = продвинутый гироскоп
-    .desc = { ent-EridaELELGyroscope.desc }
+ent-EridaELInteQGyroscopeevgen = продвинутый гироскоп
+    .desc = { ent-EridaELELGyroscopeevgen.desc }
 
-ent-EridaELInteQGyroscopeMachineCircuitboard = продвинутый гироскоп
-    .desc = { ent-EridaELELGyroscopeMachineCircuitboard.desc }
+ent-EridaELInteQGyroscopeMachineCircuitboardevgen = продвинутый гироскоп
+    .desc = { ent-EridaELELGyroscopeMachineCircuitboardevgen.desc }
 
-ent-EridaELInteQJetpackVoid = ударный пустотный джетпак InteQ
+ent-EridaELInteQJetpackVoidevgen = ударный пустотный джетпак InteQ
     .desc = { ent-BaseJetpack.desc }
 
-ent-EridaELInteQJetpackVoidFilled = ударный пустотный джетпак InteQ
-    .desc = { ent-EridaELInteQJetpackVoid.desc }
+ent-EridaELInteQJetpackVoidFilledevgen = ударный пустотный джетпак InteQ
+    .desc = { ent-EridaELInteQJetpackVoidevgen.desc }
 
-ent-EridaELInteQRCD = РСУ InteQ
+ent-EridaELInteQRCDevgen = РСУ InteQ
     .desc = РСУ InteQ, улучшенное с помощью украденной у синдиката, которые в свою очередь - украли у НТ, технологии Bluespace, которое пассивно генерирует собственную сжатую материю.
 
-ent-EridaELInteQShuttleConsoleCircuitboard = консоль управления шаттлом InteQ
+ent-EridaELInteQShuttleConsoleCircuitboardevgen = консоль управления шаттлом InteQ
     .desc = Консольная плата для консоли управления шаттлом InteQ.
 
-ent-EridaELInteQThrusterMachineCircuitboard = ракетный двигатель
+ent-EridaELInteQThrusterMachineCircuitboardevgen = ракетный двигатель
     .desc = { ent-ThrusterMachineCircuitboard.desc }
 
-ent-EridaELKatana = катана
+ent-EridaELKatanaevgen = катана
     .desc = Древнее мастерство, воплощённое в не столь древнем пластали.
 
-ent-EridaELLockerInteQCaptainFilled = { ent-LockerInteQVanguardLeader }
+ent-EridaELLockerInteQCaptainFilledevgen = { ent-LockerInteQVanguardLeader }
     .desc = { ent-LockerInteQVanguardLeader.desc }
 
-ent-EridaELLockerInteQNavyEngineerFilled = { ent-LockerInteQVanguard }
+ent-EridaELLockerInteQNavyEngineerFilledevgen = { ent-LockerInteQVanguard }
     .desc = { ent-LockerInteQVanguard.desc }
 
-ent-EridaELLockerInteQNavyMedicalFilled = { ent-LockerInteQVanguard }
+ent-EridaELLockerInteQNavyMedicalFilledevgen = { ent-LockerInteQVanguard }
     .desc = { ent-LockerInteQVanguard.desc }
 
-ent-EridaELLockerInteQOfficerFilled = { ent-LockerInteQVanguard }
+ent-EridaELLockerInteQOfficerFilledevgen = { ent-LockerInteQVanguard }
     .desc = { ent-LockerInteQVanguard.desc }
 
-ent-EridaELLockerInteQSailorFilled = { ent-LockerInteQVanguard }
+ent-EridaELLockerInteQSailorFilledevgen = { ent-LockerInteQVanguard }
     .desc = { ent-LockerInteQVanguard.desc }
 
-ent-EridaELLockerSyndicateCaptainFilled = { ent-LockerSyndicatePersonal }
+ent-EridaELLockerSyndicateCaptainFilledevgen = { ent-LockerSyndicatePersonal }
     .desc = { ent-LockerSyndicatePersonal.desc }
 
-ent-EridaELLockerSyndicateNavyEngineerFilled = { ent-LockerSyndicatePersonal }
+ent-EridaELLockerSyndicateNavyEngineerFilledevgen = { ent-LockerSyndicatePersonal }
     .desc = { ent-LockerSyndicatePersonal.desc }
 
-ent-EridaELLockerSyndicateNavyMedicalFilled = { ent-LockerSyndicatePersonal }
+ent-EridaELLockerSyndicateNavyMedicalFilledevgen = { ent-LockerSyndicatePersonal }
     .desc = { ent-LockerSyndicatePersonal.desc }
 
-ent-EridaELLockerSyndicateOfficerFilled = { ent-LockerSyndicatePersonal }
+ent-EridaELLockerSyndicateOfficerFilledevgen = { ent-LockerSyndicatePersonal }
     .desc = { ent-LockerSyndicatePersonal.desc }
 
-ent-EridaELLockerSyndicateSailorFilled = { ent-LockerSyndicatePersonal }
+ent-EridaELLockerSyndicateSailorFilledevgen = { ent-LockerSyndicatePersonal }
     .desc = { ent-LockerSyndicatePersonal.desc }
 
-ent-EridaELMechAresInteQ = Арес
+ent-EridaELMechAresInteQevgen = Арес
     .desc = Модифицированный "Маулер", который не так маневренен, как "Гигакс", но компенсирует это броней и огневой мощью. На обратной стороне брони есть надпись "InteQ.".
 
-ent-EridaELMechAresInteQBattery = { ent-EridaELMechAresInteQ }
-    .desc = { ent-EridaELMechAresInteQ.desc }
+ent-EridaELMechAresInteQBatteryevgen = { ent-EridaELMechAresInteQevgen }
+    .desc = { ent-EridaELMechAresInteQevgen.desc }
 
-ent-EridaELMechAresInteQFilled = { ent-EridaELMechAresInteQBattery }
-    .desc = { ent-EridaELMechAresInteQBattery.desc }
+ent-EridaELMechAresInteQFilledevgen = { ent-EridaELMechAresInteQBatteryevgen }
+    .desc = { ent-EridaELMechAresInteQBatteryevgen.desc }
 
-ent-EridaELMechBoaPod = Удав
+ent-EridaELMechBoaPodevgen = Удав
     .desc = Быстрый, монёвренный истребитель Синдиката.
 
-ent-EridaELMechBoaPodBattery = { ent-EridaELMechBoaPod }
-    .desc = { ent-EridaELMechBoaPod.desc }
+ent-EridaELMechBoaPodBatteryevgen = { ent-EridaELMechBoaPodevgen }
+    .desc = { ent-EridaELMechBoaPodevgen.desc }
 
-ent-EridaELMechBoaPodFilled = { ent-EridaELMechBoaPodBattery }
-    .desc = { ent-EridaELMechBoaPodBattery.desc }
+ent-EridaELMechBoaPodFilledevgen = { ent-EridaELMechBoaPodBatteryevgen }
+    .desc = { ent-EridaELMechBoaPodBatteryevgen.desc }
 
-ent-EridaELMechGuardianPod = Защитник
+ent-EridaELMechGuardianPodevgen = Защитник
     .desc = Универсальный под службы безопасности.
 
-ent-EridaELMechGuardianPodBattery = { ent-EridaELMechGuardianPod }
-    .desc = { ent-EridaELMechGuardianPod.desc }
+ent-EridaELMechGuardianPodBatteryevgen = { ent-EridaELMechGuardianPodevgen }
+    .desc = { ent-EridaELMechGuardianPodevgen.desc }
 
-ent-EridaELMechGuardianPodFilled = { ent-EridaELMechGuardianPodBattery }
-    .desc = { ent-EridaELMechGuardianPodBattery.desc }
+ent-EridaELMechGuardianPodFilledevgen = { ent-EridaELMechGuardianPodBatteryevgen }
+    .desc = { ent-EridaELMechGuardianPodBatteryevgen.desc }
 
-ent-EridaELMechHermesInteQ = Гермес
+ent-EridaELMechHermesInteQevgen = Гермес
     .desc = Модифицированный Гигакс. На обратной стороне брони есть надпись "InteQ.".
 
-ent-EridaELMechHermesInteQBattery = { ent-EridaELMechHermesInteQ }
-    .desc = { ent-EridaELMechHermesInteQ.desc }
+ent-EridaELMechHermesInteQBatteryevgen = { ent-EridaELMechHermesInteQevgen }
+    .desc = { ent-EridaELMechHermesInteQevgen.desc }
 
-ent-EridaELMechHermesInteQFilled = { ent-EridaELMechHermesInteQBattery }
-    .desc = { ent-EridaELMechHermesInteQBattery.desc }
+ent-EridaELMechHermesInteQFilledevgen = { ent-EridaELMechHermesInteQBatteryevgen }
+    .desc = { ent-EridaELMechHermesInteQBatteryevgen.desc }
 
-ent-EridaELMechKametaPod = Комета
+ent-EridaELMechKametaPodevgen = Комета
     .desc = Под разработанный компанией НТ, для тотальной доминации.
 
-ent-EridaELMechKametaPodBattery = { ent-EridaELMechKametaPod }
-    .desc = { ent-EridaELMechKametaPod.desc }
+ent-EridaELMechKametaPodBatteryevgen = { ent-EridaELMechKametaPodevgen }
+    .desc = { ent-EridaELMechKametaPodevgen.desc }
 
-ent-EridaELMechKametaPodFilled = { ent-EridaELMechKametaPodBattery }
-    .desc = { ent-EridaELMechKametaPodBattery.desc }
+ent-EridaELMechKametaPodFilledevgen = { ent-EridaELMechKametaPodBatteryevgen }
+    .desc = { ent-EridaELMechKametaPodBatteryevgen.desc }
 
-ent-EridaELMechKametaPodGold = Комета
+ent-EridaELMechKametaPodGoldevgen = Комета
     .desc = Под разработанный компанией НТ, для тотальной доминации.
 
-ent-EridaELMechKametaPodGoldBattery = { ent-EridaELMechKametaPodGold }
-    .desc = { ent-EridaELMechKametaPodGold.desc }
+ent-EridaELMechKametaPodGoldBatteryevgen = { ent-EridaELMechKametaPodGoldevgen }
+    .desc = { ent-EridaELMechKametaPodGoldevgen.desc }
 
-ent-EridaELMechKametaPodGoldFilled = { ent-EridaELMechKametaPodGoldBattery }
-    .desc = { ent-EridaELMechKametaPodGoldBattery.desc }
+ent-EridaELMechKametaPodGoldFilledevgen = { ent-EridaELMechKametaPodGoldBatteryevgen }
+    .desc = { ent-EridaELMechKametaPodGoldBatteryevgen.desc }
 
-ent-EridaELMercenariesOmniThruster = { ent-EridaELOmniThruster }
-    .desc = { ent-EridaELOmniThruster.desc }
+ent-EridaELMercenariesOmniThrusterevgen = { ent-EridaELOmniThrusterevgen }
+    .desc = { ent-EridaELOmniThrusterevgen.desc }
 
-ent-EridaELMercenariesOmniThrusterMachineCircuitboard = { ent-EridaELOmniThrusterMachineCircuitboard }
-    .desc = { ent-EridaELOmniThrusterMachineCircuitboard.desc }
+ent-EridaELMercenariesOmniThrusterMachineCircuitboardevgen = { ent-EridaELOmniThrusterMachineCircuitboardevgen }
+    .desc = { ent-EridaELOmniThrusterMachineCircuitboardevgen.desc }
 
-ent-EridaELMercenariesThruster = ракетный двигатель
+ent-EridaELMercenariesThrusterevgen = ракетный двигатель
     .desc = { ent-Thruster.desc }
 
-ent-EridaELMercenariesThrusterMachineCircuitboard = ракетный двигатель
+ent-EridaELMercenariesThrusterMachineCircuitboardevgen = ракетный двигатель
     .desc = { ent-ThrusterMachineCircuitboard.desc }
 
-ent-EridaELMercenariesThrusterMedium = большой ракетный двигатель
+ent-EridaELMercenariesThrusterMediumevgen = большой ракетный двигатель
     .desc = Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
 
-ent-EridaELMercenariesThrusterMediumMachineCircuitboard = большой ракетный двигатель
+ent-EridaELMercenariesThrusterMediumMachineCircuitboardevgen = большой ракетный двигатель
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELMuzzleFlashEffectSyndLaser = { ent-MuzzleFlashEffect }
+ent-EridaELMuzzleFlashEffectSyndLaserevgen = { ent-MuzzleFlashEffect }
     .desc = { ent-MuzzleFlashEffect.desc }
 
-ent-EridaELOmniThruster = омни-двигатель
+ent-EridaELOmniThrusterevgen = омни-двигатель
     .desc = { ent-BaseThruster.desc }
 
-ent-EridaELOmniThrusterMachineCircuitboard = омни-двигатель
+ent-EridaELOmniThrusterMachineCircuitboardevgen = омни-двигатель
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELPaperPrintedNukeopsSyndicateToNT = распечатанный документ
+ent-EridaELPaperPrintedNukeopsSyndicateToNTevgen = распечатанный документ
     .desc = Лист бумаги с заголовком синдиката.
 
-ent-EridaELPaperPrintedNukeopsSyndicateToUSSP = распечатанный документ
+ent-EridaELPaperPrintedNukeopsSyndicateToUSSPevgen = распечатанный документ
     .desc = Лист бумаги с заголовком синдиката.
 
-ent-EridaELPaperPrintedSyndicate = распечатанный документ
+ent-EridaELPaperPrintedSyndicateevgen = распечатанный документ
     .desc = Лист бумаги с заголовком синдиката.
 
-ent-EridaELPiratesOmniThruster = { ent-EridaELOmniThruster }
-    .desc = { ent-EridaELOmniThruster.desc }
+ent-EridaELPiratesOmniThrusterevgen = { ent-EridaELOmniThrusterevgen }
+    .desc = { ent-EridaELOmniThrusterevgen.desc }
 
-ent-EridaELPiratesOmniThrusterMachineCircuitboard = { ent-EridaELOmniThrusterMachineCircuitboard }
-    .desc = { ent-EridaELOmniThrusterMachineCircuitboard.desc }
+ent-EridaELPiratesOmniThrusterMachineCircuitboardevgen = { ent-EridaELOmniThrusterMachineCircuitboardevgen }
+    .desc = { ent-EridaELOmniThrusterMachineCircuitboardevgen.desc }
 
-ent-EridaELPiratesThruster = ракетный двигатель
+ent-EridaELPiratesThrusterevgen = ракетный двигатель
     .desc = { ent-Thruster.desc }
 
-ent-EridaELPiratesThrusterMachineCircuitboard = ракетный двигатель
+ent-EridaELPiratesThrusterMachineCircuitboardevgen = ракетный двигатель
     .desc = { ent-ThrusterMachineCircuitboard.desc }
 
-ent-EridaELPiratesThrusterMedium = большой ракетный двигатель
+ent-EridaELPiratesThrusterMediumevgen = большой ракетный двигатель
     .desc = Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
 
-ent-EridaELPiratesThrusterMediumMachineCircuitboard = большой ракетный двигатель
+ent-EridaELPiratesThrusterMediumMachineCircuitboardevgen = большой ракетный двигатель
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELPistolDominator = доминатор
+ent-EridaELPistolDominatorevgen = доминатор
     .desc = Высокотехнологичное оружие, созданное правоохранительной организацией Sibyl System.
 
-ent-EridaELPlasmaWindoorSecureInteQLocked = плазменное раздвижное бронеокно
+ent-EridaELPlasmaWindoorSecureInteQLockedevgen = плазменное раздвижное бронеокно
     .desc = { ent-WindoorSecurePlasma.desc }
 
-ent-EridaELPlushieArcanaIriel = плюшевый Ириэль
+ent-EridaELPlushieArcanaIrielevgen = плюшевый Ириэль
     .desc = Мягкая плюшевая игрушка Ириэля Эверсора, одетая в форму Главы Службы Безопастности. Его фиолетовые глаза будто смотрит в вашу душу, а ехидная улыбка даёт понять, что он что-то задумал... На одном из пальцев имеется обручальное кольцо. От него пахнет приятным вкусом Мохито и Кармотрина.
 
-ent-EridaELPlushieVupcanineArya = плюшевая Арья
+ent-EridaELPlushieVupcanineAryaevgen = плюшевая Арья
     .desc = Очаровательная мягкая игрушка Арьи, одетая в защищенный скафандр Старшего Инженера. Её светло серые глаза смотрят на вас с полной серьезностью. На одном из пальцев ее лапки наблюдается обручальное кольцо и в воздухе веет легкий запах мохито рядом с ней. С боку видно текст "Не сувать пальцы в пасть, ОТКУСИТ!"
 
-ent-EridaELRandomHumanoidSpawnerCBURNel = Солдат РХБЗЗ
+ent-EridaELRandomHumanoidSpawnerCBURNelevgen = Солдат РХБЗЗ
     .desc = { "" }
 
-ent-EridaELRandomHumanoidSpawnerCBURNelleader = Лидер РХБЗЗ
+ent-EridaELRandomHumanoidSpawnerCBURNelleaderevgen = Лидер РХБЗЗ
     .desc = { "" }
 
-ent-EridaELRandomHumanoidSyndicateCaptain = Адмирал Синдиката
+ent-EridaELRandomHumanoidSyndicateCaptainevgen = Адмирал Синдиката
     .desc = { "" }
 
-ent-EridaELRandomHumanoidSyndicateOfficer = Офицер Синдиката
+ent-EridaELRandomHumanoidSyndicateOfficerevgen = Офицер Синдиката
     .desc = { "" }
 
-ent-EridaELRandomHumanoidSyndicateSailor = Матрос Синдиката
+ent-EridaELRandomHumanoidSyndicateSailorevgen = Матрос Синдиката
     .desc = { "" }
 
-ent-EridaELRedMiniLaser = лазерный средний заряд
+ent-EridaELRedMiniLaserevgen = лазерный средний заряд
     .desc = { ent-BasicHitscan.desc }
 
-ent-EridaELRubberStampInteQ = печать InteQ
+ent-EridaELRubberStampInteQevgen = печать InteQ
     .desc = { ent-RubberStampWarden.desc }
 
-ent-EridaELShipCerberusProjectile = 220-мм снаряд «Цербер»
+ent-EridaELShipCerberusProjectileevgen = 220-мм снаряд «Цербер»
     .desc = { ent-BaseBulletTrigger.desc }
 
-ent-EridaELShipRailgunProjectile = 280-мм болванка M381 CHARON массой 75,25 кг
+ent-EridaELShipRailgunProjectileevgen = 280-мм болванка M381 CHARON массой 75,25 кг
     .desc = { ent-BaseBulletTrigger.desc }
 
-ent-EridaELSyndiCommanderIDCardEL = ID карта
-    .desc = { ent-EridaELSyndiOperativeIDCardEL.desc }
+ent-EridaELSyndiCommanderIDCardELevgen = ID карта
+    .desc = { ent-EridaELSyndiOperativeIDCardELevgen.desc }
 
-ent-EridaELSyndiCommanderPDAEL = кроваво-красный КПК командира
+ent-EridaELSyndiCommanderPDAELevgen = кроваво-красный КПК командира
     .desc = Ну мы что-то типо ядерного отряда?
 
-ent-EridaELSyndiCorpsmanIDCardEL = ID карта
+ent-EridaELSyndiCorpsmanIDCardELevgen = ID карта
     .desc = { ent-IDCardStandard.desc }
 
-ent-EridaELSyndiCorpsmanPDAEL = кроваво-красный КПК медика
+ent-EridaELSyndiCorpsmanPDAELevgen = кроваво-красный КПК медика
     .desc = Командир. . . Я варю!
 
-ent-EridaELSyndiOperativeIDCardEL = ID карта
+ent-EridaELSyndiOperativeIDCardELevgen = ID карта
     .desc = { ent-IDCardStandard.desc }
 
-ent-EridaELSyndiOperativePDAEL = кроваво-красный КПК оперативника
+ent-EridaELSyndiOperativePDAELevgen = кроваво-красный КПК оперативника
     .desc = Смерть НаноТрейзен!
 
-ent-EridaELSyndicateGyroscope = продвинутый гироскоп
-    .desc = { ent-EridaELELGyroscope.desc }
+ent-EridaELSyndicateGyroscopeevgen = продвинутый гироскоп
+    .desc = { ent-EridaELELGyroscopeevgen.desc }
 
-ent-EridaELSyndicateGyroscopeMachineCircuitboard = продвинутый гироскоп
-    .desc = { ent-EridaELELGyroscopeMachineCircuitboard.desc }
+ent-EridaELSyndicateGyroscopeMachineCircuitboardevgen = продвинутый гироскоп
+    .desc = { ent-EridaELELGyroscopeMachineCircuitboardevgen.desc }
 
-ent-EridaELSyndicateOmniThruster = омни-двигатель
-    .desc = { ent-EridaELOmniThruster.desc }
+ent-EridaELSyndicateOmniThrusterevgen = омни-двигатель
+    .desc = { ent-EridaELOmniThrusterevgen.desc }
 
-ent-EridaELSyndicateOmniThrusterMachineCircuitboard = омни-двигатель
-    .desc = { ent-EridaELOmniThrusterMachineCircuitboard.desc }
+ent-EridaELSyndicateOmniThrusterMachineCircuitboardevgen = омни-двигатель
+    .desc = { ent-EridaELOmniThrusterMachineCircuitboardevgen.desc }
 
-ent-EridaELSyndicateRCD = РСУ синдиката
+ent-EridaELSyndicateRCDevgen = РСУ синдиката
     .desc = РСУ синдиката, улучшенное с помощью украденной технологии Bluespace, которое пассивно генерирует собственную сжатую материю.
 
-ent-EridaELSyndicateThruster = ракетный двигатель
+ent-EridaELSyndicateThrusterevgen = ракетный двигатель
     .desc = { ent-Thruster.desc }
 
-ent-EridaELSyndicateThrusterMachineCircuitboard = ракетный двигатель
+ent-EridaELSyndicateThrusterMachineCircuitboardevgen = ракетный двигатель
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELSyndicateThrusterMedium = большой ракетный двигатель
+ent-EridaELSyndicateThrusterMediumevgen = большой ракетный двигатель
     .desc = Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
 
-ent-EridaELSyndicateThrusterMediumMachineCircuitboard = большой ракетный двигатель
+ent-EridaELSyndicateThrusterMediumMachineCircuitboardevgen = большой ракетный двигатель
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELUSSPOmniThruster = омни-двигатель СССП
+ent-EridaELUSSPOmniThrusterevgen = омни-двигатель СССП
     .desc = { ent-BaseThruster.desc }
 
-ent-EridaELUSSPOmniThrusterMachineCircuitboard = омни-двигатель СССП
+ent-EridaELUSSPOmniThrusterMachineCircuitboardevgen = омни-двигатель СССП
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELUSSPThruster = ракетный двигатель СССП
+ent-EridaELUSSPThrusterevgen = ракетный двигатель СССП
     .desc = { ent-Thruster.desc }
 
-ent-EridaELUSSPThrusterMachineCircuitboard = ракетный двигатель СССП
+ent-EridaELUSSPThrusterMachineCircuitboardevgen = ракетный двигатель СССП
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELUSSPThrusterMedium = большой ракетный двигатель СССП
+ent-EridaELUSSPThrusterMediumevgen = большой ракетный двигатель СССП
     .desc = Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
 
-ent-EridaELUSSPThrusterMediumMachineCircuitboard = большой ракетный двигатель СССП
+ent-EridaELUSSPThrusterMediumMachineCircuitboardevgen = большой ракетный двигатель СССП
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELWallMysteriousTanium = таинственнотитановая стена
+ent-EridaELWallMysteriousTaniumevgen = таинственнотитановая стена
     .desc = Удерживает воздух внутри, а грейтайдеров снаружи.
 
-ent-EridaELWallMysteriousTaniumDiagonal = таинственнотитановая стена
+ent-EridaELWallMysteriousTaniumDiagonalevgen = таинственнотитановая стена
     .desc = Удерживает воздух внутри, а грейтайдеров снаружи.
 
-ent-EridaELWallPlasclock = титанолатунная стена
+ent-EridaELWallPlasclockevgen = титанолатунная стена
     .desc = { ent-WallPlastitanium.desc }
 
-ent-EridaELWallPlasclockDiagonal = титанолатунная стена
+ent-EridaELWallPlasclockDiagonalevgen = титанолатунная стена
     .desc = { ent-WallPlastitaniumDiagonal.desc }
 
-ent-EridaELWallRivetedDiagonal = клёпаная стена
+ent-EridaELWallRivetedDiagonalevgen = клёпаная стена
     .desc = { ent-WallPlastitaniumDiagonalIndestructible.desc }
 
-ent-EridaELWallShuttleDiagonal = стена шаттла
+ent-EridaELWallShuttleDiagonalevgen = стена шаттла
     .desc = { ent-WallDiagonalBase.desc }
 
-ent-EridaELWeaponMechCombatKineticL85 = Пулемёт L85 20mm
+ent-EridaELWeaponMechCombatKineticL85evgen = Пулемёт L85 20mm
     .desc = Дешёвая и лёгкая 20-мм автопушка. Режущие пули.
 
-ent-EridaELWeaponMechCombatMissileVespera = ракетная установка ADMP "ВЕСПЕРА"
+ent-EridaELWeaponMechCombatMissileVesperaevgen = ракетная установка ADMP "ВЕСПЕРА"
     .desc = Скорострельная установка производства Aetherion Dynamics.
 
-ent-EridaELWeaponMiniatureEnergyGun = миниатюрный лазерный пистолет
+ent-EridaELWeaponMiniatureEnergyGunevgen = миниатюрный лазерный пистолет
     .desc = Специальный пистолет для кармана, его использование разрешено только в красный код и только в случае прямой угрозы главе.
 
-ent-EridaELWeaponRifleInteQAKMfix = АКМ InteQ
+ent-EridaELWeaponRifleInteQAKMfixevgen = АКМ InteQ
     .desc = Культовое боевое оружие. Использует винтовочные патроны .30 калибра. Оно окрашено в фирменный цвет InteQ.
 
-ent-EridaELWeaponRifleM90GrenadeLauncher = М-90gl
+ent-EridaELWeaponRifleM90GrenadeLauncherevgen = М-90gl
     .desc = Карабин старой модели, выполненный по схеме булл-пап, с подствольным гранатомётом. Использует патроны калибра .20 винтовочный.
 
-ent-EridaELWeaponShotgunInteQBulldog = Бульдог
+ent-EridaELWeaponShotgunInteQBulldogevgen = Бульдог
     .desc = Ружье с магазинным питанием, предназначенное для ближнего боя. В нем используются патроны.50 калибра. Оно окрашено в фирменный цвет InteQ.
 
-ent-EridaELWeaponShuttleKineticAK570Synd = спаренная артустановка синдиката AK570
+ent-EridaELWeaponShuttleKineticAK570Syndevgen = спаренная артустановка синдиката AK570
     .desc = { ent-WeaponShuttleKineticAK570.desc }
 
-ent-EridaELWeaponShuttleKineticBofors = артиллерийское орудие бофорс
+ent-EridaELWeaponShuttleKineticBoforsevgen = артиллерийское орудие бофорс
     .desc = { ent-BallisticArtilleryUnanchorable.desc }
 
-ent-EridaELWeaponShuttleKineticBoforsSynd = артиллерийское орудие кровавый-бофорс
-    .desc = { ent-EridaELWeaponShuttleKineticBofors.desc }
+ent-EridaELWeaponShuttleKineticBoforsSyndevgen = артиллерийское орудие кровавый-бофорс
+    .desc = { ent-EridaELWeaponShuttleKineticBoforsevgen.desc }
 
-ent-EridaELWeaponShuttleKineticCerberus = плазменное орудие Цербер
-    .desc = { ent-EridaELWeaponShuttleKineticCyrexa.desc }
+ent-EridaELWeaponShuttleKineticCerberusevgen = плазменное орудие Цербер
+    .desc = { ent-EridaELWeaponShuttleKineticCyrexaevgen.desc }
 
-ent-EridaELWeaponShuttleKineticContemplator = RG-O-460mm "Созерцатель"
+ent-EridaELWeaponShuttleKineticContemplatorevgen = RG-O-460mm "Созерцатель"
     .desc = { ent-BallisticArtilleryUnanchorable.desc }
 
-ent-EridaELWeaponShuttleKineticCyrexa = артиллерийское орудие сайрекса
+ent-EridaELWeaponShuttleKineticCyrexaevgen = артиллерийское орудие сайрекса
     .desc = { ent-BallisticArtilleryUnanchorable.desc }
 
-ent-EridaELWeaponShuttleKineticDravon = 57-мм автопушка ADBP-7 DRAVON
+ent-EridaELWeaponShuttleKineticDravonevgen = 57-мм автопушка ADBP-7 DRAVON
     .desc = Одноствольная автопушка производства Aetherion Dynamics. Высокая скорострельность, но относительно невысокий урон. Поддерживает дистанционное управление и подключение к серверу управления огнём.
 
-ent-EridaELWeaponShuttleKineticHades = артиллерийское орудие Аид
+ent-EridaELWeaponShuttleKineticHadesevgen = артиллерийское орудие Аид
     .desc = { ent-BallisticArtilleryUnanchorable.desc }
 
-ent-EridaELWeaponShuttleKineticHadesSynd = артиллерийское орудие кровавый-Аид
-    .desc = { ent-EridaELWeaponShuttleKineticHades.desc }
+ent-EridaELWeaponShuttleKineticHadesSyndevgen = артиллерийское орудие кровавый-Аид
+    .desc = { ent-EridaELWeaponShuttleKineticHadesevgen.desc }
 
-ent-EridaELWeaponShuttleKineticKargil = 203-мм пушка «Каргил»
+ent-EridaELWeaponShuttleKineticKargilevgen = 203-мм пушка «Каргил»
     .desc = Одноствольное артиллерийское орудие среднего тяжёлого класса. Поддерживает дистанционное управление и подключение к серверу управления огнём.
 
-ent-EridaELWeaponSniperHristov = «Христов»
+ent-EridaELWeaponSniperHristovevgen = «Христов»
     .desc = Переносная крупнокалиберная винтовка, позволяющая заставить противника пожалеть о своих решениях с безопасного расстояния. Оснащена встроенным дальнобойным прицелом. Использует магазины калибра .60.
 
-ent-EridaELWeaponSubMachineGunInteQSMGfix = пистолет-пулимёт InteQ
+ent-EridaELWeaponSubMachineGunInteQSMGfixevgen = пистолет-пулимёт InteQ
     .desc = Огнестрельное оружие, которое часто используется InteQ. В нем используются автоматические патроны .35 калибра. Оно окрашено в фирменный цвет InteQ.
 
-ent-EridaELWindoorSecureInteQLocked = раздвижное бронеокно
+ent-EridaELWindoorSecureInteQLockedevgen = раздвижное бронеокно
     .desc = { ent-WindoorSecure.desc }
 
-ent-EridaELinteqOmniThruster = { ent-EridaELOmniThruster }
-    .desc = { ent-EridaELOmniThruster.desc }
+ent-EridaELinteqOmniThrusterevgen = { ent-EridaELOmniThrusterevgen }
+    .desc = { ent-EridaELOmniThrusterevgen.desc }
 
-ent-EridaELinteqOmniThrusterMachineCircuitboard = { ent-EridaELOmniThrusterMachineCircuitboard }
-    .desc = { ent-EridaELOmniThrusterMachineCircuitboard.desc }
+ent-EridaELinteqOmniThrusterMachineCircuitboardevgen = { ent-EridaELOmniThrusterMachineCircuitboardevgen }
+    .desc = { ent-EridaELOmniThrusterMachineCircuitboardevgen.desc }
 
-ent-EridaELinteqThruster = ракетный двигатель
+ent-EridaELinteqThrusterevgen = ракетный двигатель
     .desc = { ent-Thruster.desc }
 
-ent-EridaELinteqThrusterMedium = большой ракетный двигатель
+ent-EridaELinteqThrusterMediumevgen = большой ракетный двигатель
     .desc = Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
 
-ent-EridaELinteqThrusterMediumMachineCircuitboard = большой ракетный двигатель
+ent-EridaELinteqThrusterMediumMachineCircuitboardevgen = большой ракетный двигатель
     .desc = { ent-BaseMachineCircuitboard.desc }
 
-ent-EridaELinteqhypo = гипоспрей InteQ
+ent-EridaELinteqhypoevgen = гипоспрей InteQ
     .desc = Функции как у боевого гипоспрея за исключением отсутствия возможности прицепить на ремень.

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  id: EridaELBaseMechPod
+  id: EridaELBaseMechPodevgen
   save: false
   abstract: true
   components:
@@ -151,8 +151,8 @@
   # Goobstation Change End
 
 - type: entity
-  id: EridaELMechGuardianPod
-  parent: [ EridaELBaseMechPod, CombatMech, BaseSecurityContraband ]
+  id: EridaELMechGuardianPodevgen
+  parent: [ EridaELBaseMechPodevgen, CombatMech, BaseSecurityContraband ]
   name: Защитник
   suffix: Под, Истребитель, Прото (Evgenimation)
   description: Универсальный под службы безопасности.
@@ -220,8 +220,8 @@
   - type: Anchorable
 
 - type: entity
-  id: EridaELMechGuardianPodBattery
-  parent: EridaELMechGuardianPod
+  id: EridaELMechGuardianPodBatteryevgen
+  parent: EridaELMechGuardianPodevgen
   suffix: Батарея, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -230,8 +230,8 @@
       - PowerCageHigh
 
 - type: entity
-  id: EridaELMechGuardianPodFilled
-  parent: EridaELMechGuardianPodBattery
+  id: EridaELMechGuardianPodFilledevgen
+  parent: EridaELMechGuardianPodBatteryevgen
   suffix: Батарея, Заполненный, Прото (Evgenimation)
   components:
   - type: Mech
@@ -242,7 +242,7 @@
 
 
 - type: entity
-  id: EridaELWeaponMechCombatKineticL85
+  id: EridaELWeaponMechCombatKineticL85evgen
   name: Пулемёт L85 20mm
   description: Дешёвая и лёгкая 20-мм автопушка. Режущие пули.
   suffix: Оружие меха, Орудие, Истребитель, Пулемёт
@@ -266,7 +266,7 @@
   - type: AmmoCounter
 
 - type: entity
-  id: EridaELWeaponMechCombatMissileVespera
+  id: EridaELWeaponMechCombatMissileVesperaevgen
   name: ракетная установка ADMP "ВЕСПЕРА"
   description: Скорострельная установка производства Aetherion Dynamics.
   suffix: Mech Weapon, Gun, Combat, Missile
@@ -294,8 +294,8 @@
 
 
 - type: entity
-  id: EridaELMechKametaPod
-  parent: [ EridaELBaseMechPod, CombatMech, BaseSecurityContraband ]
+  id: EridaELMechKametaPodevgen
+  parent: [ EridaELBaseMechPodevgen, CombatMech, BaseSecurityContraband ]
   name: Комета
   suffix: Под, Истребитель, Прото (Evgenimation)
   description: Под разработанный компанией НТ, для тотальной доминации.
@@ -369,8 +369,8 @@
   - type: Anchorable
 
 - type: entity
-  id: EridaELMechKametaPodBattery
-  parent: EridaELMechKametaPod
+  id: EridaELMechKametaPodBatteryevgen
+  parent: EridaELMechKametaPodevgen
   suffix: Батарея, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -379,18 +379,18 @@
       - PowerCageHigh
 
 - type: entity
-  id: EridaELMechKametaPodFilled
-  parent: EridaELMechKametaPodBattery
+  id: EridaELMechKametaPodFilledevgen
+  parent: EridaELMechKametaPodBatteryevgen
   suffix: Батарея, Заполненный, Прото (Evgenimation)
   components:
   - type: Mech
     startingEquipment:
-      - EridaELWeaponMechCombatKineticL85
-      - EridaELWeaponMechCombatMissileVespera
+      - EridaELWeaponMechCombatKineticL85evgen
+      - EridaELWeaponMechCombatMissileVesperaevgen
 
 - type: entity
-  id: EridaELMechKametaPodGold
-  parent: EridaELMechKametaPod
+  id: EridaELMechKametaPodGoldevgen
+  parent: EridaELMechKametaPodevgen
   name: Комета
   suffix: Под, Истребитель, Прото (Evgenimation)
   description: Под разработанный компанией НТ, для тотальной доминации.
@@ -418,8 +418,8 @@
         - HumanoidAppearance
 
 - type: entity
-  id: EridaELMechKametaPodGoldBattery
-  parent: EridaELMechKametaPodGold
+  id: EridaELMechKametaPodGoldBatteryevgen
+  parent: EridaELMechKametaPodGoldevgen
   suffix: Батарея, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -428,18 +428,18 @@
       - PowerCageHigh
 
 - type: entity
-  id: EridaELMechKametaPodGoldFilled
-  parent: EridaELMechKametaPodGoldBattery
+  id: EridaELMechKametaPodGoldFilledevgen
+  parent: EridaELMechKametaPodGoldBatteryevgen
   suffix: Батарея, Заполненный, Прото (Evgenimation)
   components:
   - type: Mech
     startingEquipment:
-      - EridaELWeaponMechCombatKineticL85
-      - EridaELWeaponMechCombatMissileVespera
+      - EridaELWeaponMechCombatKineticL85evgen
+      - EridaELWeaponMechCombatMissileVesperaevgen
 
 - type: entity
-  id: EridaELMechBoaPod
-  parent: [ EridaELBaseMechPod, CombatMech, BaseSecurityContraband ]
+  id: EridaELMechBoaPodevgen
+  parent: [ EridaELBaseMechPodevgen, CombatMech, BaseSecurityContraband ]
   name: Удав
   suffix: Под, Истребитель, Прото (Evgenimation)
   description: Быстрый, монёвренный истребитель Синдиката.
@@ -513,8 +513,8 @@
   - type: Anchorable
 
 - type: entity
-  id: EridaELMechBoaPodBattery
-  parent: EridaELMechBoaPod
+  id: EridaELMechBoaPodBatteryevgen
+  parent: EridaELMechBoaPodevgen
   suffix: Батарея, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -523,17 +523,17 @@
       - PowerCageHigh
 
 - type: entity
-  id: EridaELMechBoaPodFilled
-  parent: EridaELMechBoaPodBattery
+  id: EridaELMechBoaPodFilledevgen
+  parent: EridaELMechBoaPodBatteryevgen
   suffix: Батарея, Заполненный, Прото (Evgenimation)
   components:
   - type: Mech
     startingEquipment:
-      - EridaELWeaponMechCombatKineticL85
-      - EridaELWeaponMechCombatMissileVespera
+      - EridaELWeaponMechCombatKineticL85evgen
+      - EridaELWeaponMechCombatMissileVesperaevgen
 
 - type: entity
-  id: EridaELGunneryServerElCircuitboard
+  id: EridaELGunneryServerElCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: сервер контроля артиллерийских орудий
   suffix: Прото (Evgenimation)
@@ -541,20 +541,20 @@
   - type: Sprite
     state: security
   - type: MachineBoard
-    prototype: EridaELGunneryServerEl
+    prototype: EridaELGunneryServerElevgen
     stackRequirements:
       Glass: 10
       Steel: 10
       Manipulator: 4
 
 - type: entity
-  id: EridaELGunneryServerEl
+  id: EridaELGunneryServerElevgen
   parent: [GunneryServerBase]
   name: сервер контроля артиллерийских орудий
   suffix: Прото (Evgenimation)
   components:
   - type: Machine
-    board: EridaELGunneryServerElCircuitboard
+    board: EridaELGunneryServerElCircuitboardevgen
   - type: FireControlServer
     processingPower: 500
   - type: ApcPowerReceiver
@@ -569,7 +569,7 @@
 
 - type: entity
   parent: WallPlastitaniumDiagonalIndestructible
-  id: EridaELWallRivetedDiagonal
+  id: EridaELWallRivetedDiagonalevgen
   name: клёпаная стена
   suffix: диагональ, Прото (Evgenimation)
   components:
@@ -599,7 +599,7 @@
 
 - type: entity
   parent: WallPlastitanium
-  id: EridaELWallPlasclock
+  id: EridaELWallPlasclockevgen
   name: титанолатунная стена
   suffix: Прото (Evgenimation)
   components:
@@ -613,7 +613,7 @@
 
 - type: entity
   parent: WallPlastitaniumDiagonal
-  id: EridaELWallPlasclockDiagonal
+  id: EridaELWallPlasclockDiagonalevgen
   name: титанолатунная стена
   suffix: диагональ, Прото (Evgenimation)
   components:
@@ -628,7 +628,7 @@
 
 - type: entity
   parent: WallPlastitanium
-  id: EridaELWallMysteriousTanium
+  id: EridaELWallMysteriousTaniumevgen
   name: таинственнотитановая стена
   suffix: Прото (Evgenimation)
   description: Удерживает воздух внутри, а грейтайдеров снаружи.
@@ -650,7 +650,7 @@
 
 - type: entity
   parent: WallPlastitaniumDiagonal
-  id: EridaELWallMysteriousTaniumDiagonal
+  id: EridaELWallMysteriousTaniumDiagonalevgen
   name: таинственнотитановая стена
   description: Удерживает воздух внутри, а грейтайдеров снаружи.
   suffix: Диагональ, Прото (Evgenimation)
@@ -672,7 +672,7 @@
 
 - type: entity
   parent: WallDiagonalBase
-  id: EridaELWallShuttleDiagonal
+  id: EridaELWallShuttleDiagonalevgen
   name: стена шаттла
   suffix: Диагональ
   components:
@@ -747,7 +747,7 @@
 
 
 - type: entity
-  id: EridaELELGyroscopeMachineCircuitboard
+  id: EridaELELGyroscopeMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: продвинутый гироскоп
   suffix: Прото (Evgenimation)
@@ -755,14 +755,14 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELELGyroscope
+    prototype: EridaELELGyroscopeevgen
     stackRequirements:
       Manipulator: 8
       Steel: 5
       Glass: 4
 
 - type: entity
-  id: EridaELELGyroscope
+  id: EridaELELGyroscopeevgen
   parent: Gyroscope
   name: продвинутый гироскоп
   suffix: Прото (Evgenimation)
@@ -792,10 +792,10 @@
       shader: unshaded
       visible: false
   - type: Machine
-    board: EridaELELGyroscopeMachineCircuitboard
+    board: EridaELELGyroscopeMachineCircuitboardevgen
 
 - type: entity
-  id: EridaELOmniThrusterMachineCircuitboard
+  id: EridaELOmniThrusterMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: омни-двигатель
   suffix: Прото (Evgenimation)
@@ -803,13 +803,13 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELOmniThruster
+    prototype: EridaELOmniThrusterevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
-  id: EridaELOmniThruster
+  id: EridaELOmniThrusterevgen
   name: омни-двигатель
   suffix: Прото (Evgenimation)
   parent: [BaseThruster, ConstructibleMachine]
@@ -830,7 +830,7 @@
       visible: false
       offset: 0,1.5
   - type: Machine
-    board: EridaELOmniThrusterMachineCircuitboard
+    board: EridaELOmniThrusterMachineCircuitboardevgen
   - type: Destructible
     thresholds:
     - trigger:
@@ -863,7 +863,7 @@
 
 #СССП
 - type: entity
-  id: EridaELUSSPThrusterMachineCircuitboard
+  id: EridaELUSSPThrusterMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: ракетный двигатель СССП
   suffix: Прото (Evgenimation)
@@ -871,19 +871,19 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELUSSPThruster
+    prototype: EridaELUSSPThrusterevgen
     stackRequirements:
       Manipulator: 4
       Steel: 5
 
 - type: entity
-  id: EridaELUSSPThruster
+  id: EridaELUSSPThrusterevgen
   name: ракетный двигатель СССП
   suffix: Прото (Evgenimation)
   parent: Thruster
   components:
   - type: Machine
-    board: EridaELUSSPThrusterMachineCircuitboard
+    board: EridaELUSSPThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns/USSP_thruster.rsi
     layers:
@@ -900,7 +900,7 @@
       offset: 0, 1
 
 - type: entity
-  id: EridaELUSSPThrusterMediumMachineCircuitboard
+  id: EridaELUSSPThrusterMediumMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: большой ракетный двигатель СССП
   suffix: Прото (Evgenimation)
@@ -908,20 +908,20 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELUSSPThrusterMedium
+    prototype: EridaELUSSPThrusterMediumevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
   parent: [ThrusterLarge, ConstructibleMachine]
-  id: EridaELUSSPThrusterMedium
+  id: EridaELUSSPThrusterMediumevgen
   name: большой ракетный двигатель СССП
   suffix: Прото (Evgenimation)
   description: Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
   components:
   - type: Machine
-    board: EridaELUSSPThrusterMediumMachineCircuitboard
+    board: EridaELUSSPThrusterMediumMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns/USSP_thruster_large.rsi
     layers:
@@ -944,7 +944,7 @@
         Heat: 120
 
 - type: entity
-  id: EridaELUSSPOmniThrusterMachineCircuitboard
+  id: EridaELUSSPOmniThrusterMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: омни-двигатель СССП
   suffix: Прото (Evgenimation)
@@ -952,13 +952,13 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELUSSPOmniThruster
+    prototype: EridaELUSSPOmniThrusterevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
-  id: EridaELUSSPOmniThruster
+  id: EridaELUSSPOmniThrusterevgen
   name: омни-двигатель СССП
   suffix: Прото (Evgenimation)
   parent: [BaseThruster, ConstructibleMachine]
@@ -979,7 +979,7 @@
       visible: false
       offset: 0,1.5
   - type: Machine
-    board: EridaELUSSPOmniThrusterMachineCircuitboard
+    board: EridaELUSSPOmniThrusterMachineCircuitboardevgen
   - type: Thruster
     thrust: 1600
     burnShape: ["-0.3,0.5","0.2,1.6","0.8,1.6","1.3,0.5"]
@@ -989,7 +989,7 @@
 
 #Синдикат
 - type: entity
-  id: EridaELSyndicateThrusterMachineCircuitboard
+  id: EridaELSyndicateThrusterMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
@@ -997,24 +997,24 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELSyndicateThruster
+    prototype: EridaELSyndicateThrusterevgen
     stackRequirements:
       Manipulator: 4
       Steel: 5
 
 - type: entity
-  id: EridaELSyndicateThruster
+  id: EridaELSyndicateThrusterevgen
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   parent: Thruster
   components:
   - type: Machine
-    board: EridaELSyndicateThrusterMachineCircuitboard
+    board: EridaELSyndicateThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns2/syndicate_thruster.rsi
 
 - type: entity
-  id: EridaELSyndicateThrusterMediumMachineCircuitboard
+  id: EridaELSyndicateThrusterMediumMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
@@ -1022,58 +1022,58 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELSyndicateThrusterMedium
+    prototype: EridaELSyndicateThrusterMediumevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
   parent: [ThrusterLarge, ConstructibleMachine]
-  id: EridaELSyndicateThrusterMedium
+  id: EridaELSyndicateThrusterMediumevgen
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
   description: Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
   components:
   - type: Machine
-    board: EridaELSyndicateThrusterMediumMachineCircuitboard
+    board: EridaELSyndicateThrusterMediumMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns2/syndicate_thruster_large.rsi
 
 - type: entity
-  id: EridaELSyndicateOmniThrusterMachineCircuitboard
-  parent: EridaELOmniThrusterMachineCircuitboard
+  id: EridaELSyndicateOmniThrusterMachineCircuitboardevgen
+  parent: EridaELOmniThrusterMachineCircuitboardevgen
   name: омни-двигатель
   suffix: Прото (Evgenimation)
   components:
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELSyndicateOmniThruster
+    prototype: EridaELSyndicateOmniThrusterevgen
 
 - type: entity
-  id: EridaELSyndicateOmniThruster
+  id: EridaELSyndicateOmniThrusterevgen
   name: омни-двигатель
   suffix: Прото (Evgenimation)
-  parent: EridaELOmniThruster
+  parent: EridaELOmniThrusterevgen
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns2/syndicate_omni_thruster.rsi
   - type: Machine
-    board: EridaELSyndicateOmniThrusterMachineCircuitboard
+    board: EridaELSyndicateOmniThrusterMachineCircuitboardevgen
 
 - type: entity
-  id: EridaELSyndicateGyroscopeMachineCircuitboard
-  parent: EridaELELGyroscopeMachineCircuitboard
+  id: EridaELSyndicateGyroscopeMachineCircuitboardevgen
+  parent: EridaELELGyroscopeMachineCircuitboardevgen
   name: продвинутый гироскоп
   components:
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELSyndicateGyroscope
+    prototype: EridaELSyndicateGyroscopeevgen
 
 - type: entity
-  id: EridaELSyndicateGyroscope
-  parent: EridaELELGyroscope
+  id: EridaELSyndicateGyroscopeevgen
+  parent: EridaELELGyroscopeevgen
   name: продвинутый гироскоп
   components:
   - type: Sprite
@@ -1094,31 +1094,31 @@
       shader: unshaded
       visible: false
   - type: Machine
-    board: EridaELSyndicateGyroscopeMachineCircuitboard
+    board: EridaELSyndicateGyroscopeMachineCircuitboardevgen
 
 
 - type: entity
-  id: EridaELInteQThrusterMachineCircuitboard
+  id: EridaELInteQThrusterMachineCircuitboardevgen
   parent: ThrusterMachineCircuitboard
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   components:
   - type: MachineBoard
-    prototype: EridaELinteqThruster
+    prototype: EridaELinteqThrusterevgen
 
 - type: entity
-  id: EridaELinteqThruster
+  id: EridaELinteqThrusterevgen
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   parent: Thruster
   components:
   - type: Machine
-    board: EridaELInteQThrusterMachineCircuitboard
+    board: EridaELInteQThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns2/inteq_thruster.rsi
 
 - type: entity
-  id: EridaELinteqThrusterMediumMachineCircuitboard
+  id: EridaELinteqThrusterMediumMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
@@ -1126,52 +1126,52 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELinteqThrusterMedium
+    prototype: EridaELinteqThrusterMediumevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
   parent: [ThrusterLarge, ConstructibleMachine]
-  id: EridaELinteqThrusterMedium
+  id: EridaELinteqThrusterMediumevgen
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
   description: Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
   components:
   - type: Machine
-    board: EridaELinteqThrusterMediumMachineCircuitboard
+    board: EridaELinteqThrusterMediumMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns2/inteq_thruster_large.rsi
 
 - type: entity
-  id: EridaELinteqOmniThrusterMachineCircuitboard
-  parent: EridaELOmniThrusterMachineCircuitboard
+  id: EridaELinteqOmniThrusterMachineCircuitboardevgen
+  parent: EridaELOmniThrusterMachineCircuitboardevgen
   components:
   - type: MachineBoard
-    prototype: EridaELinteqOmniThruster
+    prototype: EridaELinteqOmniThrusterevgen
 
 - type: entity
-  id: EridaELinteqOmniThruster
-  parent: EridaELOmniThruster
+  id: EridaELinteqOmniThrusterevgen
+  parent: EridaELOmniThrusterevgen
   components:
   - type: Machine
-    board: EridaELinteqOmniThrusterMachineCircuitboard
+    board: EridaELinteqOmniThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns2/inteq_omni_thruster.rsi
 
 - type: entity
-  id: EridaELInteQGyroscopeMachineCircuitboard
-  parent: EridaELELGyroscopeMachineCircuitboard
+  id: EridaELInteQGyroscopeMachineCircuitboardevgen
+  parent: EridaELELGyroscopeMachineCircuitboardevgen
   name: продвинутый гироскоп
   components:
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELInteQGyroscope
+    prototype: EridaELInteQGyroscopeevgen
 
 - type: entity
-  id: EridaELInteQGyroscope
-  parent: EridaELELGyroscope
+  id: EridaELInteQGyroscopeevgen
+  parent: EridaELELGyroscopeevgen
   name: продвинутый гироскоп
   components:
   - type: Sprite
@@ -1192,31 +1192,31 @@
       shader: unshaded
       visible: false
   - type: Machine
-    board: EridaELInteQGyroscopeMachineCircuitboard
+    board: EridaELInteQGyroscopeMachineCircuitboardevgen
 
 
 - type: entity
-  id: EridaELMercenariesThrusterMachineCircuitboard
+  id: EridaELMercenariesThrusterMachineCircuitboardevgen
   parent: ThrusterMachineCircuitboard
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   components:
   - type: MachineBoard
-    prototype: EridaELMercenariesThruster
+    prototype: EridaELMercenariesThrusterevgen
 
 - type: entity
-  id: EridaELMercenariesThruster
+  id: EridaELMercenariesThrusterevgen
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   parent: Thruster
   components:
   - type: Machine
-    board: EridaELMercenariesThrusterMachineCircuitboard
+    board: EridaELMercenariesThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns3/mercenary_thruster.rsi
 
 - type: entity
-  id: EridaELMercenariesThrusterMediumMachineCircuitboard
+  id: EridaELMercenariesThrusterMediumMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
@@ -1224,62 +1224,62 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELMercenariesThrusterMedium
+    prototype: EridaELMercenariesThrusterMediumevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
   parent: [ThrusterLarge, ConstructibleMachine]
-  id: EridaELMercenariesThrusterMedium
+  id: EridaELMercenariesThrusterMediumevgen
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
   description: Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
   components:
   - type: Machine
-    board: EridaELMercenariesThrusterMediumMachineCircuitboard
+    board: EridaELMercenariesThrusterMediumMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns3/mercenary_thruster_large.rsi
 
 - type: entity
-  id: EridaELMercenariesOmniThrusterMachineCircuitboard
-  parent: EridaELOmniThrusterMachineCircuitboard
+  id: EridaELMercenariesOmniThrusterMachineCircuitboardevgen
+  parent: EridaELOmniThrusterMachineCircuitboardevgen
   components:
   - type: MachineBoard
-    prototype: EridaELMercenariesOmniThruster
+    prototype: EridaELMercenariesOmniThrusterevgen
 
 - type: entity
-  id: EridaELMercenariesOmniThruster
-  parent: EridaELOmniThruster
+  id: EridaELMercenariesOmniThrusterevgen
+  parent: EridaELOmniThrusterevgen
   components:
   - type: Machine
-    board: EridaELMercenariesOmniThrusterMachineCircuitboard
+    board: EridaELMercenariesOmniThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns3/mercenary_omni_thruster.rsi
 
 
 - type: entity
-  id: EridaELPiratesThrusterMachineCircuitboard
+  id: EridaELPiratesThrusterMachineCircuitboardevgen
   parent: ThrusterMachineCircuitboard
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   components:
   - type: MachineBoard
-    prototype: EridaELPiratesThruster
+    prototype: EridaELPiratesThrusterevgen
 
 - type: entity
-  id: EridaELPiratesThruster
+  id: EridaELPiratesThrusterevgen
   name: ракетный двигатель
   suffix: Прото (Evgenimation)
   parent: Thruster
   components:
   - type: Machine
-    board: EridaELPiratesThrusterMachineCircuitboard
+    board: EridaELPiratesThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns3/pirates_thruster.rsi
 
 - type: entity
-  id: EridaELPiratesThrusterMediumMachineCircuitboard
+  id: EridaELPiratesThrusterMediumMachineCircuitboardevgen
   parent: BaseMachineCircuitboard
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
@@ -1287,43 +1287,43 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: EridaELPiratesThrusterMedium
+    prototype: EridaELPiratesThrusterMediumevgen
     stackRequirements:
       Manipulator: 8
       Steel: 15
 
 - type: entity
   parent: [ThrusterLarge, ConstructibleMachine]
-  id: EridaELPiratesThrusterMedium
+  id: EridaELPiratesThrusterMediumevgen
   name: большой ракетный двигатель
   suffix: Прото (Evgenimation)
   description: Ну и ну, мне определенно не стоит совать туда свою голову. Тем не менее...
   components:
   - type: Machine
-    board: EridaELPiratesThrusterMediumMachineCircuitboard
+    board: EridaELPiratesThrusterMediumMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns3/pirates_thruster_large.rsi
 
 - type: entity
-  id: EridaELPiratesOmniThrusterMachineCircuitboard
-  parent: EridaELOmniThrusterMachineCircuitboard
+  id: EridaELPiratesOmniThrusterMachineCircuitboardevgen
+  parent: EridaELOmniThrusterMachineCircuitboardevgen
   components:
   - type: MachineBoard
-    prototype: EridaELPiratesOmniThruster
+    prototype: EridaELPiratesOmniThrusterevgen
 
 - type: entity
-  id: EridaELPiratesOmniThruster
-  parent: EridaELOmniThruster
+  id: EridaELPiratesOmniThrusterevgen
+  parent: EridaELOmniThrusterevgen
   components:
   - type: Machine
-    board: EridaELPiratesOmniThrusterMachineCircuitboard
+    board: EridaELPiratesOmniThrusterMachineCircuitboardevgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns3/pirates_omni_thruster.rsi
 
 
 - type: entity
   parent: [ BaseComputerCircuitboard, BaseMinorContraband ]
-  id: EridaELInteQShuttleConsoleCircuitboard
+  id: EridaELInteQShuttleConsoleCircuitboardevgen
   name: консоль управления шаттлом InteQ
   suffix: Прото (Evgenimation)
   description: Консольная плата для консоли управления шаттлом InteQ.
@@ -1331,11 +1331,11 @@
   - type: Sprite
     state: cpu_supply
   - type: ComputerBoard
-    prototype: EridaELComputerShuttleInteQ
+    prototype: EridaELComputerShuttleInteQevgen
 
 - type: entity
   parent: BaseComputerShuttle
-  id: EridaELComputerShuttleInteQ
+  id: EridaELComputerShuttleInteQevgen
   name: консоль управления шаттлом InteQ
   suffix: Прото (Evgenimation)
   description: Используется для пилотирования корабля InteQ.
@@ -1361,11 +1361,11 @@
     energy: 1.6
     color: "#fda502"
   - type: Computer
-    board: EridaELInteQShuttleConsoleCircuitboard
+    board: EridaELInteQShuttleConsoleCircuitboardevgen
 
 
 - type: entity
-  id: EridaELWeaponShuttleKineticContemplator
+  id: EridaELWeaponShuttleKineticContemplatorevgen
   name: RG-O-460mm "Созерцатель"
   suffix: Прото (Evgenimation)
   parent: BallisticArtilleryUnanchorable
@@ -1436,7 +1436,7 @@
     powerUseActive: 0
   - type: Actions
   - type: BatteryAmmoProvider
-    proto: EridaELShipRailgunProjectile
+    proto: EridaELShipRailgunProjectileevgen
     fireCost: 6000
   - type: RadarBlip
     radarColor: "#FF0000"
@@ -1449,7 +1449,7 @@
 
 
 - type: entity
-  id: EridaELWeaponShuttleKineticDravon
+  id: EridaELWeaponShuttleKineticDravonevgen
   name: ADBP-7 DRAVON 57mm Autocannon
   parent: BallisticArtillery
   description: A single-barrel autocannon made by Aetherion Dynamics. High fire rate, but relatively low impact. Can be remotely activated, or linked up to a GCS.
@@ -1496,7 +1496,7 @@
     powerLoad: 970
 
 - type: entity
-  id: EridaELWeaponShuttleKineticKargil
+  id: EridaELWeaponShuttleKineticKargilevgen
   name: Kargil 203mm cannon
   parent: BallisticArtilleryUnanchorable
   description: A single barrelled, medium-heavy artillery cannon. Can be remotely activated, or linked up to a GCS.
@@ -1556,7 +1556,7 @@
     shipClass: Medium
 
 - type: entity
-  id: EridaELWeaponShuttleKineticCyrexa
+  id: EridaELWeaponShuttleKineticCyrexaevgen
   name: артиллерийское орудие сайрекса
   parent: BallisticArtilleryUnanchorable
   components:
@@ -1619,7 +1619,7 @@
     shipClass: Medium
 
 - type: entity
-  id: EridaELWeaponShuttleKineticBofors
+  id: EridaELWeaponShuttleKineticBoforsevgen
   name: артиллерийское орудие бофорс
   parent: BallisticArtilleryUnanchorable
   components:
@@ -1678,10 +1678,10 @@
     shipClass: Medium
 
 - type: entity
-  id: EridaELWeaponShuttleKineticBoforsSynd
+  id: EridaELWeaponShuttleKineticBoforsSyndevgen
   name: артиллерийское орудие кровавый-бофорс
   suffix: Прото (Evgenimation)
-  parent: EridaELWeaponShuttleKineticBofors
+  parent: EridaELWeaponShuttleKineticBoforsevgen
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns/MONO.rsi
@@ -1693,7 +1693,7 @@
     scale: 3.5
 
 - type: entity
-  id: EridaELWeaponShuttleKineticHades
+  id: EridaELWeaponShuttleKineticHadesevgen
   name: артиллерийское орудие Аид
   parent: BallisticArtilleryUnanchorable
   components:
@@ -1756,10 +1756,10 @@
     shipClass: Heavy
 
 - type: entity
-  id: EridaELWeaponShuttleKineticHadesSynd
+  id: EridaELWeaponShuttleKineticHadesSyndevgen
   name: артиллерийское орудие кровавый-Аид
   suffix: Прото (Evgenimation)
-  parent: EridaELWeaponShuttleKineticHades
+  parent: EridaELWeaponShuttleKineticHadesevgen
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ShuttleGuns/MONO.rsi
@@ -1771,7 +1771,7 @@
     scale: 3.5
 
 - type: entity
-  id: EridaELWeaponShuttleKineticAK570Synd
+  id: EridaELWeaponShuttleKineticAK570Syndevgen
   name: спаренная артустановка синдиката AK570
   suffix: Прото (Evgenimation)
   parent: WeaponShuttleKineticAK570
@@ -1785,9 +1785,9 @@
     scale: 1.5
 
 - type: entity
-  id: EridaELWeaponShuttleKineticCerberus
+  id: EridaELWeaponShuttleKineticCerberusevgen
   name: плазменное орудие Цербер
-  parent: EridaELWeaponShuttleKineticCyrexa
+  parent: EridaELWeaponShuttleKineticCyrexaevgen
   components:
   - type: ApcPowerReceiver
     powerLoad: 13500
@@ -1799,20 +1799,20 @@
     - state: cerberus
     scale: 1, 1
   - type: BatteryAmmoProvider
-    proto: EridaELShipCerberusProjectile
+    proto: EridaELShipCerberusProjectileevgen
     fireCost: 6000
   - type: RadarBlip
     radarColor: "#03FC9D"
     scale: 2
 
 - type: entity
-  id: EridaELShipCerberusProjectile
+  id: EridaELShipCerberusProjectileevgen
   name: Cerberus 220mm projectile
   parent: BaseBulletTrigger
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
-    impactEffect: EridaELBulletImpactEffectSyndLaser
+    impactEffect: EridaELBulletImpactEffectSyndLaserevgen
     damage:
       types:
         Structural: 6500
@@ -1840,11 +1840,11 @@
     maxIntensity: 1150
   - type: GatheringProjectile
   - type: Ammo
-    muzzleFlash: EridaELMuzzleFlashEffectSyndLaser
+    muzzleFlash: EridaELMuzzleFlashEffectSyndLaserevgen
 
 - type: entity
   parent: MuzzleFlashEffect
-  id: EridaELMuzzleFlashEffectSyndLaser
+  id: EridaELMuzzleFlashEffectSyndLaserevgen
   categories: [ HideSpawnMenu ]
   components:
   - type: PointLight
@@ -1862,7 +1862,7 @@
       state: energysynd
 
 - type: entity
-  id: EridaELBulletImpactEffectSyndLaser
+  id: EridaELBulletImpactEffectSyndLaserevgen
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
@@ -1881,7 +1881,7 @@
     - HideContextMenu
 
 - type: entity
-  id: EridaELShipRailgunProjectile
+  id: EridaELShipRailgunProjectileevgen
   name: M381 CHARON 280mm 75.25 kg slug
   parent: BaseBulletTrigger
   categories: [ HideSpawnMenu ]
