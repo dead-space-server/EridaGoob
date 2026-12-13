@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "OFFICER-icon"
+    },
+    {
+      "name": "OFFICER-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "OFFICER-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "OFFICER-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "OFFICERInteQ-icon"
+    },
+    {
+      "name": "OFFICERInteQ-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

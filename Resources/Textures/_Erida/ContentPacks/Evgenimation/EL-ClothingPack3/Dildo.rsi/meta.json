@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-3.0",
+    "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "DragonDildo"
+        },
+        {
+            "name": "EquineDildo"
+        },
+        {
+            "name": "HumanDildo"
+        },
+        {
+            "name": "VulpDildo"
+        }
+    ]
+}

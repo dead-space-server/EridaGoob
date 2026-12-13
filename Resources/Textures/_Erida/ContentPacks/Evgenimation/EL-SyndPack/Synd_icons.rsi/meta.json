@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+    "size": {
+        "x": 8,
+        "y": 8
+    },
+    "states": [
+        {
+            "name": "interdyne-commander"
+        },
+        {
+            "name": "interdyne-corpsman"
+        },
+        {
+            "name": "interdyne-operative"
+        }
+    ]
+}

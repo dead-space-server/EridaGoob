@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "black-icon"
+    },
+    {
+      "name": "black-equipped-FEET",
+      "directions": 4
+    },
+    {
+      "name": "blue-icon"
+    },
+    {
+      "name": "blue-equipped-FEET",
+      "directions": 4
+    },
+    {
+      "name": "red-icon"
+    },
+    {
+      "name": "red-equipped-FEET",
+      "directions": 4
+    },
+    {
+      "name": "white-icon"
+    },
+    {
+      "name": "white-equipped-FEET",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

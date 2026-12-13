@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by DVDPlayerOfDiscordFame (github) for Impstation.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+    "states": [
+        {
+            "name": "heavypurp"
+        },
+        {
+            "name": "heavy"
+        },
+        {
+            "name": "heavysynd"
+        },
+        {
+            "name": "purp",
+            "delays": [
+                [
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ]
+            ]
+        },
+        {
+            "name": "red",
+            "delays": [
+                [
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ]
+            ]
+        },
+        {
+            "name": "synd",
+            "delays": [
+                [
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ]
+            ]
+        },
+        {
+            "name": "energypurp",
+            "delays": [
+                [
+                    0.05,
+                    0.05,
+                    0.05,
+                    1.00
+                ]
+            ]
+        },
+        {
+            "name": "energy",
+            "delays": [
+                [
+                    0.05,
+                    0.05,
+                    0.05,
+                    1.00
+                ]
+            ]
+        },
+        {
+            "name": "energysynd",
+            "delays": [
+                [
+                    0.05,
+                    0.05,
+                    0.05,
+                    1.00
+                ]
+            ]
+        }
+    ]
+}

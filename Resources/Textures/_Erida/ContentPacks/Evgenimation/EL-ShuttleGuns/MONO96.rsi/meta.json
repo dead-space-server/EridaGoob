@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by zeranov",
+  "size": {
+    "x": 96,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "apollo"
+    },
+    {
+      "name": "charon"
+    },
+    {
+      "name": "harbringer"
+    },
+    {
+      "name": "scylla"
+    },
+    {
+      "name": "reaper"
+    },
+    {
+      "name": "hydra"
+    },
+    {
+      "name": "t241"
+    }
+  ]
+}

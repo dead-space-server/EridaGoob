@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "ADMIRAL-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "ADMIRAL-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "ADMIRAL-icon"
+        },
+        {
+            "name": "ADMIRAL-inhand-left",
+            "directions": 4
+        }
+    ]
+}

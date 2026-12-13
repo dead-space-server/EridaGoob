@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "size": {
+    "x": 192,
+    "y": 192
+  },
+  "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+  "license": "CC-BY-SA-3.0",
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "thrust"
+    }
+  ]
+}

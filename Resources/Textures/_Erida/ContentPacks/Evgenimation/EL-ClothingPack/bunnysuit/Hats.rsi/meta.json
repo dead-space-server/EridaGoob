@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "fox-icon"
+        },
+        {
+            "name": "fox-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "bunny-icon"
+        },
+        {
+            "name": "bunny-equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "cat-icon"
+        },
+        {
+            "name": "cat-equipped-HELMET",
+            "directions": 4
+        }
+    ]
+}

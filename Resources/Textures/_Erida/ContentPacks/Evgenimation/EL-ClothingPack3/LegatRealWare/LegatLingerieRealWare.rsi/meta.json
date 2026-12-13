@@ -1,0 +1,25 @@
+{
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "Top_UNDERWEART",
+      "directions": 4
+    },
+    {
+      "name": "Top_icon"
+    },
+    {
+      "name": "Bottom_UNDERWEART",
+      "directions": 4
+    },
+    {
+      "name": "Bottom_icon"
+    }
+  ]
+}

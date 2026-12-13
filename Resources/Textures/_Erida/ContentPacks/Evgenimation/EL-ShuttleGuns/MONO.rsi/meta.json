@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by zeranov",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "dymere"
+    },
+    {
+      "name": "thanatos"
+    },
+    {
+      "name": "kargil"
+    },
+    {
+      "name": "bofors"
+    },
+    {
+      "name": "cyrexa"
+    },
+    {
+      "name": "hades"
+    },
+    {
+      "name": "leviathan"
+    },
+    {
+      "name": "bofors_s"
+    },
+    {
+      "name": "hades_s"
+    }
+  ]
+}

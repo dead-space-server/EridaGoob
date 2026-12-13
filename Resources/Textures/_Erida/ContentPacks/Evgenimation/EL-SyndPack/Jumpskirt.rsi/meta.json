@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+	  {
+      "name": "ATMOS-icon"
+    },
+    {
+      "name": "ATMOS-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "ATMOS-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ATMOS-inhand-right",
+      "directions": 4
+    },
+	  {
+      "name": "CHEM-icon"
+    },
+    {
+      "name": "CHEM-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "CHEM-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "CHEM-inhand-right",
+      "directions": 4
+    },
+	  {
+      "name": "ENGI-icon"
+    },
+    {
+      "name": "ENGI-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "ENGI-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ENGI-inhand-right",
+      "directions": 4
+    },
+	  {
+      "name": "MED-icon"
+    },
+    {
+      "name": "MED-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "MED-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "MED-inhand-right",
+      "directions": 4
+    },
+	  {
+      "name": "PARA-icon"
+    },
+    {
+      "name": "PARA-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "PARA-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "PARA-inhand-right",
+      "directions": 4
+    },
+	  {
+      "name": "ROBO-icon"
+    },
+    {
+      "name": "ROBO-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "ROBO-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ROBO-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "SCI-icon"
+    },
+    {
+      "name": "SCI-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "SCI-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "SCI-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "OFFICER-icon"
+    },
+    {
+      "name": "OFFICER-equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "OFFICER-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "OFFICER-inhand-right",
+      "directions": 4
+    }
+  ]
+}

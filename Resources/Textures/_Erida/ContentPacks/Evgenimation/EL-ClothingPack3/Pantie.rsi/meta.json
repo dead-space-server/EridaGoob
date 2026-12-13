@@ -1,0 +1,32 @@
+{
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Content created by Hp. . ., sprites by Evgenimation",
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "Bottom_egyptian-UNDERWEART",
+      "directions": 4
+    },
+    {
+      "name": "Bottom_egyptian-icon"
+    },
+    {
+      "name": "Bottom_egyptian2-UNDERWEART",
+      "directions": 4
+    },
+    {
+      "name": "Bottom_egyptian2-icon"
+    },
+    {
+      "name": "Bottom_neko-UNDERWEART",
+      "directions": 4
+    },
+    {
+      "name": "Bottom_neko-icon"
+    }
+  ]
+}

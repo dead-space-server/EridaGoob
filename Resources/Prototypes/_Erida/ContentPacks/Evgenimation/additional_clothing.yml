@@ -1,0 +1,117 @@
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: MIT
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUnderwearBodysuitBunny
+  name: боди «Зайчик»
+  suffix: Evgenimation
+  components:
+  - type: Sprite
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/bunny.rsi
+    state: icon
+  - type: Item
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/bunny.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Clothing
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/bunny.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEAR
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUnderwearBodysuitCat
+  name: боди «Кошечка»
+  suffix: Evgenimation
+  components:
+  - type: Sprite
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/cat.rsi
+    state: icon
+  - type: Item
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/cat.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Clothing
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/cat.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEAR
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUnderwearBodysuitFox
+  name: боди «Лисичка»
+  suffix: Evgenimation
+  components:
+  - type: Sprite
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/fox.rsi
+    state: icon
+  - type: Item
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/fox.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Clothing
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/fox.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEAR
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformSweaterRainbow
+  name: радужный свитер
+  suffix: Evgenimation
+  components:
+  - type: Sprite
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/sweater/sweaterrainbow.rsi
+  - type: Clothing
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/sweater/sweaterrainbow.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: EridaELClothingOuterRibbonRed
+  name: красный бант
+  suffix: Evgenimation
+  components:
+  - type: Sprite
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/bow.rsi
+    state: RED-icon
+  - type: Item
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/bow.rsi
+    inhandVisuals:
+      left:
+      - state: RED-inhand-left
+      right:
+      - state: RED-inhand-right
+  - type: Clothing
+    sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/bow.rsi
+    slots:
+    - outerClothing
+    - belt
+    clothingVisuals:
+      outerClothing:
+      - state: RED-equipped-OUTERCLOTHING
+      belt:
+      - state: RED-equipped-BELT
+
+- type: entity
+  parent: [ClothingNeckBase, BaseSyndicateContraband]
+  id: EridaELClothingNeckCloakSyndicateAdmiral
+  name: плащ адмирала Синдиката
+  suffix: Evgenimation
+  components:
+  - type: Sprite
+    sprite: _Erida/ContentPacks/Evgenimation/EL-SyndPack/syndicate_admiral.rsi
+  - type: Clothing
+    sprite: _Erida/ContentPacks/Evgenimation/EL-SyndPack/syndicate_admiral.rsi

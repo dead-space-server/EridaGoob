@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by zeranov",
+  "size": {
+    "x": 48,
+    "y": 48
+  },
+  "states": [
+    {
+      "name": "cerberus"
+    },
+    {
+      "name": "tarnyx"
+    },
+    {
+      "name": "artillery_s"
+    },
+    {
+      "name": "dravon"
+    },
+    {
+      "name": "t54"
+    }
+  ]
+}
