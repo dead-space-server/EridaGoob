@@ -45,7 +45,7 @@
 
 - type: entity
   parent: RubberStampWarden
-  id: EridaELRubberStampInteQevgen
+  id: EridaELRubberStampInteQ_evgen
   name: InteQ rubber stamp
   components:
   - type: Stamp
@@ -56,7 +56,7 @@
     state: stamp-inteq
 
 - type: entity
-  id: EridaELInteQRCDevgen
+  id: EridaELInteQRCD_evgen
   parent: [RCDRechargingCE, BaseMajorContraband ]
   name: РСУ InteQ
   suffix: Прото (Evgenimation)
@@ -73,7 +73,7 @@
 
 - type: entity
   parent: [BaseHypospray, BaseMajorContraband]
-  id: EridaELinteqhypoevgen
+  id: EridaELinteqhypo_evgen
   name: гипоспрей InteQ
   suffix:  Прото (Evgenimation)
   description: Функции как у боевого гипоспрея за исключением отсутствия возможности прицепить на ремень.
@@ -102,7 +102,7 @@
     solutionName: hypospray
 
 - type: entity
-  id: EridaELInteQJetpackVoidevgen
+  id: EridaELInteQJetpackVoid_evgen
   parent: [BaseJetpack, BaseMinorContraband]
   name: ударный пустотный джетпак InteQ
   suffix: Пустой, Прото (Evgenimation)
@@ -119,8 +119,8 @@
       - Belt
 
 - type: entity
-  id: EridaELInteQJetpackVoidFilledevgen
-  parent: EridaELInteQJetpackVoidevgen
+  id: EridaELInteQJetpackVoidFilled_evgen
+  parent: EridaELInteQJetpackVoid_evgen
   name: ударный пустотный джетпак InteQ
   suffix: Полный, Прото (Evgenimation)
   components:
@@ -136,7 +136,7 @@
 
 - type: entity
   parent: [ClothingShoesBootsMagSyndie, BaseMinorContraband]
-  id: EridaELClothingShoesBootsMagInteQevgen
+  id: EridaELClothingShoesBootsMagInteQ_evgen
   name: оранжево-чёрные магнитные сапоги
   suffix: Прото (Evgenimation)
   description: Созданные по технологии реверс-инжиниринга магнитные сапоги с встроенными ускорителями. Вмещают 0,75 Л газа.
@@ -149,7 +149,7 @@
 
 - type: entity
   parent: [ CigPackBase, BaseMajorContraband ] # Erida edit
-  id: EridaELCigPackInteQevgen
+  id: EridaELCigPackInteQ_evgen
   name: пачка сигарет Интек
   description: Пачка элитных сигарет. На сигаретах есть кнопки с запахом виски и пороха.
   components:
@@ -165,7 +165,7 @@
 
 - type: entity
   parent: [ ClothingNeckBase, ClothingOuterArmorBasic ]
-  id: EridaELClothingNeckCloakInteQFormalevgen
+  id: EridaELClothingNeckCloakInteQFormal_evgen
   name: торжественный плащ InteQ
   suffix: Прото (Evgenimation)
   components:
@@ -187,7 +187,7 @@
 
 - type: entity
   parent: Airlock
-  id: EridaELAirlockHatchInteQevgen
+  id: EridaELAirlockHatchInteQ_evgen
   suffix: Интек
   name: коричневый герметичный люк
   description: Защищает, довольно хорошо.
@@ -199,7 +199,7 @@
 
 - type: entity
   parent: AirlockGlass
-  id: EridaELAirlockHatchInteQGlassevgen
+  id: EridaELAirlockHatchInteQGlass_evgen
   suffix: Интек
   name: коричневый стеклянный люк
   components:
@@ -210,7 +210,7 @@
 
 - type: entity
   parent: Airlock
-  id: EridaELAirlockHatchInteQMedicalevgen
+  id: EridaELAirlockHatchInteQMedical_evgen
   suffix: Интек Медицинский, Прото (Evgenimation)
   name: коричневый герметичный люк
   description: Защищает, довольно хорошо.
@@ -221,8 +221,8 @@
     time: 10
 
 - type: entity
-  parent: EridaELAirlockHatchInteQMedicalevgen
-  id: EridaELAirlockHatchInteQMedicalVanguardLockedevgen
+  parent: EridaELAirlockHatchInteQMedical_evgen
+  id: EridaELAirlockHatchInteQMedicalVanguardLocked_evgen
   suffix: Интек Медицинский, Авангард, Закрыт, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -231,7 +231,7 @@
 
 - type: entity
   parent: AirlockGlass
-  id: EridaELAirlockHatchInteQMedicalGlassevgen
+  id: EridaELAirlockHatchInteQMedicalGlass_evgen
   suffix: Интек Медицинский, Прото (Evgenimation)
   name: коричневый стеклянный люк
   description: Интек Медицинский, Прото (Evgenimation)
@@ -242,8 +242,8 @@
     time: 10
 
 - type: entity
-  parent: EridaELAirlockHatchInteQMedicalGlassevgen
-  id: EridaELAirlockHatchInteQMedicalGlassVanguardLockedevgen
+  parent: EridaELAirlockHatchInteQMedicalGlass_evgen
+  id: EridaELAirlockHatchInteQMedicalGlassVanguardLocked_evgen
   suffix:  Интек Медицинский, Авангард, Закрыт, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -252,7 +252,7 @@
 
 - type: entity
   parent: Airlock
-  id: EridaELAirlockHatchInteQLeaderevgen
+  id: EridaELAirlockHatchInteQLeader_evgen
   suffix: Интек лидер
   name: коричневый герметичный люк
   description: Защищает, довольно хорошо.
@@ -263,8 +263,8 @@
     time: 10
 
 - type: entity
-  parent: EridaELAirlockHatchInteQLeaderevgen
-  id: EridaELAirlockHatchInteQVanguardLeaderLockedevgen
+  parent: EridaELAirlockHatchInteQLeader_evgen
+  id: EridaELAirlockHatchInteQVanguardLeaderLocked_evgen
   suffix: Интек, Авангард лидер, Закрыт
   components:
   - type: ContainerFill
@@ -273,7 +273,7 @@
 
 - type: entity
   parent: AirlockGlass
-  id: EridaELAirlockHatchInteQGlassLeaderevgen
+  id: EridaELAirlockHatchInteQGlassLeader_evgen
   suffix: Интек лидер, Прото (Evgenimation)
   name: коричневый стеклянный люк
   components:
@@ -283,8 +283,8 @@
     time: 10
 
 - type: entity
-  parent: EridaELAirlockHatchInteQGlassLeaderevgen
-  id: EridaELAirlockHatchInteQGlassVanguardLeaderLockedevgen
+  parent: EridaELAirlockHatchInteQGlassLeader_evgen
+  id: EridaELAirlockHatchInteQGlassVanguardLeaderLocked_evgen
   suffix:  Интек, Авангард лидер, Закрыт, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -293,7 +293,7 @@
 
 - type: entity
   parent: AirlockShuttle
-  id: EridaELAirlockShuttleInteQevgen
+  id: EridaELAirlockShuttleInteQ_evgen
   name: стыковочный шлюз
   suffix: Стыковочный, Прото (Evgenimation)
   components:
@@ -301,8 +301,8 @@
     sprite:  _Erida/ContentPacks/Evgenimation/EL-SyndPack4/shuttle_inteq.rsi
 
 - type: entity
-  parent: EridaELAirlockShuttleInteQevgen
-  id: EridaELAirlockExternalShuttleInteQLockedevgen
+  parent: EridaELAirlockShuttleInteQ_evgen
+  id: EridaELAirlockExternalShuttleInteQLocked_evgen
   suffix: Стыковочный, Интек, Авангард, Закрыт, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -310,7 +310,7 @@
       board: [ DoorElectronicsInteQVanguard ]
 
 - type: entity
-  id: EridaELAirlockGlassShuttleInteQevgen
+  id: EridaELAirlockGlassShuttleInteQ_evgen
   parent: AirlockGlassShuttle
   name: стыковочный шлюз
   suffix: Стыковочный, Стеклянный, Прото (Evgenimation)
@@ -319,8 +319,8 @@
     sprite: _Erida/ContentPacks/Evgenimation/EL-SyndPack4/shuttle_glass_inteq.rsi
 
 - type: entity
-  parent: EridaELAirlockGlassShuttleInteQevgen
-  id: EridaELAirlockExternalGlassShuttleInteQLockedevgen
+  parent: EridaELAirlockGlassShuttleInteQ_evgen
+  id: EridaELAirlockExternalGlassShuttleInteQLocked_evgen
   suffix: Стыковочный, Интек, Авангард, Закрыт, Стеклянный, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -330,7 +330,7 @@
 - type: entity
   parent: WindoorSecurePlasma
   name: плазменное раздвижное бронеокно
-  id: EridaELPlasmaWindoorSecureInteQLockedevgen
+  id: EridaELPlasmaWindoorSecureInteQLocked_evgen
   suffix: Интек, Авангард, Закрыт, Плазма, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -340,7 +340,7 @@
 - type: entity
   parent: WindoorSecure
   name: раздвижное бронеокно
-  id: EridaELWindoorSecureInteQLockedevgen
+  id: EridaELWindoorSecureInteQLocked_evgen
   suffix: Интек, Авангард, Закрыт, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -349,7 +349,7 @@
 
 - type: entity
   parent: [ ClothingOuterHardsuitSyndie, BaseMajorContraband ]
-  id: EridaELClothingOuterHardsuitSyndicateInteQevgen
+  id: EridaELClothingOuterHardsuitSyndicateInteQ_evgen
   name: скафандр синдиката InteQ
   suffix: Прото (Evgenimation)
   description: Старый добрый скафандр ядерного оперативника в цветах InteQ.
@@ -371,11 +371,11 @@
       - state: equipped-OUTERCLOTHING
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
-      head: EridaELClothingHeadHelmetHardsuitSyndicateInteQevgen
+      head: EridaELClothingHeadHelmetHardsuitSyndicateInteQ_evgen
 
 - type: entity
   parent: [ ClothingHeadHelmetHardsuitSyndie, BaseMajorContraband ]
-  id: EridaELClothingHeadHelmetHardsuitSyndicateInteQevgen
+  id: EridaELClothingHeadHelmetHardsuitSyndicateInteQ_evgen
   name: шлем скафандра синдиката InteQ
   suffix: Прото (Evgenimation)
   description: Вариант шлема скафандра синдиката, перекрашенный в цвета InteQ для обеспечения исключительной огнестойкости и защиты от давления.
@@ -391,7 +391,7 @@
 
 - type: entity
   parent: ClothingEyesGogglessInteQ
-  id: EridaELClothingEyesGogglessMedInteQevgen
+  id: EridaELClothingEyesGogglessMedInteQ_evgen
   name: жёлтый медицинский визор InteQ
   suffix: Прото (Evgenimation)
   description: Используется для обеспечения элементарного прикрытия глаз. Улучшенная защита блокирует многие вспышки.
@@ -402,7 +402,7 @@
   - type: ShowHealthBars
 
 - type: entity
-  id: EridaELMechHermesInteQevgen
+  id: EridaELMechHermesInteQ_evgen
   parent: [ BaseMech, CombatMech, BaseSyndicateAnchoredContraband ]
   name: Гермес
   suffix: Прото (Evgenimation)
@@ -454,8 +454,8 @@
     price: 15000 # Some respect if you steal one of these.
 
 - type: entity
-  id: EridaELMechHermesInteQBatteryevgen
-  parent: EridaELMechHermesInteQevgen
+  id: EridaELMechHermesInteQBattery_evgen
+  parent: EridaELMechHermesInteQ_evgen
   suffix: Батарея, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -464,8 +464,8 @@
       - PowerCellHyper
 
 - type: entity
-  id: EridaELMechHermesInteQFilledevgen
-  parent: EridaELMechHermesInteQBatteryevgen
+  id: EridaELMechHermesInteQFilled_evgen
+  parent: EridaELMechHermesInteQBattery_evgen
   suffix: Батарея, Заполненный, Прото (Evgenimation)
   components:
   - type: Mech
@@ -476,7 +476,7 @@
       - WeaponMechCombatTeslaCannon
 
 - type: entity
-  id: EridaELMechAresInteQevgen
+  id: EridaELMechAresInteQ_evgen
   parent: [ BaseMech, CombatMech, BaseMinorContraband ]
   name: Арес
   suffix: Прото (Evgenimation)
@@ -528,7 +528,7 @@
     price: 30000 # Some respect if you steal one of these.
 
 - type: entity
-  id: EridaELClothingBeltInteQNavyWebbingFilledevgen
+  id: EridaELClothingBeltInteQNavyWebbingFilled_evgen
   parent: ClothingBeltInteQWebbing
   suffix: Filled, Прото (Evgenimation)
   components:
@@ -542,7 +542,7 @@
         - id: PowerDrill
 
 - type: entity
-  id: EridaELLockerInteQSailorFilledevgen
+  id: EridaELLockerInteQSailorFilled_evgen
   suffix: матрос, Прото (Evgenimation)
   parent: LockerInteQVanguard
   components:
@@ -561,14 +561,14 @@
     - id: ClothingOuterHardsuitInteQ
     - id: ClothingOuterArmorBasic
     - id: ClothingHeadInteQBeret
-    - id: EridaELClothingShoesBootsMagInteQevgen
+    - id: EridaELClothingShoesBootsMagInteQ_evgen
     - id: ClothingMaskNeckGaiter
-    - id: EridaELClothingBeltInteQNavyWebbingFilledevgen
-    - id: EridaELCaseInteQAKMevgen
+    - id: EridaELClothingBeltInteQNavyWebbingFilled_evgen
+    - id: EridaELCaseInteQAKM_evgen
     - id: BoxMagazineLightRifle
     - id: PlasmaSword
     - id: ClothingHeadsetAltInteQ
-    - id: EridaELInteQJetpackVoidFilledevgen
+    - id: EridaELInteQJetpackVoidFilled_evgen
     - id: BoxMRE
     - id: DoubleEmergencyOxygenTankFilled
     - id: DoubleEmergencyNitrogenTankFilled
@@ -577,7 +577,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerInteQOfficerFilledevgen
+  id: EridaELLockerInteQOfficerFilled_evgen
   suffix: офицер, Прото (Evgenimation)
   parent: LockerInteQVanguard
   components:
@@ -596,15 +596,15 @@
     - id: ClothingOuterHardsuitInteQ
     - id: ClothingOuterCoatInteQBattle
     - id: ClothingHeadHatInteQMAA
-    - id: EridaELClothingShoesBootsMagInteQevgen
+    - id: EridaELClothingShoesBootsMagInteQ_evgen
     - id: ClothingMaskInteQInfiltrator
-    - id: EridaELClothingBeltInteQNavyWebbingFilledevgen
-    - id: EridaELClothingNeckCloakInteQFormalevgen
-    - id: EridaELCaseInteQAKMevgen
+    - id: EridaELClothingBeltInteQNavyWebbingFilled_evgen
+    - id: EridaELClothingNeckCloakInteQFormal_evgen
+    - id: EridaELCaseInteQAKM_evgen
     - id: BoxMagazineLightRifle
     - id: PlasmaSword
     - id: ClothingHeadsetAltInteQ
-    - id: EridaELInteQJetpackVoidFilledevgen
+    - id: EridaELInteQJetpackVoidFilled_evgen
     - id: BoxMRE
     - id: DoubleEmergencyOxygenTankFilled
     - id: DoubleEmergencyNitrogenTankFilled
@@ -613,7 +613,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerInteQCaptainFilledevgen
+  id: EridaELLockerInteQCaptainFilled_evgen
   suffix: адмирала, Прото (Evgenimation)
   parent: LockerInteQVanguardLeader
   components:
@@ -632,15 +632,15 @@
     - id: ClothingOuterHardsuitInteQElite
     - id: ClothingOuterCoatInteQHonorableBattle
     - id: ClothingHeadInteQHonorableBeret
-    - id: EridaELClothingShoesBootsMagInteQevgen
+    - id: EridaELClothingShoesBootsMagInteQ_evgen
     - id: ClothingMaskInteQInfiltrator
-    - id: EridaELClothingBeltInteQNavyWebbingFilledevgen
+    - id: EridaELClothingBeltInteQNavyWebbingFilled_evgen
     - id: BoxInteQPistolCommissar
     - id: MagazinePistolHighCapacity
     - id: MagazinePistolHighCapacity
     - id: PlasmaScythe
     - id: ClothingHeadsetInteQ
-    - id: EridaELInteQJetpackVoidFilledevgen
+    - id: EridaELInteQJetpackVoidFilled_evgen
     - id: BoxMRE
     - id: DoubleEmergencyOxygenTankFilled
     - id: DoubleEmergencyNitrogenTankFilled
@@ -649,7 +649,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerInteQNavyMedicalFilledevgen
+  id: EridaELLockerInteQNavyMedicalFilled_evgen
   suffix: медик, Прото (Evgenimation)
   parent: LockerInteQVanguard
   components:
@@ -665,31 +665,31 @@
     - id: ClothingBackpackDuffelInteQMedical
     - id: ClothingUniformJumpsuitInteQMedical
     - id: ClothingUniformJumpskirtInteQMedical
-    - id: EridaELClothingOuterHardsuitSyndicateInteQevgen
+    - id: EridaELClothingOuterHardsuitSyndicateInteQ_evgen
     - id: ClothingOuterCoatInteQMedical
     - id: ClothingHeadInteQBeret
-    - id: EridaELClothingShoesBootsMagInteQevgen
+    - id: EridaELClothingShoesBootsMagInteQ_evgen
     - id: ClothingMaskNeckGaiter
-    - id: EridaELClothingBeltInteQNavyWebbingFilledevgen
+    - id: EridaELClothingBeltInteQNavyWebbingFilled_evgen
     - id: ClothingNeckScarfStripedLightBlue
     - id: CaseInteQBulldog
     - id: BoxMagazineShotgun
     - id: ClothingHeadsetAltInteQ
-    - id: EridaELInteQJetpackVoidFilledevgen
+    - id: EridaELInteQJetpackVoidFilled_evgen
     - id: BoxMRE
     - id: DoubleEmergencyOxygenTankFilled
     - id: DoubleEmergencyNitrogenTankFilled
-    - id: EridaELClothingEyesGogglessMedInteQevgen
+    - id: EridaELClothingEyesGogglessMedInteQ_evgen
     - id: ClothingHandsGlovesInteQInfiltrator
     - id: ClothingHandsGlovesNitrile
     - id: ClothingMaskSterile
-    - id: EridaELinteqhypoevgen
+    - id: EridaELinteqhypo_evgen
     - id: OmnimedToolSyndie
     - id: MedkitCombatFilled
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerInteQNavyEngineerFilledevgen
+  id: EridaELLockerInteQNavyEngineerFilled_evgen
   suffix: инженер, Прото (Evgenimation)
   parent: LockerInteQVanguard
   components:
@@ -708,28 +708,28 @@
     - id: ClothingOuterHardsuitInteQElite
     - id: ClothingOuterArmorBasic
     - id: ClothingHeadInteQBeret
-    - id: EridaELClothingShoesBootsMagInteQevgen
+    - id: EridaELClothingShoesBootsMagInteQ_evgen
     - id: ClothingMaskNeckGaiter
-    - id: EridaELClothingBeltInteQNavyWebbingFilledevgen
-    - id: EridaELCaseInteQSMGevgen
+    - id: EridaELClothingBeltInteQNavyWebbingFilled_evgen
+    - id: EridaELCaseInteQSMG_evgen
     - id: BoxMagazinePistolSubMachineGun
     - id: BoxMagazinePistolSubMachineGun
     - id: ClothingHeadsetAltInteQ
-    - id: EridaELInteQJetpackVoidFilledevgen
+    - id: EridaELInteQJetpackVoidFilled_evgen
     - id: BoxMRE
     - id: DoubleEmergencyOxygenTankFilled
     - id: DoubleEmergencyNitrogenTankFilled
     - id: ClothingEyesGogglessInteQ
     - id: ClothingHandsGlovesInteQInfiltrator
-    - id: EridaELInteQRCDevgen
+    - id: EridaELInteQRCD_evgen
     - id: SheetSteel
     - id: SheetPlasteel
     - id: SheetPlasteel
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELMechAresInteQBatteryevgen
-  parent: EridaELMechAresInteQevgen
+  id: EridaELMechAresInteQBattery_evgen
+  parent: EridaELMechAresInteQ_evgen
   suffix: Батарея, Прото (Evgenimation)
   components:
   - type: ContainerFill
@@ -738,8 +738,8 @@
       - PowerCellHyper
 
 - type: entity
-  id: EridaELMechAresInteQFilledevgen
-  parent: EridaELMechAresInteQBatteryevgen
+  id: EridaELMechAresInteQFilled_evgen
+  parent: EridaELMechAresInteQBattery_evgen
   suffix: Батарея, Заполненный, Прото (Evgenimation)
   components:
   - type: Mech
@@ -752,7 +752,7 @@
 
 - type: entity
   parent: [ WeaponSubMachineGunC20r, BaseMajorContraband ]
-  id: EridaELWeaponSubMachineGunInteQSMGfixevgen
+  id: EridaELWeaponSubMachineGunInteQSMGfix_evgen
   name: пистолет-пулимёт InteQ
   suffix: Пистолет-пулимёт, Прото (Evgenimation)
   description: Огнестрельное оружие, которое часто используется InteQ. В нем используются автоматические патроны .35 калибра. Оно окрашено в фирменный цвет InteQ.
@@ -770,19 +770,19 @@
 
 - type: entity
   parent: CaseInteQ
-  id: EridaELCaseInteQSMGevgen
+  id: EridaELCaseInteQSMG_evgen
   suffix: InteQ SMG, Filled
   components:
   - type: StorageFill
     contents:
-    - id: EridaELWeaponSubMachineGunInteQSMGfixevgen
+    - id: EridaELWeaponSubMachineGunInteQSMGfix_evgen
     - id: MagazinePistolSubMachineGun
       amount: 2
     - id: MagazineBoxPistolInteQ
 
 - type: entity
   parent: [ WeaponShotgunBulldog, BaseMajorContraband ]
-  id: EridaELWeaponShotgunInteQBulldogevgen
+  id: EridaELWeaponShotgunInteQBulldog_evgen
   name: Бульдог
   description: Ружье с магазинным питанием, предназначенное для ближнего боя. В нем используются патроны.50 калибра. Оно окрашено в фирменный цвет InteQ.
   components:
@@ -793,7 +793,7 @@
 
 - type: entity
   parent: [ WeaponRifleAk, BaseMajorContraband ]
-  id: EridaELWeaponRifleInteQAKMfixevgen
+  id: EridaELWeaponRifleInteQAKMfix_evgen
   name: АКМ InteQ
   description: Культовое боевое оружие. Использует винтовочные патроны .30 калибра. Оно окрашено в фирменный цвет InteQ.
   components:
@@ -804,19 +804,19 @@
 
 - type: entity
   parent: CaseInteQ
-  id: EridaELCaseInteQAKMevgen
+  id: EridaELCaseInteQAKM_evgen
   suffix: InteQ AKM, Filled
   components:
   - type: StorageFill
     contents:
-    - id: EridaELWeaponRifleInteQAKMfixevgen
+    - id: EridaELWeaponRifleInteQAKMfix_evgen
     - id: MagazineLightRifle
       amount: 3
     - id: MagazineBoxLightRifleInteQ
 
 - type: entity
   parent: [ IDCardStandard, BaseSyndicateContraband ]
-  id: EridaELSyndiOperativeIDCardELevgen
+  id: EridaELSyndiOperativeIDCardEL_evgen
   name: ID карта
   suffix: Прото (Evgenimation)
   components:
@@ -834,7 +834,7 @@
 
 - type: entity
   parent: [ IDCardStandard, BaseSyndicateContraband ]
-  id: EridaELSyndiCorpsmanIDCardELevgen
+  id: EridaELSyndiCorpsmanIDCardEL_evgen
   name: ID карта
   suffix: Прото (Evgenimation)
   components:
@@ -851,8 +851,8 @@
     - SyndicateAgent
 
 - type: entity
-  parent: [ EridaELSyndiOperativeIDCardELevgen, BaseSyndicateContraband ]
-  id: EridaELSyndiCommanderIDCardELevgen
+  parent: [ EridaELSyndiOperativeIDCardEL_evgen, BaseSyndicateContraband ]
+  id: EridaELSyndiCommanderIDCardEL_evgen
   name: ID карта
   suffix: Прото (Evgenimation)
   components:
@@ -870,13 +870,13 @@
 
 - type: entity
   parent: [BasePDA, BaseSyndicateContraband]
-  id: EridaELSyndiOperativePDAELevgen
+  id: EridaELSyndiOperativePDAEL_evgen
   name: кроваво-красный КПК оперативника
   suffix: Прото (Evgenimation)
   description: Смерть НаноТрейзен!
   components:
   - type: Pda
-    id: EridaELSyndiOperativeIDCardELevgen
+    id: EridaELSyndiOperativeIDCardEL_evgen
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-SyndPack/Synd_pda.rsi
     layers:
@@ -910,14 +910,14 @@
       - NanoChatCartridge
 
 - type: entity
-  parent: [ EridaELSyndiOperativePDAELevgen, BaseSyndicateContraband ]
-  id: EridaELSyndiCorpsmanPDAELevgen
+  parent: [ EridaELSyndiOperativePDAEL_evgen, BaseSyndicateContraband ]
+  id: EridaELSyndiCorpsmanPDAEL_evgen
   name: кроваво-красный КПК медика
   suffix: Прото (Evgenimation)
   description: Командир. . . Я варю!
   components:
   - type: Pda
-    id: EridaELSyndiCorpsmanIDCardELevgen
+    id: EridaELSyndiCorpsmanIDCardEL_evgen
   - type: Appearance
     appearanceDataInit:
      enum.PdaVisuals.PdaType:
@@ -934,14 +934,14 @@
       - NanoChatCartridge # DeltaV
 
 - type: entity
-  parent: [ EridaELSyndiOperativePDAELevgen, BaseSyndicateContraband ]
-  id: EridaELSyndiCommanderPDAELevgen
+  parent: [ EridaELSyndiOperativePDAEL_evgen, BaseSyndicateContraband ]
+  id: EridaELSyndiCommanderPDAEL_evgen
   name: кроваво-красный КПК командира
   suffix: Прото (Evgenimation)
   description: Ну мы что-то типо ядерного отряда?
   components:
   - type: Pda
-    id: EridaELSyndiCommanderIDCardELevgen
+    id: EridaELSyndiCommanderIDCardEL_evgen
   - type: Appearance
     appearanceDataInit:
      enum.PdaVisuals.PdaType:
@@ -953,7 +953,7 @@
 - type: entity
   name: Hristov
   parent: [BaseWeaponSniperMagazine, BaseGunWieldable, BaseSyndicateContraband]
-  id: EridaELWeaponSniperHristovevgen
+  id: EridaELWeaponSniperHristov_evgen
   description: A portable anti-materiel rifle for when you need to make someone regret their life choices from a safe distance. Comes with an integrated long-range scope. Feeds from .60 Anti-Materiel magazines.
   components:
   - type: Item
@@ -992,7 +992,7 @@
 - type: entity
   name: М-90gl
   parent: [BaseWeaponRifle, BaseSyndicateContraband]
-  id: EridaELWeaponRifleM90GrenadeLauncherevgen
+  id: EridaELWeaponRifleM90GrenadeLauncher_evgen
   description: Карабин старой модели, выполненный по схеме булл-пап, с подствольным гранатомётом. Использует патроны калибра .20 винтовочный.
   components:
   - type: Sprite
@@ -1038,7 +1038,7 @@
   name: М-90gl
   suffix: Временно прото (Evgenimation), добавил подстовльник для тестов.
   parent: [BaseWeaponRifle, BaseSyndicateContraband]
-  id: EridaELELWeaponRifleM90GrenadeLauncherevgen
+  id: EridaELELWeaponRifleM90GrenadeLauncher_evgen
   description: Карабин старой модели, выполненный по схеме булл-пап, с подствольным гранатомётом. Использует патроны калибра .20 винтовочный.
   components:
   - type: Sprite
@@ -1091,7 +1091,7 @@
   - type: Appearance
 
 - type: entity
-  id: EridaELSyndicateRCDevgen
+  id: EridaELSyndicateRCD_evgen
   parent: [RCDRechargingCE, BaseSyndicateContraband]
   name: РСУ синдиката
   suffix: Прото (Evgenimation)
@@ -1108,7 +1108,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndAtmosSuitsevgen
+  id: EridaELClothingUniformsSyndAtmosSuits_evgen
   name: комбинезон атмосферного техника Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1130,7 +1130,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndAtmosSkirtevgen
+  id: EridaELClothingUniformsSyndAtmosSkirt_evgen
   name: юбка-комбинезон атмосферного техника Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1152,7 +1152,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndCargoSuitsevgen
+  id: EridaELClothingUniformsSyndCargoSuits_evgen
   name: комбинезон утилизатора Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1174,7 +1174,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndChemSuitsevgen
+  id: EridaELClothingUniformsSyndChemSuits_evgen
   name: комбинезон химика Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1196,7 +1196,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndChemSkirtevgen
+  id: EridaELClothingUniformsSyndChemSkirt_evgen
   name: юбка-комбинезон химика Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1218,7 +1218,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndEngiSuitsevgen
+  id: EridaELClothingUniformsSyndEngiSuits_evgen
   name: комбинезон инженера Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1240,7 +1240,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndEngiSkirtevgen
+  id: EridaELClothingUniformsSyndEngiSkirt_evgen
   name: юбка-комбинезон инженера Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1262,7 +1262,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndMedSuitsevgen
+  id: EridaELClothingUniformsSyndMedSuits_evgen
   name: комбинезон врача Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1284,7 +1284,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndMedSkirtevgen
+  id: EridaELClothingUniformsSyndMedSkirt_evgen
   name: юбка-комбинезон врача Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1306,7 +1306,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndParaSuitsevgen
+  id: EridaELClothingUniformsSyndParaSuits_evgen
   name: комбинезон парамедика Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1328,7 +1328,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndParaSkirtevgen
+  id: EridaELClothingUniformsSyndParaSkirt_evgen
   name: юбка-комбинезон парамедика Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1350,7 +1350,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndRoboSuitsevgen
+  id: EridaELClothingUniformsSyndRoboSuits_evgen
   name: комбинезон робототехника Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1372,7 +1372,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndRoboSkirtevgen
+  id: EridaELClothingUniformsSyndRoboSkirt_evgen
   name: юбка-комбинезон робототехника Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1394,7 +1394,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndSciSuitsevgen
+  id: EridaELClothingUniformsSyndSciSuits_evgen
   name: комбинезон учёного Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1416,7 +1416,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndSciSkirtevgen
+  id: EridaELClothingUniformsSyndSciSkirt_evgen
   name: юбка-комбинезон учёного Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1438,7 +1438,7 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndOfficerSuitsevgen
+  id: EridaELClothingUniformsSyndOfficerSuits_evgen
   name: комбинезон офицера Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1460,7 +1460,7 @@
 
 - type: entity
   parent: [ClothingUniformSkirtBase, BaseSyndicateContraband]
-  id: EridaELClothingUniformsSyndOfficerSkirtevgen
+  id: EridaELClothingUniformsSyndOfficerSkirt_evgen
   name: юбка-комбинезон офицера Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1482,7 +1482,7 @@
 
 - type: entity
   parent: [ClothingNeckBase, BaseSyndicateContraband]
-  id: EridaELClothingNeckCloakSyndOfficerevgen
+  id: EridaELClothingNeckCloakSyndOfficer_evgen
   name: плащ офицера Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -1504,7 +1504,7 @@
 
 - type: entity
   parent: [ClothingHeadBase, BaseSyndicateContraband]
-  id: EridaELClothingHeadSyndicateAdmiralCapevgen
+  id: EridaELClothingHeadSyndicateAdmiralCap_evgen
   name: фуражка адмирала синдиката
   suffix: Прото (Evgenimation)
   description:
@@ -1526,7 +1526,7 @@
       - state: ADMIRAL-equipped-HELMET
 
 - type: entity
-  id: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+  id: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
   parent: ClothingBeltMilitaryWebbing
   suffix: Filled, Прото (Evgenimation)
   components:
@@ -1540,7 +1540,7 @@
         - id: PowerDrill
 
 - type: entity
-  id: EridaELLockerSyndicateSailorFilledevgen
+  id: EridaELLockerSyndicateSailorFilled_evgen
   suffix: матрос, Прото (Evgenimation)
   parent: LockerSyndicatePersonal
   components:
@@ -1561,7 +1561,7 @@
     - id: ClothingHeadHatSyndie
     - id: ClothingShoesBootsMagSyndie
     - id: ClothingMaskNeckGaiter
-    - id: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    - id: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     - id: ClothingBackpackDuffelSyndicateM90Bundle
     - id: BoxMagazineRifle
     - id: EnergySword
@@ -1575,7 +1575,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerSyndicateOfficerFilledevgen
+  id: EridaELLockerSyndicateOfficerFilled_evgen
   suffix: офицер, Прото (Evgenimation)
   parent: LockerSyndicatePersonal
   components:
@@ -1589,15 +1589,15 @@
   table: !type:AllSelector
     children:
     - id: ClothingBackpackSyndicate
-    - id: EridaELClothingUniformsSyndOfficerSuitsevgen
-    - id: EridaELClothingUniformsSyndOfficerSkirtevgen
+    - id: EridaELClothingUniformsSyndOfficerSuits_evgen
+    - id: EridaELClothingUniformsSyndOfficerSkirt_evgen
     - id: ClothingOuterHardsuitSyndie
     - id: ClothingOuterCoatSyndieCapArmored
     - id: ClothingHeadHatSyndieMAA
     - id: ClothingShoesBootsMagSyndie
     - id: ClothingMaskGasSyndicate
-    - id: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
-    - id: EridaELClothingNeckCloakSyndOfficerevgen
+    - id: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
+    - id: EridaELClothingNeckCloakSyndOfficer_evgen
     - id: ClothingBackpackDuffelSyndicateFilledSMG
     - id: BoxMagazinePistolSubMachineGun
     - id: BoxMagazinePistolSubMachineGun
@@ -1612,7 +1612,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerSyndicateCaptainFilledevgen
+  id: EridaELLockerSyndicateCaptainFilled_evgen
   suffix: адмирала, Прото (Evgenimation)
   parent: LockerSyndicatePersonal
   components:
@@ -1631,10 +1631,10 @@
     - id: ClothingNeckCloakSyndicateAdmiral
     - id: ClothingOuterHardsuitSyndieCommander
     - id: ClothingOuterCoatSyndieCapArmored
-    - id: EridaELClothingHeadSyndicateAdmiralCapevgen
+    - id: EridaELClothingHeadSyndicateAdmiralCap_evgen
     - id: ClothingShoesBootsMagSyndie
     - id: ClothingMaskGasSyndicate
-    - id: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    - id: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     - id: WeaponPistolAnaconda
     - id: WeaponPistolAnaconda
     - id: EnergySwordDouble
@@ -1648,7 +1648,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerSyndicateNavyMedicalFilledevgen
+  id: EridaELLockerSyndicateNavyMedicalFilled_evgen
   suffix: медик, Прото (Evgenimation)
   parent: LockerSyndicatePersonal
   components:
@@ -1668,7 +1668,7 @@
     - id: ClothingOuterArmorBasic
     - id: ClothingShoesBootsMagSyndie
     - id: ClothingMaskGasSyndicate
-    - id: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    - id: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     - id: ClothingBackpackDuffelSyndicateFilledShotgun
     - id: BoxMagazineShotgun
     - id: ClothingHeadsetAltSyndicate
@@ -1686,7 +1686,7 @@
     - id: MedkitCombatFilled
 
 - type: entity
-  id: EridaELLockerSyndicateNavyEngineerFilledevgen
+  id: EridaELLockerSyndicateNavyEngineerFilled_evgen
   suffix: инженер, Прото (Evgenimation)
   parent: LockerSyndicatePersonal
   components:
@@ -1706,7 +1706,7 @@
     - id: ClothingOuterArmorBasic
     - id: ClothingShoesBootsMagSyndie
     - id: ClothingMaskGasSyndicate
-    - id: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    - id: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     - id: ClothingBackpackDuffelSyndicateFilledSMG
     - id: BoxMagazinePistolSubMachineGun
     - id: BoxMagazinePistolSubMachineGun
@@ -1717,7 +1717,7 @@
     - id: DoubleEmergencyNitrogenTankFilled
     - id: ClothingEyesNightVisionGogglesSyndie
     - id: ClothingHandsGlovesCombat
-    - id: EridaELSyndicateRCDevgen
+    - id: EridaELSyndicateRCD_evgen
     - id: SheetSteel
     - id: SheetPlasteel
     - id: SheetPlasteel
@@ -1726,7 +1726,7 @@
 - type: entity
   name: katana
   parent: [ BaseSword, BaseMajorContraband ]
-  id: EridaELKatanaevgen
+  id: EridaELKatana_evgen
   description: Ancient craftwork made with not so ancient plasteel.
   components:
   - type: Sprite
@@ -1757,7 +1757,7 @@
 
 - type: entity
   parent: ClothingOuterHardsuitCBURN
-  id: EridaELClothingOuterHardsuitCBURNelSoldierevgen
+  id: EridaELClothingOuterHardsuitCBURNelSoldier_evgen
   name: скафандр солдата РХБЗЗ
   suffix: Прото (Evgenimation)
   description: Легкий, но прочный экзокостюм, используемый для специальных операций по устранению фауны.
@@ -1813,13 +1813,13 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
-      head: EridaELClothingHeadHelmetCBURNelSoldierevgen
+      head: EridaELClothingHeadHelmetCBURNelSoldier_evgen
   - type: StaticPrice
     price: 5000
 
 - type: entity
   parent: [ ClothingHeadHardsuitWithLightBase ]
-  id: EridaELClothingHeadHelmetCBURNelSoldierevgen
+  id: EridaELClothingHeadHelmetCBURNelSoldier_evgen
   name: шлем солдата РХБЗЗ
   suffix: Прото (Evgenimation)
   description: Устойчивый к давлению и ударостойкий шлем РХБЗЗ.
@@ -1878,7 +1878,7 @@
 
 - type: entity
   parent: ClothingOuterHardsuitCBURN
-  id: EridaELClothingOuterHardsuitCBURNelLeaderevgen
+  id: EridaELClothingOuterHardsuitCBURNelLeader_evgen
   name: скафандр лидера РХБЗЗ
   suffix: Прото (Evgenimation)
   description: Легкий, но прочный экзокостюм, используемый для специальных операций по устранению фауны.
@@ -1934,13 +1934,13 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change
     clothingPrototypes:
-      head: EridaELClothingHeadHelmetCBURNelLeaderevgen
+      head: EridaELClothingHeadHelmetCBURNelLeader_evgen
   - type: StaticPrice
     price: 5000
 
 - type: entity
   parent: [ ClothingHeadHardsuitWithLightBase ]
-  id: EridaELClothingHeadHelmetCBURNelLeaderevgen
+  id: EridaELClothingHeadHelmetCBURNelLeader_evgen
   name: шлем лидера РХБЗЗ
   suffix: Прото (Evgenimation)
   description: Устойчивый к давлению и ударостойкий шлем РХБЗЗ.
@@ -1998,7 +1998,7 @@
     toggleAction: ToggleThermalVision
 
 - type: entity
-  id: EridaELRandomHumanoidSpawnerCBURNelevgen
+  id: EridaELRandomHumanoidSpawnerCBURNel_evgen
   name: Солдат РХБЗЗ
   suffix: Прото (Evgenimation)
   components:
@@ -2038,7 +2038,7 @@
     eyes: ClothingEyesGlassesMedSec # Better glasses
     ears: ClothingHeadsetAltCentCom
     gloves: ClothingHandsGlovesCombat
-    outerClothing: EridaELClothingOuterHardsuitCBURNelSoldierevgen
+    outerClothing: EridaELClothingOuterHardsuitCBURNelSoldier_evgen
     shoes: ClothingShoesBootsMagEmergencyResponseTeam # Goobstation
     id: CBURNPDA # Todo - Replace it.
     pocket1: InfectionScannerCburn # Goob
@@ -2057,7 +2057,7 @@
 # Goobstation - End - Sol
 
 - type: entity
-  id: EridaELRandomHumanoidSpawnerCBURNelleaderevgen
+  id: EridaELRandomHumanoidSpawnerCBURNelleader_evgen
   name: Лидер РХБЗЗ
   suffix: Прото (Evgenimation)
   components:
@@ -2098,7 +2098,7 @@
     eyes: ClothingEyesGlassesMedSec # Better glasses
     ears: ClothingHeadsetAltCentCom
     gloves: ClothingHandsGlovesCombat
-    outerClothing: EridaELClothingOuterHardsuitCBURNelLeaderevgen
+    outerClothing: EridaELClothingOuterHardsuitCBURNelLeader_evgen
     shoes: ClothingShoesBootsMagEmergencyResponseTeam # Goobstation
     id: CBURNPDA # Todo - Replace it.
     pocket1: InfectionScannerCburn # Goob
@@ -2119,7 +2119,7 @@
 - type: entity
   name: распечатанный документ
   parent: Paper
-  id: EridaELPaperPrintedSyndicateevgen
+  id: EridaELPaperPrintedSyndicate_evgen
   description: Лист бумаги с заголовком синдиката.
   suffix: InteQ
   components:
@@ -2143,7 +2143,7 @@
 - type: entity
   name: распечатанный документ
   parent: Paper
-  id: EridaELPaperPrintedNukeopsSyndicateToNTevgen
+  id: EridaELPaperPrintedNukeopsSyndicateToNT_evgen
   description: Лист бумаги с заголовком синдиката.
   suffix: Синдикат-Nanotrasen, Ядерные оперативники
   components:
@@ -2167,7 +2167,7 @@
 - type: entity
   name: распечатанный документ
   parent: Paper
-  id: EridaELPaperPrintedNukeopsSyndicateToUSSPevgen
+  id: EridaELPaperPrintedNukeopsSyndicateToUSSP_evgen
   description: Лист бумаги с заголовком синдиката.
   suffix: Синдикат-СССП, Ядерные оперативники
   components:
@@ -2190,7 +2190,7 @@
 
 - type: entity
   parent: AirlockMining
-  id: EridaELAirlockMiningSyndicateLockedevgen
+  id: EridaELAirlockMiningSyndicateLocked_evgen
   suffix: Синдикат, Закрыт
   components:
   - type: ContainerFill
@@ -2199,7 +2199,7 @@
 
 - type: entity
   parent: AirlockMiningGlass
-  id: EridaELAirlockMiningGlassSyndicateLockedevgen
+  id: EridaELAirlockMiningGlassSyndicateLocked_evgen
   suffix: Синдикат, Закрыт
   components:
   - type: ContainerFill
@@ -2207,7 +2207,7 @@
       board: [ DoorElectronicsSyndicateAgent ]
 
 - type: entity
-  id: EridaELRandomHumanoidSyndicateSailorevgen
+  id: EridaELRandomHumanoidSyndicateSailor_evgen
   name: Матрос Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -2242,7 +2242,7 @@
     mask: ClothingMaskNeckGaiter
     id: SyndiOperativePDA
     ears: ClothingHeadsetAltSyndicate
-    belt: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    belt: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     pocket1: EnergySword
     pocket2: DoubleEmergencyOxygenTankFilled
     suitstorage: JetpackContractorFilled
@@ -2260,7 +2260,7 @@
     - MagazineBoxRifleBig
 
 - type: entity
-  id: EridaELRandomHumanoidSyndicateOfficerevgen
+  id: EridaELRandomHumanoidSyndicateOfficer_evgen
   name: Офицер Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -2286,17 +2286,17 @@
 - type: startingGear
   id: EridaELSyndicateOfficerGear
   equipment:
-    jumpsuit: EridaELClothingUniformsSyndOfficerSuitsevgen
+    jumpsuit: EridaELClothingUniformsSyndOfficerSuits_evgen
     eyes: ClothingEyesNightVisionGogglesSyndie
     outerClothing: ClothingOuterHardsuitSyndie
-    neck: EridaELClothingNeckCloakSyndOfficerevgen
+    neck: EridaELClothingNeckCloakSyndOfficer_evgen
     gloves: ClothingHandsGlovesCombat
     back: ClothingBackpackSyndicate
     shoes: ClothingShoesBootsMagSyndie
     mask: ClothingMaskGasSyndicate
     id: SyndiOperativePDA
     ears: ClothingHeadsetAltSyndicate
-    belt: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    belt: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     pocket1: EnergySword
     pocket2: DoubleEmergencyOxygenTankFilled
     suitstorage: JetpackContractorFilled
@@ -2317,7 +2317,7 @@
     - MagazinePistolSubMachineGun
 
 - type: entity
-  id: EridaELRandomHumanoidSyndicateCaptainevgen
+  id: EridaELRandomHumanoidSyndicateCaptain_evgen
   name: Адмирал Синдиката
   suffix: Прото (Evgenimation)
   components:
@@ -2347,14 +2347,14 @@
     eyes: ClothingEyesNightVisionGogglesSyndie
     outerClothing: ClothingOuterHardsuitSyndieCommander
     neck: ClothingNeckCloakSyndicateAdmiral
-    head: EridaELClothingHeadSyndicateAdmiralCapevgen
+    head: EridaELClothingHeadSyndicateAdmiralCap_evgen
     gloves: ClothingHandsGlovesCombat
     back: ClothingBackpackSyndicate
     shoes: ClothingShoesBootsMagSyndie
     mask: ClothingMaskGasSyndicate
     id: SyndiCommanderPDA
     ears: ClothingHeadsetAltSyndicateCommander
-    belt: EridaELClothingBeltSyndicateNavyWebbingFilledevgen
+    belt: EridaELClothingBeltSyndicateNavyWebbingFilled_evgen
     pocket1: EnergySwordDouble
     pocket2: DoubleEmergencyOxygenTankFilled
     suitstorage: JetpackContractorFilled
@@ -2369,7 +2369,7 @@
 #Deathsquad
 - type: entity # Goobstation - Start
   parent: [ BaseCentcommContraband, ClothingOuterHardsuitBase ]
-  id: EridaELClothingOuterHardsuitDeathsquadevgen # Todo - This should be a modsuit when those are done.
+  id: EridaELClothingOuterHardsuitDeathsquad_evgen # Todo - This should be a modsuit when those are done.
   name: PI-52 "Lucifer" hardsuit # Goob edit
   description: A famous hardsuit used by Central Command's death-squadrons, often shown in movies by Nanotrasen intended to increase recruitment. # Goob edit
   components:
@@ -2433,7 +2433,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototypes:
-      head: EridaELClothingHeadHelmetHardsuitDeathsquadevgen
+      head: EridaELClothingHeadHelmetHardsuitDeathsquad_evgen
   - type: ModifyDelayedKnockdown # Goobstation - End
     cancel: true
   - type: Tag
@@ -2441,7 +2441,7 @@
 
 - type: entity
   parent: [ BaseCentcommContraband, ClothingHeadHardsuitWithLightBase ]
-  id: EridaELClothingHeadHelmetHardsuitDeathsquadevgen
+  id: EridaELClothingHeadHelmetHardsuitDeathsquad_evgen
   name: deathsquad hardsuit helmet # Goob edit
   description: A robust helmet for special operations.
   components:

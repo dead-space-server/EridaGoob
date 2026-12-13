@@ -3,7 +3,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderwearBodysuitBunnyevgen
+  id: EridaELClothingUnderwearBodysuitBunny_evgen
   name: боди «Зайчик»
   suffix: Evgenimation
   components:
@@ -25,7 +25,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderwearBodysuitCatevgen
+  id: EridaELClothingUnderwearBodysuitCat_evgen
   name: боди «Кошечка»
   suffix: Evgenimation
   components:
@@ -47,7 +47,7 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderwearBodysuitFoxevgen
+  id: EridaELClothingUnderwearBodysuitFox_evgen
   name: боди «Лисичка»
   suffix: Evgenimation
   components:
@@ -69,7 +69,7 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformSweaterRainbowevgen
+  id: EridaELClothingUniformSweaterRainbow_evgen
   name: радужный свитер
   suffix: Evgenimation
   components:
@@ -80,7 +80,7 @@
 
 - type: entity
   parent: ClothingOuterBase
-  id: EridaELClothingOuterRibbonRedevgen
+  id: EridaELClothingOuterRibbonRed_evgen
   name: красный бант
   suffix: Evgenimation
   components:
@@ -107,7 +107,7 @@
 
 - type: entity
   parent: [ClothingNeckBase, BaseSyndicateContraband]
-  id: EridaELClothingNeckCloakSyndicateAdmiralevgen
+  id: EridaELClothingNeckCloakSyndicateAdmiral_evgen
   name: плащ адмирала Синдиката
   suffix: Evgenimation
   components:
