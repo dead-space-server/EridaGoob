@@ -11,9 +11,9 @@ README does not change the licenses of those assets.
 
 The three supplied prototype files are adapted under
 `Resources/Prototypes/_Erida/ContentPacks/Evgenimation`. Imported IDs use the
-`EridaEL` prefix to avoid replacing existing server content. All entity IDs also
-carry the artist marker `_evgen` as a suffix (for example,
-`EridaELClothingUniformSweaterRainbow_evgen`). Two identical
+`EridaEL` prefix to avoid replacing existing server content. Every entity carries
+the artist label `(Evgenimation)` in its `suffix`, preserving any other editor
+labels. The artist label is not appended to prototype IDs. Two identical
 Syndicate uniform declarations in the source were deduplicated.
 
 Basic public clothing is stocked by the existing `ClothesMateInventory`.

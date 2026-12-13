@@ -3,9 +3,9 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderwearBodysuitBunny_evgen
+  id: EridaELClothingUnderwearBodysuitBunny
   name: боди «Зайчик»
-  suffix: Evgenimation
+  suffix: "(Evgenimation)"
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/bunny.rsi
@@ -25,9 +25,9 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderwearBodysuitCat_evgen
+  id: EridaELClothingUnderwearBodysuitCat
   name: боди «Кошечка»
-  suffix: Evgenimation
+  suffix: "(Evgenimation)"
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/cat.rsi
@@ -47,9 +47,9 @@
 
 - type: entity
   parent: ClothingUnderwearBase
-  id: EridaELClothingUnderwearBodysuitFox_evgen
+  id: EridaELClothingUnderwearBodysuitFox
   name: боди «Лисичка»
-  suffix: Evgenimation
+  suffix: "(Evgenimation)"
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/bunnysuit/fox.rsi
@@ -69,9 +69,9 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: EridaELClothingUniformSweaterRainbow_evgen
+  id: EridaELClothingUniformSweaterRainbow
   name: радужный свитер
-  suffix: Evgenimation
+  suffix: "(Evgenimation)"
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack/sweater/sweaterrainbow.rsi
@@ -80,9 +80,9 @@
 
 - type: entity
   parent: ClothingOuterBase
-  id: EridaELClothingOuterRibbonRed_evgen
+  id: EridaELClothingOuterRibbonRed
   name: красный бант
-  suffix: Evgenimation
+  suffix: "(Evgenimation)"
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-ClothingPack2/bow.rsi
@@ -107,9 +107,9 @@
 
 - type: entity
   parent: [ClothingNeckBase, BaseSyndicateContraband]
-  id: EridaELClothingNeckCloakSyndicateAdmiral_evgen
+  id: EridaELClothingNeckCloakSyndicateAdmiral
   name: плащ адмирала Синдиката
-  suffix: Evgenimation
+  suffix: "(Evgenimation)"
   components:
   - type: Sprite
     sprite: _Erida/ContentPacks/Evgenimation/EL-SyndPack/syndicate_admiral.rsi
