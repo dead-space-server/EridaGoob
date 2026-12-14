@@ -7,7 +7,7 @@ trait-VulpJumpAbility-desc = Теперь вы можете кидаться н�
 trait-catligaments-name = Кошачьи связки
 trait-catligaments-desc = Вы способны издавать кошачьи звуки.
 
-trait-dogligaments-name = Собачьи свзяки
+trait-dogligaments-name = Собачьи связки
 trait-dogligments-desc = Так или иначе, теперь вы способны издавать собачьи звуки
 
 trait-street-rebel-name = Акцент уличного бунтаря
