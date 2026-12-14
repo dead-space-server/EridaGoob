@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Shared.Body.Part;
 using Content.Shared._Shitmed.Medical.Surgery.Consciousness.Components;
 using Content.Shared._Shitmed.Medical.Surgery.Pain.Components;
@@ -170,6 +170,12 @@ public partial class ConsciousnessSystem
         }
 
         consciousness.RequiredConsciousnessParts[component.Identifier] = (uid, value.Item2, true);
+
+        // Erida start
+        if (component.Identifier == NerveSystemIdentifier && consciousness.NerveSystem.Owner == uid)
+            consciousness.NerveSystem = default;
+        // Erida end
+
         CheckRequiredParts(args.OldBody, consciousness);
     }
 }
