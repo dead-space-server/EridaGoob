@@ -2632,3 +2632,14 @@ Entries:
   avatar_url: https://avatars.githubusercontent.com/u/178937366?v=4
   title: '[Re-map] Shoko'
   highlight: true
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Трейт собачьих связок больше не даёт проливание воды как у вульп
+    - type: Fix
+      message: Хирургия более не багается с невозможностью продолжить операцию
+  id: 191
+  time: '2026-12-14T00:42:39.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/137
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Surgery & trait fixes'
