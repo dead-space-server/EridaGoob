@@ -285,3 +285,150 @@
   components:
   - type: Sprite
     sprite: _Erida/Clothing/Under/Underwear/thong_babydoll.rsi
+
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUnderwearBodysuitBunny
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/bunny.rsi
+    state: icon
+  - type: Item
+    sprite: _Erida/Clothing/Under/Underwear/bunny.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/bunny.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEAR
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUnderwearBodysuitCat
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/cat.rsi
+    state: icon
+  - type: Item
+    sprite: _Erida/Clothing/Under/Underwear/cat.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/cat.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEAR
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUnderwearBodysuitFox
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/fox.rsi
+    state: icon
+  - type: Item
+    sprite: _Erida/Clothing/Under/Underwear/fox.rsi
+    inhandVisuals:
+      left:
+      - state: icon
+      right:
+      - state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/fox.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEAR
+
+- type: entity
+  parent: [ClothingUnderwearBase]
+  id: EridaELClothingUniformBlackAngelPanties
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/black_angel_panties.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/black_angel_panties.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUniformEroticLingerie5Bottom
+  suffix: Низ, Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/pantie.rsi
+    state: Bottom_egyptian-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/pantie.rsi
+    clothingVisuals:
+      underpants:
+      - state: Bottom_egyptian-UNDERWEART
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUniformEroticLingerie6Bottom
+  suffix: Низ, Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/pantie.rsi
+    state: Bottom_egyptian2-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/pantie.rsi
+    clothingVisuals:
+      underpants:
+      - state: Bottom_egyptian2-UNDERWEART
+
+- type: entity
+  parent: ClothingUnderwearBase
+  id: EridaELClothingUniformEroticLingerie7Bottom
+  suffix: Низ, Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/neko_panties.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/neko_panties.rsi
+
+- type: entity
+  parent: [ClothingUnderwearBase]
+  id: EridaELClothingUniformSwimsuitRedPanties
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/red_panties.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/red_panties.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingUnderwearBase]
+  id: EridaELClothingUniformSwimsuitWhitePanties
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Underwear/white_panties.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Underwear/white_panties.rsi
+    clothingVisuals:
+      underpants:
+      - state: equipped-UNDERWEART

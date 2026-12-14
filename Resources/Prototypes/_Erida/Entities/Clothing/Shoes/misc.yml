@@ -1,0 +1,147 @@
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsEnglishBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/blueenglishshoes.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/blueenglishshoes.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsEnglishRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/redenglishshoes.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/redenglishshoes.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsEnglishViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/violetenglishshoes.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/violetenglishshoes.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsHeelsBlack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    layers:
+    - state: black-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#39393F"
+      right:
+      - state: inhand-right
+        color: "#39393F"
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    clothingVisuals:
+      shoes:
+      - state: black-equipped-FEET
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels
+      params:
+        volume: -6
+        variation: 0.09
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsHeelsBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    layers:
+    - state: blue-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#4A6ACA"
+      right:
+      - state: inhand-right
+        color: "#4A6ACA"
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    clothingVisuals:
+      shoes:
+      - state: blue-equipped-FEET
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels
+      params:
+        volume: -6
+        variation: 0.09
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsHeelsRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    layers:
+    - state: red-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#A52F29"
+      right:
+      - state: inhand-right
+        color: "#A52F29"
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    clothingVisuals:
+      shoes:
+      - state: red-equipped-FEET
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels
+      params:
+        volume: -6
+        variation: 0.09
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: EridaELClothingShoesBootsHeelsWhite
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    layers:
+    - state: white-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Clothing
+    sprite: _Erida/Clothing/Shoes/Misc/heels.rsi
+    clothingVisuals:
+      shoes:
+      - state: white-equipped-FEET
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels
+      params:
+        volume: -6
+        variation: 0.09

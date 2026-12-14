@@ -1,0 +1,197 @@
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase]
+  id: EridaELClothingOuterBeigeAmericanCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/beigeamericancoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/beigeamericancoat.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase]
+  id: EridaELClothingOuterBlackAmericanCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/blackamericancoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/blackamericancoat.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase]
+  id: EridaELClothingOuterBrownAmericanCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/brownamericancoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/brownamericancoat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: EridaELClothingOuterCoatEnglishBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/blueenglishcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/blueenglishcoat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: EridaELClothingOuterCoatEnglishRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/redenglishcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/redenglishcoat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: EridaELClothingOuterCoatEnglishViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/violetenglishcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/violetenglishcoat.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageBase]
+  id: EridaELClothingOuterCyberpunkCoatBeige
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkcoatbeige.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkcoatbeige.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterStorageBase]
+  id: EridaELClothingOuterCyberpunkCoatBlack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkcoatblack.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkcoatblack.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterStorageBase]
+  id: EridaELClothingOuterCyberpunkJacketBlack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketblack.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketblack.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterStorageBase]
+  id: EridaELClothingOuterCyberpunkJacketBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketblue.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketblue.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterStorageBase]
+  id: EridaELClothingOuterCyberpunkJacketRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketred.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketred.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterStorageBase]
+  id: EridaELClothingOuterCyberpunkJacketYellow
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketyellow.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/cyberpunkjacketyellow.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase]
+  id: EridaELClothingOuterGrayAmericanCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/grayamericancoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/grayamericancoat.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBase]
+  id: EridaELClothingOuterSpaceSweatshirt
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Coats/space_sweatshirt.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Coats/space_sweatshirt.rsi

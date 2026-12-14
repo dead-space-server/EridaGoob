@@ -265,3 +265,441 @@
       sprite: _Erida/Clothing/Uniforms/Jumpskirt/nanotrasen_navy_medical.rsi
     - type: Clothing
       sprite: _Erida/Clothing/Uniforms/Jumpskirt/nanotrasen_navy_medical.rsi
+
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformCryoSkirt
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cryo_skirt.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cryo_skirt.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformCyberpunkSkirtBlack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtblack.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtblack.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformCyberpunkSkirtBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtblue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtblue.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformCyberpunkSkirtRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtred.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtred.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformCyberpunkSkirtViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtviolet.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/cyberpunkskirtviolet.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, BaseCentcommContraband]
+  id: EridaELClothingUniformJumpPencilSkirtCentcom
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/centcom_gold.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/centcom_gold.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  id: EridaELClothingUniformJumpPencilSkirtLawyerBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lawyer_blue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lawyer_blue.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  id: EridaELClothingUniformJumpPencilSkirtLawyerPurple
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lawyer_purple.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lawyer_purple.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  id: EridaELClothingUniformJumpPencilSkirtLawyerRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lawyer_red.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lawyer_red.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  id: EridaELClothingUniformJumpPencilSkirtPsychologist
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/psychologist_alternate.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/psychologist_alternate.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase, BaseCentcommContraband]
+  id: EridaELClothingUniformJumpSkirtBlueEl
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/blueskirt_alternate.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/blueskirt_alternate.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase, ClothingUniformFoldableBase]
+  id: EridaELClothingUniformJumpSkirtPastelGoth
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/pastel_goth.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/pastel_goth.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtKimonoMiku
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/kimonomiku.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/kimonomiku.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataAquamarine
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukataaquamarine.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukataaquamarine.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataBlack
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatablack.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatablack.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataBlue
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatablue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatablue.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataGreen
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatagreen.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatagreen.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataLightblue
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatalightblue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatalightblue.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataOrange
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukataorange.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukataorange.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataPink
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatapink.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatapink.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataRed
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatared.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatared.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataViolet
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukataviolet.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukataviolet.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: EridaELClothingUniformJumpskirtYukataYellow
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatayellow.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/yukatayellow.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformLolitaDressBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    layers:
+    - state: blue-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: blue-inhand-left
+      right:
+      - state: blue-inhand-right
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: blue-equipped-INNERCLOTHING
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformLolitaDressGothic
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    layers:
+    - state: gothic-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: gothic-inhand-left
+      right:
+      - state: gothic-inhand-right
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: gothic-equipped-INNERCLOTHING
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformLolitaDressRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    layers:
+    - state: red-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: red-inhand-left
+      right:
+      - state: red-inhand-right
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: red-equipped-INNERCLOTHING
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformLolitaDressYellow
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    layers:
+    - state: yellow-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: yellow-inhand-left
+      right:
+      - state: yellow-inhand-right
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/lolitadress.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: yellow-equipped-INNERCLOTHING
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformSpaceSkirt
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/space_skirt.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/space_skirt.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformelegantsweaterblack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterblack.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterblack.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformelegantsweaterblue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterblue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterblue.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformelegantsweatergreen
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweatergreen.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweatergreen.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformelegantsweaterrainbow
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterrainbow.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterrainbow.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformelegantsweaterred
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterred.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterred.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformelegantsweaterviolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterviolet.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/elegantsweaterviolet.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformevEningDressBlack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressblack.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressblack.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformevEningDressBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressblue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressblue.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformevEningDressGreen
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressgreens.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressgreens.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformevEningDressRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressred.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressred.rsi
+
+- type: entity
+  parent: [ClothingUniformSkirtBase]
+  id: EridaELClothingUniformevEningDressViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressviolet.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Uniforms/Jumpskirt/eveningdressviolet.rsi

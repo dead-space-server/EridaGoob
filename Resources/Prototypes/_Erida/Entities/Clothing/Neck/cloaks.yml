@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: ClothingNeckBase
   id: ClothingNeckCaptainWide
   name: captain wide overcoat
@@ -179,3 +179,30 @@
     - type: StealTarget
       stealGroup: HeadCloak
 
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingNeckBase
+  id: EridaELClothingNeckCloakEnglishBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Neck/Cloaks/blueenglishcape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: EridaELClothingNeckCloakEnglishRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Neck/Cloaks/redenglishcape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: EridaELClothingNeckCloakEnglishViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Neck/Cloaks/violetenglishcape.rsi

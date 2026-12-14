@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ClothingOuterBaseMedium, ClothingOuterStorageBase, AllowSuitStorageClothing]
+  id: EridaELClothingOuterArmorBeigeAmericanArmoredCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Armor/beigeamericanarmoredcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Armor/beigeamericanarmoredcoat.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SmokingPipeFilledTobacco
+        - id: FlippoEngravedLighter
+  - type: StaminaResistance
+    damageCoefficient: 0.6
+  - type: Armor
+    traumaDeductions:
+      Dismemberment: 0.2
+      OrganDamage: 0.2
+      BoneDamage: 0.2
+      VeinsDamage: 0
+      NerveDamage: 0
+    coverage:
+    - Chest
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.4
+        Heat: 0.6
+  - type: ExplosionResistance
+    damageCoefficient: 0.9
+  - type: ModifyDelayedKnockdown
+    delayDelta: 2.25
+    knockdownTimeDelta: -2.25
+
+- type: entity
+  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoat]
+  id: EridaELClothingOuterArmorBlackAmericanArmoredCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Armor/blackamericanarmoredcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Armor/blackamericanarmoredcoat.rsi
+
+- type: entity
+  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoat]
+  id: EridaELClothingOuterArmorBrownAmericanArmoredCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Armor/brownamericanarmoredcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Armor/brownamericanarmoredcoat.rsi
+
+- type: entity
+  parent: [EridaELClothingOuterArmorBeigeAmericanArmoredCoat]
+  id: EridaELClothingOuterArmorGrayAmericanArmoredCoat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Armor/grayamericanarmoredcoat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Armor/grayamericanarmoredcoat.rsi

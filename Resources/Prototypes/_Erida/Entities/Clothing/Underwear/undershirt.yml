@@ -772,3 +772,173 @@
   components:
   - type: Sprite
     sprite: _Erida/Clothing/Under/Undershirt/swimming_red.rsi
+
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformBlackAngelBra
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/black_angel_bra.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/black_angel_bra.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformCyberpunkTopBlack
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopblack.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopblack.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformCyberpunkTopBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopblue.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopblue.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformCyberpunkTopRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopred.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopred.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformCyberpunkTopViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopviolet.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/cyberpunktopviolet.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: ClothingBraBase
+  id: EridaELClothingUniformEroticLingerie5Top
+  suffix: Топ, Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/bra_alternate.rsi
+    state: Top_egyptian-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/bra_alternate.rsi
+    clothingVisuals:
+      undershirt:
+      - state: Top_egyptian-UNDERWEART
+
+- type: entity
+  parent: ClothingBraBase
+  id: EridaELClothingUniformEroticLingerie6Top
+  suffix: Топ, Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/bra_alternate.rsi
+    state: Top_egyptian2-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/bra_alternate.rsi
+    clothingVisuals:
+      undershirt:
+      - state: Top_egyptian2-UNDERWEART
+
+- type: entity
+  parent: ClothingBraBase
+  id: EridaELClothingUniformEroticLingerie7Top
+  suffix: Топ, Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/neko_bra.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/neko_bra.rsi
+
+- type: entity
+  parent: ClothingBraBase
+  id: EridaELClothingUniformSpaceTShirtTop
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/space_t_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/space_t_shirt.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformSwimsuitBlueBra
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/blue_bra.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/blue_bra.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformSwimsuitRedBra
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/red_bra.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/red_bra.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART
+
+- type: entity
+  parent: [ClothingBraBase]
+  id: EridaELClothingUniformSwimsuitWhiteBra
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Undershirt/white_bra.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Undershirt/white_bra.rsi
+    clothingVisuals:
+      undershirt:
+      - state: equipped-UNDERWEART

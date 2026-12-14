@@ -30,3 +30,33 @@
     sprite: _Erida/Clothing/OuterClothing/Misc/posledov.rsi
   - type: Clothing
     sprite: _Erida/Clothing/OuterClothing/Misc/posledov.rsi
+
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingOuterBase
+  id: EridaELClothingOuterRibbonRed
+  suffix: "(Evgenimation)"
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Misc/bow.rsi
+    state: RED-icon
+  - type: Item
+    sprite: _Erida/Clothing/OuterClothing/Misc/bow.rsi
+    inhandVisuals:
+      left:
+      - state: RED-inhand-left
+      right:
+      - state: RED-inhand-right
+  - type: Clothing
+    sprite: _Erida/Clothing/OuterClothing/Misc/bow.rsi
+    slots:
+    - outerClothing
+    - belt
+    clothingVisuals:
+      outerClothing:
+      - state: RED-equipped-OUTERCLOTHING
+      belt:
+      - state: RED-equipped-BELT

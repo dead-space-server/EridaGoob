@@ -318,3 +318,94 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingHeadBase
+  id: EridaELClothingHeadBunnysuitBunny
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Head/Hats/bunnysuit_ears.rsi
+    layers:
+    - state: bunny-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Head/Hats/bunnysuit_ears.rsi
+    clothingVisuals:
+      head:
+      - state: bunny-equipped-HELMET
+
+- type: entity
+  parent: ClothingHeadBase
+  id: EridaELClothingHeadBunnysuitCat
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Head/Hats/bunnysuit_ears.rsi
+    layers:
+    - state: cat-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Head/Hats/bunnysuit_ears.rsi
+    clothingVisuals:
+      head:
+      - state: cat-equipped-HELMET
+
+- type: entity
+  parent: ClothingHeadBase
+  id: EridaELClothingHeadBunnysuitFox
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Head/Hats/bunnysuit_ears.rsi
+    layers:
+    - state: fox-icon
+  - type: Clothing
+    sprite: _Erida/Clothing/Head/Hats/bunnysuit_ears.rsi
+    clothingVisuals:
+      head:
+      - state: fox-equipped-HELMET
+
+- type: entity
+  parent: ClothingHeadBase
+  id: EridaELClothingHeadEnglishHatBlue
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Head/Hats/blueenglishhat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Head/Hats/blueenglishhat.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBase
+  id: EridaELClothingHeadEnglishHatRed
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Head/Hats/redenglishhat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Head/Hats/redenglishhat.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBase
+  id: EridaELClothingHeadEnglishHatViolet
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Head/Hats/violetenglishhat.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Head/Hats/violetenglishhat.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - WhitelistChameleon

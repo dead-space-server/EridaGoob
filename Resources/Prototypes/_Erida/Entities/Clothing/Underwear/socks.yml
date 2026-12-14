@@ -357,3 +357,57 @@
   components:
   - type: Sprite
     sprite: _Erida/Clothing/Under/Socks/uk_thigh.rsi
+
+# SPDX-FileCopyrightText: Evgenimation
+# SPDX-FileCopyrightText: 2026 Kiwuru / Kitty <olosa15f@gmail.com>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: ClothingSocksBase
+  id: EridaELClothingUniformCryoSocksGarter
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Socks/cryo_socks.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Socks/cryo_socks.rsi
+
+- type: entity
+  parent: ClothingSocksBase
+  id: EridaELClothingUniformEroticLingerie1Garter
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Socks/socks1.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Socks/socks1.rsi
+
+- type: entity
+  parent: ClothingSocksBase
+  id: EridaELClothingUniformEroticLingerie2Garter
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Socks/socks2.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Socks/socks2.rsi
+
+- type: entity
+  parent: ClothingSocksBase
+  id: EridaELClothingUniformPastelGothGarter
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Socks/pastel_goth_socks.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Socks/pastel_goth_socks.rsi
+
+- type: entity
+  parent: ClothingSocksBase
+  id: EridaELClothingUniformSpaceSocksGarter
+  suffix: Прото (Evgenimation)
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/Under/Socks/space_socks.rsi
+  - type: Clothing
+    sprite: _Erida/Clothing/Under/Socks/space_socks.rsi
