@@ -89,6 +89,7 @@
       - NanoTaskCartridge
       - NewsReaderCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
     cartridgeSlot:
       priority: -1
       name: device-pda-slot-component-slot-name-cartridge
@@ -171,6 +172,7 @@
     - NewsReaderCartridge
     - WantedListCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -189,6 +191,7 @@
       - NewsReaderCartridge
       - MedTekCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -591,6 +594,7 @@
     - NewsReaderCartridge
     - AstroNavCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -643,6 +647,7 @@
       - NewsReaderCartridge
       - AstroNavCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -1039,6 +1044,7 @@
     - WantedListCartridge
     - LogProbeCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -1111,6 +1117,7 @@
     state: pda-centcom
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
+    diskSpace: 10 # Erida edit
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
@@ -1121,6 +1128,7 @@
       - LogProbeCartridge
       - AstroNavCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
 
 - type: entity
   parent: CentcomPDA
@@ -1149,6 +1157,7 @@
       - MedTekCartridge
       - AstroNavCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
   - type: Tag #  Ignore Chameleon tags
     tags:
     - DoorBumpOpener
@@ -1280,6 +1289,7 @@
       - NotekeeperCartridge
       - NanoTaskCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
 
 - type: entity
   parent: [ SyndiPDA, BaseSyndicateContraband ]
@@ -1318,6 +1328,7 @@
       - NotekeeperCartridge
       - NanoTaskCartridge
       - MedTekCartridge
+      - RouletteCartridge # Erida edit
 
 - type: entity
   parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
@@ -1357,6 +1368,7 @@
     state: pda-ert
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
+    diskSpace: 10 # Erida edit
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
@@ -1367,6 +1379,7 @@
       - LogProbeCartridge
       - AstroNavCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
 
 - type: entity
   parent: ERTLeaderPDA
@@ -1506,6 +1519,7 @@
     - WantedListCartridge
     - LogProbeCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -1538,6 +1552,7 @@
     - WantedListCartridge
     - MedTekCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
   - type: Tag # Erida edit
     tags:
     - PdaPainterWhitelist
@@ -1724,6 +1739,7 @@
       - NanoTaskCartridge
       - MedTekCartridge
       - NanoChatCartridge # DeltaV
+      - RouletteCartridge # Erida edit
 
 - type: entity
   parent: [BasePDA, SelectableLock]

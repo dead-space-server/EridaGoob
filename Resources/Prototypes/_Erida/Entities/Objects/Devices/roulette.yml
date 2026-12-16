@@ -1,0 +1,18 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BasePDACartridge
+  id: RouletteCartridge
+  name: Deadly Casino cartridge
+  description: Play against the dealer or a NanoChat contact.
+  components:
+  - type: Sprite
+    state: cart-y
+  - type: UIFragment
+    ui: !type:RouletteUi
+  - type: Cartridge
+    programName: roulette-title
+    icon:
+      sprite: _Goobstation/Objects/Weapons/Guns/Shotguns/db_shotgun.rsi
+      state: icon
+  - type: RouletteCartridge

@@ -192,6 +192,7 @@
     - MedTekCartridge
     - AstroNavCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
 
 - type: entity
   parent: NavyCaptainPDA
@@ -266,6 +267,7 @@
     - NotekeeperCartridge
     - NanoTaskCartridge
     - NanoChatCartridge # DeltaV
+    - RouletteCartridge # Erida edit
 
 - type: entity
   parent: BaseMedicalPDA

@@ -1,0 +1,107 @@
+﻿<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<roulette:RouletteFragment xmlns="https://spacestation14.io"
+    xmlns:roulette="clr-namespace:Content.Client._Erida.PdaRoulette"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="4" Margin="5">
+    <controls:StripeBack HasMargins="False">
+        <BoxContainer SeparationOverride="8" Margin="6 0">
+            <Label Name="HeaderTitle" Text="{Loc 'roulette-title'}" StyleClasses="LabelHeading" HorizontalExpand="True" ClipText="True" />
+            <Button Name="MenuButton" Text="{Loc 'roulette-menu'}" MinWidth="72" />
+        </BoxContainer>
+    </controls:StripeBack>
+    <RichTextLabel Name="Notice" Visible="False" />
+    <BoxContainer Name="MenuPage" Orientation="Vertical" Visible="False" SeparationOverride="12" Margin="8">
+        <BoxContainer SeparationOverride="8">
+            <Label Text="{Loc 'roulette-music'}" MinWidth="85" />
+            <Slider Name="MusicVolume" MinValue="0" MaxValue="100" HorizontalExpand="True" MinHeight="24" />
+            <Label Name="MusicValue" MinWidth="42" />
+        </BoxContainer>
+        <BoxContainer SeparationOverride="8">
+            <Label Text="{Loc 'roulette-sounds'}" MinWidth="85" />
+            <Slider Name="SoundVolume" MinValue="0" MaxValue="100" HorizontalExpand="True" MinHeight="24" />
+            <Label Name="SoundValue" MinWidth="42" />
+        </BoxContainer>
+        <BoxContainer SeparationOverride="8">
+            <Label Text="{Loc 'roulette-track'}" MinWidth="85" />
+            <OptionButton Name="TrackButton" HorizontalExpand="True" MinHeight="32" />
+        </BoxContainer>
+        <CheckBox Name="SpeakerButton" Text="{Loc 'roulette-speaker'}" />
+        <RichTextLabel Name="SpeakerHelp" />
+        <Button Name="LeaveButton" Text="{Loc 'roulette-leave'}" MinHeight="32" Margin="0 8 0 0" />
+    </BoxContainer>
+    <ScrollContainer Name="Lobby" VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" SeparationOverride="12" HorizontalExpand="True" Margin="40 8">
+            <EntityPrototypeView Name="LobbyGun" Stretch="Fill" OverrideDirection="East" MinHeight="72" MaxHeight="72" MouseFilter="Ignore" />
+            <Button Name="SoloButton" Text="{Loc 'roulette-solo'}" MinHeight="36" />
+            <Button Name="InviteButton" Text="{Loc 'roulette-invite'}" MinHeight="36" />
+            <BoxContainer Name="Invitations" Orientation="Vertical" SeparationOverride="8" />
+        </BoxContainer>
+    </ScrollContainer>
+    <ScrollContainer Name="InvitePage" Visible="False" VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True" Margin="8">
+            <BoxContainer SeparationOverride="8">
+                <Label Text="NanoChat" HorizontalExpand="True" />
+                <Button Name="RefreshButton" Text="{Loc 'roulette-refresh'}" />
+            </BoxContainer>
+            <RichTextLabel Name="Outgoing" Visible="False" />
+            <Button Name="CancelButton" Text="{Loc 'roulette-cancel-invite'}" Visible="False" MinHeight="32" />
+            <BoxContainer Name="Contacts" Orientation="Vertical" SeparationOverride="6" />
+        </BoxContainer>
+    </ScrollContainer>
+    <BoxContainer Name="Match" Orientation="Vertical" Visible="False" VerticalExpand="True" SeparationOverride="6">
+        <roulette:RouletteTable Name="Table" MinHeight="152" VerticalExpand="True" HorizontalExpand="True" RectClipContent="True" InheritChildMeasure="False">
+            <SpriteView Name="OpponentView" Stretch="Fill" OverrideDirection="South" />
+            <TextureRect Name="OpponentWounds" Stretch="Scale" MouseFilter="Ignore" />
+            <BoxContainer Name="Tabletop" SeparationOverride="0" MouseFilter="Ignore" />
+            <SpriteView Name="PlayerView" Stretch="Fill" OverrideDirection="North" />
+            <TextureRect Name="PlayerWounds" Stretch="Scale" MouseFilter="Ignore" />
+            <roulette:RouletteProps Name="Props" MouseFilter="Ignore" />
+            <EntityPrototypeView Name="EffectItem" Stretch="Fill" Visible="False" MouseFilter="Ignore" />
+            <EntityPrototypeView Name="Lighter" Stretch="Fill" Visible="False" MouseFilter="Ignore" />
+            <BoxContainer Name="OpponentInfo" Orientation="Vertical" SeparationOverride="0">
+                <Label Name="OpponentName" ClipText="True" />
+                <BoxContainer SeparationOverride="8">
+                    <Label Name="OpponentHealth" />
+                    <BoxContainer Name="OpponentEffects" SeparationOverride="4" />
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer Name="PlayerInfo" Orientation="Vertical" SeparationOverride="0">
+                <Label Name="PlayerName" ClipText="True" />
+                <BoxContainer SeparationOverride="8">
+                    <Label Name="PlayerHealth" />
+                    <BoxContainer Name="PlayerEffects" SeparationOverride="4" />
+                </BoxContainer>
+            </BoxContainer>
+            <GridContainer Name="OpponentItems" Columns="3" HSeparationOverride="2" VSeparationOverride="2" />
+            <BoxContainer Name="ShellReadout" Orientation="Vertical" SeparationOverride="0" Visible="False" MouseFilter="Ignore">
+                <Label Name="LiveShells" />
+                <Label Name="BlankShells" />
+                <Label Name="KnownShell" />
+            </BoxContainer>
+        </roulette:RouletteTable>
+        <BoxContainer Name="ShotActions" SeparationOverride="6">
+            <Button Name="ShootSelf" Text="{Loc 'roulette-shoot-self'}" HorizontalExpand="True" MinHeight="32" />
+            <Button Name="ShootOpponent" Text="{Loc 'roulette-shoot-opponent'}" HorizontalExpand="True" MinHeight="32" />
+        </BoxContainer>
+        <BoxContainer Name="InventoryRow" SeparationOverride="8">
+            <BoxContainer Name="PlayerItems" SeparationOverride="6" />
+            <Label Name="ItemCapacity" VerticalAlignment="Center" />
+            <Control HorizontalExpand="True" />
+            <PanelContainer Name="TurnPanel" VerticalAlignment="Center" StyleClasses="BackgroundDark">
+                <Label Name="TurnLabel" Align="Center" Margin="8 3" />
+            </PanelContainer>
+        </BoxContainer>
+        <BoxContainer Name="Result" Orientation="Vertical" Visible="False" SeparationOverride="8">
+            <PanelContainer StyleClasses="BackgroundDark">
+                <BoxContainer SeparationOverride="8" Margin="8 2">
+                    <Label Name="ResultTitle" StyleClasses="LabelHeading" HorizontalExpand="True" />
+                    <Label Name="ResultScore" StyleClasses="LabelHeading" />
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer SeparationOverride="8">
+                <Button Name="AgainButton" Text="{Loc 'roulette-again'}" HorizontalExpand="True" MinHeight="32" />
+                <Button Name="BackButton" Text="{Loc 'roulette-back'}" HorizontalExpand="True" MinHeight="32" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</roulette:RouletteFragment>
