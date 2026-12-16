@@ -173,3 +173,59 @@
   - SocksThinThigh
   - SocksUKKnee
   - SocksUKThigh
+
+# Glasses
+- type: loadoutGroup
+  id: HeadOfPersonnelGlasses
+  name: loadout-group-glasses
+  minLimit: 1
+  loadouts:
+  - CommandHud
+  - Glasses
+  - GlassesJamjar
+  - GlassesJensen
+  - CheapSunglasses
+
+- type: loadoutGroup
+  id: MusicianGlasses
+  name: loadout-group-glasses
+  minLimit: 1
+  loadouts:
+  - Sunglasses
+  - Glasses
+  - GlassesJamjar
+  - GlassesJensen
+  - CheapSunglasses
+
+- type: loadoutGroup
+  id: NanotrasenRepresentativeGlasses
+  name: loadout-group-glasses
+  minLimit: 1
+  loadouts:
+  - CommandGlasses
+  - Glasses
+  - GlassesJamjar
+  - GlassesJensen
+  - CheapSunglasses
+
+- type: loadoutGroup
+  id: RadioHostGlasses
+  name: loadout-group-glasses
+  minLimit: 1
+  loadouts:
+  - Sunglasses
+  - Glasses
+  - GlassesJamjar
+  - GlassesJensen
+  - CheapSunglasses
+
+- type: loadoutGroup
+  id: RoboticistGlasses
+  name: loadout-group-glasses
+  minLimit: 1
+  loadouts:
+  - DiagnosticHud
+  - Glasses
+  - GlassesJamjar
+  - GlassesJensen
+  - CheapSunglasses

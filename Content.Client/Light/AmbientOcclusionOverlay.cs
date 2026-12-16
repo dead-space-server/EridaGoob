@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.InteropServices;
 using Content.Client.Graphics;
 using Content.Client.Light.EntitySystems;
 using Content.Shared.CCVar;
@@ -26,6 +27,9 @@ public sealed class AmbientOcclusionOverlay : Overlay
     [Dependency] private readonly IConfigurationManager _cfgManager = default!;
     [Dependency] private readonly IEntityManager _entManager = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
+
+    private readonly List<Vector2> _aoVertices = new(4096);
+    private readonly List<ushort> _aoIndices = new(6144);
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
@@ -70,7 +74,6 @@ public sealed class AmbientOcclusionOverlay : Overlay
         var mapId = args.MapId;
         var worldBounds = args.WorldBounds;
         var worldHandle = args.WorldHandle;
-        var distance = _cfgManager.GetCVar(CCVars.AmbientOcclusionDistance);
         // erida edit start
         var resolutionScale = Math.Clamp(_cfgManager.GetCVar(CCVars.AmbientOcclusionResolutionScale), 0.1f, 1f);
         var target = viewport.RenderTarget;
@@ -80,7 +83,7 @@ public sealed class AmbientOcclusionOverlay : Overlay
         var lightScale = aoSize / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
         var blurRadius = 14f * resolutionScale;
-        var expandedBounds = worldBounds.Enlarged(GetBlurMargin(viewport, distance, blurRadius));
+        var expandedBounds = worldBounds.Enlarged(GetBlurMargin(viewport, blurRadius));
         // erida edit end
 
         var res = _resources.GetForViewport(args.Viewport, static _ => new CachedResources());
@@ -101,10 +104,10 @@ public sealed class AmbientOcclusionOverlay : Overlay
         // erida edit start: skip blur/stencil/composite when nothing occludes (open space views)
         var occluderState = new OccluderDrawState
         {
+            Overlay = this,
             Handle = worldHandle,
             Xform = _xformSystem,
-            InvMatrix = res.AOTarget.GetWorldToLocalMatrix(viewport.Eye!, scale),
-            Distance = distance,
+            WorldToTargetMatrix = res.AOTarget.GetWorldToLocalMatrix(viewport.Eye!, scale),
         };
         args.WorldHandle.RenderInRenderTarget(res.AOTarget,
             () =>
@@ -112,6 +115,7 @@ public sealed class AmbientOcclusionOverlay : Overlay
                 worldHandle.UseShader(_proto.Index(UnshadedShader).Instance());
                 worldHandle.SetTransform(Matrix3x2.Identity);
                 _occluders.QueryAabb(ref occluderState, DrawOccluder, mapId, expandedBounds);
+                FlushAmbientOcclusionPolygons(worldHandle);
             }, Color.Transparent);
 
         if (!occluderState.Drew)
@@ -150,37 +154,38 @@ public sealed class AmbientOcclusionOverlay : Overlay
         _color = Color.FromHex(value);
     }
 
-    private static float GetBlurMargin(IClydeViewport viewport, float distance, float blurRadius)
+    private static float GetBlurMargin(IClydeViewport viewport, float blurRadius)
     {
         if (viewport.Eye == null)
-            return distance / EyeManager.PixelsPerMeter;
+            return 0f;
 
         var cameraSize = viewport.Eye.Zoom.Y * viewport.Size.Y * (1 / viewport.RenderScale.Y) / EyeManager.PixelsPerMeter;
 
         // Matches Clyde's BlurRenderTarget radius calculation closely enough to include off-screen AO contributors.
-        return distance / EyeManager.PixelsPerMeter + blurRadius / cameraSize;
+        return blurRadius / cameraSize;
     }
 
     // erida edit start: zero-alloc occluder pass (HashSet-per-frame QueryAabb overload replaced)
     private struct OccluderDrawState
     {
+        public AmbientOcclusionOverlay Overlay;
         public DrawingHandleWorld Handle;
         public SharedTransformSystem Xform;
-        public Matrix3x2 InvMatrix;
-        public float Distance;
+        public Matrix3x2 WorldToTargetMatrix;
         public bool Drew;
     }
 
     private static bool DrawOccluder(ref OccluderDrawState state, in ComponentTreeEntry<OccluderComponent> entry)
     {
-        state.Drew = true;
         DebugTools.Assert(entry.Component.Enabled);
-        var matrix = state.Xform.GetWorldMatrix(entry.Transform);
-        var localMatrix = Matrix3x2.Multiply(matrix, state.InvMatrix);
+        var polygon = entry.Component.Polygon;
+        if (polygon.Length < 3)
+            return true;
 
-        state.Handle.SetTransform(localMatrix);
-        // 4 pixels
-        state.Handle.DrawRect(Box2.UnitCentered.Enlarged(state.Distance / EyeManager.PixelsPerMeter), Color.White);
+        state.Drew = true;
+        var matrix = state.Xform.GetWorldMatrix(entry.Transform);
+        var localToTargetMatrix = Matrix3x2.Multiply(matrix, state.WorldToTargetMatrix);
+        state.Overlay.AppendAmbientOcclusionPolygon(state.Handle, polygon, localToTargetMatrix);
         return true;
     }
     // erida edit end
@@ -193,6 +198,48 @@ public sealed class AmbientOcclusionOverlay : Overlay
         base.DisposeBehavior();
     }
     // erida edit end
+
+    private void AppendAmbientOcclusionPolygon(
+        DrawingHandleWorld worldHandle,
+        ReadOnlySpan<Vector2> polygon,
+        Matrix3x2 localToTargetMatrix)
+    {
+        if (polygon.Length < 3)
+            return;
+
+        // Keep indices representable as ushort for DrawingHandleBase.DrawPrimitives().
+        if (_aoVertices.Count + polygon.Length > ushort.MaxValue)
+            FlushAmbientOcclusionPolygons(worldHandle);
+
+        var indexBase = (ushort) _aoVertices.Count;
+
+        for (var i = 0; i < polygon.Length; i++)
+        {
+            _aoVertices.Add(Vector2.Transform(polygon[i], localToTargetMatrix));
+        }
+
+        for (var i = 1; i < polygon.Length - 1; i++)
+        {
+            _aoIndices.Add(indexBase);
+            _aoIndices.Add((ushort) (indexBase + i));
+            _aoIndices.Add((ushort) (indexBase + i + 1));
+        }
+    }
+
+    private void FlushAmbientOcclusionPolygons(DrawingHandleWorld worldHandle)
+    {
+        if (_aoVertices.Count == 0)
+            return;
+
+        worldHandle.DrawPrimitives(
+            DrawPrimitiveTopology.TriangleList,
+            CollectionsMarshal.AsSpan(_aoIndices),
+            CollectionsMarshal.AsSpan(_aoVertices),
+            Color.White);
+
+        _aoVertices.Clear();
+        _aoIndices.Clear();
+    }
 
     private sealed class CachedResources : IDisposable
     {

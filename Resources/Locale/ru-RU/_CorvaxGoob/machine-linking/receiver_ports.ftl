@@ -15,3 +15,7 @@ signal-port-description-gas-turbine-receiver-decrease = Уменьшает на�
 
 signal-port-name-gas-turbine-data-receiver = Монитор турбины
 signal-port-description-gas-turbine-data-receiver = Получение информации о газовой турбине.
+signal-port-name-vitals-monitor-receiver-med = Медицинская кровать
+signal-port-description-vitals-monitor-receiver-med = Передаёт сведения о состоянии пациента на монитор жизненных показателей.
+signal-port-name-vitals-monitor-receiver-stasis = Стазисная кровать
+signal-port-description-vitals-monitor-receiver-stasis = Передаёт сведения о состоянии пациента на монитор жизненных показателей.

@@ -57,7 +57,7 @@
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
       enum.CargoConsoleUiKey.Orders:
-        type: CargoOrderConsoleBoundUserInterface
+        type: EridaCargoOrderBoundUserInterface # Erida edit
       enum.CrewMonitoringUIKey.Key:
         type: CrewMonitoringBoundUserInterface
       enum.GeneralStationRecordConsoleKey.Key:

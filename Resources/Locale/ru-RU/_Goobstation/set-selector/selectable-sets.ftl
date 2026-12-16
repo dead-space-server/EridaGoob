@@ -127,10 +127,6 @@ selectable-set-blueshield-dragon-description =
     Иногда приходится замарать руки.
     Включает в себя: книгу, способную обучить
     продвинутому боевому искусству Кунг-Фу.
-selectable-set-blueshield-cqc-name = Набор для ближнего боя
-selectable-set-blueshield-cqc-description =
-    Иногда нужно и руками поработать.
-    Содержит: книгу с продвинутыми уроками ближнего боя.
 selectable-set-blueshield-chester-name = Набор Честера
 selectable-set-blueshield-chester-description =
     Готовы поохотиться?
@@ -145,11 +141,6 @@ selectable-set-blueshield-syringe-description =
     и несколько бутылочек с лекарствами.
 
 # Синий щит скафандры
-
-selectable-set-blueshield-hardsuit-light-name = бронированный боевой костюм
-selectable-set-blueshield-hardsuit-light-description = Бронированный боевой костюм, дающий больше скорости за счет меньшей защиты.
-selectable-set-blueshield-modsuit-name = MOD "Синий Щит"
-selectable-set-blueshield-modsuit-description = MOD требующий питания.
 
 # ERT
 
@@ -220,3 +211,11 @@ selectable-set-research-director-modsuit-desc =
     Модульный скафандр идеально подходит для того, чтобы превратить вас в исследовательский танк,
     даже самые опасные эксперименты не причинят вам вреда,
     а самый худший из ассистентов дважды подумает, прежде чем вломиться в НИО.
+selectable-set-brigmedic-voidsuit-name = Скафандр бригмедика
+selectable-set-brigmedic-voidsuit-desc =
+    Скафандр ангела-хранителя брига. Медицинская версия
+    скафандра охраны, достаточно бронированная, чтобы вытаскивать раненых из перестрелки.
+selectable-set-brigmedic-modsuit-name = МОД-костюм бригмедика «Ларпер»
+selectable-set-brigmedic-modsuit-desc =
+    Модульный скафандр для лечения офицеров в поле,
+    достаточно прочный, чтобы вы держались на ногах, пока остальные истекают кровью.

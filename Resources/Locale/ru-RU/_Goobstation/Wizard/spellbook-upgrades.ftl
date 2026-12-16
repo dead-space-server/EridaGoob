@@ -68,3 +68,5 @@ spellbook-upgrade-simians-name = Улучшение "Призыв обезьян
 spellbook-upgrade-simians-desc = Позволяет улучшить "Призыв обезьян" до максимального 5-го уровня!
 spellbook-upgrade-rathen-name = Улучшение "Секрета Ратена"
 spellbook-upgrade-rathen-desc = Улучшает "Секрет Ратена" до максимального 3-го уровня!
+spellbook-upgrade-summon-supermatter-name = Улучшение призыва суперматерии
+spellbook-upgrade-summon-supermatter-desc = Улучшает призыв суперматерии максимум до 5 уровня! Каждый уровень уменьшает перезарядку на одну минуту.

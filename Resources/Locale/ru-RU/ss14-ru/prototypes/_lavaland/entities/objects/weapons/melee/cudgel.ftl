@@ -1,0 +1,10 @@
+ent-IncompleteAshwoodCudgel = незавершённая дубина из пепельного дерева
+    .desc = Несколько скреплённых досок.
+ent-IncompleteWoodCudgel = незавершённая деревянная дубина
+    .desc = Несколько скреплённых досок.
+ent-WeaponCudgelBase = дубина
+    .desc = Кусок дерева, обточенный для удобного хвата. Любимица первобытных охотников, идеальна для варварских разрушений!
+ent-WeaponCudgelAshwood = дубина из пепельного дерева
+    .desc = { ent-WeaponCudgelBase.desc }
+ent-WeaponCudgelWood = деревянная дубина
+    .desc = { ent-WeaponCudgelBase.desc }

@@ -7,3 +7,5 @@ ent-SpectralLocator = { ent-SpectralLocatorUnpowered }
 ent-SpectralLocatorEmpty = { ent-SpectralLocator }
     .suffix = Пустой
     .desc = { ent-SpectralLocator.desc }
+ent-CrazyLube = безумная смазка
+    .desc = Бутылка сверхскользкой безумной смазки производства Honk! Co.

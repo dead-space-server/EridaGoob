@@ -38,7 +38,7 @@ public sealed class PersonalityObserverSystem : EntitySystem
             AddEffects();
     }
 
-    private void OnShutdown(EntityUid uid, InactivePersonalityComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, InactivePersonalityComponent component, ref ComponentShutdown args)
     {
         if (uid == _player.LocalEntity)
             RemoveEffects();

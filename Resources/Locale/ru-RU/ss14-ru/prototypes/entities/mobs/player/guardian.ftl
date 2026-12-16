@@ -10,3 +10,5 @@ ent-ActionToggleGuardian = Призвать/отозвать стража
     .desc = Призывает либо отзывает стража обратно в ваше тело.
 ent-ActionSelfToggleGuardian = Вернуться в себя
     .desc = Возвращает вас обратно в тело вашего хозяина.
+ent-ActionTelepathyGuardian = Телепатия стража
+    .desc = { ent-ActionTelepathy.desc }

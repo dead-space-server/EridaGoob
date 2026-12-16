@@ -4,6 +4,7 @@
   id: FruitCactus
   description: Several prickly cacti, brimming with ripe fruit and covered in a thin layer of ash.
   components:
+  - type: DeployableGridClearable # Erida edit
   - type: Sprite
     sprite: _Lavaland/Objects/Decoration/Flora/Plants/fruiting_cactus.rsi
     layers:

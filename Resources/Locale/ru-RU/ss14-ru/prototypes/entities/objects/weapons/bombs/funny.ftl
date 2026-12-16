@@ -8,3 +8,6 @@ ent-TrashBananaPeelExplosive = банановая кожура
 ent-TrashBananaPeelExplosiveUnarmed = банан
     .desc = Что-то в этом банане не так.
     .suffix = Не активирован
+ent-SnapPopExplosive = петарда
+    .desc = Бросьте её на пол и услышите, как она взрывается!
+    .suffix = взрывчатка

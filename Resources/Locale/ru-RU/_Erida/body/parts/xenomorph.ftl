@@ -20,3 +20,5 @@ ent-LeftFootHumanoidXeno = левая ступня ксеноморфа
     .desc = { ent-PartHumanoidXeno.desc }
 ent-RightFootHumanoidXeno = правая ступня ксеноморфа
     .desc = { ent-PartHumanoidXeno.desc }
+ent-ChestHumanoidXeno = грудь ксеноморфа
+ent-GroinHumanoidXeno = пах ксеноморфа

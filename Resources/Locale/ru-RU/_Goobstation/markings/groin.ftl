@@ -1,2 +1,2 @@
-marking-MobIPCGroinDefault = Стандартное шасси (Маскулинное)
-marking-MobIPCGroinFemaleDefault = Стандартное шасси (Феминное)
+marking-MobIPCGroinDefault = Стандартное шасси (маскулинное)
+marking-MobIPCGroinFemaleDefault = Стандартное шасси (феминное)

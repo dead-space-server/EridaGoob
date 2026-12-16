@@ -36,3 +36,6 @@ action-speech-spell-summon-stick-minions = Восстаньте, мои твор
 action-speech-spell-tile-toggle = ПР'КЛ'ТЬЕ ВМ'А!!!
 action-speech-spell-curse-of-byond = ПРОКЛЯТЬЕ БЬЙОНДА!!!
 action-speech-spell-rathen = АРС НАТХ!!!
+action-speech-spell-cluwne-goob = NWOLC EGNEVER
+action-speech-spell-charge-goob = DI'RI CEL
+action-speech-spell-summon-supermatter = GY'T OH'O RI'LER'!!!

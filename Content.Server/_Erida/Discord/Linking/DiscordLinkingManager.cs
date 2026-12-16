@@ -23,8 +23,8 @@ public sealed partial class DiscordLinkingManager : IPostInjectInit
     /// </summary>
     private static readonly TimeSpan FailureLifetime = TimeSpan.FromSeconds(15);
 
-    private readonly Dictionary<NetUserId, (DiscordLinkingCodeStatus Status, Guid Code, TimeSpan Expires)> _codes = [];
-    private readonly Dictionary<NetUserId, Task<(DiscordLinkingCodeStatus Status, Guid Code)>> _pending = [];
+    private readonly Dictionary<NetUserId, DiscordLinkingCode> _codes = [];
+    private readonly Dictionary<NetUserId, Task<DiscordLinkingCode>> _pending = [];
 
     void IPostInjectInit.PostInject()
     {
@@ -35,7 +35,7 @@ public sealed partial class DiscordLinkingManager : IPostInjectInit
     private async void OnRequest(DiscordLinkingRequestMsg message)
     {
         var channel = message.MsgChannel;
-        var (status, code) = await GetOrCreateCode(channel.UserId);
+        var (status, code, _) = await GetOrCreateCode(channel.UserId);
 
         if (channel.IsConnected)
             _net.ServerSendMessage(new DiscordLinkingCodeMsg { Status = status, Code = code }, channel);
@@ -45,10 +45,15 @@ public sealed partial class DiscordLinkingManager : IPostInjectInit
     /// Returns the player's unexpired code or failure, or registers a new code with the bot. Requests made while
     /// the bot is answering share the same task.
     /// </summary>
-    public Task<(DiscordLinkingCodeStatus Status, Guid Code)> GetOrCreateCode(NetUserId user)
+    /// <param name="minRemaining">A cached code that expires sooner than this is replaced with a new one.</param>
+    public Task<DiscordLinkingCode> GetOrCreateCode(NetUserId user, TimeSpan minRemaining = default)
     {
-        if (_codes.TryGetValue(user, out var cached) && cached.Expires > _timing.RealTime)
-            return Task.FromResult((cached.Status, cached.Code));
+        if (_codes.TryGetValue(user, out var cached))
+        {
+            var keepFor = cached.Status == DiscordLinkingCodeStatus.Ok ? minRemaining : TimeSpan.Zero;
+            if (cached.Expires > _timing.RealTime + keepFor)
+                return Task.FromResult(cached);
+        }
 
         if (_pending.TryGetValue(user, out var pending))
             return pending;
@@ -62,7 +67,19 @@ public sealed partial class DiscordLinkingManager : IPostInjectInit
         return task;
     }
 
-    private async Task<(DiscordLinkingCodeStatus Status, Guid Code)> CreateCode(NetUserId user)
+    /// <summary>
+    /// Returns the player's unexpired code, or null if there is none.
+    /// </summary>
+    public Guid? GetActiveCode(NetUserId user)
+    {
+        return _codes.TryGetValue(user, out var cached)
+               && cached.Status == DiscordLinkingCodeStatus.Ok
+               && cached.Expires > _timing.RealTime
+            ? cached.Code
+            : null;
+    }
+
+    private async Task<DiscordLinkingCode> CreateCode(NetUserId user)
     {
         try
         {
@@ -73,8 +90,9 @@ public sealed partial class DiscordLinkingManager : IPostInjectInit
                 code = default;
 
             var lifetime = status == DiscordLinkingCodeStatus.Ok ? CodeLifetime : FailureLifetime;
-            _codes[user] = (status, code, _timing.RealTime + lifetime);
-            return (status, code);
+            var entry = new DiscordLinkingCode(status, code, _timing.RealTime + lifetime);
+            _codes[user] = entry;
+            return entry;
         }
         finally
         {
@@ -95,3 +113,6 @@ public sealed partial class DiscordLinkingManager : IPostInjectInit
         }
     }
 }
+
+/// <param name="Expires">Real time when the code or the cached failure expires.</param>
+public readonly record struct DiscordLinkingCode(DiscordLinkingCodeStatus Status, Guid Code, TimeSpan Expires);

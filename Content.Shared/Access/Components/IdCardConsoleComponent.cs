@@ -93,6 +93,13 @@ public sealed partial class IdCardConsoleComponent : Component
         public readonly List<ProtoId<AccessLevelPrototype>>? TargetIdAccessList;
         public readonly List<ProtoId<AccessLevelPrototype>>? AllowedModifyAccessList;
         public readonly ProtoId<JobPrototype> TargetIdJobPrototype;
+        // Erida start
+        public readonly NetEntity? PrivilegedCard;
+        public readonly NetEntity? TargetCard;
+        public readonly bool ExtendedJobAccess;
+        public readonly ProtoId<StatusIcon.JobIconPrototype>? TargetJobIcon;
+        public Dictionary<NetEntity, uint> LastEditSequences = [];
+        // Erida end
 
         public IdCardConsoleBoundUserInterfaceState(bool isPrivilegedIdPresent,
             bool isPrivilegedIdAuthorized,
@@ -103,7 +110,13 @@ public sealed partial class IdCardConsoleComponent : Component
             List<ProtoId<AccessLevelPrototype>>? allowedModifyAccessList,
             ProtoId<JobPrototype> targetIdJobPrototype,
             string privilegedIdName,
-            string targetIdName)
+            // Erida start
+            string targetIdName,
+            NetEntity? privilegedCard = null,
+            NetEntity? targetCard = null,
+            bool extendedJobAccess = false,
+            ProtoId<StatusIcon.JobIconPrototype>? targetJobIcon = null)
+            // Erida end
         {
             IsPrivilegedIdPresent = isPrivilegedIdPresent;
             IsPrivilegedIdAuthorized = isPrivilegedIdAuthorized;
@@ -115,6 +128,12 @@ public sealed partial class IdCardConsoleComponent : Component
             TargetIdJobPrototype = targetIdJobPrototype;
             PrivilegedIdName = privilegedIdName;
             TargetIdName = targetIdName;
+            // Erida start
+            PrivilegedCard = privilegedCard;
+            TargetCard = targetCard;
+            ExtendedJobAccess = extendedJobAccess;
+            TargetJobIcon = targetJobIcon;
+            // Erida end
         }
     }
 

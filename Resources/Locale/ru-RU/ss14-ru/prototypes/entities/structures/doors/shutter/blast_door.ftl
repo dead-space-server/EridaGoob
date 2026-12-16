@@ -8,3 +8,11 @@ ent-BlastDoorFrame = каркас гермозатвора
 
 ent-BlastDoorXeno = ксеногермозатвор
     .desc = Не потеряйте руку!
+ent-BlastDoorXenoborg = Гермозатвор ксеноборгов
+    .desc = Не теряйте голову!
+ent-BlastDoorXenoFrame = каркас ксено-гермозатвора
+    .desc = На этом написано «BLAST DONGER».
+ent-BlastDoorXenoOpen = { ent-BlastDoorXeno }
+    .desc = { ent-BlastDoorXeno.desc }
+ent-BlastDoorXenoborgOpen = { ent-BlastDoorXenoborg }
+    .desc = { ent-BlastDoorXenoborg.desc }

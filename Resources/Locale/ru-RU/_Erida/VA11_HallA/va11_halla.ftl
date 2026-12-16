@@ -2,9 +2,6 @@
 reagent-desc-Karmotrine = По сути синтетический пищевой спирт, то есть алкоголь.
 flavor-complex-pure-alcohol = как чистый спирт
 
-ent-DrinkKarmotrineCan = банка кармотрина
-    .desc = Банка синтетического и безвкусного спирта. Обычно используется для приготовления других алкогольных напитков.
-
 reagent-name-SugarRush = сахарный прилив
 reagent-desc-SugarRush = Сладкий, лёгкий, фруктовый. Ничего более девичьего быть не может.
 
@@ -28,14 +25,9 @@ reagent-physical-desc-azure = лазурное
 
 reagent-name-Marsblast = взрыв на Марсе
 reagent-desc-Marsblast = Окрашивает лицо в цвет Марса с одного глотка.
-flavor-complex-pungent-marsblast = остро, крепко и как Марс
-reagent-physical-desc-pungent-marsblast = острое
-
 reagent-name-Moonblast = взрыв на Луне
 reagent-desc-Moonblast = Напиток никак не связан с адронной пушкой, которую можно наблюдать по неделе каждый месяц.
 flavor-complex-moon = как сахар, лёд и как Луна
-reagent-physical-desc-cold-moonblast = холодное
-
 reagent-name-Mercuryblast = взрыв на Меркурии
 reagent-desc-Mercuryblast = Обожжёт так, будто вы действительно приблизились к Солнцу.
 flavor-complex-mercury = жгуче, кисло и как Меркурий
@@ -52,9 +44,6 @@ reagent-physical-desc-solar = солнечное
 
 reagent-name-FluffyDream = кисельные грёзы
 reagent-desc-FluffyDream = Пара таких напитков сделает ваш язык бархатным. Ещё пара - и вот вы уже сладко спите.
-flavor-complex-acidic-fluffydream = кисло
-reagent-physical-desc-acidic-fluffydream = кислое
-
 reagent-name-CobaltVelvet = синий бархат
 reagent-desc-CobaltVelvet = Как шампанское, подавнное в бокале, в котором ещё оставалось немножко колы.
 flavor-complex-sparkling = игристо

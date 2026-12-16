@@ -53,6 +53,10 @@
       collection: Hew
     Trill: # Goob
       collection: CatTrills
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: FemaleFelinid
@@ -107,3 +111,7 @@
       collection: Hew
     Trill: # Goob
       collection: CatTrills
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end

@@ -5,10 +5,8 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-marking-FelinidFluffyTail-Felinid_fluffy_tail_full = Основной
-marking-FelinidFluffyTailRings-Felinid_fluffy_tail_full = Основной
+marking-FelinidFluffyTailRings-Felinid_fluffy_tail_full = Основа
 marking-FelinidFluffyTailRings-felinid_fluffy_tail_rings = Кольца
-marking-FelinidFluffyTail = Пушистый
+marking-FelinidFluffyTail = Пушистый (фелинид)
 marking-FelinidFluffyTailRings = Кольца
-marking-FelinidAlternativeTail = Виляющий
-marking-FelinidAlternativeTail-m_waggingtail_cat_FRONT = Основной
+marking-FelinidAlternativeTail = Виляющий (фелинид)

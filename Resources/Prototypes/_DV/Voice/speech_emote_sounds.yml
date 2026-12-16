@@ -65,6 +65,10 @@
       collection: HarpyQuacks
     Snore: # Goob
       collection: Snores
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: SoundsHarpyMale
@@ -131,6 +135,10 @@
       collection: HarpyQuacks
     Snore: # Goob
       collection: Snores
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -191,6 +199,10 @@
       path: /Audio/_Floofstation/Voice/Vulpkanin/yap.ogg
     Squeak: # Goob
       path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: MaleVulpkanin
@@ -251,6 +263,10 @@
       path: /Audio/_Floofstation/Voice/Vulpkanin/yap.ogg
     Squeak: # Goob
       path: /Audio/_DV/Voice/Kitsune/fox_squeal1.ogg
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: MobDog
@@ -317,6 +333,10 @@
       collection: LagomorphSnorts
     Squee: # Goob
       collection: LagomorphSqueaks
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: FemaleRodentia
@@ -365,6 +385,10 @@
       collection: LagomorphSnorts
     Squee: # Goob
       collection: LagomorphSqueaks
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: UnisexChitinid
@@ -409,6 +433,10 @@
       path: /Audio/_Goobstation/Voice/surprised.ogg
     Belch: # Frontier
       collection: Belch # Frontier
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: FemaleFeroxi
@@ -453,6 +481,10 @@
       path: /Audio/_Goobstation/Voice/surprised.ogg
     Belch: # Frontier
       collection: Belch # Frontier
+    # Erida start
+    Moan:
+      collection: FemaleMoan
+    # Erida end
 
 - type: emoteSounds
   id: MaleFeroxi
@@ -497,3 +529,7 @@
       path: /Audio/_Goobstation/Voice/surprised.ogg
     Belch: # Frontier
       collection: Belch # Frontier
+    # Erida start
+    Moan:
+      collection: MaleMoan
+    # Erida end

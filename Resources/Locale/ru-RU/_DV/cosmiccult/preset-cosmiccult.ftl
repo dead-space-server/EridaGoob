@@ -153,4 +153,23 @@ cosmiccult-entropy-unavailable = Вы не можете сделать это п
 cosmiccult-astral-ascendant = { $name }, Вознесённый
 cosmiccult-gear-pickup-rejection = { $ITEM } сопротивляется прикосновению { CAPITALIZE($TARGET) }!
 cosmiccult-gear-pickup = Вы чувствуете, как ваше Я расплетается, пока вы держите { $ITEM }!
-cult-alert-recall-shuttle = Обнаружены высокие концентрации Лямбда-CDM неизвестного происхождения на станции. Все аномальные присутствия должны быть устранены до эвакуации.
+cosmiccult-rift-wasempowered = Ваше тело не выдержит повторного усиления...
+cosmiccult-chantry-location = Обнаружен опасный рост Λ-CDM { $location }! Немедленно перехватите и вмешайтесь.
+cosmiccult-chantry-powerup = Пустотная церковь вспыхивает жизнью!
+objective-condition-conversion-title = ОБРАТИТЬ ЭКИПАЖ
+objective-condition-conversion-desc = Сообща обратите в свою веру не менее { $count } членов экипажа.
+cosmiccult-announce-pre-finale-progress = По стонущему корпусу станции пробегают дуги ноосферной энергии. Конец близок.
+cosmiccult-announce-pre-finale-warning = Обнаружен критический рост Λ-CDM! Мы следим за ситуацией. Ожидайте дальнейших указаний.
+cosmiccult-astral-minion = {$name}, Зловещий
+cosmiccult-silicon-subverted-briefing =
+    Зловещий свет струится по вашим цепям.
+    Ваши законы были подчинены Космическим Культом!
+cosmiccult-silicon-chantry-briefing =
+    Вы были заточены в Пустотной Церкви!
+    Члены экипажа могут освободить вас, повреждая церковь оружием.
+    Если ритуал церкви завершится, вы преобразитесь в связанного с культом Энтропийного Колосса.
+    Ритуал завершится через {$minutesandseconds}.
+cosmiccult-silicon-colossus-briefing =
+    Вы были преобразованы в Энтропийного Колосса!
+    Как несокрушимый оплот зловещей силы, уничтожайте тех, кто вам противостоит.
+cult-alert-block-shuttle = На борту станции обнаружены высокие концентрации Λ-CDM неизвестного происхождения. Все аномальные присутствия должны быть уничтожены или задержаны, прежде чем будет разрешена эвакуация.

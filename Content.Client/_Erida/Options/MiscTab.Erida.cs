@@ -25,6 +25,7 @@ public sealed partial class MiscTab
         ]);
         Control.AddOptionCheckBox(ECCVars.InteractionParticles, InteractionParticlesCheckBox);
         Control.AddOptionCheckBox(ECCVars.InHandInteractionParticles, InHandInteractionParticlesCheckBox);
+        Control.AddOptionCheckBox(ECCVars.SmoothAnimations, SmoothAnimationsCheckBox);
 
         var backgrounds = EridaLobbyBackgrounds.GetAvailable(_prototypeManager);
         LobbyBackgroundDropDown.Visible = backgrounds.Count > 0;

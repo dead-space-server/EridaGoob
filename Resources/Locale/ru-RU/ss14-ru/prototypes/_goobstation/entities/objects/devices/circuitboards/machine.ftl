@@ -1,6 +1,3 @@
-ent-MaterialSiloCircuitboard = сило (машинная плата)
-    .desc = Печатная плата сило.
-    .suffix = { ent-BaseMachineCircuitboard.suffix }
 ent-RoboticArmCircuitboard = робо-рука (машинная плата)
     .desc = Печатная плата робо-руки.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
@@ -31,3 +28,5 @@ ent-VirologyServerMachineCircuitboard = сервер вирусологии (м�
 ent-InteractorCircuitboard = исполнитель (машинная плата)
     .desc = Печатная плата исполнителя.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-ServiceEnergyChemMachineCircuitboard = машинная плата энергетического синтезатора еды
+    .desc = Печатная плата для энергетического синтезатора еды.

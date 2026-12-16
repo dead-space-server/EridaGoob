@@ -1,7 +1,5 @@
 ent-ClothingModsuitStandard = стандартный скафандр MOD
     .desc = Специальный контроллер скафандром, содержащий все необходимые части костюма.
-ent-ClothingModsuitStandardNoStorage = стандартный скафандр MOD
-    .desc = Специальный контроллер скафандром, содержащий все необходимые части костюма.
 ent-ClothingModsuitStandardPowerCell = { ent-ClothingModsuitStandard }
     .suffix = батарея высокой ёмкости
     .desc = { ent-ClothingModsuitStandard.desc }
@@ -40,3 +38,7 @@ ent-ClothingModsuitCaptain = контроллер скафандра MOD "Маг
 ent-ClothingModsuitCaptainPowerCell = { ent-ClothingModsuitCaptain }
     .suffix = батарея высокой ёмкости
     .desc = { ent-ClothingModsuitCaptain.desc }
+ent-ClothingModsuitBrigMed = контроллер скафандра MOD «Trauma Team»
+    .desc = Надёжный контроллер модульного скафандра для лечения товарищей в космосе.
+ent-ClothingModsuitBrigMedPowerCell = { ent-ClothingModsuitBrigMed }
+    .desc = { ent-ClothingModsuitBrigMed.desc }

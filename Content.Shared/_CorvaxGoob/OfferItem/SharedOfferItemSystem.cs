@@ -6,6 +6,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -17,6 +18,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly INetManager _net = default!;
 
     protected static readonly ProtoId<AlertPrototype> OfferAlert = "Offer";
 
@@ -53,8 +55,12 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
+        ClearDeleted((ent, ent.Comp));
+
         if (!TryComp<OfferItemComponent>(ent.Comp.Target, out var offerItem))
             return;
+
+        ClearDeleted((ent.Comp.Target.Value, offerItem));
 
         if (offerItem.Hand is null)
             return;
@@ -95,6 +101,9 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         if (!TryComp<OfferItemComponent>(args.User, out var offerItem))
             return;
 
+        ClearDeleted((uid, component));
+        ClearDeleted((args.User, offerItem));
+
         if (args.User == uid || component.IsInReceiveMode || !offerItem.IsInOfferMode || offerItem.IsInReceiveMode && offerItem.Target != uid)
             return;
 
@@ -123,6 +132,12 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
 
     private void OnMove(EntityUid uid, OfferItemComponent component, MoveEvent args)
     {
+        if (ClearDeleted((uid, component)))
+        {
+            UnOffer(uid, component);
+            return;
+        }
+
         if (component.Target is null ||
             _transform.InRange(args.NewPosition,
                 Transform(component.Target.Value).Coordinates,
@@ -138,36 +153,16 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
     /// </summary>
     protected void UnOffer(EntityUid uid, OfferItemComponent component)
     {
-        if (!TryComp<HandsComponent>(uid, out var hands) || hands.ActiveHandId is null)
-            return;
+        ClearDeleted((uid, component));
 
-        if (TryComp<OfferItemComponent>(component.Target, out var offerItem) && component.Target is not null)
+        if (component.Target is { } target && TryComp<OfferItemComponent>(target, out var offerItem))
         {
-            if (component.Item is not null)
-            {
-                if (!_timing.IsFirstTimePredicted)
-                {
-                    _popup.PopupClient(Loc.GetString("offer-item-no-give",
-                        ("item", Identity.Entity(component.Item.Value, EntityManager)),
-                        ("target", Identity.Entity(component.Target.Value, EntityManager))), uid, uid);
-                    _popup.PopupEntity(Loc.GetString("offer-item-no-give-target",
-                        ("user", Identity.Entity(uid, EntityManager)),
-                        ("item", Identity.Entity(component.Item.Value, EntityManager))), uid, component.Target.Value);
-                }
+            ClearDeleted((target, offerItem));
 
-            }
-            else if (offerItem.Item is not null)
-            {
-                if (!_timing.IsFirstTimePredicted)
-                {
-                    _popup.PopupClient(Loc.GetString("offer-item-no-give",
-                        ("item", Identity.Entity(offerItem.Item.Value, EntityManager)),
-                        ("target", Identity.Entity(uid, EntityManager))), component.Target.Value, component.Target.Value);
-                    _popup.PopupEntity(Loc.GetString("offer-item-no-give-target",
-                        ("user", Identity.Entity(component.Target.Value, EntityManager)),
-                        ("item", Identity.Entity(offerItem.Item.Value, EntityManager))), component.Target.Value, uid);
-                }
-            }
+            if (component.Item is { } item)
+                PopupOfferCancelled(uid, target, item);
+            else if (offerItem.Item is { } targetItem)
+                PopupOfferCancelled(target, uid, targetItem);
 
             offerItem.IsInOfferMode = false;
             offerItem.IsInReceiveMode = false;
@@ -175,7 +170,7 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
             offerItem.Target = null;
             offerItem.Item = null;
 
-            Dirty(component.Target.Value, offerItem);
+            Dirty(target, offerItem);
         }
 
         component.IsInOfferMode = false;
@@ -187,7 +182,6 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         Dirty(uid, component);
     }
 
-
     /// <summary>
     /// Cancels the transfer of the item
     /// </summary>
@@ -196,22 +190,17 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         if (component is null && !TryComp(uid, out component))
             return;
 
-        if (offerItem is null && !TryComp(component.Target, out offerItem))
+        ClearDeleted((uid, component));
+
+        if (component.Target is not { } offerer)
             return;
 
-        if (!TryComp<HandsComponent>(uid, out var hands) || hands.ActiveHandId is null ||
-            component.Target is null)
+        if (offerItem is null && !TryComp(offerer, out offerItem))
             return;
 
-        if (offerItem.Item is not null)
-        {
-            _popup.PopupClient(Loc.GetString("offer-item-no-give",
-                ("item", Identity.Entity(offerItem.Item.Value, EntityManager)),
-                ("target", Identity.Entity(uid, EntityManager))), component.Target.Value, component.Target.Value);
-            _popup.PopupEntity(Loc.GetString("offer-item-no-give-target",
-                ("user", Identity.Entity(component.Target.Value, EntityManager)),
-                ("item", Identity.Entity(offerItem.Item.Value, EntityManager))), component.Target.Value, uid);
-        }
+        // The caller may pass the offering side directly, so ClearDeleted never ran on it.
+        if (offerItem.Item is { } item && !TerminatingOrDeleted(item))
+            PopupOfferCancelled(offerer, uid, item);
 
         if (!offerItem.IsInReceiveMode)
         {
@@ -224,6 +213,55 @@ public abstract partial class SharedOfferItemSystem : EntitySystem
         component.IsInReceiveMode = false;
 
         Dirty(uid, component);
+        Dirty(offerer, offerItem);
+    }
+
+    /// <summary>
+    /// Offers are also cancelled from the server-only update, where client popups never show.
+    /// </summary>
+    private void PopupOfferCancelled(EntityUid offerer, EntityUid receiver, EntityUid item)
+    {
+        if (_net.IsClient)
+            return;
+
+        _popup.PopupEntity(Loc.GetString("offer-item-no-give",
+            ("item", Identity.Entity(item, EntityManager)),
+            ("target", Identity.Entity(receiver, EntityManager))), offerer, offerer);
+        _popup.PopupEntity(Loc.GetString("offer-item-no-give-target",
+            ("user", Identity.Entity(offerer, EntityManager)),
+            ("item", Identity.Entity(item, EntityManager))), offerer, receiver);
+    }
+
+    /// <summary>
+    /// Forgets the offered item once it is deleted and cancels the offer once the partner is deleted.
+    /// Reading the name or transform of a deleted entity crashes the server.
+    /// </summary>
+    /// <returns>True if a reference was cleared.</returns>
+    protected bool ClearDeleted(Entity<OfferItemComponent> ent)
+    {
+        var changed = false;
+
+        if (ent.Comp.Item is { } item && TerminatingOrDeleted(item))
+        {
+            ent.Comp.Item = null;
+            changed = true;
+        }
+
+        // Without a partner the offer cannot finish, and a stuck receive mode blocks new offers.
+        if (ent.Comp.Target is { } target && TerminatingOrDeleted(target))
+        {
+            ent.Comp.IsInOfferMode = false;
+            ent.Comp.IsInReceiveMode = false;
+            ent.Comp.Hand = null;
+            ent.Comp.Target = null;
+            ent.Comp.Item = null;
+            changed = true;
+        }
+
+        if (changed)
+            Dirty(ent);
+
+        return changed;
     }
 
     /// <summary>

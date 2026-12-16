@@ -84,7 +84,7 @@ public sealed class DeviceListSystem : SharedDeviceListSystem
     }
     // Erida end
 
-    private void OnShutdown(EntityUid uid, DeviceListComponent component, ComponentShutdown args)
+    private void OnShutdown(EntityUid uid, DeviceListComponent component, ref ComponentShutdown args)
     {
         foreach (var conf in component.Configurators)
         {

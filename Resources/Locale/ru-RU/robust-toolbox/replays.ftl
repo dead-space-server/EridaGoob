@@ -47,3 +47,5 @@ replay-time-box-replay-time-label = Время записи: { $current } / { $e
 replay-time-box-server-time-label = Серверное время: { $current } / { $end }
 replay-time-box-index-label = Индекс: { $current } / { $total }
 replay-time-box-tick-label = Тик: { $current } / { $total }
+cmd-replay-toggle-screenshot-mode-desc = Переключает режим скриншотов в реплее, скрывая панель управления воспроизведением.
+cmd-replay-toggle-screenshot-mode-help = replay_toggle_screenshot_mode

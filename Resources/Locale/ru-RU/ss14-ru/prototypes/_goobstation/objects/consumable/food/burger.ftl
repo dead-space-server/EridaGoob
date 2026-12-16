@@ -6,3 +6,7 @@ ent-FoodBurgerlunar = { ent-FoodBurgerMustard }
     .desc = { ent-FoodBurgerMustard.desc }
 ent-FoodBurgerleopard = { ent-FoodBurgerMustard }
     .desc = { ent-FoodBurgerMustard.desc }
+ent-FoodBurgerCold = бургер «Минус пять»
+    .desc = ХОЛОДНО! ХОЛОДНО! ХОЛОДНО!
+ent-FoodBurgerHotCold = бургер «Адское пламя»
+    .desc = Единство противоположностей... в форме бургера!

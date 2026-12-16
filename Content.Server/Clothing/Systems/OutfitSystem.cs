@@ -1,4 +1,5 @@
-﻿using Content.Server.Hands.Systems;
+﻿using Content.Server._Erida.Clothing;
+using Content.Server.Hands.Systems;
 using Content.Server.Preferences.Managers;
 using Content.Shared._EinsteinEngines.Silicon.IPC;
 using Content.Shared.Access.Components;
@@ -29,6 +30,7 @@ public sealed class OutfitSystem : EntitySystem
     [Dependency] private readonly SharedStationSpawningSystem _spawningSystem = default!;
     [Dependency] private readonly SharedStorageSystem _storageSystem = default!; // Goobstation
     [Dependency] private readonly InternalEncryptionKeySpawner _encryptionSystem = default!; // Goobstation
+    [Dependency] private readonly OutfitStorageSystem _outfitStorage = default!; // Erida edit
 
     public bool SetOutfit(EntityUid target, string gear, Action<EntityUid, EntityUid>? onEquipped = null, bool unremovable = false,
         bool doSpecial = false // Goobstation?
@@ -140,6 +142,8 @@ public sealed class OutfitSystem : EntitySystem
             // Equip the target with the job loadout
             _spawningSystem.EquipRoleLoadout(target, roleLoadout, jobProto);
         }
+
+        _outfitStorage.FillLoadoutStorage(target, startingGear); // Erida edit
 
         // Goobstation edit start
         if (HasComp<EncryptionKeyHolderComponent>(target))

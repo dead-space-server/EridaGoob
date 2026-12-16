@@ -23,3 +23,4 @@ ent-BigVapor = { ent-Vapor }
 ent-MegaSprayBottleSpaceCleaner = { ent-MegaSprayBottle }
     .desc = Непенящийся очиститель бренда BLAM!, теперь в увеличенной упаковке для больших луж крови!
     .suffix = Космический очиститель
+ent-FlowerVapor = пар

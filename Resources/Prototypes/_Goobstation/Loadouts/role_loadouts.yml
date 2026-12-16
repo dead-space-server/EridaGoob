@@ -10,7 +10,7 @@
   - NanotrasenRepresentativeNeck
   - NanotrasenRepresentativeShoes
   - NanotrasenRepresentativeBelt
-  - Glasses
+  - NanotrasenRepresentativeGlasses # Erida edit
   - Trinkets
   # Erida start
   - Undershirt
@@ -99,7 +99,7 @@
   - RoboticistGloves
   - RoboticistShoes
   - RoboticistPDA
-  - Glasses
+  - RoboticistGlasses # Erida edit
   - Survival
   - Trinkets
   # Erida start
@@ -155,7 +155,7 @@
   # Erida end
   - Animals
   - GroupSpeciesBreathTool
-  - Glasses
+  - RadioHostGlasses # Erida edit
   - GroupTankHarness
   - ServiceWorkerEnvirohelm
   - ServiceWorkerEnvirosuit
@@ -175,7 +175,7 @@
   groups:
   - ClownBackpack
   - SurvivalSecurity
-  - GroupSpeciesBreathToolSecurity
+  # - GroupSpeciesBreathToolSecurity # Erida edit
 
 - type: roleLoadout
   id: JobCommandMaid

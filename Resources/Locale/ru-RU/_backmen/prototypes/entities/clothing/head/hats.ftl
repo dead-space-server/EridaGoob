@@ -12,3 +12,9 @@ ent-ClothingHeadSecurityPilotHelmet = шлем пилота СБ
 
 ent-ClothingHeadCapSecurityPilot = кепка пилота СБ
     .desc = Кепка пилота службы безопасности.
+ent-ClothingHeadDarkSurgeonHat = тёмная шапочка хирурга
+    .desc = Чёрный головной убор хирурга с маленьким зеркальцем.
+ent-ClothingHeadHelmetCentcom = шлем службы безопасности Центком
+    .desc = Модифицированный шлем службы безопасности, предназначенный для нужд охраны станций Центрального командования.
+ent-ClothingHeadHelmetKendoMen = мэн
+    .desc = Главная защита головы практикующего кендо.

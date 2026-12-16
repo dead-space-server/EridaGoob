@@ -1,0 +1,157 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:cargo="clr-namespace:Content.Client._Erida.Cargo.UI"
+                      MinSize="1000 420"
+                      SetSize="1040 620">
+    <Control Margin="8">
+        <TabContainer Name="MainTabs">
+            <BoxContainer Margin="6" SeparationOverride="8">
+                <BoxContainer Orientation="Vertical" SetWidth="184" SeparationOverride="4">
+                    <Label Text="{Loc 'erida-cargo-categories'}" StyleClasses="LabelKeyText"/>
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True">
+                        <BoxContainer Name="CategoryList" Orientation="Vertical" SeparationOverride="2"/>
+                    </ScrollContainer>
+                </BoxContainer>
+
+                <BoxContainer Orientation="Vertical"
+                              HorizontalExpand="True"
+                              SizeFlagsStretchRatio="1.15"
+                              SeparationOverride="4">
+                    <LineEdit Name="Search" PlaceHolder="{Loc 'cargo-console-menu-search-bar-placeholder'}"/>
+                    <BoxContainer Margin="8 0 16 0">
+                        <Label Text="{Loc 'erida-cargo-product'}" HorizontalExpand="True" StyleClasses="LabelSubText"/>
+                        <Label Text="{Loc 'erida-cargo-unit-price'}" StyleClasses="LabelSubText"/>
+                    </BoxContainer>
+                    <PanelContainer StyleClasses="LowDivider"/>
+                    <Label Name="CatalogStatus"
+                           Text="{Loc 'erida-cargo-awaiting-data'}"
+                           Margin="8 6"
+                           StyleClasses="LabelSubText"/>
+                    <ScrollContainer Name="CatalogScroll"
+                                     VerticalExpand="True"
+                                     HScrollEnabled="False"
+                                     ReserveScrollbarSpace="True">
+                        <BoxContainer Name="Products"
+                                      Orientation="Vertical"
+                                      HorizontalExpand="True"
+                                      SeparationOverride="2"/>
+                    </ScrollContainer>
+                </BoxContainer>
+
+                <PanelContainer StyleClasses="LowDivider"/>
+                <TabContainer Name="OrderTabs" MinWidth="324" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
+                        <RichTextLabel Name="ProductPrompt" Text="{Loc 'erida-cargo-select-product'}"/>
+                        <ScrollContainer Name="DraftPreviewScroll" VerticalExpand="True" HScrollEnabled="False"
+                                         RectClipContent="True" Visible="False">
+                            <cargo:EridaCargoMeasuredStack Name="DraftBody" Gap="12" Margin="4 2">
+                                <BoxContainer SeparationOverride="12">
+                                    <TextureRect Name="DraftIcon" SetSize="64 64" CanShrink="True"
+                                                 Stretch="KeepAspectCentered" VerticalAlignment="Top"/>
+                                    <cargo:EridaCargoMeasuredStack HorizontalExpand="True" VerticalAlignment="Center">
+                                        <RichTextLabel Name="DraftName" VerticalAlignment="Top"/>
+                                        <Label Name="DraftUnitPrice" StyleClasses="LabelKeyText"/>
+                                    </cargo:EridaCargoMeasuredStack>
+                                </BoxContainer>
+                                <RichTextLabel Name="DraftDescription" VerticalAlignment="Top"/>
+                            </cargo:EridaCargoMeasuredStack>
+                        </ScrollContainer>
+                        <BoxContainer Name="DraftActions" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                            <PanelContainer StyleClasses="LowDivider"/>
+                            <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                                <Label Text="{Loc 'cargo-console-order-menu-requester-label'}" StyleClasses="LabelSubText"/>
+                                <LineEdit Name="Requester"/>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                                <Label Text="{Loc 'cargo-console-order-menu-reason-label'}" StyleClasses="LabelSubText"/>
+                                <LineEdit Name="Reason"/>
+                            </BoxContainer>
+                            <BoxContainer SeparationOverride="8">
+                                <Label Text="{Loc 'cargo-console-order-menu-amount-label'}" HorizontalExpand="True"/>
+                                <SpinBox Name="Quantity" MinWidth="104" Value="1"/>
+                            </BoxContainer>
+                            <PanelContainer StyleClasses="LowDivider"/>
+                            <BoxContainer>
+                                <Label Text="{Loc 'erida-cargo-total'}"
+                                       StyleClasses="LabelKeyText"
+                                       HorizontalExpand="True"/>
+                                <cargo:EridaCargoStripePanel>
+                                    <Label Name="DraftTotal" Margin="8 3" StyleClasses="LabelKeyText"/>
+                                </cargo:EridaCargoStripePanel>
+                            </BoxContainer>
+                            <Button Name="SubmitOrder" StyleClasses="positive" MinHeight="30"/>
+                        </BoxContainer>
+                    </BoxContainer>
+
+                    <BoxContainer Orientation="Vertical" Margin="8">
+                        <Label Name="QueueStatus"
+                               Text="{Loc 'erida-cargo-awaiting-data'}"
+                               Align="Center"
+                               VerticalAlignment="Center"
+                               VerticalExpand="True"
+                               StyleClasses="LabelSubText"/>
+                        <ScrollContainer Name="QueueScroll" VerticalExpand="True" HScrollEnabled="False"
+                                         ReserveScrollbarSpace="True" Visible="False">
+                            <cargo:EridaCargoMeasuredStack Name="QueueContents" Gap="8">
+                                <cargo:EridaCargoMeasuredStack Name="PendingSection" Visible="False">
+                                    <cargo:EridaCargoStripePanel>
+                                        <Label Text="{Loc 'erida-cargo-pending'}" Margin="8 4" StyleClasses="LabelKeyText"/>
+                                    </cargo:EridaCargoStripePanel>
+                                    <cargo:EridaCargoMeasuredStack Name="PendingOrders"/>
+                                </cargo:EridaCargoMeasuredStack>
+                                <cargo:EridaCargoMeasuredStack Name="ApprovedSection" Visible="False">
+                                    <cargo:EridaCargoStripePanel>
+                                        <Label Text="{Loc 'erida-cargo-approved'}" Margin="8 4" StyleClasses="LabelKeyText"/>
+                                    </cargo:EridaCargoStripePanel>
+                                    <cargo:EridaCargoMeasuredStack Name="ApprovedOrders"/>
+                                </cargo:EridaCargoMeasuredStack>
+                            </cargo:EridaCargoMeasuredStack>
+                        </ScrollContainer>
+                    </BoxContainer>
+                </TabContainer>
+            </BoxContainer>
+
+            <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="420">
+                <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+                    <Control Name="FundsSummaryHost"/>
+                    <PanelContainer StyleClasses="LowDivider"/>
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                            <Label Text="{Loc 'erida-cargo-account-action'}" StyleClasses="LabelSubText"/>
+                            <OptionButton Name="TransferAction"/>
+                        </BoxContainer>
+                        <BoxContainer Name="DestinationRow" Orientation="Vertical" SeparationOverride="3" Visible="False">
+                            <Label Text="{Loc 'erida-cargo-destination'}" StyleClasses="LabelSubText"/>
+                            <OptionButton Name="Destination"/>
+                        </BoxContainer>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                            <Label Text="{Loc 'erida-cargo-transfer-amount'}" StyleClasses="LabelSubText"/>
+                            <SpinBox Name="TransferAmount" Value="10"/>
+                        </BoxContainer>
+                        <Label Name="TransferLimit" StyleClasses="LabelSubText"/>
+                        <Label Name="TransferCooldown" StyleClasses="LabelSubText" Visible="False"/>
+                        <Button Name="ConfirmTransfer" StyleClasses="positive" MinHeight="30" Disabled="True"/>
+                        <PanelContainer StyleClasses="LowDivider" Margin="0 4"/>
+                        <Button Name="ToggleTransferLimit" MinHeight="28" Disabled="True"/>
+                    </BoxContainer>
+                </BoxContainer>
+            </ScrollContainer>
+        </TabContainer>
+
+        <Control Name="OrdersSummaryHost" HorizontalAlignment="Right" VerticalAlignment="Top"
+                 Margin="0 0 6 0">
+            <cargo:EridaCargoPriceRow Name="AccountSummary">
+                <cargo:EridaCargoStripePanel>
+                    <BoxContainer Margin="6 0" SeparationOverride="6">
+                        <TextureRect Name="AccountIcon" SetSize="18 18" CanShrink="True"
+                                     Stretch="KeepAspectCentered" VerticalAlignment="Center" Visible="False"/>
+                        <RichTextLabel Name="AccountName" HorizontalExpand="True"/>
+                    </BoxContainer>
+                </cargo:EridaCargoStripePanel>
+                <cargo:EridaCargoStripePanel>
+                    <Label Name="Balance" Margin="6 0" StyleClasses="LabelKeyText" VerticalAlignment="Center"/>
+                </cargo:EridaCargoStripePanel>
+            </cargo:EridaCargoPriceRow>
+        </Control>
+    </Control>
+</controls:FancyWindow>

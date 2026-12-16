@@ -647,7 +647,10 @@ public sealed partial class MarkingGridPicker : BoxContainer
             var layer = i;
             selector.OnColorChanged += color => SetMarkingColor(editing.Category, editing.Id, layer, color);
 
-            ColorEditor.AddChild(new Label { Text = Loc.GetString("marking-grid-layer-color", ("layer", stateNames[i])), StyleClasses = { HullStyleClasses.FieldLabel } });
+            // Erida start
+            if (proto.Sprites.Count > 1)
+                ColorEditor.AddChild(new Label { Text = Loc.GetString("marking-grid-layer-color", ("layer", stateNames[i])), StyleClasses = { HullStyleClasses.FieldLabel } });
+            // Erida end
             HullStyler.Apply(selector);
             ColorEditor.AddChild(selector);
         }
@@ -695,8 +698,8 @@ public sealed partial class MarkingGridPicker : BoxContainer
         {
             result.Add(state switch
             {
-                SpriteSpecifier.Rsi rsi => Loc.GetString($"marking-{marking.ID}-{rsi.RsiState}"),
-                SpriteSpecifier.Texture texture => Loc.GetString($"marking-{marking.ID}-{texture.TexturePath.Filename}"),
+                SpriteSpecifier.Rsi rsi => Loc.TryGetString($"marking-{marking.ID}-{rsi.RsiState}", out var rsiName) ? rsiName : rsi.RsiState, // Erida edit
+                SpriteSpecifier.Texture texture => Loc.TryGetString($"marking-{marking.ID}-{texture.TexturePath.FilenameWithoutExtension}", out var textureName) ? textureName : texture.TexturePath.FilenameWithoutExtension, // Erida edit
                 _ => string.Empty,
             });
         }

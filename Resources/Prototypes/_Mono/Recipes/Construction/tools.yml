@@ -5,5 +5,5 @@
   graph: LogicGate
   startNode: start
   targetNode: timer
-  category: construction-category-tools
+  category: erida-construction-category-signals # Erida edit
   objectType: Item

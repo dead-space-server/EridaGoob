@@ -11,7 +11,6 @@ spellbook-force-wall-name = Силовой барьер
 spellbook-force-wall-desc =
     Создаёт три стены чистой силы, через которые можете пройти только вы.
     Не требует мантии и шляпы волшебника для произнесения.
-spellbook-polymoprh-spider-name = Превращение в паука
 spellbook-polymorph-spider-desc = Превращает вас в паука! А чего вы ожидали?
 spellbook-polymorph-rod-name = Превращение в жезл
 spellbook-polymorph-rod-desc = Превратитесь в неподвижный жезл с ограниченной возможностью передвижения.

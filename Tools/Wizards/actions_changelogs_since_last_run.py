@@ -23,6 +23,7 @@ DEBUG_CHANGELOG_FILE_OLD = Path("Resources/Changelog/Old.yml")
 GITHUB_API_URL = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 
 CHANGELOG_FILE = "Resources/Changelog/EridaChangelog.yml" # Erida edit
+PUBLISH_WORKFLOWS = ("publish.yml", "auto-publish.yml") # Erida edit
 
 # https://discord.com/developers/docs/components/reference
 # All text in a components message counts towards one 4000 character limit.
@@ -114,7 +115,7 @@ def get_last_changelog() -> tuple[str, dict[str, Any]]:
     session.headers["X-GitHub-Api-Version"] = "2022-11-28"
 
     current_run = get_current_run(session, github_repository, github_run)
-    most_recent = get_most_recent_workflow(session, current_run)
+    most_recent = get_most_recent_workflow(session, github_repository, current_run)
     last_sha = most_recent["head_sha"]
     print(f"Last successful publish job was {most_recent['id']}: {last_sha}")
     last_changelog_stream = get_last_changelog_by_sha(
@@ -139,27 +140,56 @@ def get_current_run(
 
 
 def get_most_recent_workflow(
-    sess: requests.Session, current_run: dict[str, Any]
+    sess: requests.Session,
+    github_repository: str,
+    current_run: dict[str, Any],
 ) -> Any:
-    past_runs = get_past_runs(sess, current_run)
-    for run in past_runs["workflow_runs"]:
-        # First past successful run that isn't our current run.
-        if run["id"] == current_run["id"]:
+    past_runs = get_past_runs(sess, github_repository, current_run)
+    candidates = [
+        run for run in past_runs
+        if run["id"] != current_run["id"]
+    ]
+    if not candidates:
+        raise RuntimeError("No previous successful publish workflow run found")
+
+    return max(candidates, key=lambda run: run["created_at"])
+
+
+def get_past_runs(
+    sess: requests.Session,
+    github_repository: str,
+    current_run: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """
+    Get recent successful runs across all publish workflows before our current one.
+    """
+    params: dict[str, Any] = {
+        "status": "success",
+        "created": f"<={current_run['created_at']}",
+        "per_page": 5,
+    }
+    branch = current_run.get("head_branch")
+    if branch:
+        params["branch"] = branch
+
+    urls = [
+        f"{GITHUB_API_URL}/repos/{github_repository}/actions/workflows/{workflow}/runs"
+        for workflow in PUBLISH_WORKFLOWS
+    ]
+    current_workflow_runs_url = f"{current_run['workflow_url']}/runs"
+    if current_workflow_runs_url not in urls:
+        urls.append(current_workflow_runs_url)
+
+    runs_by_id: dict[int, dict[str, Any]] = {}
+    for url in urls:
+        resp = sess.get(url, params=params)
+        if resp.status_code == 404:
             continue
+        resp.raise_for_status()
+        for run in resp.json().get("workflow_runs", []):
+            runs_by_id[run["id"]] = run
 
-        return run
-
-    raise RuntimeError("No previous successful publish workflow run found")
-
-
-def get_past_runs(sess: requests.Session, current_run: Any) -> Any:
-    """
-    Get all successful workflow runs before our current one.
-    """
-    params = {"status": "success", "created": f"<={current_run['created_at']}"}
-    resp = sess.get(f"{current_run['workflow_url']}/runs", params=params)
-    resp.raise_for_status()
-    return resp.json()
+    return list(runs_by_id.values())
 
 
 def get_last_changelog_by_sha(

@@ -38,7 +38,6 @@ slasher-machete-hands-full = Ваши руки заняты!
 slasher-machete-already-holding = Вы уже держите своё мачете!
 slasher-soulsteal-unlock-possession = Ваша сила растёт. Теперь вы можете вселяться в других людей!
 slasher-massacre-already-activated = Бойня уже активна!
-slasher-relentless-grab-activate = Вы готовитесь схватить свою следующую жертву!
 alerts-slasher-seen-name = Статус наблюдения
 alerts-slasher-seen-desc = Показывает, наблюдают ли за вами в данный момент. Вы не можете входить в бестелесную форму или выходить из неё, пока за вами наблюдают.
 
@@ -85,3 +84,16 @@ slasher-kit-spring = Костюм кролика
 slasher-kit-spring-desc = Поставляется со специальным костюмом на пружинах. Пружины, наверное, выдержат...
 
 slasher-soulsteal-ascendance-clown = КРИТИЧЕСКАЯ ТРЕВОГА: Зафиксирована беспрецедентная ХОНК-сила. Всему персоналу сообщается: на борту нечто глубоко неуравновешенное. Держитесь крепче. ХОНК.
+slasher-kit-guide-button = Этот вариант играется иначе — откройте его страницу в руководстве.
+slasher-kit-boogeyman = Бугимен
+slasher-kit-boogeyman-desc = «Интересно, а может... Бугимен и правда умеет перемещаться сквозь тени..»
+slasher-relentless-grab-fail = Это нельзя схватить.
+slasher-relentless-grab-door-welded = Дверь заварена.
+alerts-slasher-fear-name = Страх
+alerts-slasher-fear-desc = Ужас, который вы посеяли. Чем он выше, тем вы сильнее и тем заметнее ваше присутствие. Нажмите, чтобы включить или выключить свою музыкальную тему.
+slasher-fear-music-muted = Вы заглушаете свою тему. Ваши жертвы всё ещё её слышат.
+slasher-fear-music-unmuted = Ваша тема снова играет.
+alerts-slasher-fear-victim-name = Страх
+alerts-slasher-fear-victim-desc = Ужас, терзающий ваш разум, пока слэшер охотится на вас. Чем он выше, тем сильнее он вас замедляет и ранит. Скройтесь из его поля зрения, чтобы он угас.
+alerts-slasher-soul-bonus-name = Бонус душ
+alerts-slasher-soul-bonus-desc = Бонусы от сбора душ. Верхний ряд — дополнительный урон, нижний — дополнительная защита.

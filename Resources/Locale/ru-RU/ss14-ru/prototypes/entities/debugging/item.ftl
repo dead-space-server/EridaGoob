@@ -1,3 +1,15 @@
 ent-DebugItemShapeWeird = weirdly shaped item
     .desc = What is it...?
     .suffix = DEBUG
+ent-GasMinerNitrogenSM = газодобытчик N2
+    .suffix = СМ ДЕБАГ, 4500кПа
+    .desc = { ent-GasMinerNitrogen.desc }
+ent-PonderingOrbRadioactive = шар размышлений [700 рад]
+    .desc = Если вы это читаете, вы мертвы... а ещё кто-то его тюркует
+    .suffix = ОТЛАДКА
+ent-PonderingOrbRadioactiveM = шар размышлений [100 рад]
+    .desc = Во славу Ричарда Турка
+    .suffix = ОТЛАДКА
+ent-PonderingOrbRadioactiveS = шар размышлений [7 рад]
+    .desc = Местный артефакт стал излучающим
+    .suffix = ОТЛАДКА

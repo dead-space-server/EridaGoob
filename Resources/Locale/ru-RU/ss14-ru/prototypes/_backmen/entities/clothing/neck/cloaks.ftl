@@ -1,0 +1,10 @@
+ent-ClothingNeckCloakTGMCCloak = офицерский плащ
+    .desc = На воротнике видна подпись-MK II-Dusya
+ent-ClothingNeckCloakTGMCwhite = белый боевой плащ
+    .desc = Белый боевой плащ из лёгкой ткани.
+ent-ClothingNeckCloakchess = плащ лучшего шахматиста станции
+    .desc = Только истинный стратег сможет поднять его!
+ent-ClothingNeckCloakmeibe = плащ лучшего инженера
+    .desc = Выдаётся за особые заслуги перед Атмосией. Гордитесь собой ведь такой плащ есть только у единиц !
+ent-ClothingNeckCloakPirate = плащ пирата
+    .desc = Когда нет флагштока, ты сам становишься флагштоком!

@@ -120,3 +120,5 @@ ent-SurgeryLobotomize = Лоботомия
     .desc = { ent-SurgeryBase.desc }
 ent-SurgeryMendBrainTissue = Восстановить мозговую ткань
     .desc = { ent-SurgeryBase.desc }
+ent-SurgeryExtractForeignBody = Извлечение инородного тела
+ent-SurgeryRepairBrainDamage = Лечение повреждений мозга

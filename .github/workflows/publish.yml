@@ -1,11 +1,8 @@
 name: Publish
 
-concurrency:
-  group: publish
-  cancel-in-progress: true
-
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   actions: read
@@ -13,6 +10,9 @@ permissions:
 
 jobs:
   build:
+    concurrency:
+      group: publish
+      cancel-in-progress: false
     runs-on: ubuntu-latest
 
     steps:

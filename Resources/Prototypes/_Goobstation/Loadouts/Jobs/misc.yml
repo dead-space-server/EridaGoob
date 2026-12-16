@@ -23,6 +23,14 @@
   id: NoPro
   equipment:
     outerClothing: SurveillanceWirelessCameraBodyEntertainment
+  # Erida start
+  effects:
+  - !type:SpeciesLoadoutEffect
+    inverted: true
+    species:
+    - Vox
+    - Plasmaman
+  # Erida end
 
 - type: loadout
   id: LoadoutHonkopsMask

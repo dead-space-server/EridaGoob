@@ -1,0 +1,9 @@
+- type: loadout
+  id: NoProHarness
+  dummyEntity: SurveillanceWirelessCameraBodyEntertainment
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HarnessWearers
+  storage:
+    back:
+    - SurveillanceWirelessCameraBodyEntertainment

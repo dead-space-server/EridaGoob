@@ -110,3 +110,13 @@ ent-BoxFolderPlasticClipboardEmpty = пластиковый планшет
 
 ent-BoxFolderCentComClipboardEmpty = планшет Центком
     .desc = Роскошный планшет, обитый зелёным бархатом. Представители Центком часто носят его с собой, но редко используют.
+ent-BoxFolderCentComClipboardThreePapers = { ent-BoxFolderCentComClipboardEmpty }
+    .desc = { ent-BoxFolderCentComClipboardEmpty.desc }
+ent-BoxFolderClipboardThreePapers = { ent-BoxFolderClipboardEmpty }
+    .desc = { ent-BoxFolderClipboardEmpty.desc }
+ent-BoxFolderPlasticClipboard = { ent-BoxFolderPlasticClipboardEmpty }
+    .desc = { ent-BoxFolderPlasticClipboardEmpty.desc }
+ent-BoxFolderBaseThreePapers = { ent-BoxFolderBaseEmpty }
+    .desc = { ent-BoxFolderBaseEmpty.desc }
+ent-BoxFolderPlasticClipboardThreePapers = { ent-BoxFolderPlasticClipboardEmpty }
+    .desc = { ent-BoxFolderPlasticClipboardEmpty.desc }

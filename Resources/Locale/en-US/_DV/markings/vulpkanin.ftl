@@ -35,7 +35,6 @@ marking-VulpEarFennec-fennec = Fennec ears (base)
 marking-VulpEarFennec-fennec-inner = Fennec ears (inner)
 marking-VulpEarFennec = Vulpkanin Fennec
 
-marking-VulpEarFox-fox = Fox ears
 marking-VulpEarFox = Vulpkanin Fox
 
 marking-VulpEarOtie-otie = Otie ears (base)
@@ -46,15 +45,11 @@ marking-VulpEarTajaran-msai = Tajaran ears (base)
 marking-VulpEarTajaran-msai-inner = Tajaran ears (inner)
 marking-VulpEarTajaran = Vulpkanin Tajaran
 
-marking-VulpEarShock-shock = Shock ears
 marking-VulpEarShock = Vulpkanin Shock
 
-marking-VulpEarCoyote-coyote = Coyote ears
 marking-VulpEarCoyote = Vulpkanin Coyote
 
-marking-VulpEarDalmatian-dalmatian = Dalmatian ears
 marking-VulpEarDalmatian = Vulpkanin Dalmatian
-
 
 marking-VulpSnoutAlt-muzzle_alt = Muzzle
 marking-VulpSnoutAlt-nose = Nose
@@ -72,7 +67,6 @@ marking-VulpSnoutFade-muzzle_fade = Muzzle
 marking-VulpSnoutFade-nose = Nose
 marking-VulpSnoutFade = Vulpkanin Muzzle (fade)
 
-marking-VulpSnoutNose-nose = Nose
 marking-VulpSnoutNose = Vulpkanin Nose
 
 marking-VulpSnoutMask-mask = Mask
@@ -83,25 +77,17 @@ marking-VulpSnoutVulpine-vulpine = Vulpine (base)
 marking-VulpSnoutVulpine-vulpine-lines = Vulpine (lines)
 marking-VulpSnoutVulpine = Vulpkanin Vulpine
 
-marking-VulpSnoutSwift-vulpine-lines = Swift
 marking-VulpSnoutSwift = Vulpkanin Swift
 
-marking-VulpSnoutBlaze-blaze = Blaze
 marking-VulpSnoutBlaze = Vulpkanin Blaze
 
-marking-VulpSnoutPatch-patch = Patch
 marking-VulpSnoutPatch = Vulpkanin Patch
 
-
-marking-VulpHeadTiger-tiger_head = Tiger stripes
 marking-VulpHeadTiger = Vulpkanin Tiger stripes (head)
 
-marking-VulpHeadTigerFace-tiger_face = Tiger stripes
 marking-VulpHeadTigerFace = Vulpkanin Tiger stripes (face)
 
-marking-VulpHeadSlash-slash = Slash
 marking-VulpHeadSlash = Vulpkanin Slash
-
 
 marking-VulpTail-vulp = Vulpkanin tail (base)
 marking-VulpTail-vulp-fade = Vulpkanin tail (fade)
@@ -112,7 +98,6 @@ marking-VulpTailTip-vulp-tip = Vulpkanin tail (tip)
 marking-VulpTailTip = Vulpkanin (tip)
 
 marking-VulpTailWag-vulp_wag = Vulpkanin tail (base)
-marking-VulpTailWag-vulp_wag-fade = Vulpkanin tail (fade)
 marking-VulpTailWag = Vulpkanin (wag)
 
 marking-VulpTailWagTip-vulp_wag = Vulpkanin tail (base)
@@ -151,21 +136,15 @@ marking-VulpTailFoxWagTip-fox_wag = Fox tail (base)
 marking-VulpTailFoxWagTip-fox_wag-tip = Fox tail (tip)
 marking-VulpTailFoxWagTip = Vulpkanin Fox (wag, tip)
 
-marking-VulpTailBushy-bushfluff = Bush tail
 marking-VulpTailBushy = Vulpkanin Bush
 
-marking-VulpTailBushyWag-bushfluff_wag = Bush tail
 marking-VulpTailBushyWag = Vulpkanin Bush (wag)
 
-marking-VulpTailCoyote-coyote = Coyote tail
 marking-VulpTailCoyote = Vulpkanin Coyote
 
-marking-VulpTailCoyoteWag-coyote_wag = Coyote tail
 marking-VulpTailCoyoteWag = Vulpkanin Coyote (wag)
 
-marking-VulpTailCorgi-corgi = Corgi tail
 marking-VulpTailCorgi = Vulpkanin Corgi
-marking-VulpTailCorgiWag-corgi_wag = Crogi tail
 marking-VulpTailCorgiWag = Vulpkanin Corgi (wag)
 
 marking-VulpTailHusky-husky = Husky tail (base)
@@ -178,13 +157,10 @@ marking-VulpTailHuskyWag-husky-wagging-inner = Husky tail (inner)
 marking-VulpTailHuskyWag-husky-wagging-outer = Husky tail (outer)
 marking-VulpTailHuskyWag = Vulpkanin Husky (wag)
 
-marking-VulpTailHuskyAlt-husky = Husky tail
 marking-VulpTailHuskyAlt = Vulpkanin Husky (alt)
 
-marking-VulpTailHuskyAltWag-husky-wagging = Husky tail
 marking-VulpTailHuskyAltWag = Vulpkanin Husky (alt) (wag)
 
-marking-VulpTailFox2-fox2 = Fox tail
 marking-VulpTailFox2 = Vulpkanin Fox 2
 
 marking-VulpTailFox3-fox3 = Fox tail (base)
@@ -199,7 +175,6 @@ marking-VulpTailFennecWag-fennec-wagging = Fennec tail (base)
 marking-VulpTailFennecWag-fennec-wagging-tip = Fennec tail (tip)
 marking-VulpTailFennecWag = Vulpkanin Fennec (wag)
 
-marking-VulpTailOtie-otie = Otie tail
 marking-VulpTailOtie = Vulpkanin Otie
 
 marking-VulpTailFluffy-fluffy = Fluffy tail (base)
@@ -210,21 +185,14 @@ marking-VulpTailFluffyWag-fluffy-wagging = Fluffy tail (base)
 marking-VulpTailFluffyWag-fluffy-wagging-tip = Fluffy tail (tip)
 marking-VulpTailFluffyWag = Vulpkanin Fluffy (wag)
 
-marking-VulpTailDalmatian-dalmatian = Dalmatian tail
 marking-VulpTailDalmatian = Vulpkanin Dalmatian
-marking-VulpTailDalmatianWag-dalmatian_wag = Dalmatian tail
 marking-VulpTailDalmatianWag = Vulpkanin Dalmatian (wag)
 
-
-marking-VulpBellyCrest-belly_crest = Belly
 marking-VulpBellyCrest = Vulpkanin Belly Crest
 
-marking-VulpBellyFull-belly_full = Belly
 marking-VulpBellyFull = Vulpkanin Belly 1
 
-marking-VulpBellyFox-belly_fox = Belly
 marking-VulpBellyFox = Vulpkanin Belly 2
-
 
 marking-VulpBodyPointsCrest-points_crest = Points (crest)
 marking-VulpBodyPointsCrest = Vulpkanin Points (crest)
@@ -235,32 +203,21 @@ marking-VulpBodyPointsFade = Vulpkanin Points (fade)
 marking-VulpBodyPointsSharp-points_sharp = Vulpkanin Points (sharp)
 marking-VulpBodyPointsSharp = Vulpkanin Points (sharp)
 
-
-marking-VulpPointsFeet-points_feet = Points Feet
 marking-VulpPointsFeet = Vulpkanin Points Feet
 
-marking-VulpPointsCrestLegs-points_crest-legs = Points (crest)
 marking-VulpPointsCrestLegs = Vulpkanin Points Legs (crest)
 
-marking-VulpPointsFadeLegs-points_fade-legs = Points (fade)
 marking-VulpPointsFadeLegs = Vulpkanin Points Legs (fade)
 
-marking-VulpPointsSharpLegs-points_sharp-legs = Points (sharp)
 marking-VulpPointsSharpLegs = Vulpkanin Points Legs (sharp)
 
-
-marking-VulpPointsHands-points_hands = Points Hands
 marking-VulpPointsHands = Vulpkanin Points Hands
 
-marking-VulpPointsCrestArms-points_crest-arms = Points (crest)
 marking-VulpPointsCrestArms = Vulpkanin Points Arms (crest)
 
-marking-VulpPointsFadeArms-points_fade-arms = Points (fade)
 marking-VulpPointsFadeArms = Vulpkanin Points Arms (fade)
 
-marking-VulpPointsSharpArms-points_sharp-arms = Points (sharp)
 marking-VulpPointsSharpArms = Vulpkanin Points Arms (sharp)
-
 
 marking-VulpHairAdhara = Adhara
 marking-VulpHairAnita = Anita

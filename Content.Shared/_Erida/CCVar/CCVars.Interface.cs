@@ -61,4 +61,7 @@ public sealed partial class ECCVars
     /// </summary>
     public static readonly CVarDef<int> RoundJoinAnimation =
         CVarDef.Create("erida.ui.round_join_animation", (int) RoundJoinAnimationType.StationCredits, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> SmoothAnimations =
+        CVarDef.Create("erida.ui.smooth_animations", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

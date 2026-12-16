@@ -52,6 +52,7 @@ namespace Content.Client.Launcher
             CopyButton.OnPressed += CopyButtonPressed;
             CopyButtonDisconnected.OnPressed += CopyButtonDisconnectedPressed;
             ExitButton.OnPressed += _ => _state.Exit();
+            EridaInitialize(); // Erida
 
             var addr = state.Address;
             if (addr != null)
@@ -115,6 +116,8 @@ namespace Content.Client.Launcher
 
         private void HandleDisconnectReason(INetStructuredReason? reason)
         {
+            EridaHandleDisconnectReason(reason); // Erida
+
             if (reason == null)
             {
                 _waitTime = 0;
@@ -162,6 +165,7 @@ namespace Content.Client.Launcher
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
+            EridaFrameUpdate(args.DeltaSeconds); // Erida
 
             var button = _state.CurrentPage == LauncherConnecting.Page.ConnectFailed
                 ? RetryButton

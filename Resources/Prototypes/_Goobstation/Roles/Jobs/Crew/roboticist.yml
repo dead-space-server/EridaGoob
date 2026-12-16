@@ -21,7 +21,7 @@
   id: RoboticistGear
   equipment:
     ears: ClothingHeadsetRobotics
-    eyes: ClothingEyesHudDiagnostic
+    # eyes: ClothingEyesHudDiagnostic # Erida edit
 
 - type: chameleonOutfit
   id: RoboticistChameleonOutfit

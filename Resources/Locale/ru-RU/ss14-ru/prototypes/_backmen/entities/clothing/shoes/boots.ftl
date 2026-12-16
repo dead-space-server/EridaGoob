@@ -1,0 +1,9 @@
+ent-ClothingShoesBootsBerrci = шнурованные берцы
+    .desc = Удобная обувь с шнурками.
+ent-ClothingShoesBootsCentcom = подкованные сапоги Центком
+    .desc = Специальная обувь служащих Центрального командования.
+ent-ClothingShoesBootsNedoSpetsnaz = боевая обувь
+    .desc = Обувь спецназа Nanotrasen, для боевых операций или боевых действий. Борьба - всё, борьба - всегда.
+ent-ClothingShoesBootsSpetsnaz = обувь спецназа
+    .desc = Обувь спецназа Nanotrasen, для боевых операций или боевых действий. Борьба - всё, борьба - всегда.
+    .suffix = noslip

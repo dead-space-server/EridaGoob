@@ -26,7 +26,6 @@ construction-graph-tag-medical-hud = медицинский визор
 construction-graph-tag-sun-glasses = солнцезащитные очки
 construction-graph-tag-security-helmet = шлем СБ
 # materials
-construction-graph-tag-capacitor = конденсатор
 # materials
 construction-graph-tag-manipulator = манипулятор
 construction-graph-tag-voice-trigger = голосовой триггер

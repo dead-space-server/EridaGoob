@@ -41,7 +41,7 @@ public sealed class SuicideSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
+        // Erida edit: environmental suicide runs from OnDamageableSuicide, same-system handlers have no stable order
         SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
     }
 
@@ -160,6 +160,11 @@ public sealed class SuicideSystem : EntitySystem
     /// </summary>
     private void OnDamageableSuicide(Entity<DamageableComponent> victim, ref SuicideEvent args)
     {
+        // Erida start
+        if (!args.Handled && TryComp<MobStateComponent>(victim, out var mobState))
+            OnEnvironmentalSuicide((victim, mobState), ref args);
+        // Erida end
+
         if (args.Handled
             || HasComp<XenomorphPreventSuicideComponent>(victim)) // Goob station - Xenomorphs
             return;

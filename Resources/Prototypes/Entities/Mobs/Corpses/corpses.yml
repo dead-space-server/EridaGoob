@@ -7,12 +7,12 @@
   components:
   - type: Loadout
     prototypes:
-      - HoPGear
+      - HoPGearCorpse # Erida edit
       - ClownGear
       - MimeGear
       - JanitorGear
       - ServiceWorkerGear
-      - MusicianGear
+      - MusicianGearCorpse # Erida edit
       - BotanistGear
       - ChefGear
       - ChaplainGear
@@ -80,11 +80,11 @@
   components:
   - type: Loadout
     prototypes:
-    - HoPGear
+    - HoPGearCorpse # Erida edit
     - MobRandomCommandCorpseCentComm # Goobstation Nerfed CentComm Space Salvage Gear
     - CaptainGear
     - HoSGear
     - ResearchDirectorGear
     - CMOGear
-    - ChiefEngineerGear
+    - ChiefEngineerGearCorpse # Erida edit
     - QuartermasterGear

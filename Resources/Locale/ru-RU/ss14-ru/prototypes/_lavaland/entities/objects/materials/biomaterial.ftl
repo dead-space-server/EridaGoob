@@ -1,0 +1,14 @@
+ent-MaterialFlowersAsh = пепельные цветы
+    .desc = { ent-MaterialBase.desc }
+    .suffix = Полный
+ent-MaterialFlowersAsh1 = { ent-MaterialFlowersAsh }
+    .desc = { ent-MaterialBase.desc }
+ent-MaterialFlowersAsh10 = { ent-MaterialFlowersAsh }
+    .desc = { ent-MaterialBase.desc }
+ent-MaterialFlowersPale = бледные цветы
+    .desc = { ent-MaterialBase.desc }
+    .suffix = Полный
+ent-MaterialFlowersPale1 = { ent-MaterialFlowersPale }
+    .desc = { ent-MaterialBase.desc }
+ent-MaterialFlowersPale10 = { ent-MaterialFlowersPale }
+    .desc = { ent-MaterialBase.desc }

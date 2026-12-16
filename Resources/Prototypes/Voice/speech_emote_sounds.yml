@@ -478,6 +478,10 @@
       collection: ResomiChirp
     Coo: # Goob
       collection: VoxCoos
+    # Erida start
+    Moan:
+      path: /Audio/Voice/Vox/vox_chitter.ogg
+    # Erida end
   params:
     variation: 0.125
 
@@ -524,6 +528,10 @@
       path: /Audio/Voice/Diona/diona_sneeze.ogg
     Snore: # Goob
       collection: Snores
+    # Erida start
+    Moan:
+      path: /Audio/Voice/Diona/diona_scream.ogg
+    # Erida end
   params:
     variation: 0.125
 
@@ -575,6 +583,10 @@
       collection: Snores
     Whistle: # Goob
       collection: Whistles
+    # Erida start
+    Moan:
+      path: /Audio/Voice/Arachnid/arachnid_scream.ogg
+    # Erida end
 
 - type: emoteSounds
   id: UnisexDwarf
@@ -735,6 +747,10 @@
       collection: MaleCoughs
     Belch: # Frontier
       collection: Belch # Frontier
+    # Erida start
+    Moan:
+      path: /Audio/Voice/Moth/moth_scream.ogg
+    # Erida end
 
 - type: emoteSounds
   id: MaleMoth

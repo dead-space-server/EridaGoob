@@ -31,3 +31,6 @@ ent-DefaultStationBeaconRuinRougeAI = { ent-DefaultStationBeaconLavalandRuin }
 ent-DefaultStationBeaconRuinSnowBiodome = { ent-DefaultStationBeaconLavalandRuin }
     .suffix = Руины снежного биодома
     .desc = { ent-DefaultStationBeaconLavalandRuin.desc }
+ent-DefaultStationBeaconNoWarpPoints = маяк станции
+    .desc = Небольшое устройство, передающее данные на карты станции. Настраивается.
+    .suffix = Общий

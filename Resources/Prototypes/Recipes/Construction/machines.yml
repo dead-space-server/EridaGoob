@@ -49,7 +49,7 @@
   graph: SignalSwitchGraph
   startNode: start
   targetNode: SignalSwitchNode
-  category: construction-category-machines
+  category: erida-construction-category-signals # Erida edit
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true
@@ -62,7 +62,7 @@
   graph: SignalButtonGraph
   startNode: start
   targetNode: SignalButtonNode
-  category: construction-category-machines
+  category: erida-construction-category-signals # Erida edit
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true
@@ -91,7 +91,7 @@
   graph: SignalSwitchDirectionalGraph
   startNode: start
   targetNode: SignalSwitchDirectionalNode
-  category: construction-category-machines
+  category: erida-construction-category-signals # Erida edit
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true
@@ -105,7 +105,7 @@
   graph: SignalButtonDirectionalGraph
   startNode: start
   targetNode: SignalButtonDirectionalNode
-  category: construction-category-machines
+  category: erida-construction-category-signals # Erida edit
   objectType: Structure
   placementMode: SnapgridCenter
   canRotate: true

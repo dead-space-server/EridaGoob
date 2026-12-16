@@ -1,0 +1,16 @@
+ent-FoodJellySlugSaint = желейный слизнекот-святой
+    .desc = Вознесение в одном пончике.
+ent-FoodJellySlugSpearMaster = желейный слизнекот-копейщик
+    .desc = А у него есть иглы?
+ent-FoodJellySlugUwU = желейный слизнекот UwU
+    .desc = ???
+ent-JellySlugArtificer = желейный слизнекот-мастер
+    .desc = Внутри что-то шипит.
+ent-JellySlugGourmet = желейный слизнекот-гурман
+    .desc = Кажется тяжёлым.
+ent-JellySlugHunter = желейный слизнекот-охотник
+    .desc = Похоже, подгнивает.
+ent-JellySlugMonk = желейный слизнекот-монах
+    .desc = Выглядит дружелюбно.
+ent-FoodJellySlugCreek = желейный слизень
+    .desc = Выглядит влажным.

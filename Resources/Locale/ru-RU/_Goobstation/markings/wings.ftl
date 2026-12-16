@@ -7,5 +7,11 @@
 
 markings-category-Wings = Крылья
 marking-WingsRobotic = Роботизированные крылья
+marking-WingsRobotic-robotic_base = Основа
+marking-WingsRobotic-robotic_light = Подсветка
 marking-WingsRoboticMerciful = Милосердные роботизированные крылья
+marking-WingsRoboticMerciful-merciful_base = Основа
+marking-WingsRoboticMerciful-merciful_light = Подсветка
 marking-WingsMinimalistic = Минималистичные крылья
+marking-WingsMinimalistic-minimalistic_base = Основа
+marking-WingsMinimalistic-minimalistic_light = Подсветка

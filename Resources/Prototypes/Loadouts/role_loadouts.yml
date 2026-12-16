@@ -35,7 +35,7 @@
   - HoPJumpsuit
   - HoPBackpack
   - HoPOuterClothing
-  - Glasses
+  - HeadOfPersonnelGlasses # Erida edit
   - Survival
   - Trinkets
   # Erida start
@@ -345,7 +345,7 @@
   - MusicianJumpsuit
   - CommonBackpack
   - MusicianOuterClothing
-  - Glasses
+  - MusicianGlasses # Erida edit
   - Survival
   - Trinkets
   # Erida start
@@ -628,7 +628,7 @@
   - SecurityBelt
   - HeadofSecurityOuterClothing
   - HeadofSecurityShoes # Goobstation edit
-  - SecurityGloves #goob
+  # - SecurityGloves #goob # Erida edit
   - SurvivalSecurity
   - Trinkets
   # Erida start
@@ -911,8 +911,9 @@
   groups:
   - GroupTankHarness
   - ReporterJumpsuit
-  - ReporterOuterClothing # Goobstation - Bodycams
+  # - ReporterOuterClothing # Goobstation - Bodycams # Erida edit
   - CommonBackpack
+  - ReporterOuterClothing # Erida edit
   - Glasses
   - Survival
   - Trinkets

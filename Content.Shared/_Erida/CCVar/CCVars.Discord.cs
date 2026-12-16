@@ -35,4 +35,22 @@ public sealed partial class ECCVars
 
     public static readonly CVarDef<string> DiscordAccountLinkingMessageLink =
         CVarDef.Create("discord.discord_account_linking_message_link", "", CVar.REPLICATED | CVar.SERVER);
+
+    /// <summary>
+    /// Refuse connections from fresh accounts without a linked Discord account.
+    /// </summary>
+    public static readonly CVarDef<bool> DiscordRequireLink =
+        CVarDef.Create("discord.require_link", false, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Minimum account age in minutes, since the first connection, to join without a linked Discord account.
+    /// </summary>
+    public static readonly CVarDef<int> DiscordRequireLinkMinAccountAge =
+        CVarDef.Create("discord.require_link_min_account_age", 1, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Minimum overall playtime in minutes to join without a linked Discord account.
+    /// </summary>
+    public static readonly CVarDef<int> DiscordRequireLinkMinOverallMinutes =
+        CVarDef.Create("discord.require_link_min_overall_minutes", 1, CVar.SERVERONLY);
 }

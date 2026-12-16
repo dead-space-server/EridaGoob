@@ -15,16 +15,3 @@ inspect-part-status-their = { "" }
 
 # inspect-part-status-you = Ваша
 # inspect-part-status-their = Их
-
-body-part-head = Голова
-body-part-chest = Грудь
-body-part-left-arm = Левая рука
-body-part-right-arm = Правая рука
-body-part-arm = Рука
-body-part-left-hand = Левая кисть
-body-part-right-hand = Правая кисть
-body-part-groin = Пах
-body-part-left-leg = Левая нога
-body-part-right-leg = Правая нога
-body-part-left-foot = Левая стопа
-body-part-right-foot = Правая стопа

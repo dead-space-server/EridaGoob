@@ -1,0 +1,44 @@
+name: Auto Publish
+
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # 06:00 MSK
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'dead-space-server/EridaGoob'
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
+    steps:
+      - name: Check for new commits since last publish
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          r1=$(gh run list --all --repo "${{ github.repository }}" --workflow publish.yml --branch "${{ github.ref_name }}" --status success --limit 1 --json headSha,createdAt)
+          r2=$(gh run list --all --repo "${{ github.repository }}" --workflow auto-publish.yml --branch "${{ github.ref_name }}" --status success --limit 1 --json headSha,createdAt)
+          last=$(jq -rn --argjson a "$r1" --argjson b "$r2" '($a + $b) | sort_by(.createdAt) | last | .headSha // empty')
+          echo "Last published: ${last:-none}, current: ${{ github.sha }}"
+          if [ "$last" = "${{ github.sha }}" ]; then
+            echo "No new commits since last publish, skipping."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    needs: check
+    if: github.repository == 'dead-space-server/EridaGoob' && needs.check.outputs.publish == 'true'
+    uses: ./.github/workflows/publish.yml
+    secrets: inherit

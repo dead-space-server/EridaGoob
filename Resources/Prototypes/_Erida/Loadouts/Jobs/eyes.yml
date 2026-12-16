@@ -1,0 +1,24 @@
+- type: loadout
+  id: BlueshieldOfficerGlasses
+  equipment:
+    eyes: ClothingEyesGlassesBSO
+
+- type: loadout
+  id: CommandHud
+  equipment:
+    eyes: ClothingEyesHudCommand
+
+- type: loadout
+  id: CommandGlasses
+  equipment:
+    eyes: ClothingEyesGlassesCommand
+
+- type: loadout
+  id: DiagnosticHud
+  equipment:
+    eyes: ClothingEyesHudDiagnostic
+
+- type: loadout
+  id: Sunglasses
+  equipment:
+    eyes: ClothingEyesGlassesSunglasses

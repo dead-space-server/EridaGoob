@@ -7,6 +7,7 @@ using Content.Shared.Construction.Steps;
 using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.Construction
@@ -19,6 +20,7 @@ namespace Content.Server.Construction
 
         private void InitializeGuided()
         {
+            SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnGuidePrototypesReloaded); // Erida edit
             SubscribeNetworkEvent<RequestConstructionGuide>(OnGuideRequested);
             SubscribeLocalEvent<ConstructionComponent, GetVerbsEvent<Verb>>(AddDeconstructVerb);
             SubscribeLocalEvent<ConstructionComponent, ExaminedEvent>(HandleConstructionExamined);
