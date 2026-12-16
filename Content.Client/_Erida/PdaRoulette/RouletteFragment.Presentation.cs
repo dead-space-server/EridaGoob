@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Robust.Client.UserInterface;
@@ -133,7 +133,7 @@ public sealed partial class RouletteFragment
         InvitePage.Visible = _page == Page.Invite && !match;
         Lobby.Visible = _page == Page.Play && !match;
         Match.Visible = _page == Page.Play && match;
-        LeaveButton.Visible = _state is { Game: not 0, Finished: false, CanControl: true };
+        LeaveButton.Visible = _state is { Game: not 0, Finished: false } active && HasControl(active);
         MenuButton.Text = Loc.GetString(_page == Page.Play ? "roulette-menu" : "roulette-return");
         UpdateHeader();
     }
@@ -352,9 +352,13 @@ public sealed partial class RouletteFragment
     private Color HealthColor(int health) => health <= 0 ? Color.Gray : health == 1 ? RoulettePalette.Damage :
         health < _shownRound + 1 ? RoulettePalette.Warm : Color.White;
 
-    private bool CanSubmit() => _state is { Game: not 0, CanControl: true, Finished: false, Connected: true, Transitioning: false } state &&
-        state.Turn == state.Seat && _timing.CurTime >= state.ReadyAt && (state.Solo || _timing.CurTime < state.Deadline) &&
-        _currentCue == null && _cueQueue.Count == 0 && !_pending;
+    private bool HasControl(RouletteState state) =>
+        state.CanControl && (state.Controller == null ||
+            _players.LocalEntity is { } local && _entities.GetNetEntity(local) == state.Controller);
+
+    private bool CanSubmit() => _state is { Game: not 0, Finished: false, Connected: true, Transitioning: false } state &&
+        HasControl(state) && state.Turn == state.Seat && _timing.CurTime >= state.ReadyAt &&
+        (state.Solo || _timing.CurTime < state.Deadline) && _currentCue == null && _cueQueue.Count == 0 && !_pending;
 
     private void RefreshActions()
     {
@@ -365,12 +369,13 @@ public sealed partial class RouletteFragment
         if (_actionsSignature == signature)
             return;
         _actionsSignature = signature;
+        var canControl = HasControl(state);
         ShootSelf.Disabled = ShootOpponent.Disabled = !canAct;
-        LeaveButton.Disabled = !state.CanControl && !state.Finished || state.Finished && !_resultPresented;
+        LeaveButton.Disabled = !canControl && !state.Finished || state.Finished && !_resultPresented;
         LeaveButton.Text = Loc.GetString(_confirmLeave ? "roulette-confirm-leave" : "roulette-leave");
         ShotActions.Visible = InventoryRow.Visible = !_resultPresented;
         Result.Visible = _resultPresented;
-        AgainButton.Visible = state.Solo && state.CanControl;
+        AgainButton.Visible = state.Solo && canControl;
         AgainButton.Disabled = BackButton.Disabled = _pending;
         if (_resultPresented)
         {
@@ -412,7 +417,7 @@ public sealed partial class RouletteFragment
         var seconds = 0;
         if (!state.Connected)
             key = "roulette-disconnected";
-        else if (!state.CanControl && !state.Finished)
+        else if (!HasControl(state) && !state.Finished)
             key = "roulette-spectating";
         else if (_pending)
             key = "roulette-awaiting";
@@ -436,7 +441,7 @@ public sealed partial class RouletteFragment
 
     private void SendSpeakerSettings(bool? enabled = null)
     {
-        _nextSpeakerHeartbeat = _timing.CurTime + TimeSpan.FromSeconds(1);
+        _nextSpeakerHeartbeat = _timing.CurTime + TimeSpan.FromSeconds(10);
         _nextSpeakerChange = _timing.CurTime + TimeSpan.FromSeconds(0.25);
         _speakerDirty = false;
         var active = enabled ?? SpeakerRequested;

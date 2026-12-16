@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared._Erida.PdaRoulette;
@@ -40,6 +40,7 @@ internal sealed class RouletteGame
     public int LastScheduledCue;
     public TimeSpan Deadline;
     public TimeSpan NextBotAction;
+    public TimeSpan NextConnectCheck;
     public TimeSpan? DisconnectedSince;
 
     public RouletteGame(int id, EntityUid card, EntityUid actor, RoulettePortrait player,

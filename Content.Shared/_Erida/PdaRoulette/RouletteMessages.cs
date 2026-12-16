@@ -1,8 +1,10 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Shared.CartridgeLoader;
-using Content.Shared.Preferences;
+using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Markings;
+using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -69,9 +71,15 @@ public sealed class RouletteMessage(RouletteAction action, int game = 0, int rev
 public sealed class RoulettePortrait
 {
     public string Name = string.Empty;
-    public HumanoidCharacterProfile? Profile;
+    public ProtoId<SpeciesPrototype>? Species;
+    public Sex Sex;
+    public Color EyeColor;
+    public Color SkinColor;
+    public float Height = 1f;
+    public float Width = 1f;
+    public List<Marking> Markings = [];
     public EntProtoId? Prototype;
-    public Dictionary<string, EntProtoId> Clothing = new();
+    public Dictionary<string, EntProtoId> Clothing = [];
 }
 
 [Serializable, NetSerializable]
@@ -84,6 +92,7 @@ public sealed record RouletteInvitation(int Id, string Name);
 public sealed class RouletteState : BoundUserInterfaceState
 {
     public NetEntity? Card;
+    public NetEntity? Controller;
     public bool HasCard => Card.HasValue;
     public bool CanControl;
     public bool Solo;

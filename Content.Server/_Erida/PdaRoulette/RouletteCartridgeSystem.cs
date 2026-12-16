@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
 using Content.Server._DV.CartridgeLoader.Cartridges;
@@ -12,7 +12,6 @@ using Content.Shared.Humanoid.Markings;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.PDA;
-using Content.Shared.Preferences;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -28,9 +27,22 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
+    private static readonly string[] PortraitSlots =
+    [
+        "jumpsuit", "outerClothing", "head", "mask", "eyes", "gloves", "shoes",
+    ];
+
+    private EntityQuery<RouletteCartridgeComponent> _rouletteQuery;
+    private EntityQuery<CartridgeComponent> _cartridgeQuery;
+    private EntityQuery<CartridgeLoaderComponent> _loaderQuery;
+    private EntityQuery<PdaComponent> _pdaQuery;
+    private EntityQuery<NanoChatCardComponent> _cardQuery;
     private readonly Dictionary<int, RouletteGame> _games = new();
     private readonly Dictionary<EntityUid, int> _seats = new();
     private readonly Dictionary<int, Invitation> _invitations = new();
+    private readonly List<int> _expiredIds = [];
+    private readonly HashSet<EntityUid> _pendingRefresh = [];
+    private readonly List<EntityUid> _refreshQueue = [];
     private int _nextId;
     private TimeSpan _nextUpdate;
 
@@ -40,6 +52,11 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        _rouletteQuery = GetEntityQuery<RouletteCartridgeComponent>();
+        _cartridgeQuery = GetEntityQuery<CartridgeComponent>();
+        _loaderQuery = GetEntityQuery<CartridgeLoaderComponent>();
+        _pdaQuery = GetEntityQuery<PdaComponent>();
+        _cardQuery = GetEntityQuery<NanoChatCardComponent>();
         SubscribeLocalEvent<RouletteCartridgeComponent, CartridgeUiReadyEvent>(OnReady);
         SubscribeLocalEvent<RouletteCartridgeComponent, CartridgeMessageEvent>(OnMessage);
         SubscribeLocalEvent<RouletteCartridgeComponent, ComponentShutdown>(OnShutdown);
@@ -52,6 +69,10 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         _games.Clear();
         _seats.Clear();
         _invitations.Clear();
+        _expiredIds.Clear();
+        _pendingRefresh.Clear();
+        _refreshQueue.Clear();
+        _nextId = 0;
         _nextUpdate = TimeSpan.Zero;
     }
 
@@ -64,8 +85,8 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
     private bool TryGetCard(EntityUid loader, out Entity<NanoChatCardComponent> card)
     {
         card = default;
-        if (!TryComp<PdaComponent>(loader, out var pda) ||
-            !TryComp<NanoChatCardComponent>(pda.ContainedId, out var comp))
+        if (!_pdaQuery.TryComp(loader, out var pda) ||
+            !_cardQuery.TryComp(pda.ContainedId, out var comp))
             return false;
         card = (pda.ContainedId!.Value, comp);
         return true;
@@ -78,7 +99,7 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
     {
         loader = default;
         program = default;
-        if (!TryComp<NanoChatCardComponent>(card, out var chat) || chat.PdaUid is not { } pda ||
+        if (!_cardQuery.TryComp(card, out var chat) || chat.PdaUid is not { } pda ||
             !TryGetCard(pda, out var inserted) || inserted.Owner != card ||
             !_loader.TryGetProgram<RouletteCartridgeComponent>(pda, out var uid, out var comp))
             return false;
@@ -89,11 +110,9 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
 
     private bool CanConnect(EntityUid first, EntityUid second)
     {
-        return TryGetLoader(first, out var loader, out _) && TryGetLoader(second, out var otherLoader, out _) &&
-               TryComp<NanoChatCardComponent>(second, out var card) && card.Number is { } number &&
-               TryComp<NanoChatCardComponent>(first, out var firstCard) && firstCard.Number is { } firstNumber &&
-               _chat.TryGetGameRecipient(loader, number, out var actual) && actual == second &&
-               _chat.TryGetGameRecipient(otherLoader, firstNumber, out var reverse) && reverse == first;
+        return TryGetLoader(first, out var loader, out _) &&
+               TryGetLoader(second, out var otherLoader, out _) &&
+               _chat.CanConnectGame(loader, first, otherLoader, second);
     }
 
     private void OnMessage(Entity<RouletteCartridgeComponent> ent, ref CartridgeMessageEvent args)
@@ -108,6 +127,7 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         if (_timing.CurTime < ent.Comp.NextAction)
         {
             ent.Comp.RefreshPending = true;
+            _pendingRefresh.Add(ent.Owner);
             return;
         }
         ent.Comp.NextAction = _timing.CurTime + TimeSpan.FromSeconds(0.15);
@@ -131,14 +151,18 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
                 TryInvite(ent, loader.Value, card, message);
                 break;
             case RouletteAction.Accept:
-                TryAccept(ent, card, message);
+                if (TryAccept(ent, card, message))
+                    return;
                 break;
             case RouletteAction.Decline:
             case RouletteAction.CancelInvite:
                 if (_invitations.TryGetValue(message.Invitation, out var invitation) &&
                     (message.Action == RouletteAction.Decline && invitation.Recipient == card.Owner ||
                      message.Action == RouletteAction.CancelInvite && invitation.Sender == card.Owner))
+                {
                     _invitations.Remove(invitation.Id);
+                    UpdateCardUi(invitation.Sender == card.Owner ? invitation.Recipient : invitation.Sender);
+                }
                 break;
             case RouletteAction.Leave:
                 if (_seats.TryGetValue(card, out var currentGame) && currentGame == message.Game)
@@ -184,9 +208,10 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         if (TryGetLoader(recipient, out var target, out _))
             _loader.SendNotification(target, Loc.GetString("roulette-title"),
                 Loc.GetString("roulette-invite-notification", ("name", invite.SenderName)));
+        UpdateCardUi(recipient);
     }
 
-    private void TryAccept(Entity<RouletteCartridgeComponent> ent, Entity<NanoChatCardComponent> card,
+    private bool TryAccept(Entity<RouletteCartridgeComponent> ent, Entity<NanoChatCardComponent> card,
         RouletteMessage message)
     {
         if (!_invitations.TryGetValue(message.Invitation, out var invite) || invite.Recipient != card.Owner ||
@@ -194,10 +219,11 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
             !Exists(invite.Actor) || invite.Actor == message.Actor || !CanConnect(invite.Sender, card))
         {
             ent.Comp.Notice = Loc.GetString("roulette-unavailable");
-            return;
+            return false;
         }
         _invitations.Remove(invite.Id);
         StartGame(invite.Sender, invite.Actor, card, message.Actor);
+        return true;
     }
 
     private void StartGame(EntityUid card, EntityUid actor, EntityUid? opponentCard, EntityUid? opponentActor)
@@ -212,12 +238,24 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         _seats[card] = game.Id;
         if (opponentCard is { } second)
             _seats[second] = game.Id;
-        foreach (var invitation in _invitations.Values.ToArray())
+        _expiredIds.Clear();
+        foreach (var invitation in _invitations.Values)
         {
             if (invitation.Sender == card || invitation.Recipient == card ||
                 invitation.Sender == opponentCard || invitation.Recipient == opponentCard)
-                _invitations.Remove(invitation.Id);
+                _expiredIds.Add(invitation.Id);
         }
+        foreach (var id in _expiredIds)
+        {
+            if (_invitations.Remove(id, out var invitation))
+            {
+                if (invitation.Sender != card && invitation.Sender != opponentCard)
+                    UpdateCardUi(invitation.Sender);
+                if (invitation.Recipient != card && invitation.Recipient != opponentCard)
+                    UpdateCardUi(invitation.Recipient);
+            }
+        }
+        _expiredIds.Clear();
         SchedulePresentation(game);
         ResetDeadline(game);
         NotifyGame(game, "roulette-match-ready");
@@ -289,22 +327,34 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         if (_timing.CurTime < _nextUpdate)
             return;
         _nextUpdate = _timing.CurTime + TimeSpan.FromSeconds(1);
-        foreach (var invite in _invitations.Values.ToArray())
+
+        _expiredIds.Clear();
+        foreach (var invite in _invitations.Values)
         {
             if (invite.Expires <= _timing.CurTime || !Exists(invite.Actor) || !Exists(invite.Sender) || !Exists(invite.Recipient))
-                _invitations.Remove(invite.Id);
+                _expiredIds.Add(invite.Id);
         }
-        foreach (var game in _games.Values.ToArray())
+        foreach (var id in _expiredIds)
+        {
+            if (_invitations.Remove(id, out var invite))
+            {
+                UpdateCardUi(invite.Sender);
+                UpdateCardUi(invite.Recipient);
+            }
+        }
+        _expiredIds.Clear();
+
+        foreach (var game in _games.Values)
         {
             if (game.Solo && (!Exists(game.Cards[0]) || !Exists(game.Actors[0])))
             {
-                RemoveGame(game);
+                _expiredIds.Add(game.Id);
                 continue;
             }
             if (game.Finished)
             {
                 if (game.Deadline <= _timing.CurTime)
-                    RemoveGame(game);
+                    _expiredIds.Add(game.Id);
                 continue;
             }
             if (!game.Solo)
@@ -317,24 +367,37 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
                         if (card is { } uid && TryGetLoader(uid, out _, out var program))
                             program.Comp.Notice = Loc.GetString("roulette-match-expired");
                     }
-                    RemoveGame(game);
+                    _expiredIds.Add(game.Id);
                     continue;
                 }
-                if (!CanConnect(game.Cards[0]!.Value, game.Cards[1]!.Value))
+                if (_timing.CurTime >= game.NextConnectCheck)
                 {
-                    game.DisconnectedSince ??= _timing.CurTime;
+                    game.NextConnectCheck = _timing.CurTime + TimeSpan.FromSeconds(3);
+                    if (!CanConnect(game.Cards[0]!.Value, game.Cards[1]!.Value))
+                    {
+                        if (game.DisconnectedSince == null)
+                        {
+                            game.DisconnectedSince = _timing.CurTime;
+                            UpdateGame(game);
+                        }
+                        continue;
+                    }
+                    if (game.DisconnectedSince is { } lost)
+                    {
+                        game.Deadline += _timing.CurTime - lost;
+                        game.DisconnectedSince = null;
+                        UpdateGame(game);
+                    }
+                }
+                else if (game.DisconnectedSince != null)
                     continue;
-                }
-                if (game.DisconnectedSince is { } lost)
-                {
-                    game.Deadline += _timing.CurTime - lost;
-                    game.DisconnectedSince = null;
-                }
+
                 if (!game.Transitioning && _timing.CurTime >= game.ReadyAt && game.Deadline <= _timing.CurTime)
                 {
                     game.Finish(1 - game.Turn);
                     SchedulePresentation(game);
                     ResetDeadline(game);
+                    UpdateGame(game);
                 }
             }
             if (game.TryAdvanceRound(_timing.CurTime))
@@ -350,15 +413,33 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
                 game.BotAct();
                 SchedulePresentation(game);
                 ResetDeadline(game);
+                UpdateGame(game);
             }
         }
-        // Refresh only visible roulette programs; background state must not replace another app's BUI state.
-        var query = EntityQueryEnumerator<ActiveUserInterfaceComponent, CartridgeLoaderComponent>();
-        while (query.MoveNext(out var loader, out _, out var device))
+        foreach (var id in _expiredIds)
         {
-            if (device.ActiveProgram is { } program && TryComp<RouletteCartridgeComponent>(program, out var comp) &&
-                _ui.IsUiOpen(loader, PdaUiKey.Key))
-                UpdateUi((program, comp), loader, comp.RefreshPending);
+            if (_games.TryGetValue(id, out var expired))
+                RemoveGame(expired, updateUi: true);
+        }
+        _expiredIds.Clear();
+
+        if (_pendingRefresh.Count > 0)
+        {
+            _refreshQueue.Clear();
+            foreach (var program in _pendingRefresh)
+                _refreshQueue.Add(program);
+            _pendingRefresh.Clear();
+            foreach (var program in _refreshQueue)
+            {
+                if (_rouletteQuery.TryComp(program, out var comp) &&
+                    _cartridgeQuery.TryComp(program, out var cartridge) &&
+                    cartridge.LoaderUid is { } loader &&
+                    _loaderQuery.TryComp(loader, out var device) &&
+                    device.ActiveProgram == program &&
+                    _ui.IsUiOpen(loader, PdaUiKey.Key))
+                    UpdateUi((program, comp), loader, comp.RefreshPending);
+            }
+            _refreshQueue.Clear();
         }
     }
 
@@ -372,7 +453,7 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         }
     }
 
-    private void RemoveGame(RouletteGame game)
+    private void RemoveGame(RouletteGame game, bool updateUi = false)
     {
         _games.Remove(game.Id);
         foreach (var card in game.Cards)
@@ -380,6 +461,23 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
             if (card is { } uid && _seats.GetValueOrDefault(uid) == game.Id)
                 _seats.Remove(uid);
         }
+        if (!updateUi)
+            return;
+        foreach (var card in game.Cards)
+        {
+            if (card is { } uid)
+                UpdateCardUi(uid);
+        }
+    }
+
+    private void UpdateCardUi(EntityUid card)
+    {
+        if (!TryGetLoader(card, out var loader, out var program) ||
+            !_loaderQuery.TryComp(loader, out var device) ||
+            device.ActiveProgram != program.Owner ||
+            !_ui.IsUiOpen(loader, PdaUiKey.Key))
+            return;
+        UpdateUi(program, loader, false);
     }
 
     private void UpdateGame(RouletteGame game)
@@ -388,7 +486,7 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         {
             if (card is not { } uid || _seats.GetValueOrDefault(uid) != game.Id ||
                 !TryGetLoader(uid, out var loader, out var program) ||
-                !TryComp<CartridgeLoaderComponent>(loader, out var device) || device.ActiveProgram != program.Owner ||
+                !_loaderQuery.TryComp(loader, out var device) || device.ActiveProgram != program.Owner ||
                 !_ui.IsUiOpen(loader, PdaUiKey.Key))
                 continue;
             UpdateUi(program, loader);
@@ -398,6 +496,7 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
     private void UpdateUi(Entity<RouletteCartridgeComponent> ent, EntityUid loader, bool force = true)
     {
         ent.Comp.RefreshPending = false;
+        _pendingRefresh.Remove(ent.Owner);
         _ui.TryGetUiState<BoundUserInterfaceState>(loader, PdaUiKey.Key, out var current);
         var previous = current as RouletteState;
         if (!TryGetCard(loader, out var card))
@@ -409,13 +508,16 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         if (_seats.TryGetValue(card, out var id) && _games.TryGetValue(id, out var game))
         {
             var seat = game.Cards[0] == card.Owner ? 0 : 1;
-            var canControl = _ui.IsUiOpen(loader, PdaUiKey.Key, game.Actors[seat]!.Value);
+            var actor = game.Actors[seat]!.Value;
+            var canControl = _ui.IsUiOpen(loader, PdaUiKey.Key, actor);
+            var controller = GetNetEntity(actor);
             if (!force && previous is not null && previous.Game == id && previous.Seat == seat &&
                 previous.Revision == game.Revision && previous.Connected == (game.DisconnectedSince == null) &&
-                previous.Deadline == game.Deadline && previous.CanControl == canControl && previous.Notice == ent.Comp.Notice)
+                previous.Deadline == game.Deadline && previous.CanControl == canControl &&
+                previous.Controller == controller && previous.Notice == ent.Comp.Notice)
                 return;
 
-            var match = MatchState(game, seat, canControl, GetNetEntity(card.Owner));
+            var match = MatchState(game, seat, canControl, GetNetEntity(card.Owner), controller);
             match.Notice = ent.Comp.Notice;
             _loader.UpdateCartridgeUiState(loader, match);
             return;
@@ -441,11 +543,12 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
             _loader.UpdateCartridgeUiState(loader, state);
     }
 
-    private static RouletteState MatchState(RouletteGame game, int seat, bool canControl, NetEntity card)
+    private static RouletteState MatchState(RouletteGame game, int seat, bool canControl, NetEntity card, NetEntity controller)
     {
         return new RouletteState
         {
             Card = card,
+            Controller = controller,
             Game = game.Id,
             Revision = game.Revision,
             Seat = seat,
@@ -480,13 +583,14 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
             portrait.Prototype = MetaData(actor).EntityPrototype?.ID;
             return portrait;
         }
-        var markings = humanoid.MarkingSet.Markings.Values.SelectMany(m => m).Select(m => new Marking(m)).ToList();
-        var appearance = new HumanoidCharacterAppearance("HairBald", Color.Black, "FacialHairShaved", Color.Black,
-            humanoid.EyeColor, humanoid.SkinColor, markings);
-        portrait.Profile = HumanoidCharacterProfile.DefaultWithSpecies(humanoid.Species)
-            .WithName(portrait.Name).WithSex(humanoid.Sex).WithCharacterAppearance(appearance)
-            .WithHeight(humanoid.Height).WithWidth(humanoid.Width);
-        foreach (var slot in new[] { "jumpsuit", "outerClothing", "head", "mask", "eyes", "gloves", "shoes" })
+        portrait.Species = humanoid.Species;
+        portrait.Sex = humanoid.Sex;
+        portrait.EyeColor = humanoid.EyeColor;
+        portrait.SkinColor = humanoid.SkinColor;
+        portrait.Height = humanoid.Height;
+        portrait.Width = humanoid.Width;
+        portrait.Markings = humanoid.MarkingSet.Markings.Values.SelectMany(m => m).Select(m => new Marking(m)).ToList();
+        foreach (var slot in PortraitSlots)
         {
             if (_inventory.TryGetSlotEntity(actor, slot, out var item) && MetaData(item.Value).EntityPrototype is { } prototype)
                 portrait.Clothing[slot] = prototype.ID;
@@ -499,9 +603,9 @@ public sealed partial class RouletteCartridgeSystem : EntitySystem
         return new RoulettePortrait
         {
             Name = Loc.GetString("roulette-dealer"),
-            Profile = HumanoidCharacterProfile.DefaultWithSpecies("Human").WithCharacterAppearance(
-                new HumanoidCharacterAppearance("HairBald", Color.Black, "FacialHairShaved", Color.Black,
-                    Color.FromHex("#a84931"), Color.FromHex("#88877c"), new List<Marking>())),
+            Species = "Human",
+            EyeColor = Color.FromHex("#a84931"),
+            SkinColor = Color.FromHex("#88877c"),
             Clothing = new Dictionary<string, EntProtoId>
             {
                 { "jumpsuit", "ClothingUniformJumpsuitColorBlack" },

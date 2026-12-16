@@ -9,6 +9,11 @@ namespace Content.Client._Erida.PdaRoulette;
 
 public sealed class RouletteItemSlot : ContainerButton
 {
+    private static readonly StyleBoxFlat NormalStyle = MakeStyle(RoulettePalette.Slot, RoulettePalette.Edge);
+    private static readonly StyleBoxFlat HoverStyle = MakeStyle(RoulettePalette.SlotHover, RoulettePalette.Warm);
+    private static readonly StyleBoxFlat PressedStyle = MakeStyle(RoulettePalette.SlotPressed, RoulettePalette.Edge);
+    private static readonly StyleBoxFlat DisabledStyle = MakeStyle(RoulettePalette.SlotDisabled, RoulettePalette.Edge);
+
     public readonly RouletteItemDisplay Display;
     public Label Count => Display.Count;
 
@@ -19,20 +24,22 @@ public sealed class RouletteItemSlot : ContainerButton
         AddChild(Display);
     }
 
+    private static StyleBoxFlat MakeStyle(Color background, Color border) => new(background)
+    {
+        BorderColor = border,
+        BorderThickness = new Thickness(1),
+    };
+
     protected override void DrawModeChanged()
     {
         base.DrawModeChanged();
         InvalidateArrange();
-        StyleBoxOverride = new StyleBoxFlat(DrawMode switch
+        StyleBoxOverride = DrawMode switch
         {
-            DrawModeEnum.Pressed => RoulettePalette.SlotPressed,
-            DrawModeEnum.Hover => RoulettePalette.SlotHover,
-            DrawModeEnum.Disabled => RoulettePalette.SlotDisabled,
-            _ => RoulettePalette.Slot,
-        })
-        {
-            BorderColor = DrawMode == DrawModeEnum.Hover ? RoulettePalette.Warm : RoulettePalette.Edge,
-            BorderThickness = new Thickness(1),
+            DrawModeEnum.Pressed => PressedStyle,
+            DrawModeEnum.Hover => HoverStyle,
+            DrawModeEnum.Disabled => DisabledStyle,
+            _ => NormalStyle,
         };
     }
 

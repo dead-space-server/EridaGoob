@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared._Erida.PdaRoulette;
 using Content.Shared.CartridgeLoader;
@@ -34,8 +34,8 @@ public sealed partial class RouletteCartridgeSystem
 
     private void UpdateAudioSettings(Entity<RouletteCartridgeComponent> ent, RouletteAudioMessage message)
     {
-        if (!TryComp<CartridgeComponent>(ent, out var cartridge) || cartridge.LoaderUid is not { } loader ||
-            !TryComp<CartridgeLoaderComponent>(loader, out var device) || device.ActiveProgram != ent.Owner ||
+        if (!_cartridgeQuery.TryComp(ent, out var cartridge) || cartridge.LoaderUid is not { } loader ||
+            !_loaderQuery.TryComp(loader, out var device) || device.ActiveProgram != ent.Owner ||
             !_ui.IsUiOpen(loader, PdaUiKey.Key, message.Actor) ||
             !float.IsFinite(message.Music) || !float.IsFinite(message.Effects))
             return;
@@ -46,7 +46,7 @@ public sealed partial class RouletteCartridgeSystem
             StopSpeaker(ent.Comp);
         ent.Comp.SpeakerEnabled = message.Enabled;
         ent.Comp.SpeakerActor = message.Actor;
-        ent.Comp.SpeakerExpires = _timing.CurTime + TimeSpan.FromSeconds(3);
+        ent.Comp.SpeakerExpires = _timing.CurTime + TimeSpan.FromSeconds(25);
         ent.Comp.MusicGain = Math.Clamp(message.Music, 0, 1);
         ent.Comp.EffectsGain = Math.Clamp(message.Effects, 0, 1);
         ent.Comp.MusicTrack = Math.Clamp(message.Track, 0, RoulettePresentation.Tracks.Length - 1);
@@ -62,7 +62,7 @@ public sealed partial class RouletteCartridgeSystem
     private bool CanUseSpeaker(Entity<RouletteCartridgeComponent> ent, EntityUid loader)
     {
         return ent.Comp.SpeakerEnabled && ent.Comp.SpeakerExpires > _timing.CurTime &&
-               Exists(ent.Comp.SpeakerActor) && TryComp<CartridgeLoaderComponent>(loader, out var device) &&
+               Exists(ent.Comp.SpeakerActor) && _loaderQuery.TryComp(loader, out var device) &&
                device.ActiveProgram == ent.Owner &&
                _ui.IsUiOpen(loader, PdaUiKey.Key, ent.Comp.SpeakerActor.Value);
     }
@@ -73,7 +73,7 @@ public sealed partial class RouletteCartridgeSystem
 
     private Filter SpeakerAudience(EntityUid loader, RouletteGame game)
     {
-        var filter = Filter.Pvs(loader, entityManager: EntityManager);
+        var filter = Filter.Pvs(loader, 0.35f, entityManager: EntityManager);
         // Participants already receive the clear local UI sound; do not double it from either PDA.
         foreach (var actor in game.Actors)
         {
@@ -98,8 +98,11 @@ public sealed partial class RouletteCartridgeSystem
                     !TryGetLoader(uid, out var loader, out var program) ||
                     !CanUseSpeaker(program, loader) || program.Comp.EffectsGain <= 0)
                     continue;
+                var audience = SpeakerAudience(loader, game);
+                if (audience.Count == 0)
+                    continue;
                 _audio.PlayEntity(new SoundPathSpecifier(RoulettePresentation.AudioRoot + entry.Sound + ".ogg"),
-                    SpeakerAudience(loader, game), loader, true, SpeakerParams(program.Comp.EffectsGain));
+                    audience, loader, true, SpeakerParams(program.Comp.EffectsGain));
             }
         }
         if (_speakers.Count == 0 || _timing.CurTime < _nextSpeakerUpdate)
@@ -111,9 +114,9 @@ public sealed partial class RouletteCartridgeSystem
     // Return true when the lease ends so idle cartridges leave the update loop.
     private bool UpdateSpeaker(EntityUid uid)
     {
-        if (!TryComp<RouletteCartridgeComponent>(uid, out var comp))
+        if (!_rouletteQuery.TryComp(uid, out var comp))
             return true;
-        if (!TryComp<CartridgeComponent>(uid, out var cartridge) || cartridge.LoaderUid is not { } loader ||
+        if (!_cartridgeQuery.TryComp(uid, out var cartridge) || cartridge.LoaderUid is not { } loader ||
             !CanUseSpeaker((uid, comp), loader))
         {
             comp.SpeakerEnabled = false;
@@ -127,7 +130,15 @@ public sealed partial class RouletteCartridgeSystem
             StopSpeaker(comp);
             return false;
         }
-        var audibleCue = game.Cues.FindLast(cue => cue.At <= _timing.CurTime);
+        RouletteCue? audibleCue = null;
+        for (var i = game.Cues.Count - 1; i >= 0; i--)
+        {
+            if (game.Cues[i].At <= _timing.CurTime)
+            {
+                audibleCue = game.Cues[i];
+                break;
+            }
+        }
         var gain = comp.MusicGain * (audibleCue?.Type switch
         {
             RouletteCueType.Aim => 0.5f,
@@ -143,8 +154,8 @@ public sealed partial class RouletteCartridgeSystem
         {
             StopSpeaker(comp);
             var path = RoulettePresentation.MusicPath(comp.MusicTrack);
-            comp.MusicStream = _audio.PlayEntity(new SoundPathSpecifier(path),
-                SpeakerAudience(loader, game), loader, true, SpeakerParams(gain, true))?.Entity;
+            comp.MusicStream = _audio.PlayPredicted(
+                new SoundPathSpecifier(path), loader, comp.SpeakerActor, SpeakerParams(gain, true))?.Entity;
             comp.PlayingTrack = comp.MusicTrack;
             comp.PlayingGame = id;
         }
@@ -163,6 +174,7 @@ public sealed partial class RouletteCartridgeSystem
     private void OnShutdown(Entity<RouletteCartridgeComponent> ent, ref ComponentShutdown args)
     {
         _speakers.Remove(ent.Owner);
+        _pendingRefresh.Remove(ent.Owner);
         StopSpeaker(ent.Comp);
     }
 
@@ -172,7 +184,7 @@ public sealed partial class RouletteCartridgeSystem
         _pendingAudio.Clear();
         foreach (var uid in _speakers)
         {
-            if (TryComp<RouletteCartridgeComponent>(uid, out var comp))
+            if (_rouletteQuery.TryComp(uid, out var comp))
             {
                 comp.SpeakerEnabled = false;
                 StopSpeaker(comp);
