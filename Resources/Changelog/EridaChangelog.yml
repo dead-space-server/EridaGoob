@@ -2643,3 +2643,16 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/137
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Fix] Surgery & trait fixes'
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: 'Отключена возможность сбора орды мышей '
+    - type: Fix
+      message: Цели вновь корректно приходят на все станции
+    - type: Fix
+      message: Локализация заказов карго
+  id: 192
+  time: '2026-12-16T01:12:31.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/138
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Minor fixes
