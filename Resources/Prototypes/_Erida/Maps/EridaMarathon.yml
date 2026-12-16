@@ -1,4 +1,4 @@
-﻿- type: gameMap
+- type: gameMap
   id: EridaMarathon
   mapName: 'Marathon Station'
   mapPath: /Maps/_Erida/marathon.yml
@@ -64,3 +64,4 @@
             #silicon (3)
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+        - type: StationGoal

@@ -1,4 +1,4 @@
-﻿- type: gameMap
+- type: gameMap
   id: EridaFland
   mapName: 'Fland Installation'
   mapPath: /Maps/_Erida/fland.yml
@@ -65,3 +65,4 @@
             #silicon (6)
             StationAi: [ 1, 1 ]
             Borg: [ 5, 5 ]
+        - type: StationGoal

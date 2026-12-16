@@ -1,4 +1,4 @@
-﻿- type: gameMap
+- type: gameMap
   id: EridaPlasma
   mapName: 'Plasma'
   mapPath: /Maps/_Erida/plasma.yml
@@ -67,3 +67,4 @@
             #silicon (3 - 5)
             Borg: [ 2, 4 ]
             StationAi: [ 1, 1 ]
+        - type: StationGoal
