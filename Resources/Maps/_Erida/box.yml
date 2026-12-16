@@ -5,7 +5,7 @@ meta:
   forkId: dserida
   forkVersion: b288180d193dec11cf8a904d2dacf3969fe6970e
   time: 10/03/2026 00:03:36
-  entityCount: 30195
+  entityCount: 30190
 maps:
 - 1
 grids:
@@ -146047,31 +146047,6 @@ entities:
     components:
     - type: Transform
       pos: 68.5,9.5
-      parent: 2
-  - uid: 20737
-    components:
-    - type: Transform
-      pos: -27.5,-52.5
-      parent: 2
-  - uid: 20738
-    components:
-    - type: Transform
-      pos: 81.5,-40.5
-      parent: 2
-  - uid: 20739
-    components:
-    - type: Transform
-      pos: 15.5,-35.5
-      parent: 2
-  - uid: 20740
-    components:
-    - type: Transform
-      pos: 12.5,4.5
-      parent: 2
-  - uid: 20741
-    components:
-    - type: Transform
-      pos: -21.5,6.5
       parent: 2
 - proto: Multitool
   entities:

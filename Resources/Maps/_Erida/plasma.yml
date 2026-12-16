@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/04/2025 19:58:57
-  entityCount: 26323
+  entityCount: 26321
 maps:
 - 1
 grids:
@@ -128856,16 +128856,6 @@ entities:
     components:
     - type: Transform
       pos: -42.5,-27.5
-      parent: 2
-  - uid: 19285
-    components:
-    - type: Transform
-      pos: -41.5,-53.5
-      parent: 2
-  - uid: 19286
-    components:
-    - type: Transform
-      pos: -13.5,-35.5
       parent: 2
 - proto: Multitool
   entities:

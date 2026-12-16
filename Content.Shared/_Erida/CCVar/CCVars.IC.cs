@@ -23,4 +23,10 @@ public sealed partial class ECCVars
     /// </summary>
     public static readonly CVarDef<bool> AlternateJobTitlesEnabled =
         CVarDef.Create("ic.alternate_job_titles_enabled", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    /// Whether mice can absorb other mice into a swarm.
+    /// </summary>
+    public static readonly CVarDef<bool> MouseSwarmEnabled =
+        CVarDef.Create("erida.mouse_swarm_enabled", false, CVar.SERVERONLY);
 }
