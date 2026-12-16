@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/16/2025 16:43:36
-  entityCount: 24849
+  entityCount: 24845
 maps:
 - 1
 grids:
@@ -120390,31 +120390,6 @@ entities:
       parent: 2
     - type: TimedSpawner
       chance: 0.2
-  - uid: 17188
-    components:
-    - type: Transform
-      pos: -34.5,-17.5
-      parent: 2
-  - uid: 17189
-    components:
-    - type: Transform
-      pos: 24.5,-53.5
-      parent: 2
-    - type: TimedSpawner
-      intervalSeconds: 720
-  - uid: 17190
-    components:
-    - type: Transform
-      pos: -16.5,-24.5
-      parent: 2
-    - type: TimedSpawner
-      intervalSeconds: 600
-      chance: 0.2
-  - uid: 17191
-    components:
-    - type: Transform
-      pos: 19.5,-3.5
-      parent: 2
 - proto: Multitool
   entities:
   - uid: 17192

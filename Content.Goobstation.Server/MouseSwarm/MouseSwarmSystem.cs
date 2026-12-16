@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Goobstation.Shared.MouseSwarm;
 using Content.Server.Destructible;
 using Content.Server.Popups;
+using Content.Shared._Erida.CCVar;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
@@ -9,6 +10,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Analyzers;
+using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -28,6 +30,7 @@ public sealed partial class MouseSwarmSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // Erida edit
 
     private readonly List<(EntProtoId Proto, EntityUid Host, MapCoordinates Coords)> _pendingDrops = new();
 
@@ -96,6 +99,14 @@ public sealed partial class MouseSwarmSystem : EntitySystem
     {
         if (args.Handled)
             return;
+
+        // Erida start
+        if (!_cfg.GetCVar(ECCVars.MouseSwarmEnabled))
+        {
+            _popup.PopupEntity(Loc.GetString("mouse-swarm-disabled"), ent, ent);
+            return;
+        }
+        // Erida end
 
         var target = args.Target;
         if (target == ent.Owner
