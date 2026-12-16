@@ -2656,3 +2656,18 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/138
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: Minor fixes
+- author: BerBer0s
+  changes:
+    - type: Add
+      message: >-
+        в КПК появилось «Смертельное казино», можно сыграть с дилером или
+        позвать знакомого из контактов NanoChat
+  id: 193
+  time: '2026-12-16T10:25:36.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/135
+  avatar_url: https://avatars.githubusercontent.com/u/224435325?v=4
+  title: Pda underground roulette
+  media:
+    - >-
+      https://github.com/user-attachments/assets/305d65b5-e893-43ad-8528-c995411a21a6
+  highlight: true
