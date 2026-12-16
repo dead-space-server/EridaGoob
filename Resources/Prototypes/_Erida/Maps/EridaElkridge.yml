@@ -1,4 +1,4 @@
-﻿- type: gameMap
+- type: gameMap
   id: EridaElkridge
   mapName: 'Elkridge Depot'
   mapPath: /Maps/_Erida/elkridge.yml
@@ -67,3 +67,4 @@
             #silicon (3)
             StationAi: [ 1, 1 ]
             Borg: [ 2, 2 ]
+        - type: StationGoal

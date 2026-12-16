@@ -1,4 +1,4 @@
-﻿- type: gameMap
+- type: gameMap
   id: EridaBox
   mapName: 'Box Station'
   mapPath: /Maps/_Erida/box.yml
@@ -69,3 +69,4 @@
             #Silicon (3)
             StationAi: [ 1, 1 ]
             Borg: [ 2, 3 ]
+        - type: StationGoal

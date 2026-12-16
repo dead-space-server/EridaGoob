@@ -1,4 +1,4 @@
-﻿- type: gameMap
+- type: gameMap
   id: EridaOasis
   mapName: 'Oasis'
   mapPath: /Maps/_Erida/oasis.yml
@@ -64,3 +64,4 @@
             #silicon (3)
             Borg: [ 2, 2 ]
             StationAi: [ 1, 1 ]
+        - type: StationGoal
