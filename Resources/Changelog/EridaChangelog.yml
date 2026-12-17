@@ -2671,3 +2671,19 @@ Entries:
     - >-
       https://github.com/user-attachments/assets/305d65b5-e893-43ad-8528-c995411a21a6
   highlight: true
+- author: BerBer0s
+  changes:
+    - type: Add
+      message: >-
+        51 новый напиток, включая алкогольные и безалкогольные коктейли, кофе,
+        чай и молочные шейки
+    - type: Add
+      message: 11 новых бутылок с ингредиентами в АлкоМат
+  id: 194
+  time: '2026-12-17T22:07:45.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/139
+  avatar_url: https://avatars.githubusercontent.com/u/224435325?v=4
+  title: '[Add] 51 новый напиток и расширение ассортимента бара'
+  media:
+    - >-
+      https://github.com/user-attachments/assets/6ad5fd88-499c-4d49-a300-03c04ed6031c
