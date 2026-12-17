@@ -1,0 +1,200 @@
+# SPDX-FileCopyrightText: 2026 BerBer0s
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkHoneySyrupBottleFull
+  name: bottle of honey syrup
+  description: A slender bottle of golden syrup with a honeycomb label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: HoneySyrup
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-honey-syrup
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/honey_syrup_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkMintSyrupBottleFull
+  name: bottle of mint syrup
+  description: A mint leaf marks the label on this bottle of green syrup.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: MintSyrup
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-mint-syrup
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/mint_syrup_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkSpiceSyrupBottleFull
+  name: bottle of spiced syrup
+  description: A gold pattern decorates this dark bottle of spiced syrup.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: SpiceSyrup
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-spice-syrup
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/spice_syrup_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkStrawberrySyrupBottleFull
+  name: bottle of strawberry syrup
+  description: A bright red bottle with a strawberry on its green label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: StrawberrySyrup
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-strawberry-syrup
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/strawberry_syrup_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkPeachNectarBottleFull
+  name: bottle of peach nectar
+  description: A round orange bottle with a green leaf at the neck.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: PeachNectar
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-peach-nectar
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/peach_nectar_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkJuiceGrapefruitBottleFull
+  name: bottle of grapefruit juice
+  description: A slice of grapefruit decorates the pink bottle.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: JuiceGrapefruit
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-juice-grapefruit
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/juice_grapefruit_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkAmarettoBottleFull
+  name: bottle of amaretto
+  description: A broad amber bottle with an almond on its pale label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: Amaretto
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-amaretto
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/amaretto_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkChocolateLiqueurBottleFull
+  name: bottle of chocolate liqueur
+  description: A tall dark bottle with an oval cream label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: ChocolateLiqueur
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-chocolate-liqueur
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/chocolate_liqueur_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkBreadKvassBottleFull
+  name: bottle of bread kvass
+  description: A dark ribbed bottle with a broad red label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: BreadKvass
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-bread-kvass
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/bread_kvass_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkDecafCoffeeBottleFull
+  name: bottle of decaf coffee
+  description: A grey container with a white leaf on a green label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: DecafCoffee
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-decaf-coffee
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/decaf_coffee_bottle.rsi
+
+- type: entity
+  parent: [DrinkVisualsOpenable, DrinkBottlePlasticBaseFull]
+  id: DrinkBarEspressoBottleFull
+  name: bottle of espresso
+  description: A grey container with a coffee cup on a brown label.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 100
+        reagents:
+        - ReagentId: BarEspresso
+          Quantity: 100
+  - type: Label
+    currentLabel: reagent-name-bar-espresso
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/bar_espresso_bottle.rsi

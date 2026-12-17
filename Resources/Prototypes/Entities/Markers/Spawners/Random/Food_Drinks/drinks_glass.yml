@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 BerBer0s (Erida drink additions)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
@@ -121,6 +122,59 @@
       - DrinkShakeWhite
       - DrinkTheMartinez
       - DrinkMoonshineGlass
+      # Erida start
+      - DrinkBumbleCoffeeGlass
+      - DrinkEspressoTonicGlass
+      - DrinkTropicalSunsetGlass
+      - DrinkBananaShakeGlass
+      - DrinkNewYorkSourGlass
+      - DrinkBlackVelvetGlass
+      - DrinkRafCoffeeGlass
+      - DrinkAffogatoGlass
+      - DrinkHoneybeeTeaGlass
+      - DrinkAppleStrudelGlass
+      - DrinkStrawberryCloudGlass
+      - DrinkPioneerSummerGlass
+      - DrinkMintBreezeGlass
+      - DrinkGodfatherGlass
+      - DrinkGimletGlass
+      - DrinkMulledWineGlass
+      - DrinkSaltyDogGlass
+      - DrinkBelliniGlass
+      - DrinkGrasshopperGlass
+      - DrinkGoldRushGlass
+      - DrinkEventHorizonGlass
+      - DrinkEurekaGlass
+      - DrinkSupernovaGlass
+      - DrinkLiquidSalaryGlass
+      - DrinkPolarNightGlass
+      - DrinkLastShiftGlass
+      - DrinkEmergencyPowerGlass
+      - DrinkCodeRedCocktailGlass
+      - DrinkCryosleepShakeGlass
+      - DrinkSingularErrorGlass
+      - DrinkMasalaTeaGlass
+      - DrinkFruitLassiGlass
+      - DrinkLiquidBreakfastGlass
+      - DrinkAntipodeGlass
+      - DrinkBlackMoveGlass
+      - DrinkWhiteMoveGlass
+      - DrinkChaserCocktailGlass
+      - DrinkDeepAleGlass
+      - DrinkFlowerNectarGlass
+      - DrinkSolarDewGlass
+      - DrinkWheyShakeGlass
+      - DrinkWarmStoneGlass
+      - DrinkSugarHydrogelGlass
+      - DrinkDecafCoffeeGlass
+      - DrinkBarEspressoGlass
+      - DrinkAmericanoCoffeeGlass
+      - DrinkKomsomolTearGlass
+      - DrinkBitchesBrewGlass
+      - DrinkFirstKissGlass
+      - DrinkAuntKlavasKissGlass
+      - DrinkDepthChargeGlass
+      # Erida end
     chance: 0.8
     offset: 0.0
     #rare

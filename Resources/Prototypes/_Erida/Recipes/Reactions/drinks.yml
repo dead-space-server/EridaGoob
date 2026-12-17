@@ -1,0 +1,678 @@
+# SPDX-FileCopyrightText: 2026 BerBer0s
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reaction
+  id: BumbleCoffee
+  reactants:
+    IcedCoffee:
+      amount: 1
+    JuiceOrange:
+      amount: 1
+  products:
+    BumbleCoffee: 2
+
+- type: reaction
+  id: EspressoTonic
+  reactants:
+    BarEspresso:
+      amount: 1
+    TonicWater:
+      amount: 2
+  products:
+    EspressoTonic: 3
+
+- type: reaction
+  id: TropicalSunset
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    JuicePineapple:
+      amount: 3
+    JuiceOrange:
+      amount: 2
+    Grenadine:
+      amount: 1
+  products:
+    TropicalSunset: 6
+
+- type: reaction
+  id: BananaShake
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    JuiceBanana:
+      amount: 1
+    IceCream:
+      amount: 1
+  products:
+    BananaShake: 2
+
+- type: reaction
+  id: NewYorkSour
+  reactants:
+    WhiskeySour:
+      amount: 4
+    Wine:
+      amount: 1
+  products:
+    NewYorkSour: 5
+
+- type: reaction
+  id: BlackVelvet
+  reactants:
+    Beer:
+      amount: 1
+    Champagne:
+      amount: 1
+  products:
+    BlackVelvet: 2
+
+- type: reaction
+  id: RafCoffee
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Coffee:
+      amount: 2
+    Cream:
+      amount: 2
+    Sugar:
+      amount: 1
+  products:
+    RafCoffee: 5
+
+- type: reaction
+  id: Affogato
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Coffee:
+      amount: 1
+    IceCream:
+      amount: 2
+  products:
+    Affogato: 3
+
+- type: reaction
+  id: HoneybeeTea
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Tea:
+      amount: 4
+    HoneySyrup:
+      amount: 1
+    JuiceLemon:
+      amount: 1
+  products:
+    HoneybeeTea: 6
+
+- type: reaction
+  id: AppleStrudel
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    JuiceApple:
+      amount: 3
+    Cream:
+      amount: 2
+    SpiceSyrup:
+      amount: 1
+  products:
+    AppleStrudel: 6
+
+- type: reaction
+  id: StrawberryCloud
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Milk:
+      amount: 2
+    IceCream:
+      amount: 2
+    StrawberrySyrup:
+      amount: 1
+  products:
+    StrawberryCloud: 5
+
+- type: reaction
+  id: PioneerSummer
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    BreadKvass:
+      amount: 3
+    JuiceApple:
+      amount: 2
+    HoneySyrup:
+      amount: 1
+  products:
+    PioneerSummer: 6
+
+- type: reaction
+  id: MintBreeze
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    SodaWater:
+      amount: 4
+    JuiceLime:
+      amount: 1
+    MintSyrup:
+      amount: 1
+  products:
+    MintBreeze: 6
+
+- type: reaction
+  id: Godfather
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Whiskey:
+      amount: 2
+    Amaretto:
+      amount: 1
+  products:
+    Godfather: 3
+
+- type: reaction
+  id: Gimlet
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Gin:
+      amount: 3
+    JuiceLime:
+      amount: 2
+    Sugar:
+      amount: 1
+  products:
+    Gimlet: 6
+
+- type: reaction
+  id: MulledWine
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Wine:
+      amount: 3
+    JuiceOrange:
+      amount: 1
+    HoneySyrup:
+      amount: 1
+    SpiceSyrup:
+      amount: 1
+  products:
+    MulledWine: 6
+
+- type: reaction
+  id: SaltyDog
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Vodka:
+      amount: 2
+    JuiceGrapefruit:
+      amount: 3
+    TableSalt:
+      amount: 1
+  products:
+    SaltyDog: 6
+
+- type: reaction
+  id: Bellini
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Champagne:
+      amount: 2
+    PeachNectar:
+      amount: 1
+  products:
+    Bellini: 3
+
+- type: reaction
+  id: Grasshopper
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    ChocolateLiqueur:
+      amount: 2
+    Cream:
+      amount: 2
+    MintSyrup:
+      amount: 1
+  products:
+    Grasshopper: 5
+
+- type: reaction
+  id: GoldRush
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Whiskey:
+      amount: 3
+    HoneySyrup:
+      amount: 2
+    JuiceLemon:
+      amount: 1
+  products:
+    GoldRush: 6
+
+- type: reaction
+  id: EventHorizon
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    ChocolateLiqueur:
+      amount: 2
+    BlueCuracao:
+      amount: 1
+    Grenadine:
+      amount: 1
+    CoffeeLiqueur:
+      amount: 1
+  products:
+    EventHorizon: 5
+
+- type: reaction
+  id: Eureka
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    EnergyDrink:
+      amount: 2
+    JuiceLemon:
+      amount: 1
+    HoneySyrup:
+      amount: 1
+    SodaWater:
+      amount: 2
+  products:
+    Eureka: 6
+
+- type: reaction
+  id: Supernova
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Tequila:
+      amount: 2
+    JuiceGrapefruit:
+      amount: 2
+    Grenadine:
+      amount: 1
+    SpiceSyrup:
+      amount: 1
+  products:
+    Supernova: 6
+
+- type: reaction
+  id: LiquidSalary
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Gildlager:
+      amount: 3
+    Amaretto:
+      amount: 1
+    HoneySyrup:
+      amount: 1
+  products:
+    LiquidSalary: 5
+
+- type: reaction
+  id: PolarNight
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    GrapeSoda:
+      amount: 3
+    MintSyrup:
+      amount: 1
+    IceCream:
+      amount: 2
+  products:
+    PolarNight: 6
+
+- type: reaction
+  id: LastShift
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Coffee:
+      amount: 3
+    Rum:
+      amount: 2
+    CoffeeLiqueur:
+      amount: 1
+  products:
+    LastShift: 6
+
+- type: reaction
+  id: EmergencyPower
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    EnergyDrink:
+      amount: 3
+    JuiceApple:
+      amount: 2
+    JuiceLime:
+      amount: 1
+  products:
+    EmergencyPower: 6
+
+- type: reaction
+  id: CodeRedCocktail
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Vodka:
+      amount: 2
+    Grenadine:
+      amount: 1
+    StrawberrySyrup:
+      amount: 1
+    JuiceLime:
+      amount: 1
+  products:
+    CodeRedCocktail: 5
+
+- type: reaction
+  id: CryosleepShake
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    IceCream:
+      amount: 3
+    CoconutWater:
+      amount: 2
+    MintSyrup:
+      amount: 1
+  products:
+    CryosleepShake: 6
+
+- type: reaction
+  id: SingularError
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    SodaWater:
+      amount: 2
+    MelonLiquor:
+      amount: 1
+    PeachNectar:
+      amount: 1
+    BlueCuracao:
+      amount: 1
+  products:
+    SingularError: 5
+
+- type: reaction
+  id: MasalaTea
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Tea:
+      amount: 3
+    Milk:
+      amount: 2
+    SpiceSyrup:
+      amount: 1
+  products:
+    MasalaTea: 6
+
+- type: reaction
+  id: FruitLassi
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Milk:
+      amount: 3
+    PeachNectar:
+      amount: 2
+    Sugar:
+      amount: 1
+  products:
+    FruitLassi: 6
+
+- type: reaction
+  id: LiquidBreakfast
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    MilkOat:
+      amount: 3
+    JuiceBanana:
+      amount: 2
+    Cream:
+      amount: 1
+  products:
+    LiquidBreakfast: 6
+
+- type: reaction
+  id: Antipode
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    TonicWater:
+      amount: 3
+    JuiceGrapefruit:
+      amount: 2
+    JuiceLemon:
+      amount: 1
+  products:
+    Antipode: 6
+
+- type: reaction
+  id: BlackMove
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Whiskey:
+      amount: 2
+    CoffeeLiqueur:
+      amount: 2
+    Coffee:
+      amount: 1
+  products:
+    BlackMove: 5
+
+- type: reaction
+  id: WhiteMove
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Rum:
+      amount: 2
+    Cream:
+      amount: 2
+    HoneySyrup:
+      amount: 1
+  products:
+    WhiteMove: 5
+
+- type: reaction
+  id: ChaserCocktail
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Ale:
+      amount: 3
+    JuiceGrapefruit:
+      amount: 2
+    Grenadine:
+      amount: 1
+  products:
+    ChaserCocktail: 6
+
+- type: reaction
+  id: DeepAle
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Ale:
+      amount: 3
+    BreadKvass:
+      amount: 2
+    HoneySyrup:
+      amount: 1
+  products:
+    DeepAle: 6
+
+- type: reaction
+  id: FlowerNectar
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    HoneySyrup:
+      amount: 1
+    PeachNectar:
+      amount: 2
+    JuicePineapple:
+      amount: 2
+  products:
+    FlowerNectar: 5
+
+- type: reaction
+  id: SolarDew
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    GreenTea:
+      amount: 3
+    CoconutWater:
+      amount: 2
+    JuiceLime:
+      amount: 1
+  products:
+    SolarDew: 6
+
+- type: reaction
+  id: WheyShake
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Milk:
+      amount: 3
+    Cream:
+      amount: 1
+    MintSyrup:
+      amount: 1
+  products:
+    WheyShake: 5
+
+- type: reaction
+  id: WarmStone
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Tea:
+      amount: 3
+    JuiceOrange:
+      amount: 2
+    SpiceSyrup:
+      amount: 1
+  products:
+    WarmStone: 6
+
+- type: reaction
+  id: SugarHydrogel
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    CoconutWater:
+      amount: 3
+    StrawberrySyrup:
+      amount: 1
+    PeachNectar:
+      amount: 1
+  products:
+    SugarHydrogel: 5
+
+- type: reaction
+  id: AmericanoCoffee
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    BarEspresso:
+      amount: 1
+    Water:
+      amount: 2
+  products:
+    AmericanoCoffee: 3
+
+- type: reaction
+  id: KomsomolTear
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Lemonade:
+      amount: 2
+    MintSyrup:
+      amount: 1
+    FlowerNectar:
+      amount: 1
+    Ethanol:
+      amount: 1
+    SpaceCleaner:
+      amount: 1
+  products:
+    KomsomolTear: 6
+
+- type: reaction
+  id: BitchesBrew
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Beer:
+      amount: 2
+    SoapReagent:
+      amount: 1
+    SpaceGlue:
+      amount: 1
+    SpaceLube:
+      amount: 1
+    PestKiller:
+      amount: 1
+  products:
+    BitchesBrew: 6
+
+- type: reaction
+  id: FirstKiss
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Wine:
+      amount: 3
+    Sbiten:
+      amount: 2
+  products:
+    FirstKiss: 5
+
+- type: reaction
+  id: AuntKlavasKiss
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Vodka:
+      amount: 3
+    Wine:
+      amount: 2
+    Grenadine:
+      amount: 1
+  products:
+    AuntKlavasKiss: 6
+
+- type: reaction
+  id: DepthCharge
+  requiredMixerCategories:
+  - Stir
+  reactants:
+    Beer:
+      amount: 4
+    Whiskey:
+      amount: 1
+  products:
+    DepthCharge: 5

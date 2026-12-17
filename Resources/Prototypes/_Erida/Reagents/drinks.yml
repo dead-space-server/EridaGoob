@@ -1,0 +1,1366 @@
+# SPDX-FileCopyrightText: 2026 BerBer0s
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reagent
+  id: BumbleCoffee
+  name: reagent-name-bumble-coffee
+  parent: BaseDrink
+  desc: reagent-desc-bumble-coffee
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: bumble-coffee
+  color: "#D77B29"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/bumble_coffee.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: EspressoTonic
+  name: reagent-name-espresso-tonic
+  parent: BaseDrink
+  desc: reagent-desc-espresso-tonic
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: espresso-tonic
+  color: "#AF773D"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/espresso_tonic.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.16
+
+- type: reagent
+  id: TropicalSunset
+  name: reagent-name-tropical-sunset
+  parent: BaseDrink
+  desc: reagent-desc-tropical-sunset
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: tropical-sunset
+  color: "#F56848"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/tropical_sunset.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: BananaShake
+  name: reagent-name-banana-shake
+  parent: BaseDrink
+  desc: reagent-desc-banana-shake
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: banana-shake
+  color: "#F9DC83"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/banana_shake.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+
+- type: reagent
+  id: NewYorkSour
+  name: reagent-name-new-york-sour
+  parent: BaseAlcohol
+  desc: reagent-desc-new-york-sour
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: new-york-sour
+  color: "#C44C43"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/new_york_sour.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.17
+
+- type: reagent
+  id: BlackVelvet
+  name: reagent-name-black-velvet
+  parent: BaseAlcohol
+  desc: reagent-desc-black-velvet
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: black-velvet
+  color: "#392330"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/black_velvet.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.18
+
+- type: reagent
+  id: HoneySyrup
+  name: reagent-name-honey-syrup
+  parent: BaseDrink
+  desc: reagent-desc-honey-syrup
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: honey-syrup
+  color: "#E5A736"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+
+- type: reagent
+  id: MintSyrup
+  name: reagent-name-mint-syrup
+  parent: BaseDrink
+  desc: reagent-desc-mint-syrup
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: mint-syrup
+  color: "#3EC29C"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+
+- type: reagent
+  id: SpiceSyrup
+  name: reagent-name-spice-syrup
+  parent: BaseDrink
+  desc: reagent-desc-spice-syrup
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: spice-syrup
+  color: "#BA6230"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+
+- type: reagent
+  id: StrawberrySyrup
+  name: reagent-name-strawberry-syrup
+  parent: BaseDrink
+  desc: reagent-desc-strawberry-syrup
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: strawberry-syrup
+  color: "#E13F60"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+
+- type: reagent
+  id: PeachNectar
+  name: reagent-name-peach-nectar
+  parent: BaseDrink
+  desc: reagent-desc-peach-nectar
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: peach-nectar
+  color: "#FFAB72"
+  recognizable: true
+
+- type: reagent
+  id: JuiceGrapefruit
+  name: reagent-name-juice-grapefruit
+  parent: BaseDrink
+  desc: reagent-desc-juice-grapefruit
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: juice-grapefruit
+  color: "#FF837D"
+  recognizable: true
+
+- type: reagent
+  id: Amaretto
+  name: reagent-name-amaretto
+  parent: BaseAlcohol
+  desc: reagent-desc-amaretto
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: amaretto
+  color: "#B56B30"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.2
+
+- type: reagent
+  id: ChocolateLiqueur
+  name: reagent-name-chocolate-liqueur
+  parent: BaseAlcohol
+  desc: reagent-desc-chocolate-liqueur
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: chocolate-liqueur
+  color: "#703837"
+  recognizable: true
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.2
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: BreadKvass
+  name: reagent-name-bread-kvass
+  parent: BaseDrink
+  desc: reagent-desc-bread-kvass
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: bread-kvass
+  color: "#9D5832"
+  recognizable: true
+  fizziness: 0.4
+
+- type: reagent
+  id: RafCoffee
+  name: reagent-name-raf-coffee
+  parent: BaseDrink
+  desc: reagent-desc-raf-coffee
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: raf-coffee
+  color: "#DCA876"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/raf_coffee.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.2
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: Affogato
+  name: reagent-name-affogato
+  parent: BaseDrink
+  desc: reagent-desc-affogato
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: affogato
+  color: "#865036"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/affogato.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.16
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: HoneybeeTea
+  name: reagent-name-honeybee-tea
+  parent: BaseDrink
+  desc: reagent-desc-honeybee-tea
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: honeybee-tea
+  color: "#DD8C2C"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/honeybee_tea.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: AppleStrudel
+  name: reagent-name-apple-strudel
+  parent: BaseDrink
+  desc: reagent-desc-apple-strudel
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: apple-strudel
+  color: "#E0B16B"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/apple_strudel.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+
+- type: reagent
+  id: StrawberryCloud
+  name: reagent-name-strawberry-cloud
+  parent: BaseDrink
+  desc: reagent-desc-strawberry-cloud
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: strawberry-cloud
+  color: "#FFA9C1"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/strawberry_cloud.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+
+- type: reagent
+  id: PioneerSummer
+  name: reagent-name-pioneer-summer
+  parent: BaseDrink
+  desc: reagent-desc-pioneer-summer
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: pioneer-summer
+  color: "#B66631"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/pioneer_summer.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+
+- type: reagent
+  id: MintBreeze
+  name: reagent-name-mint-breeze
+  parent: BaseDrink
+  desc: reagent-desc-mint-breeze
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: mint-breeze
+  color: "#72DFB7"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/mint_breeze.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+
+- type: reagent
+  id: Godfather
+  name: reagent-name-godfather
+  parent: BaseAlcohol
+  desc: reagent-desc-godfather
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: godfather
+  color: "#B5622D"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/godfather.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.2
+
+- type: reagent
+  id: Gimlet
+  name: reagent-name-gimlet
+  parent: BaseAlcohol
+  desc: reagent-desc-gimlet
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: gimlet
+  color: "#BDD87C"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/gimlet.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.1
+
+- type: reagent
+  id: MulledWine
+  name: reagent-name-mulled-wine
+  parent: BaseAlcohol
+  desc: reagent-desc-mulled-wine
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: mulled-wine
+  color: "#942136"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/mulled_wine.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.04
+
+- type: reagent
+  id: SaltyDog
+  name: reagent-name-salty-dog
+  parent: BaseAlcohol
+  desc: reagent-desc-salty-dog
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: salty-dog
+  color: "#FF9A85"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/salty_dog.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.07
+
+- type: reagent
+  id: Bellini
+  name: reagent-name-bellini
+  parent: BaseAlcohol
+  desc: reagent-desc-bellini
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: bellini
+  color: "#FFB17E"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/bellini.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.2
+
+- type: reagent
+  id: Grasshopper
+  name: reagent-name-grasshopper
+  parent: BaseAlcohol
+  desc: reagent-desc-grasshopper
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: grasshopper
+  color: "#8CDFA9"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/grasshopper.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.09
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: GoldRush
+  name: reagent-name-gold-rush
+  parent: BaseAlcohol
+  desc: reagent-desc-gold-rush
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: gold-rush
+  color: "#FFB82F"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/gold_rush.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.1
+
+- type: reagent
+  id: EventHorizon
+  name: reagent-name-event-horizon
+  parent: BaseAlcohol
+  desc: reagent-desc-event-horizon
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: event-horizon
+  color: "#311F59"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/event_horizon.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.1
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.04
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: Eureka
+  name: reagent-name-eureka
+  parent: BaseDrink
+  desc: reagent-desc-eureka
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: eureka
+  color: "#FFE139"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/eureka.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.33
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: Supernova
+  name: reagent-name-supernova
+  parent: BaseAlcohol
+  desc: reagent-desc-supernova
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: supernova
+  color: "#FF7628"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/supernova.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.07
+
+- type: reagent
+  id: LiquidSalary
+  name: reagent-name-liquid-salary
+  parent: BaseAlcohol
+  desc: reagent-desc-liquid-salary
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: liquid-salary
+  color: "#F7C036"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/liquid_salary.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.16
+
+- type: reagent
+  id: PolarNight
+  name: reagent-name-polar-night
+  parent: BaseDrink
+  desc: reagent-desc-polar-night
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: polar-night
+  color: "#2762BB"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/polar_night.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+
+- type: reagent
+  id: LastShift
+  name: reagent-name-last-shift
+  parent: BaseAlcohol
+  desc: reagent-desc-last-shift
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: last-shift
+  color: "#714737"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/last_shift.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.07
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.28
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: EmergencyPower
+  name: reagent-name-emergency-power
+  parent: BaseDrink
+  desc: reagent-desc-emergency-power
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: emergency-power
+  color: "#9DE635"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/emergency_power.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.5
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: CodeRedCocktail
+  name: reagent-name-code-red-cocktail
+  parent: BaseAlcohol
+  desc: reagent-desc-code-red-cocktail
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: code-red-cocktail
+  color: "#F32C42"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/code_red_cocktail.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.08
+
+- type: reagent
+  id: CryosleepShake
+  name: reagent-name-cryosleep-shake
+  parent: BaseDrink
+  desc: reagent-desc-cryosleep-shake
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: cryosleep-shake
+  color: "#93EAFA"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/cryosleep_shake.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+
+- type: reagent
+  id: SingularError
+  name: reagent-name-singular-error
+  parent: BaseAlcohol
+  desc: reagent-desc-singular-error
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: singular-error
+  color: "#81C2E0"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/singular_error.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.1
+
+- type: reagent
+  id: MasalaTea
+  name: reagent-name-masala-tea
+  parent: BaseDrink
+  desc: reagent-desc-masala-tea
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: masala-tea
+  color: "#CB8854"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/masala_tea.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: FruitLassi
+  name: reagent-name-fruit-lassi
+  parent: BaseDrink
+  desc: reagent-desc-fruit-lassi
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: fruit-lassi
+  color: "#FFD697"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/fruit_lassi.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+
+- type: reagent
+  id: LiquidBreakfast
+  name: reagent-name-liquid-breakfast
+  parent: BaseDrink
+  desc: reagent-desc-liquid-breakfast
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: liquid-breakfast
+  color: "#E7C481"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/liquid_breakfast.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 2
+
+- type: reagent
+  id: Antipode
+  name: reagent-name-antipode
+  parent: BaseDrink
+  desc: reagent-desc-antipode
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: antipode
+  color: "#F9B39A"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/antipode.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+
+- type: reagent
+  id: BlackMove
+  name: reagent-name-black-move
+  parent: BaseAlcohol
+  desc: reagent-desc-black-move
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: black-move
+  color: "#492738"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/black_move.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.08
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.18
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: WhiteMove
+  name: reagent-name-white-move
+  parent: BaseAlcohol
+  desc: reagent-desc-white-move
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: white-move
+  color: "#F8E1BB"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/white_move.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.08
+
+- type: reagent
+  id: ChaserCocktail
+  name: reagent-name-chaser-cocktail
+  parent: BaseAlcohol
+  desc: reagent-desc-chaser-cocktail
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: chaser-cocktail
+  color: "#F9945A"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/chaser_cocktail.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.03
+
+- type: reagent
+  id: DeepAle
+  name: reagent-name-deep-ale
+  parent: BaseAlcohol
+  desc: reagent-desc-deep-ale
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: deep-ale
+  color: "#9B4524"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/deep_ale.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.03
+
+- type: reagent
+  id: FlowerNectar
+  name: reagent-name-flower-nectar
+  parent: BaseDrink
+  desc: reagent-desc-flower-nectar
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: flower-nectar
+  color: "#FFC666"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/flower_nectar.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: SolarDew
+  name: reagent-name-solar-dew
+  parent: BaseDrink
+  desc: reagent-desc-solar-dew
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: solar-dew
+  color: "#9BD467"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/solar_dew.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: WheyShake
+  name: reagent-name-whey-shake
+  parent: BaseDrink
+  desc: reagent-desc-whey-shake
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: whey-shake
+  color: "#CEF5EF"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/whey_shake.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
+
+- type: reagent
+  id: WarmStone
+  name: reagent-name-warm-stone
+  parent: BaseDrink
+  desc: reagent-desc-warm-stone
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: warm-stone
+  color: "#D45D2A"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/warm_stone.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: SugarHydrogel
+  name: reagent-name-sugar-hydrogel
+  parent: BaseDrink
+  desc: reagent-desc-sugar-hydrogel
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: sugar-hydrogel
+  color: "#DB70CD"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/sugar_hydrogel.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: DecafCoffee
+  name: reagent-name-decaf-coffee
+  parent: BaseDrink
+  desc: reagent-desc-decaf-coffee
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: decaf-coffee
+  color: "#794631"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/decaf_coffee.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+
+- type: reagent
+  id: BarEspresso
+  name: reagent-name-bar-espresso
+  parent: BaseDrink
+  desc: reagent-desc-bar-espresso
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: bar-espresso
+  color: "#5B3022"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/bar_espresso.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.65
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: AmericanoCoffee
+  name: reagent-name-americano-coffee
+  parent: BaseDrink
+  desc: reagent-desc-americano-coffee
+  physicalDesc: reagent-physical-desc-aromatic
+  flavor: americano-coffee
+  color: "#79412E"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/americano_coffee.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectDrowsiness
+        time: 1
+        type: Remove
+      - !type:AdjustReagent
+        reagent: Caffeine
+        amount: 0.22
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
+
+- type: reagent
+  id: KomsomolTear
+  name: reagent-name-komsomol-tear
+  parent: BaseAlcohol
+  desc: reagent-desc-komsomol-tear
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: komsomol-tear
+  color: "#69D6CE"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/komsomol_tear.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.15
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.25
+
+- type: reagent
+  id: BitchesBrew
+  name: reagent-name-bitches-brew
+  parent: BaseAlcohol
+  desc: reagent-desc-bitches-brew
+  physicalDesc: reagent-physical-desc-oily
+  flavor: bitches-brew
+  color: "#889541"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/bitches_brew.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.28
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1.5
+      - !type:Vomit
+        probability: 0.1
+
+- type: reagent
+  id: FirstKiss
+  name: reagent-name-first-kiss
+  parent: BaseAlcohol
+  desc: reagent-desc-first-kiss
+  physicalDesc: reagent-physical-desc-pungent
+  flavor: first-kiss
+  color: "#A52842"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/first_kiss.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.14
+      - !type:AdjustTemperature
+        amount: 100
+
+- type: reagent
+  id: AuntKlavasKiss
+  name: reagent-name-aunt-klavas-kiss
+  parent: BaseAlcohol
+  desc: reagent-desc-aunt-klavas-kiss
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: aunt-klavas-kiss
+  color: "#EB578A"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/aunt_klavas_kiss.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.22
+
+- type: reagent
+  id: DepthCharge
+  name: reagent-name-depth-charge
+  parent: BaseAlcohol
+  desc: reagent-desc-depth-charge
+  physicalDesc: reagent-physical-desc-bubbly
+  flavor: depth-charge
+  color: "#D48A23"
+  recognizable: true
+  metamorphicSprite:
+    sprite: _Erida/Objects/Consumable/Drinks/depth_charge.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.32
