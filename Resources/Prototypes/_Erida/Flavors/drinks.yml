@@ -1,0 +1,301 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: flavor
+  id: bumble-coffee
+  flavorType: Complex
+  description: flavor-complex-bumble-coffee
+
+- type: flavor
+  id: espresso-tonic
+  flavorType: Complex
+  description: flavor-complex-espresso-tonic
+
+- type: flavor
+  id: tropical-sunset
+  flavorType: Complex
+  description: flavor-complex-tropical-sunset
+
+- type: flavor
+  id: banana-shake
+  flavorType: Complex
+  description: flavor-complex-banana-shake
+
+- type: flavor
+  id: new-york-sour
+  flavorType: Complex
+  description: flavor-complex-new-york-sour
+
+- type: flavor
+  id: black-velvet
+  flavorType: Complex
+  description: flavor-complex-black-velvet
+
+- type: flavor
+  id: honey-syrup
+  flavorType: Complex
+  description: flavor-complex-honey-syrup
+
+- type: flavor
+  id: mint-syrup
+  flavorType: Complex
+  description: flavor-complex-mint-syrup
+
+- type: flavor
+  id: spice-syrup
+  flavorType: Complex
+  description: flavor-complex-spice-syrup
+
+- type: flavor
+  id: strawberry-syrup
+  flavorType: Complex
+  description: flavor-complex-strawberry-syrup
+
+- type: flavor
+  id: peach-nectar
+  flavorType: Complex
+  description: flavor-complex-peach-nectar
+
+- type: flavor
+  id: juice-grapefruit
+  flavorType: Complex
+  description: flavor-complex-juice-grapefruit
+
+- type: flavor
+  id: amaretto
+  flavorType: Complex
+  description: flavor-complex-amaretto
+
+- type: flavor
+  id: chocolate-liqueur
+  flavorType: Complex
+  description: flavor-complex-chocolate-liqueur
+
+- type: flavor
+  id: bread-kvass
+  flavorType: Complex
+  description: flavor-complex-bread-kvass
+
+- type: flavor
+  id: raf-coffee
+  flavorType: Complex
+  description: flavor-complex-raf-coffee
+
+- type: flavor
+  id: affogato
+  flavorType: Complex
+  description: flavor-complex-affogato
+
+- type: flavor
+  id: honeybee-tea
+  flavorType: Complex
+  description: flavor-complex-honeybee-tea
+
+- type: flavor
+  id: apple-strudel
+  flavorType: Complex
+  description: flavor-complex-apple-strudel
+
+- type: flavor
+  id: strawberry-cloud
+  flavorType: Complex
+  description: flavor-complex-strawberry-cloud
+
+- type: flavor
+  id: pioneer-summer
+  flavorType: Complex
+  description: flavor-complex-pioneer-summer
+
+- type: flavor
+  id: mint-breeze
+  flavorType: Complex
+  description: flavor-complex-mint-breeze
+
+- type: flavor
+  id: godfather
+  flavorType: Complex
+  description: flavor-complex-godfather
+
+- type: flavor
+  id: gimlet
+  flavorType: Complex
+  description: flavor-complex-gimlet
+
+- type: flavor
+  id: mulled-wine
+  flavorType: Complex
+  description: flavor-complex-mulled-wine
+
+- type: flavor
+  id: salty-dog
+  flavorType: Complex
+  description: flavor-complex-salty-dog
+
+- type: flavor
+  id: bellini
+  flavorType: Complex
+  description: flavor-complex-bellini
+
+- type: flavor
+  id: grasshopper
+  flavorType: Complex
+  description: flavor-complex-grasshopper
+
+- type: flavor
+  id: gold-rush
+  flavorType: Complex
+  description: flavor-complex-gold-rush
+
+- type: flavor
+  id: event-horizon
+  flavorType: Complex
+  description: flavor-complex-event-horizon
+
+- type: flavor
+  id: eureka
+  flavorType: Complex
+  description: flavor-complex-eureka
+
+- type: flavor
+  id: supernova
+  flavorType: Complex
+  description: flavor-complex-supernova
+
+- type: flavor
+  id: liquid-salary
+  flavorType: Complex
+  description: flavor-complex-liquid-salary
+
+- type: flavor
+  id: polar-night
+  flavorType: Complex
+  description: flavor-complex-polar-night
+
+- type: flavor
+  id: last-shift
+  flavorType: Complex
+  description: flavor-complex-last-shift
+
+- type: flavor
+  id: emergency-power
+  flavorType: Complex
+  description: flavor-complex-emergency-power
+
+- type: flavor
+  id: code-red-cocktail
+  flavorType: Complex
+  description: flavor-complex-code-red-cocktail
+
+- type: flavor
+  id: cryosleep-shake
+  flavorType: Complex
+  description: flavor-complex-cryosleep-shake
+
+- type: flavor
+  id: singular-error
+  flavorType: Complex
+  description: flavor-complex-singular-error
+
+- type: flavor
+  id: masala-tea
+  flavorType: Complex
+  description: flavor-complex-masala-tea
+
+- type: flavor
+  id: fruit-lassi
+  flavorType: Complex
+  description: flavor-complex-fruit-lassi
+
+- type: flavor
+  id: liquid-breakfast
+  flavorType: Complex
+  description: flavor-complex-liquid-breakfast
+
+- type: flavor
+  id: antipode
+  flavorType: Complex
+  description: flavor-complex-antipode
+
+- type: flavor
+  id: black-move
+  flavorType: Complex
+  description: flavor-complex-black-move
+
+- type: flavor
+  id: white-move
+  flavorType: Complex
+  description: flavor-complex-white-move
+
+- type: flavor
+  id: chaser-cocktail
+  flavorType: Complex
+  description: flavor-complex-chaser-cocktail
+
+- type: flavor
+  id: deep-ale
+  flavorType: Complex
+  description: flavor-complex-deep-ale
+
+- type: flavor
+  id: flower-nectar
+  flavorType: Complex
+  description: flavor-complex-flower-nectar
+
+- type: flavor
+  id: solar-dew
+  flavorType: Complex
+  description: flavor-complex-solar-dew
+
+- type: flavor
+  id: whey-shake
+  flavorType: Complex
+  description: flavor-complex-whey-shake
+
+- type: flavor
+  id: warm-stone
+  flavorType: Complex
+  description: flavor-complex-warm-stone
+
+- type: flavor
+  id: sugar-hydrogel
+  flavorType: Complex
+  description: flavor-complex-sugar-hydrogel
+
+- type: flavor
+  id: decaf-coffee
+  flavorType: Complex
+  description: flavor-complex-decaf-coffee
+
+- type: flavor
+  id: bar-espresso
+  flavorType: Complex
+  description: flavor-complex-bar-espresso
+
+- type: flavor
+  id: americano-coffee
+  flavorType: Complex
+  description: flavor-complex-americano-coffee
+
+- type: flavor
+  id: komsomol-tear
+  flavorType: Complex
+  description: flavor-complex-komsomol-tear
+
+- type: flavor
+  id: bitches-brew
+  flavorType: Complex
+  description: flavor-complex-bitches-brew
+
+- type: flavor
+  id: first-kiss
+  flavorType: Complex
+  description: flavor-complex-first-kiss
+
+- type: flavor
+  id: aunt-klavas-kiss
+  flavorType: Complex
+  description: flavor-complex-aunt-klavas-kiss
+
+- type: flavor
+  id: depth-charge
+  flavorType: Complex
+  description: flavor-complex-depth-charge

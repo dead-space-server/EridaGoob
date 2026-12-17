@@ -1,0 +1,817 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBumbleCoffeeGlass
+  suffix: bumble coffee
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BumbleCoffee
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/bumble_coffee.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkEspressoTonicGlass
+  suffix: espresso tonic
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: EspressoTonic
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/espresso_tonic.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkTropicalSunsetGlass
+  suffix: tropical sunset
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: TropicalSunset
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/tropical_sunset.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBananaShakeGlass
+  suffix: banana shake
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BananaShake
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/banana_shake.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkNewYorkSourGlass
+  suffix: New York sour
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NewYorkSour
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/new_york_sour.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBlackVelvetGlass
+  suffix: black velvet
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BlackVelvet
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/black_velvet.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkRafCoffeeGlass
+  suffix: raf coffee
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: RafCoffee
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/raf_coffee.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkAffogatoGlass
+  suffix: affogato
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Affogato
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/affogato.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkHoneybeeTeaGlass
+  suffix: bumblebee tea
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: HoneybeeTea
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/honeybee_tea.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkAppleStrudelGlass
+  suffix: apple strudel
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: AppleStrudel
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/apple_strudel.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkStrawberryCloudGlass
+  suffix: strawberry cloud
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: StrawberryCloud
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/strawberry_cloud.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkPioneerSummerGlass
+  suffix: summer camp
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: PioneerSummer
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/pioneer_summer.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkMintBreezeGlass
+  suffix: mint breeze
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: MintBreeze
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/mint_breeze.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkGodfatherGlass
+  suffix: godfather
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Godfather
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/godfather.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkGimletGlass
+  suffix: gimlet
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Gimlet
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/gimlet.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkMulledWineGlass
+  suffix: mulled wine
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: MulledWine
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/mulled_wine.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkSaltyDogGlass
+  suffix: salty dog
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: SaltyDog
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/salty_dog.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBelliniGlass
+  suffix: bellini
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Bellini
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/bellini.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkGrasshopperGlass
+  suffix: grasshopper
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Grasshopper
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/grasshopper.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkGoldRushGlass
+  suffix: gold rush
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GoldRush
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/gold_rush.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkEventHorizonGlass
+  suffix: event horizon
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: EventHorizon
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/event_horizon.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkEurekaGlass
+  suffix: eureka
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Eureka
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/eureka.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkSupernovaGlass
+  suffix: supernova
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Supernova
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/supernova.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkLiquidSalaryGlass
+  suffix: liquid salary
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: LiquidSalary
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/liquid_salary.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkPolarNightGlass
+  suffix: polar night
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: PolarNight
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/polar_night.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkLastShiftGlass
+  suffix: last shift
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: LastShift
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/last_shift.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkEmergencyPowerGlass
+  suffix: emergency power
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: EmergencyPower
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/emergency_power.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkCodeRedCocktailGlass
+  suffix: code red
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: CodeRedCocktail
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/code_red_cocktail.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkCryosleepShakeGlass
+  suffix: cryosleep
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: CryosleepShake
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/cryosleep_shake.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkSingularErrorGlass
+  suffix: singular error
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: SingularError
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/singular_error.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkMasalaTeaGlass
+  suffix: masala chai
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: MasalaTea
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/masala_tea.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkFruitLassiGlass
+  suffix: fruit lassi
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: FruitLassi
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/fruit_lassi.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkLiquidBreakfastGlass
+  suffix: liquid breakfast
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: LiquidBreakfast
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/liquid_breakfast.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkAntipodeGlass
+  suffix: antipode
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Antipode
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/antipode.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBlackMoveGlass
+  suffix: black move
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BlackMove
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/black_move.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkWhiteMoveGlass
+  suffix: white move
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: WhiteMove
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/white_move.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkChaserCocktailGlass
+  suffix: chaser
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: ChaserCocktail
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/chaser_cocktail.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkDeepAleGlass
+  suffix: deep ale
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: DeepAle
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/deep_ale.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkFlowerNectarGlass
+  suffix: flower nectar
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: FlowerNectar
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/flower_nectar.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkSolarDewGlass
+  suffix: solar dew
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: SolarDew
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/solar_dew.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkWheyShakeGlass
+  suffix: whey shake
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: WheyShake
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/whey_shake.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkWarmStoneGlass
+  suffix: warm stone
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: WarmStone
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/warm_stone.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkSugarHydrogelGlass
+  suffix: sugar hydrogel
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: SugarHydrogel
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/sugar_hydrogel.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkDecafCoffeeGlass
+  suffix: decaf coffee
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: DecafCoffee
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/decaf_coffee.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBarEspressoGlass
+  suffix: espresso
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BarEspresso
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/bar_espresso.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkAmericanoCoffeeGlass
+  suffix: americano
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: AmericanoCoffee
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/americano_coffee.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkKomsomolTearGlass
+  suffix: Komsomol girl’s tear
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: KomsomolTear
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/komsomol_tear.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkBitchesBrewGlass
+  suffix: bitch’s brew
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: BitchesBrew
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/bitches_brew.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkFirstKissGlass
+  suffix: first kiss
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: FirstKiss
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/first_kiss.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkAuntKlavasKissGlass
+  suffix: Aunt Klava’s kiss
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: AuntKlavasKiss
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/aunt_klavas_kiss.rsi
+    state: icon
+
+- type: entity
+  parent: DrinkGlass
+  id: DrinkDepthChargeGlass
+  suffix: depth charge
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: DepthCharge
+          Quantity: 30
+  - type: Icon
+    sprite: _Erida/Objects/Consumable/Drinks/depth_charge.rsi
+    state: icon

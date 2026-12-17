@@ -45,6 +45,19 @@
     DrinkVodkaBottleFull: 5
     DrinkWhiskeyBottleFull: 5
     DrinkWineBottleFull: 5
+    # Erida start
+    DrinkHoneySyrupBottleFull: 2
+    DrinkMintSyrupBottleFull: 2
+    DrinkSpiceSyrupBottleFull: 2
+    DrinkStrawberrySyrupBottleFull: 2
+    DrinkPeachNectarBottleFull: 2
+    DrinkJuiceGrapefruitBottleFull: 2
+    DrinkAmarettoBottleFull: 2
+    DrinkChocolateLiqueurBottleFull: 2
+    DrinkBreadKvassBottleFull: 2
+    DrinkDecafCoffeeBottleFull: 2
+    DrinkBarEspressoBottleFull: 2
+    # Erida end
     DrinkChampagneBottleFull: 2 #because the premium drink
     DrinkSakeBottleFull: 3
     DrinkBeerCan: 5
