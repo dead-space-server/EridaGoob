@@ -1,4 +1,3 @@
-# SPDX-FileCopyrightText: 2026 BerBer0s
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: reagent
@@ -56,10 +55,10 @@
         type: Remove
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.01
       - !type:AdjustReagent
         reagent: Caffeine
-        amount: 0.16
+        amount: 0.22
 
 - type: reagent
   id: TropicalSunset
@@ -222,9 +221,9 @@
 - type: reagent
   id: JuiceGrapefruit
   name: reagent-name-juice-grapefruit
-  parent: BaseDrink
+  parent: BaseJuice
   desc: reagent-desc-juice-grapefruit
-  physicalDesc: reagent-physical-desc-sweet
+  physicalDesc: reagent-physical-desc-citric
   flavor: juice-grapefruit
   color: "#FF837D"
   recognizable: true
@@ -299,6 +298,8 @@
       effects:
       - !type:SatiateThirst
         factor: 2
+      - !type:SatiateHunger
+        factor: 1
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 1
@@ -338,7 +339,7 @@
         type: Remove
       - !type:AdjustReagent
         reagent: Caffeine
-        amount: 0.16
+        amount: 0.17
       - !type:AdjustReagent
         reagent: Theobromine
         amount: 0.02
@@ -358,6 +359,14 @@
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.03
 
 - type: reagent
   id: AppleStrudel
@@ -585,7 +594,7 @@
         amount: 0.09
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.01
 
 - type: reagent
   id: GoldRush
@@ -675,7 +684,7 @@
         amount: 0.33
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.03
 
 - type: reagent
   id: Supernova
@@ -742,6 +751,13 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   fizziness: 0.4
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:SatiateHunger
+        factor: 1
 
 - type: reagent
   id: LastShift
@@ -775,7 +791,7 @@
         amount: 0.28
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.03
 
 - type: reagent
   id: EmergencyPower
@@ -807,7 +823,7 @@
         amount: 0.5
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.05
 
 - type: reagent
   id: CodeRedCocktail
@@ -896,6 +912,14 @@
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
 
 - type: reagent
   id: FruitLassi
@@ -992,7 +1016,7 @@
         amount: 0.18
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.03
 
 - type: reagent
   id: WhiteMove
@@ -1138,6 +1162,14 @@
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 2
+      - !type:AdjustReagent
+        reagent: Theobromine
+        amount: 0.02
 
 - type: reagent
   id: SugarHydrogel
@@ -1231,7 +1263,7 @@
         amount: 0.22
       - !type:AdjustReagent
         reagent: Theobromine
-        amount: 0.02
+        amount: 0.01
 
 - type: reagent
   id: KomsomolTear
@@ -1248,6 +1280,7 @@
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  fizziness: 0.4
   metabolisms:
     Drink:
       effects:
@@ -1256,6 +1289,8 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.15
+    Poison:
+      effects:
       - !type:HealthChange
         damage:
           types:
@@ -1284,6 +1319,8 @@
       - !type:AdjustReagent
         reagent: Ethanol
         amount: 0.28
+    Poison:
+      effects:
       - !type:HealthChange
         damage:
           types:
@@ -1356,6 +1393,7 @@
   metamorphicMaxFillLevels: 4
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
+  fizziness: 0.4
   metabolisms:
     Drink:
       effects:

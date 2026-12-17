@@ -1,4 +1,3 @@
-# SPDX-FileCopyrightText: 2026 BerBer0s (Erida drink additions)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: vendingMachineInventory
@@ -46,7 +45,7 @@
     DrinkVodkaBottleFull: 5
     DrinkWhiskeyBottleFull: 5
     DrinkWineBottleFull: 5
-    # Erida start - bar ingredients
+    # Erida start
     DrinkHoneySyrupBottleFull: 2
     DrinkMintSyrupBottleFull: 2
     DrinkSpiceSyrupBottleFull: 2
