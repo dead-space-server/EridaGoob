@@ -47,7 +47,7 @@
   weights:
     EscapeShuttleObjective: 1
     DieObjective: 0.05
-    HijackShuttleObjective: 0.02 # Goobstation - reenable hijack
+    # HijackShuttleObjective: 0.02 # Goobstation - reenable hijack # Erida edit - remove hijack objective
 
 - type: weightedRandom
   id: TraitorObjectiveGroupSocial
