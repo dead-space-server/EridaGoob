@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: flavor
+  id: buckwheat
+  flavorType: Complex
+  description: flavor-complex-buckwheat
+
+- type: flavor
+  id: beetroot
+  flavorType: Complex
+  description: flavor-complex-beetroot
+
+- type: flavor
+  id: cucumber
+  flavorType: Complex
+  description: flavor-complex-cucumber
+
+- type: flavor
+  id: pickle
+  flavorType: Complex
+  description: flavor-complex-pickle
+
+- type: flavor
+  id: curd
+  flavorType: Complex
+  description: flavor-complex-curd
+
+- type: flavor
+  id: sour-cream
+  flavorType: Complex
+  description: flavor-complex-sour-cream
+
+- type: flavor
+  id: semolina
+  flavorType: Complex
+  description: flavor-complex-semolina
+
+- type: flavor
+  id: kefir
+  flavorType: Complex
+  description: flavor-complex-kefir
+
+- type: flavor
+  id: tangerine
+  flavorType: Complex
+  description: flavor-complex-tangerine

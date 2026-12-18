@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: SeedBase
+  id: BuckwheatSeeds
+  name: packet of buckwheat seeds
+  components:
+  - type: Seed
+    seedId: buckwheat
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/buckwheat.rsi
+
+- type: entity
+  parent: ProduceBaseRuminant
+  id: BuckwheatBushel
+  name: buckwheat sheaf
+  description: The triangular brown grains are ready for the grinder.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/buckwheat.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: buckwheat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Buckwheat
+          Quantity: 15
+
+- type: entity
+  parent: SeedBase
+  id: BeetrootSeeds
+  name: packet of beetroot seeds
+  components:
+  - type: Seed
+    seedId: beetroot
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/beetroot.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodBeetroot
+  name: beetroot
+  description: A dark red root with sweet flesh and crimson juice.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/beetroot.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: beetroot
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 16
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - beetroot
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: SeedBase
+  id: CucumberSeeds
+  name: packet of cucumber seeds
+  components:
+  - type: Seed
+    seedId: cucumber
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/cucumber.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodCucumber
+  name: cucumber
+  description: A crisp green cucumber with a bumpy skin.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/cucumber.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: cucumber
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 18
+        reagents:
+        - ReagentId: Water
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Nutriment
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - cucumber
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: SeedBase
+  id: TangerineSeeds
+  name: packet of tangerine seeds
+  components:
+  - type: Seed
+    seedId: tangerine
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/tangerine.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodTangerine
+  name: tangerine
+  description: A small, slightly flattened citrus fruit with a fragrant orange rind.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/tangerine.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: tangerine
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - tangerine
+  - type: Tag
+    tags:
+    - Fruit

@@ -25,6 +25,17 @@
     FoodGarlic: 2 #Goobstation
     FoodOnion: 2 #Goobstation
     FoodTomato: 3 #Goobstation
+    # Erida start
+    ReagentContainerBuckwheat: 2
+    ReagentContainerSemolina: 2
+    DrinkKefirCarton: 2
+    FoodMacaroni: 3
+    FoodBoxMilkSausages: 2
+    FoodDoctorSausage: 2
+    FoodCurd: 3
+    FoodSourCream: 4
+    FoodPickle: 3
+    # Erida end
   contrabandInventory:
     EggBoxBroken: 1
     FoodBoxDonkpocket: 1

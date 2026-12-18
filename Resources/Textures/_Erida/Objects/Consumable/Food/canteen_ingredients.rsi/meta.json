@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by BerBer0s for Erida",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "groats"
+    },
+    {
+      "name": "groats-open"
+    },
+    {
+      "name": "macaroni"
+    },
+    {
+      "name": "sausage"
+    },
+    {
+      "name": "sausages"
+    },
+    {
+      "name": "doctor"
+    },
+    {
+      "name": "slice"
+    },
+    {
+      "name": "pickle"
+    },
+    {
+      "name": "curd"
+    },
+    {
+      "name": "sour-cream"
+    },
+    {
+      "name": "semolina"
+    },
+    {
+      "name": "semolina-open"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: seed
+  id: buckwheat
+  name: seeds-buckwheat-name
+  noun: seeds-noun-seeds
+  displayName: seeds-buckwheat-display-name
+  plantRsi: _Erida/Objects/Specific/Hydroponics/buckwheat.rsi
+  packetPrototype: BuckwheatSeeds
+  productPrototypes:
+  - BuckwheatBushel
+  lifespan: 25
+  maturation: 6
+  production: 3
+  yield: 3
+  potency: 10
+  growthStages: 3
+  waterConsumption: 0.60
+  chemicals:
+    Buckwheat:
+      Min: 15
+      Max: 30
+      PotencyDivisor: 20
+
+- type: seed
+  id: beetroot
+  name: seeds-beetroot-name
+  noun: seeds-noun-seeds
+  displayName: seeds-beetroot-display-name
+  plantRsi: _Erida/Objects/Specific/Hydroponics/beetroot.rsi
+  packetPrototype: BeetrootSeeds
+  productPrototypes:
+  - FoodBeetroot
+  lifespan: 25
+  maturation: 9
+  production: 3
+  yield: 3
+  potency: 10
+  growthStages: 3
+  waterConsumption: 0.60
+  chemicals:
+    Vitamin:
+      Min: 4
+      Max: 8
+      PotencyDivisor: 20
+    Sugar:
+      Min: 2
+      Max: 4
+      PotencyDivisor: 20
+    Nutriment:
+      Min: 2
+      Max: 4
+      PotencyDivisor: 20
+
+- type: seed
+  id: cucumber
+  name: seeds-cucumber-name
+  noun: seeds-noun-seeds
+  displayName: seeds-cucumber-display-name
+  plantRsi: _Erida/Objects/Specific/Hydroponics/cucumber.rsi
+  packetPrototype: CucumberSeeds
+  productPrototypes:
+  - FoodCucumber
+  lifespan: 25
+  maturation: 9
+  production: 3
+  yield: 3
+  potency: 10
+  growthStages: 3
+  waterConsumption: 0.60
+  chemicals:
+    Water:
+      Min: 6
+      Max: 12
+      PotencyDivisor: 20
+    Vitamin:
+      Min: 2
+      Max: 4
+      PotencyDivisor: 20
+    Nutriment:
+      Min: 1
+      Max: 2
+      PotencyDivisor: 20
+
+- type: seed
+  id: tangerine
+  name: seeds-tangerine-name
+  noun: seeds-noun-seeds
+  displayName: seeds-tangerine-display-name
+  plantRsi: _Erida/Objects/Specific/Hydroponics/tangerine.rsi
+  packetPrototype: TangerineSeeds
+  productPrototypes:
+  - FoodTangerine
+  harvestRepeat: Repeat
+  lifespan: 55
+  maturation: 6
+  production: 6
+  yield: 3
+  potency: 10
+  idealLight: 8
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+    Sugar:
+      Min: 1
+      Max: 2
+      PotencyDivisor: 25

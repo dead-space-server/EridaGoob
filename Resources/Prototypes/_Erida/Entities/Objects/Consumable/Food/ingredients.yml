@@ -1,0 +1,281 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodMilkSausage
+  name: milk sausage
+  description: A smooth pink sausage with a mild milky flavour.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: sausage
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - milk
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Milk
+          Quantity: 1
+  - type: Item
+    size: Tiny
+    shape:
+    - 0,0,0,0
+  - type: Tag
+    tags:
+    - Meat
+    - MilkSausage
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDoctorSausage
+  name: doctor’s sausage
+  description: A thick roll of finely ground bologna in a red casing.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: doctor
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - milk
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 24
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: EggCooked
+          Quantity: 4
+        - ReagentId: Milk
+          Quantity: 4
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - Meat
+  - type: SliceableFood
+    count: 4
+    slice: FoodDoctorSausageSlice
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodDoctorSausageSlice
+  name: slice of doctor’s sausage
+  description: A round slice of pale pink bologna.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: slice
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - milk
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: EggCooked
+          Quantity: 1
+        - ReagentId: Milk
+          Quantity: 1
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - Meat
+    - Slice
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodPickle
+  name: pickled cucumber
+  description: A crunchy cucumber with a sharp, salty bite.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: pickle
+  - type: FlavorProfile
+    flavors:
+    - pickle
+    - salty
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Water
+          Quantity: 3
+        - ReagentId: TableSalt
+          Quantity: 1
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCurd
+  name: cottage cheese
+  description: Soft white curds with a faint milky tang.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: curd
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - milk
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Milk
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodSourCream
+  name: sour cream
+  description: Thick white cream with a slightly sour taste.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: sour-cream
+  - type: FlavorProfile
+    flavors:
+    - sour-cream
+    - creamy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Cream
+          Quantity: 3
+
+- type: entity
+  parent: BaseItem
+  id: FoodMacaroni
+  name: packet of macaroni
+  description: A single portion of dry elbow macaroni.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: macaroni
+  - type: Item
+    size: Small
+
+- type: Tag
+  id: MilkSausage
+
+- type: entity
+  parent: BoxCardboard
+  id: FoodBoxMilkSausages
+  name: pack of milk sausages
+  description: Six milk sausages packed in three neat rows.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: sausages
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,2,1
+  - type: Storage
+    grid:
+    - 0,0,2,1
+    whitelist:
+      tags:
+      - MilkSausage
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FoodMilkSausage
+          amount: 6
+
+- type: entity
+  parent: ReagentPacketBase
+  id: ReagentContainerBuckwheat
+  name: bag of buckwheat
+  description: A bag of roasted buckwheat groats.
+  components:
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: {state: groats-open}
+          False: {state: groats}
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    layers:
+    - state: groats
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Buckwheat
+          Quantity: 60
+
+- type: entity
+  parent: ReagentPacketBase
+  id: ReagentContainerSemolina
+  name: bag of semolina
+  description: A small window in the bag reveals fine, cream-coloured grains.
+  components:
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: {state: semolina-open}
+          False: {state: semolina}
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    layers:
+    - state: semolina
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 60
+        reagents:
+        - ReagentId: Semolina
+          Quantity: 60
+
+- type: entity
+  parent: DrinkCartonBaseFull
+  id: DrinkKefirCarton
+  name: carton of kefir
+  description: A green and white carton of thick fermented milk with a screw cap.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Drinks/kefir.rsi
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: Kefir
+          Quantity: 100

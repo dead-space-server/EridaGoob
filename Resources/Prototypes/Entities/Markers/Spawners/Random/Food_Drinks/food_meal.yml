@@ -73,6 +73,54 @@
       - FoodSoupBungo
       - FoodMealCornInButter
       - FoodSoupStew
+      # Erida start
+      - FoodBuckwheatPorridge
+      - FoodNoodlesNavy
+      - FoodMealMashSausages
+      - FoodSaladOlivier
+      - FoodMealDraniki
+      - FoodMealGolubtsy
+      - FoodSoupSolyanka
+      - FoodMealSyrniki
+      - FoodMealCheburek
+      - FoodSoupOkroshka
+      - FoodSoupShchi
+      - FoodSaladVinegret
+      - FoodMealKholodets
+      - FoodMealChickenKiev
+      - FoodMealMushroomZrazy
+      - FoodMealCherryVareniki
+      - FoodSoupUkha
+      - FoodSoupRassolnik
+      - FoodMealBeefStroganoff
+      - FoodRicePilaf
+      - FoodMealMushroomJulienne
+      - FoodSaladMimosa
+      - FoodSoupKharcho
+      - FoodSoupChickenNoodle
+      - FoodSaladDressedCarp
+      - FoodSaladCrab
+      - FoodMealEggplantCaviar
+      - FoodMealDeviledEggs
+      - FoodMealPotRoast
+      - FoodMealRiceHedgehogs
+      - FoodMealFrenchStyleMeat
+      - FoodMealBraisedCabbage
+      - FoodMealFriedPotatoes
+      - FoodMealKhinkali
+      - FoodMealGarlicPampushky
+      - FoodMealChakChak
+      - FoodMealKhvorost
+      - FoodMealCurdCasserole
+      - FoodSaladChimes
+      - FoodSaladPinecone
+      - FoodMealEggsRedCaviar
+      - FoodMealDuckApples
+      - FoodMealBuzhenina
+      - FoodMealCurdSnowman
+      - FoodMealChocolateTangerines
+      - FoodSemolinaPorridge
+      # Erida end
     chance: 0.8
     offset: 0.0
     #rare

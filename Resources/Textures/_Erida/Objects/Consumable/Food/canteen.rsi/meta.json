@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by BerBer0s for Erida",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "buckwheat"
+    },
+    {
+      "name": "navy-pasta"
+    },
+    {
+      "name": "mash-sausages"
+    },
+    {
+      "name": "olivier"
+    },
+    {
+      "name": "draniki"
+    },
+    {
+      "name": "syrniki"
+    },
+    {
+      "name": "golubtsy"
+    },
+    {
+      "name": "solyanka"
+    },
+    {
+      "name": "cheburek"
+    },
+    {
+      "name": "okroshka"
+    },
+    {
+      "name": "shchi"
+    },
+    {
+      "name": "vinegret"
+    },
+    {
+      "name": "kholodets"
+    },
+    {
+      "name": "chicken-kiev"
+    },
+    {
+      "name": "mushroom-zrazy"
+    },
+    {
+      "name": "cabbage-pirozhok"
+    },
+    {
+      "name": "cherry-vareniki"
+    },
+    {
+      "name": "vatrushka"
+    },
+    {
+      "name": "kartoshka"
+    },
+    {
+      "name": "ukha"
+    },
+    {
+      "name": "rassolnik"
+    },
+    {
+      "name": "beef-stroganoff"
+    },
+    {
+      "name": "pilaf"
+    },
+    {
+      "name": "mushroom-julienne"
+    },
+    {
+      "name": "mimosa-salad"
+    },
+    {
+      "name": "caviar-sandwich"
+    },
+    {
+      "name": "rasstegai"
+    },
+    {
+      "name": "baked-apple"
+    },
+    {
+      "name": "medovik"
+    },
+    {
+      "name": "medovik-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "medovik-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "medovik-slice"
+    },
+    {
+      "name": "medovik-slice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "medovik-slice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "kharcho"
+    },
+    {
+      "name": "chicken-noodle"
+    },
+    {
+      "name": "dressed-carp"
+    },
+    {
+      "name": "crab-salad"
+    },
+    {
+      "name": "eggplant-caviar"
+    },
+    {
+      "name": "deviled-eggs"
+    },
+    {
+      "name": "pot-roast"
+    },
+    {
+      "name": "rice-hedgehogs"
+    },
+    {
+      "name": "french-style-meat"
+    },
+    {
+      "name": "braised-cabbage"
+    },
+    {
+      "name": "fried-potatoes"
+    },
+    {
+      "name": "khinkali"
+    },
+    {
+      "name": "belyash"
+    },
+    {
+      "name": "echpochmak"
+    },
+    {
+      "name": "khachapuri"
+    },
+    {
+      "name": "garlic-pampushky"
+    },
+    {
+      "name": "tula-pryanik"
+    },
+    {
+      "name": "chak-chak"
+    },
+    {
+      "name": "khvorost"
+    },
+    {
+      "name": "curd-casserole"
+    },
+    {
+      "name": "chimes"
+    },
+    {
+      "name": "pinecone"
+    },
+    {
+      "name": "tree-canape"
+    },
+    {
+      "name": "black-caviar-tartlet"
+    },
+    {
+      "name": "eggs-red-caviar"
+    },
+    {
+      "name": "duck-apples"
+    },
+    {
+      "name": "buzhenina"
+    },
+    {
+      "name": "curd-snowman"
+    },
+    {
+      "name": "chocolate-tangerines"
+    },
+    {
+      "name": "semolina-porridge"
+    },
+    {
+      "name": "mannik"
+    },
+    {
+      "name": "mannik-slice"
+    }
+  ]
+}

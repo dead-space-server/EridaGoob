@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reagent
+  parent: Rice
+  id: Buckwheat
+  name: reagent-name-buckwheat
+  desc: reagent-desc-buckwheat
+  flavor: buckwheat
+  color: "#A1653B"
+
+- type: reagent
+  parent: Rice
+  id: Semolina
+  name: reagent-name-semolina
+  desc: reagent-desc-semolina
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: semolina
+  color: "#E9DAB7"
+
+- type: reagent
+  parent: Milk
+  id: Kefir
+  name: reagent-name-kefir
+  desc: reagent-desc-kefir
+  physicalDesc: reagent-physical-desc-creamy
+  flavor: kefir
+  color: "#F2F1DF"
