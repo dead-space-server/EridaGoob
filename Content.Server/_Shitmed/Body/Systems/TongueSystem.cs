@@ -22,6 +22,12 @@ public sealed class TongueSystem : EntitySystem
     private static readonly Regex TonguelessUpper = new("[GDNTKE]+", RegexOptions.Compiled);
     private static readonly string[] LowerReplacements = ["aa", "oo", "'"];
     private static readonly string[] UpperReplacements = ["AA", "OO", "'"];
+    // Erida start
+    private static readonly Regex TonguelessCyrillicLower = new("[гднтклрсзе]+", RegexOptions.Compiled);
+    private static readonly Regex TonguelessCyrillicUpper = new("[ГДНТКЛРСЗЕ]+", RegexOptions.Compiled);
+    private static readonly string[] CyrillicLowerReplacements = ["аа", "оо", "'"];
+    private static readonly string[] CyrillicUpperReplacements = ["АА", "ОО", "'"];
+    // Erida end
 
     public override void Initialize()
     {
@@ -43,6 +49,10 @@ public sealed class TongueSystem : EntitySystem
 
         args.Message = TonguelessLower.Replace(args.Message, _random.Pick(LowerReplacements));
         args.Message = TonguelessUpper.Replace(args.Message, _random.Pick(UpperReplacements));
+        // Erida start
+        args.Message = TonguelessCyrillicLower.Replace(args.Message, _random.Pick(CyrillicLowerReplacements));
+        args.Message = TonguelessCyrillicUpper.Replace(args.Message, _random.Pick(CyrillicUpperReplacements));
+        // Erida end
     }
 
     private void OnEmote(Entity<TonguelessComponent> ent, ref EmoteEvent args)

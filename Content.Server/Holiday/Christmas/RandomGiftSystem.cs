@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Goobstation.Shared.IllegalItems;
 using Content.Server.Administration.Logs;
 using Content.Server.Hands.Systems;
 using Content.Shared.Database;
@@ -9,10 +8,8 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
 using Content.Shared.Whitelist;
 using Robust.Server.Audio;
-using Robust.Shared.Audio;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -74,9 +71,6 @@ public sealed class RandomGiftSystem : EntitySystem
         // We need the free hand for the new item, so we send it to nullspace.
         _transform.DetachEntity(uid, Transform(uid));
         QueueDel(uid);
-
-        if (HasComp<IllegalItemComponent>(handsEnt)) // Goobmas
-            _audio.PlayGlobal("/Audio/_Goobstation/StationEvents/mariah.ogg", Filter.Broadcast(), true, AudioParams.Default.WithVolume(-2f));
 
         _hands.PickupOrDrop(args.User, handsEnt);
 
