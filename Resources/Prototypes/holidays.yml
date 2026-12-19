@@ -411,9 +411,11 @@
 - type: holiday
   id: Christmas
   name: holiday-name-christmas
-  beginDay: 24
-  endDay: 26
-  beginMonth: December
+  # Erida start
+  beginDay: 1
+  endDay: 2
+  beginMonth: January
+  # Erida end
   greet:
     !type:Custom
     text: holiday-custom-christmas
