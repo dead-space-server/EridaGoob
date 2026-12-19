@@ -174,6 +174,13 @@
           32:
             sprite: Mobs/Species/Moth/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Moth/displacement.rsi
+            state: shoes
+      # Erida end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -200,6 +207,13 @@
           32:
             sprite: Mobs/Species/Moth/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Moth/displacement.rsi
+            state: shoes
+      # Erida end
   - type: Fixtures # Goob edit - make moths lighter
     fixtures: # TODO: This needs a second fixture just for mob collisions.
       fix1:
@@ -268,6 +282,13 @@
           32:
             sprite: Mobs/Species/Moth/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Moth/displacement.rsi
+            state: shoes
+      # Erida end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -294,3 +315,10 @@
           32:
             sprite: Mobs/Species/Moth/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Moth/displacement.rsi
+            state: shoes
+      # Erida end

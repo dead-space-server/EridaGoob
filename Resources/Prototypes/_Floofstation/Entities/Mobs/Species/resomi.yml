@@ -107,6 +107,13 @@
           32:
             sprite: _Floofstation/Mobs/Species/Resomi/displacement.rsi
             state: feet
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Resomi/displacement.rsi
+            state: socks
+      # Erida end
       neck:
         sizeMaps:
           32:
@@ -168,6 +175,13 @@
           32:
             sprite: _Floofstation/Mobs/Species/Resomi/displacement.rsi
             state: feet
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Resomi/displacement.rsi
+            state: socks
+      # Erida end
       neck:
         sizeMaps:
           32:
@@ -335,6 +349,13 @@
           32:
             sprite: _Floofstation/Mobs/Species/Resomi/displacement.rsi
             state: feet
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Resomi/displacement.rsi
+            state: socks
+      # Erida end
       neck:
         sizeMaps:
           32:
