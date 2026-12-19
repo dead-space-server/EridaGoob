@@ -52,6 +52,10 @@
     - HeadTop
     - HeadSide
   - type: FaceHuggerBlocker
+  # Erida start
+  - type: SlotBlock
+    blockList: [ MASK, EARS, EYES ]
+  # Erida end
 
 - type: entity
   abstract: true
