@@ -122,3 +122,5 @@ ent-SurgeryMendBrainTissue = Восстановить мозговую ткан�
     .desc = { ent-SurgeryBase.desc }
 ent-SurgeryExtractForeignBody = Извлечение инородного тела
 ent-SurgeryRepairBrainDamage = Лечение повреждений мозга
+ent-SurgeryInsertTongue = Вставка языка
+ent-SurgeryRemoveTongue = Удаление языка

@@ -1,2 +1,2 @@
-ent-LavalandBossBubblegum = бубльгум
+ent-MobMegafaunaBubblegum = бубльгум
     .desc = В иерархии демонов-убийц, этот король.

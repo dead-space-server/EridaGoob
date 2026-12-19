@@ -40,3 +40,5 @@ ent-ChristmasTinselBlue5 = { ent-ChristmasTinselBlue1 }
     .desc = { ent-ChristmasTinselBlue1.desc }
 ent-ChristmasTinselBlue6 = { ent-ChristmasTinselBlue1 }
     .desc = { ent-ChristmasTinselBlue1.desc }
+ent-SpawnerChristmasTinselRandom = спавнер новогодней мишуры
+    .desc = { ent-MarkerBase.desc }
