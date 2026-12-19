@@ -134,6 +134,7 @@
     drawdepth: Mobs
     # scale: 0.85, 0.85 # Goobstation: port EE height/width sliders
     layers:
+      - map: ["enum.HumanoidVisualLayers.TailBehind"] # Erida edit
       - map: ["enum.HumanoidVisualLayers.Groin"]
       - map: ["enum.HumanoidVisualLayers.Chest"]
       - map: ["enum.HumanoidVisualLayers.Head"]
@@ -177,10 +178,12 @@
       - map: ["innerBelt"]
       - map: ["innerNeck"]
       - map: ["outerClothing"]
+      - map: ["enum.HumanoidVisualLayers.TailBehindBackpack"] # Erida edit
       - map: ["eyes"]
       - map: ["belt"]
       - map: ["neck"]
       - map: ["back"]
+      - map: ["enum.HumanoidVisualLayers.TailOversuit"] # Erida edit
       - map: [ "enum.HumanoidVisualLayers.Face" ]
       - map: ["enum.HumanoidVisualLayers.FacialHair"]
       - map: ["enum.HumanoidVisualLayers.Hair"]
@@ -243,6 +246,7 @@
       drawdepth: Mobs
       # scale: 0.85, 0.85 # Small # Goobstation: port EE height/width sliders
       layers:
+        - map: ["enum.HumanoidVisualLayers.TailBehind"] # Erida edit
         - map: ["enum.HumanoidVisualLayers.Chest"]
         - map: ["enum.HumanoidVisualLayers.Groin"]
         - map: ["enum.HumanoidVisualLayers.Head"]
@@ -286,10 +290,12 @@
         - map: ["innerBelt"]
         - map: ["innerNeck"]
         - map: ["outerClothing"]
+        - map: ["enum.HumanoidVisualLayers.TailBehindBackpack"] # Erida edit
         - map: ["eyes"]
         - map: ["belt"]
         - map: ["neck"]
         - map: ["back"]
+        - map: ["enum.HumanoidVisualLayers.TailOversuit"] # Erida edit
         - map: [ "enum.HumanoidVisualLayers.Face" ]
         - map: ["enum.HumanoidVisualLayers.FacialHair"]
         - map: ["enum.HumanoidVisualLayers.Hair"]
