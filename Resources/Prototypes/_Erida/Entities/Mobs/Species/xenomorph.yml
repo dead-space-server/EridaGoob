@@ -135,8 +135,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     displacements:
       jumpsuit:
         sizeMaps:
@@ -151,8 +151,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     maleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -167,8 +167,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
   - type: HumanoidAppearance
     species: HumanoidXeno
     permanentlyHidden:
@@ -214,8 +214,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     displacements:
       jumpsuit:
         sizeMaps:
@@ -230,8 +230,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     maleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -246,8 +246,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
   - type: Body
     prototype: HumanoidXeno
 

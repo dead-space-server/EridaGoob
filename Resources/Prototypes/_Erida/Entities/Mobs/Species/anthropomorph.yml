@@ -40,8 +40,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi # Corvax vulpkanins
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
   - type: Thirst
   - type: Hunger
   - type: Icon
@@ -171,5 +171,5 @@
       socks:
         sizeMaps:
           32:
-            sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi # Corvax vulpkanins
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
