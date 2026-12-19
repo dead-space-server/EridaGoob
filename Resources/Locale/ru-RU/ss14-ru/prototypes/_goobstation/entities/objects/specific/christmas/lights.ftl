@@ -40,3 +40,5 @@ ent-ChristmasLightsBlue5 = { ent-ChristmasLightsBlue1 }
     .desc = { ent-ChristmasLightsBlue1.desc }
 ent-ChristmasLightsBlue6 = { ent-ChristmasLightsBlue1 }
     .desc = { ent-ChristmasLightsBlue1.desc }
+ent-SpawnerChristmasLightsRandom = спавнер новогодних гирлянд
+    .desc = { ent-MarkerBase.desc }

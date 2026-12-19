@@ -1,2 +1,2 @@
-ent-LavalandBossMegaLegion = Легион
+ent-MobMegafaunaMegaLegion = Легион
     .desc = Один из многих.

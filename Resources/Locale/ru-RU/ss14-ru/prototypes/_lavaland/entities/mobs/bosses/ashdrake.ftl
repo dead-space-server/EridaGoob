@@ -1,2 +1,2 @@
-ent-LavalandBossAshDrake = пепельный дракон
+ent-MobMegafaunaAshDrake = пепельный дракон
     .desc = Защитник Некрополиса.
