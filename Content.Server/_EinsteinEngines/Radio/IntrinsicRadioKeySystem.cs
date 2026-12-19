@@ -24,6 +24,11 @@ public sealed class IntrinsicRadioKeySystem : EntitySystem
 
     private void OnReceiverChannelsChanged(EntityUid uid, ActiveRadioComponent component, EncryptionChannelsChangedEvent args)
     {
+        // Erida start
+        if (HasComp<IntercomComponent>(uid))
+            return;
+        // Erida end
+
         UpdateChannels(args.Component, ref component.Channels);
         Dirty(uid, component);
     }
