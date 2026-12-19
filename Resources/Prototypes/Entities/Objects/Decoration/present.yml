@@ -460,4 +460,5 @@
   - type: Tag
     tags:
     - Trash
+    - ParcelWrapBlacklist # Erida edit
   - type: SpaceGarbage

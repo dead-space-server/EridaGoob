@@ -1,3 +1,4 @@
+using Content.Shared._Erida.Holiday;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
@@ -161,5 +162,12 @@ public sealed partial class ParcelWrappingSystem
                 $"Failed to insert target entity into newly spawned parcel. target={PrettyPrint.PrintUserFacing(target)}");
             PredictedDel(spawned);
         }
+        // Erida start
+        else
+        {
+            var wrappedEv = new ParcelWrappedEvent(user, wrapper.Owner, target);
+            RaiseLocalEvent(spawned, ref wrappedEv);
+        }
+        // Erida end
     }
 }
