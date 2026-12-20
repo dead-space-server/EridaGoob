@@ -6,4 +6,4 @@ ent-WrappedGift = подарок
 
 research-technology-gift-wrapping = Подарочная упаковка
 
-parcel-wrap-admin-contains = Внутри посылки лежит { $name }.
+parcel-wrap-admin-contains = Внутри подарка лежит { $name }.
