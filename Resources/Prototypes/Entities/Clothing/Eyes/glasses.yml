@@ -64,7 +64,7 @@
     sprite: _Erida/Clothing/Eyes/Glasses/meson.rsi
   - type: Clothing
     sprite: _Erida/Clothing/Eyes/Glasses/meson.rsi
-  # Goob - EyeProtection removed, mesons are T-ray scanners now
+  - type: EyeProtection # Erida edit
   - type: IdentityBlocker
     coverage: EYES
   - type: Tag
@@ -73,14 +73,15 @@
     - MesonGoggles
     - WhitelistChameleon
     - PetWearable # Goobstation?
-  - type: TrayScanner # Goob
-  - type: TrayScannerToggle # Goob
-    soundOn: # Goob
-      path: /Audio/Items/flashlight_on.ogg # Goob
-    soundOff: # Goob
-      path: /Audio/Items/flashlight_off.ogg # Goob
-  - type: GoggleShader # Goob
-    color: '#5AB43CCC' # Goob
+  # Erida comment
+  # - type: TrayScanner # Goob
+  # - type: TrayScannerToggle # Goob
+  #   soundOn: # Goob
+  #     path: /Audio/Items/flashlight_on.ogg # Goob
+  #   soundOff: # Goob
+  #     path: /Audio/Items/flashlight_off.ogg # Goob
+  # - type: GoggleShader # Goob
+  #   color: '#5AB43CCC' # Goob
 
 - type: entity
   parent: ClothingEyesBase
