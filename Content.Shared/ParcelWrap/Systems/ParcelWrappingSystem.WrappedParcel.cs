@@ -1,3 +1,4 @@
+using Content.Shared._Erida.Holiday;
 using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction.Events;
@@ -134,6 +135,11 @@ public sealed partial class ParcelWrappingSystem
             var trash = Spawn(trashProto, parcelTransform.Coordinates);
             _transform.DropNextTo((trash, null), (parcel, parcelTransform));
         }
+
+        // Erida start
+        var unwrappedEv = new ParcelUnwrappedEvent(user, containedEntity);
+        RaiseLocalEvent(parcel.Owner, ref unwrappedEv);
+        // Erida end
 
         QueueDel(parcel);
 

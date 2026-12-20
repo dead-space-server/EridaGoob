@@ -20,6 +20,7 @@
     BooksBag: 3
     CardBoxBlack: 3 # GoobStation
     PokerChips100: 6 # GoobStation
+    GiftWrap: 2 # Erida edit
   contrabandInventory:
     Basketball: 1
     FoodSnackBoritos: 3
