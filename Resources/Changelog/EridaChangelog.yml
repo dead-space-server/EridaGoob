@@ -2719,3 +2719,16 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/141
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: Fixes
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: >-
+        Добавлена праздничная обёртка с возможностью упаковать небольшой предмет
+        в подарок 
+    - type: Add
+      message: 'Праздничная обёртка в изучения РНД и тематические автоматы '
+  id: 197
+  time: '2026-12-20T01:11:26.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/142
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Add] Gift wrap'
