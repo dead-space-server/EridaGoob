@@ -67,7 +67,7 @@ public sealed partial class ParcelWrapAdminSystem : EntitySystem
     private void OnExamined(Entity<WrappedParcelComponent> ent, ref ExaminedEvent args)
     {
         if (!TryComp<GhostComponent>(args.Examiner, out var ghost)
-            || !ghost.CanInteract
+            || !ghost.CanGhostInteract
             || !_adminManager.IsAdmin(args.Examiner))
             return;
 
