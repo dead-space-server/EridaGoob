@@ -39,6 +39,7 @@
         acts:
         - Destruction
   - type: RemoteControllable
+  - type: UnboltedDoorPass # Erida edit
   - type: Tag
     tags:
     - DoorBumpOpener  
