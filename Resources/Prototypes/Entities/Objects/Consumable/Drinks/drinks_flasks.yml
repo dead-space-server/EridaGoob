@@ -54,7 +54,7 @@
   description: An old military flask, filled with the finest contents for soldiers.
   components:
   - type: Sprite
-    sprite: _Erida/Objects/Consumable/Drinks/mreflask.rsi
+    sprite: Objects/Consumable/Drinks/mreflask.rsi
   - type: SolutionContainerManager
     solutions:
       drink:
