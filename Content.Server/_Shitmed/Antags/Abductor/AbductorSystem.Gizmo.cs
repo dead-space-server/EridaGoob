@@ -80,7 +80,10 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         ent.Comp.Target = GetNetEntity(args.Target);
         EnsureComp<AbductorVictimComponent>(args.Target.Value, out var victimComponent);
         victimComponent.LastActivation = _time.CurTime + TimeSpan.FromMinutes(5);
-        victimComponent.Position ??= EnsureComp<TransformComponent>(args.Target.Value).Coordinates;
+        // Erida start
+        if (victimComponent.Position is not { } pos || !pos.IsValid(EntityManager))
+            victimComponent.Position = _xformSys.GetMoverCoordinates(args.Target.Value);
+        // Erida end
 
         args.Handled = true;
     }
