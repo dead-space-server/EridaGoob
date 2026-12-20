@@ -118,6 +118,7 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
             || !args.CanComplexInteract
             || projector.Comp.CurrentHost is not { } host
             || args.User != host
+            || !IsWornBy(projector, host) // Erida edit
             || !CanUseProjector(projector, args.User))
             return;
 
@@ -400,6 +401,12 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
                 && spawnedItemNullable is { } spawnedItem )
             {
                 EnsureComp<UnremoveableComponent>(spawnedItem);
+
+                // Erida start
+                if (TryComp<StorageComponent>(spawnedItem, out var spawnedStorage))
+                    _container.CleanContainer(spawnedStorage.Container);
+                // Erida end
+
                 if (!TryComp<ItemSlotsComponent>(spawnedItem, out var itemSlots))
                     continue;
 
@@ -491,4 +498,14 @@ public sealed partial class CloneProjectorSystem : SharedCloneProjectorSystem
     {
         return _whitelist.IsWhitelistFail(projector.Comp.UserBlacklist, user);
     }
+
+    // Erida start
+    private bool IsWornBy(Entity<CloneProjectorComponent> projector, EntityUid user)
+    {
+        return TryComp<WearingCloneProjectorComponent>(user, out var wearing)
+            && wearing.ConnectedProjector?.Owner == projector.Owner
+            && _inventory.TryGetContainingSlot(projector.Owner, out _)
+            && Transform(projector).ParentUid == user;
+    }
+    // Erida end
 }
