@@ -44,7 +44,7 @@
   id: RecipeSoupBeet
   name: recipe-canteen-soup-beet
   result: FoodSoupBeet
-  time: 20
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -104,7 +104,7 @@
   id: RecipeSoupSolyanka
   name: recipe-canteen-soup-solyanka
   result: FoodSoupSolyanka
-  time: 15
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -152,7 +152,6 @@
   group: Savory
   reagents:
     Milk: 5
-    TableSalt: 1
   solids:
     FoodMeatCutlet: 1
 
@@ -231,7 +230,7 @@
   id: RecipeSoupShchi
   name: recipe-canteen-soup-shchi
   result: FoodSoupShchi
-  time: 15
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -284,7 +283,7 @@
   solids:
     FoodMeatChicken: 1
     FoodButterSlice: 1
-    FoodBreadPlainSlice: 1
+    FoodBreadcrumbs: 1
     FoodGarlic: 1
 
 - type: microwaveMealRecipe
@@ -354,7 +353,7 @@
   id: RecipeSoupUkha
   name: recipe-canteen-soup-ukha
   result: FoodSoupUkha
-  time: 15
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -370,7 +369,7 @@
   id: RecipeSoupRassolnik
   name: recipe-canteen-soup-rassolnik
   result: FoodSoupRassolnik
-  time: 15
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -490,7 +489,7 @@
   id: RecipeSoupKharcho
   name: recipe-canteen-soup-kharcho
   result: FoodSoupKharcho
-  time: 20
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -507,7 +506,7 @@
   id: RecipeSoupChickenNoodle
   name: recipe-canteen-soup-chicken-noodle
   result: FoodSoupChickenNoodle
-  time: 15
+  time: 10
   group: Soup
   reagents:
     Water: 10
@@ -522,7 +521,7 @@
   id: RecipeSaladDressedCarp
   name: recipe-canteen-salad-dressed-carp
   result: FoodSaladDressedCarp
-  time: 15
+  time: 10
   group: Salad
   reagents:
     Mayo: 5
@@ -602,7 +601,7 @@
   reagents:
     Rice: 5
   solids:
-    FoodMeatMeatball: 3
+    FoodMeatCutlet: 3
     FoodTomato: 1
     FoodSourCream: 1
 
@@ -643,7 +642,7 @@
     OilOlive: 5
   solids:
     FoodPotato: 2
-    FoodMushroom: 2
+    FoodMushroom: 1
     FoodOnionSlice: 1
 
 - type: microwaveMealRecipe
@@ -782,7 +781,7 @@
   id: RecipeSaladPinecone
   name: recipe-canteen-salad-pinecone
   result: FoodSaladPinecone
-  time: 15
+  time: 10
   group: Salad
   reagents:
     Mayo: 5
@@ -894,7 +893,7 @@
   id: RecipePieMannik
   name: recipe-canteen-pie-mannik
   result: FoodPieMannik
-  time: 20
+  time: 15
   group: Pie
   reagents:
     Semolina: 15
@@ -904,3 +903,480 @@
   solids:
     FoodPlateTin: 1
     FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSoupLagman
+  name: recipe-canteen-soup-lagman
+  result: FoodSoupLagman
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    FoodNoodlesBoiled: 1
+    FoodMeatCutlet: 1
+    FoodCarrot: 1
+    FoodBellPepper: 1
+    FoodTomato: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealAzu
+  name: recipe-canteen-meal-azu
+  result: FoodMealAzu
+  time: 15
+  group: Savory
+  solids:
+    FoodMeatCutlet: 2
+    FoodPotato: 1
+    FoodPickle: 1
+    FoodTomato: 1
+    FoodOnionSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealChakhokhbili
+  name: recipe-canteen-meal-chakhokhbili
+  result: FoodMealChakhokhbili
+  time: 20
+  group: Savory
+  solids:
+    FoodMeatChicken: 1
+    FoodTomato: 2
+    FoodOnionSlice: 1
+    FoodGarlic: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealBuckwheatCutlet
+  name: recipe-canteen-meal-buckwheat-cutlet
+  result: FoodMealBuckwheatCutlet
+  time: 15
+  group: Savory
+  reagents:
+    Buckwheat: 10
+    Water: 10
+  solids:
+    FoodMeatCutlet: 1
+    FoodOnionSlice: 1
+    FoodButterSlice: 1
+    FoodBreadcrumbs: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealPotatoCasserole
+  name: recipe-canteen-meal-potato-casserole
+  result: FoodMealPotatoCasserole
+  time: 20
+  group: Savory
+  reagents:
+    Milk: 5
+    Egg: 6
+  solids:
+    FoodPotato: 2
+    FoodMeatCutlet: 2
+
+- type: microwaveMealRecipe
+  id: RecipeMealLazyVareniki
+  name: recipe-canteen-meal-lazy-vareniki
+  result: FoodMealLazyVareniki
+  time: 10
+  group: Breakfast
+  reagents:
+    Flour: 5
+    Egg: 6
+  solids:
+    FoodCurd: 1
+    FoodSourCream: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealSchnitzel
+  name: recipe-canteen-meal-schnitzel
+  result: FoodMealSchnitzel
+  time: 15
+  group: Savory
+  reagents:
+    Egg: 6
+    Flour: 5
+    OilOlive: 5
+  solids:
+    FoodMeat: 1
+    FoodBreadcrumbs: 1
+    FoodLemon: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealShashlik
+  name: recipe-canteen-meal-shashlik
+  result: FoodMealShashlik
+  time: 20
+  group: Savory
+  reagents:
+    Vinegar: 5
+    Blackpepper: 1
+  solids:
+    FoodMeat: 2
+    FoodOnionSlice: 2
+    FoodLavash: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSoupCheeseMushroom
+  name: recipe-canteen-soup-cheese-mushroom
+  result: FoodSoupCheeseMushroom
+  time: 10
+  group: Soup
+  reagents:
+    Cream: 5
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    FoodCheeseSlice: 2
+    FoodMushroom: 2
+
+- type: microwaveMealRecipe
+  id: RecipeSoupSvekolnik
+  name: recipe-canteen-soup-svekolnik
+  result: FoodSoupSvekolnik
+  time: 5
+  group: Soup
+  reagents:
+    Water: 10
+    Egg: 6
+  solids:
+    FoodBowlBig: 1
+    FoodBeetroot: 1
+    FoodCucumber: 1
+    FoodDill: 1
+    FoodSourCream: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSoupShurpa
+  name: recipe-canteen-soup-shurpa
+  result: FoodSoupShurpa
+  time: 10
+  group: Soup
+  reagents:
+    Water: 15
+  solids:
+    FoodBowlBig: 1
+    FoodMeat: 1
+    FoodPotato: 1
+    FoodCarrot: 1
+    FoodBellPepper: 1
+    FoodOnionSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSaladKoreanCarrot
+  name: recipe-canteen-salad-korean-carrot
+  result: FoodSaladKoreanCarrot
+  time: 5
+  group: Salad
+  reagents:
+    Vinaigrette: 5
+  solids:
+    FoodBowlBig: 1
+    FoodCarrot: 2
+    FoodGarlic: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSaladCucumberTomato
+  name: recipe-canteen-salad-cucumber-tomato
+  result: FoodSaladCucumberTomato
+  time: 5
+  group: Salad
+  solids:
+    FoodBowlBig: 1
+    FoodCucumber: 1
+    FoodTomato: 1
+    FoodSourCream: 1
+    FoodDill: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSaladCrabStick
+  name: recipe-canteen-salad-crab-stick
+  result: FoodSaladCrabStick
+  time: 5
+  group: Salad
+  reagents:
+    Mayo: 5
+  solids:
+    FoodCrabSticks: 1
+    FoodRiceBoiled: 1
+    FoodCorn: 1
+    FoodCucumber: 1
+
+- type: microwaveMealRecipe
+  id: RecipeSaladBeetGarlic
+  name: recipe-canteen-salad-beet-garlic
+  result: FoodSaladBeetGarlic
+  time: 5
+  group: Salad
+  reagents:
+    Mayo: 5
+  solids:
+    FoodBowlBig: 1
+    FoodBeetroot: 1
+    FoodGarlic: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealGarlicCroutons
+  name: recipe-canteen-meal-garlic-croutons
+  result: FoodMealGarlicCroutons
+  time: 10
+  group: Breads
+  reagents:
+    OilOlive: 5
+    TableSalt: 1
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodGarlic: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealZucchiniFritters
+  name: recipe-canteen-meal-zucchini-fritters
+  result: FoodMealZucchiniFritters
+  time: 10
+  group: Savory
+  reagents:
+    Egg: 6
+    Flour: 5
+    OilOlive: 5
+  solids:
+    FoodZucchini: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealStuffedPepper
+  name: recipe-canteen-meal-stuffed-pepper
+  result: FoodMealStuffedPepper
+  time: 15
+  group: Savory
+  reagents:
+    Rice: 5
+    Water: 5
+  solids:
+    FoodBellPepper: 1
+    FoodMeatCutlet: 1
+    FoodOnionSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedSochen
+  name: recipe-canteen-baked-sochen
+  result: FoodBakedSochen
+  time: 10
+  group: Breads
+  reagents:
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodCurd: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedSugarBun
+  name: recipe-canteen-baked-sugar-bun
+  result: FoodBakedSugarBun
+  time: 10
+  group: Breads
+  reagents:
+    Sugar: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedPotatoPirozhok
+  name: recipe-canteen-baked-potato-pirozhok
+  result: FoodBakedPotatoPirozhok
+  time: 10
+  group: Breads
+  solids:
+    FoodDoughSlice: 1
+    FoodPotato: 1
+    FoodOnionSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedEggPirozhok
+  name: recipe-canteen-baked-egg-pirozhok
+  result: FoodBakedEggPirozhok
+  time: 10
+  group: Breads
+  reagents:
+    Egg: 6
+  solids:
+    FoodDoughSlice: 1
+    FoodOnionSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipePieSharlotka
+  name: recipe-canteen-pie-sharlotka
+  result: FoodPieSharlotka
+  time: 15
+  group: Pie
+  reagents:
+    Egg: 12
+    Flour: 15
+    Sugar: 10
+  solids:
+    FoodPlateTin: 1
+    FoodApple: 2
+
+- type: microwaveMealRecipe
+  id: RecipeMealOladushki
+  name: recipe-canteen-meal-oladushki
+  result: FoodMealOladushki
+  time: 10
+  group: Breakfast
+  reagents:
+    Kefir: 10
+    Flour: 10
+    Egg: 6
+    Sugar: 5
+  solids:
+    FoodSourCream: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealMeatBlini
+  name: recipe-canteen-meal-meat-blini
+  result: FoodMealMeatBlini
+  time: 10
+  group: Breakfast
+  solids:
+    FoodBakedPancake: 2
+    FoodMeatCutlet: 1
+    FoodOnionSlice: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMealCurdBlini
+  name: recipe-canteen-meal-curd-blini
+  result: FoodMealCurdBlini
+  time: 10
+  group: Breakfast
+  reagents:
+    Sugar: 5
+  solids:
+    FoodBakedPancake: 2
+    FoodCurd: 1
+    FoodSnackRaisins: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedWaferRoll
+  name: recipe-canteen-baked-wafer-roll
+  result: FoodBakedWaferRoll
+  time: 5
+  group: Dessert
+  reagents:
+    CondensedMilk: 5
+  solids:
+    FoodBakedWaffle: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedAnthill
+  name: recipe-canteen-baked-anthill
+  result: FoodBakedAnthill
+  time: 10
+  group: Dessert
+  reagents:
+    CondensedMilk: 5
+  solids:
+    FoodBakedCookieSugar: 2
+    FoodSnackChocolateBar: 1
+
+- type: microwaveMealRecipe
+  id: RecipeChocolateSalami
+  name: recipe-canteen-chocolate-salami
+  result: FoodChocolateSalami
+  time: 15
+  group: Dessert
+  solids:
+    FoodSnackChocolateBar: 2
+    FoodBakedCookieSugar: 2
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBakedOreshki
+  name: recipe-canteen-baked-oreshki
+  result: FoodBakedOreshki
+  time: 10
+  group: BarsAndCookies
+  reagents:
+    CondensedMilk: 5
+  solids:
+    FoodDoughSlice: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipePieOssetianMeat
+  name: recipe-canteen-pie-ossetian-meat
+  result: FoodPieOssetianMeat
+  time: 15
+  group: Pie
+  reagents:
+    Blackpepper: 1
+  solids:
+    FoodPlateTin: 1
+    FoodDoughSlice: 2
+    FoodMeatCutlet: 3
+    FoodOnionSlice: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipePieOssetianPotato
+  name: recipe-canteen-pie-ossetian-potato
+  result: FoodPieOssetianPotato
+  time: 15
+  group: Pie
+  solids:
+    FoodPlateTin: 1
+    FoodDoughSlice: 2
+    FoodPotato: 2
+    FoodCheeseSlice: 2
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCrabSticks
+  name: recipe-canteen-crab-sticks
+  result: FoodCrabSticks
+  time: 10
+  group: Other
+  reagents:
+    Flour: 5
+  solids:
+    FoodMeatFish: 1
+
+- type: microwaveMealRecipe
+  id: RecipeLavash
+  name: recipe-canteen-lavash
+  result: FoodLavash
+  time: 5
+  group: Breads
+  reagents:
+    TableSalt: 1
+  solids:
+    FoodDoughSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBreadcrumbs
+  name: recipe-canteen-breadcrumbs
+  result: FoodBreadcrumbs
+  time: 5
+  group: Other
+  solids:
+    FoodBreadPlainSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeFrozenDumplings
+  name: recipe-canteen-frozen-dumplings
+  result: FoodBakedDumplings
+  time: 10
+  group: Savory
+  reagents:
+    Water: 10
+  solids:
+    FoodFrozenDumplings: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCondensedMilk
+  name: recipe-canteen-condensed-milk
+  result: ReagentContainerCondensedMilk
+  time: 20
+  group: Other
+  reagents:
+    Milk: 20
+    Sugar: 10

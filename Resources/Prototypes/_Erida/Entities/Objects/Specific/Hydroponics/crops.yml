@@ -149,3 +149,121 @@
   - type: Tag
     tags:
     - Fruit
+
+- type: entity
+  parent: SeedBase
+  id: ZucchiniSeeds
+  name: packet of zucchini seeds
+  components:
+  - type: Seed
+    seedId: zucchini
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/zucchini.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodZucchini
+  name: zucchini
+  description: A plump green squash with pale speckles and a stubby stem.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/zucchini.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: zucchini
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 16
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Water
+          Quantity: 4
+  - type: FlavorProfile
+    flavors:
+    - zucchini
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: SeedBase
+  id: BellPepperSeeds
+  name: packet of bell pepper seeds
+  components:
+  - type: Seed
+    seedId: bell-pepper
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/bell-pepper.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodBellPepper
+  name: bell pepper
+  description: A glossy red pepper with thick, sweet flesh.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/bell-pepper.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: bell-pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Water
+          Quantity: 2
+  - type: FlavorProfile
+    flavors:
+    - bell-pepper
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: SeedBase
+  id: DillSeeds
+  name: packet of dill seeds
+  components:
+  - type: Seed
+    seedId: dill
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/dill.rsi
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodDill
+  name: dill
+  description: A small bunch of fragrant, feathery green sprigs.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Specific/Hydroponics/dill.rsi
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    seedId: dill
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Nutriment
+          Quantity: 1
+  - type: FlavorProfile
+    flavors:
+    - dill
+  - type: Tag
+    tags:
+    - Vegetable

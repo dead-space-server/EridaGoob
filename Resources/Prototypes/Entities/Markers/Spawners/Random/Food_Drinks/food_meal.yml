@@ -120,6 +120,27 @@
       - FoodMealCurdSnowman
       - FoodMealChocolateTangerines
       - FoodSemolinaPorridge
+      - FoodSoupLagman
+      - FoodMealAzu
+      - FoodMealChakhokhbili
+      - FoodMealBuckwheatCutlet
+      - FoodMealPotatoCasserole
+      - FoodMealLazyVareniki
+      - FoodMealSchnitzel
+      - FoodMealShashlik
+      - FoodSoupCheeseMushroom
+      - FoodSoupSvekolnik
+      - FoodSoupShurpa
+      - FoodSaladKoreanCarrot
+      - FoodSaladCucumberTomato
+      - FoodSaladCrabStick
+      - FoodSaladBeetGarlic
+      - FoodMealGarlicCroutons
+      - FoodMealZucchiniFritters
+      - FoodMealStuffedPepper
+      - FoodMealOladushki
+      - FoodMealMeatBlini
+      - FoodMealCurdBlini
       # Erida end
     chance: 0.8
     offset: 0.0

@@ -279,3 +279,96 @@
         reagents:
         - ReagentId: Kefir
           Quantity: 100
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodCrabSticks
+  name: crab sticks
+  description: Red and white sticks of pressed fish paste. No crabs were harmed.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - fishy
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: crab-sticks
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodLavash
+  name: lavash
+  description: A thin sheet of flatbread, loosely folded while still warm.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: lavash
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+
+- type: entity
+  parent: BaseItem
+  id: FoodBreadcrumbs
+  name: packet of breadcrumbs
+  description: A single portion of finely ground toasted bread.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: breadcrumbs
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: BaseItem
+  id: FoodFrozenDumplings
+  name: pack of frozen dumplings
+  description: Add 10 units of water and microwave for 10 seconds.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    state: frozen-dumplings
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: ReagentContainerBase
+  id: ReagentContainerCondensedMilk
+  name: can of condensed milk
+  description: A blue and white can of thick, sweet milk with a pull tab.
+  components:
+  - type: Openable
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Layer:
+          True: {state: condensed-milk-open}
+          False: {state: condensed-milk}
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen_ingredients.rsi
+    layers:
+    - state: condensed-milk
+      map: ["enum.OpenableVisuals.Layer"]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: CondensedMilk
+          Quantity: 20

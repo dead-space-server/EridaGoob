@@ -35,6 +35,11 @@
     FoodCurd: 3
     FoodSourCream: 4
     FoodPickle: 3
+    ReagentContainerCondensedMilk: 2
+    FoodBreadcrumbs: 3
+    FoodLavash: 3
+    FoodFrozenDumplings: 3
+    FoodCrabSticks: 2
     # Erida end
   contrabandInventory:
     EggBoxBroken: 1

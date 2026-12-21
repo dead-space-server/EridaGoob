@@ -262,7 +262,7 @@ ent-FoodMealPotRoast = жаркое в горшочке
 recipe-canteen-meal-pot-roast = Рецепт «{ ent-FoodMealPotRoast }»
 
 ent-FoodMealRiceHedgehogs = мясные ёжики с рисом
-    .desc = Из тефтелей торчат длинные рисинки, похожие на иголки. Вокруг растеклась подливка из томатов и сметаны.
+    .desc = В румяных тефтелях видны белые зёрнышки риса. Вокруг растеклась подливка из томатов и сметаны.
 
 recipe-canteen-meal-rice-hedgehogs = Рецепт «{ ent-FoodMealRiceHedgehogs }»
 
@@ -409,3 +409,235 @@ flavor-complex-semolina = как манная крупа
 flavor-complex-kefir = как свежий кефир
 
 flavor-complex-tangerine = как спелый мандарин
+
+ent-FoodSoupLagman = лагман
+    .desc = Под густой подливой с мясом и сладким перцем прячется длинная лапша.
+
+recipe-canteen-soup-lagman = Рецепт «{ ent-FoodSoupLagman }»
+
+ent-FoodMealAzu = азу по-татарски
+    .desc = Мясо и картофель нарезаны брусочками. В томатной подливе попадаются кусочки солёного огурца.
+
+recipe-canteen-meal-azu = Рецепт «{ ent-FoodMealAzu }»
+
+ent-FoodMealChakhokhbili = чахохбили
+    .desc = Курица, тушённая в собственном соку со спелыми помидорами, луком и чесноком.
+
+recipe-canteen-meal-chakhokhbili = Рецепт «{ ent-FoodMealChakhokhbili }»
+
+ent-FoodMealBuckwheatCutlet = гречка с котлетой
+    .desc = Румяная котлета и рассыпчатая гречка. Луковой подливки хватило на всю тарелку.
+
+recipe-canteen-meal-buckwheat-cutlet = Рецепт «{ ent-FoodMealBuckwheatCutlet }»
+
+ent-FoodMealPotatoCasserole = картофельная запеканка с фаршем
+    .desc = Между двумя слоями пюре видна полоска сочного фарша. Сверху запеклась тонкая корочка.
+
+recipe-canteen-meal-potato-casserole = Рецепт «{ ent-FoodMealPotatoCasserole }»
+
+ent-FoodMealLazyVareniki = ленивые вареники
+    .desc = Творог замесили прямо в тесто. Осталось только обмакнуть вареники в сметану.
+
+recipe-canteen-meal-lazy-vareniki = Рецепт «{ ent-FoodMealLazyVareniki }»
+
+ent-FoodMealSchnitzel = шницель
+    .desc = Тонкий ломоть мяса в хрустящей панировке. Сбоку пристроилась долька лимона.
+
+recipe-canteen-meal-schnitzel = Рецепт «{ ent-FoodMealSchnitzel }»
+
+ent-FoodMealShashlik = шашлык с маринованным луком
+    .desc = Под румяными кусочками мяса лежит пропитанный соком лаваш. Сверху кольца маринованного лука.
+
+recipe-canteen-meal-shashlik = Рецепт «{ ent-FoodMealShashlik }»
+
+ent-FoodSoupCheeseMushroom = сырный суп с грибами
+    .desc = Ломтики грибов едва видны в густом супе из сливок и расплавленного сыра.
+
+recipe-canteen-soup-cheese-mushroom = Рецепт «{ ent-FoodSoupCheeseMushroom }»
+
+ent-FoodSoupSvekolnik = свекольник
+    .desc = Холодный свекольный суп с огурцом. На поверхности покачивается половинка яйца с веточкой укропа.
+
+recipe-canteen-soup-svekolnik = Рецепт «{ ent-FoodSoupSvekolnik }»
+
+ent-FoodSoupShurpa = шурпа
+    .desc = Из золотистого бульона выглядывают крупные куски мяса, картофеля и сладкого перца.
+
+recipe-canteen-soup-shurpa = Рецепт «{ ent-FoodSoupShurpa }»
+
+ent-FoodSaladKoreanCarrot = морковь по-корейски
+    .desc = Тонкие полоски моркови с чесноком и острой заправкой из масла, уксуса и перца. Пощипывает язык.
+
+recipe-canteen-salad-korean-carrot = Рецепт «{ ent-FoodSaladKoreanCarrot }»
+
+ent-FoodSaladCucumberTomato = салат из огурцов и помидоров со сметаной
+    .desc = Крупные дольки помидора, хрустящий огурец и сметана с укропом. На дне остался самый вкусный сок.
+
+recipe-canteen-salad-cucumber-tomato = Рецепт «{ ent-FoodSaladCucumberTomato }»
+
+ent-FoodSaladCrabStick = салат из крабовых палочек
+    .desc = Среди зёрен риса и кукурузы видны красно-белые кубики крабовых палочек.
+
+recipe-canteen-salad-crab-stick = Рецепт «{ ent-FoodSaladCrabStick }»
+
+ent-FoodSaladBeetGarlic = свёкла с чесноком и майонезом
+    .desc = Тёртая свёкла уже успела окрасить майонез в розовый. Чеснок чувствуется с первой ложки.
+
+recipe-canteen-salad-beet-garlic = Рецепт «{ ent-FoodSaladBeetGarlic }»
+
+ent-FoodMealGarlicCroutons = чесночные гренки
+    .desc = Хрустящие брусочки жареного хлеба, натёртые чесноком и посыпанные солью.
+
+recipe-canteen-meal-garlic-croutons = Рецепт «{ ent-FoodMealGarlicCroutons }»
+
+ent-FoodMealZucchiniFritters = кабачковые оладьи
+    .desc = Кружевные края подрумянились, а внутри оладьи остались мягкими и сочными.
+
+recipe-canteen-meal-zucchini-fritters = Рецепт «{ ent-FoodMealZucchiniFritters }»
+
+ent-FoodMealStuffedPepper = фаршированный перец
+    .desc = Под крышечкой из сладкого перца прячется начинка из риса, фарша и лука.
+
+recipe-canteen-meal-stuffed-pepper = Рецепт «{ ent-FoodMealStuffedPepper }»
+
+ent-FoodBakedSochen = сочень с творогом
+    .desc = Из-под рассыпчатой корочки выглядывает сладкий творог.
+
+recipe-canteen-baked-sochen = Рецепт «{ ent-FoodBakedSochen }»
+
+ent-FoodBakedSugarBun = плюшка с сахаром
+    .desc = У сахарного сердечка можно отрывать завитки один за другим.
+
+recipe-canteen-baked-sugar-bun = Рецепт «{ ent-FoodBakedSugarBun }»
+
+ent-FoodBakedPotatoPirozhok = пирожок с картошкой
+    .desc = Мягкий печёный пирожок с картофельным пюре и жареным луком.
+
+recipe-canteen-baked-potato-pirozhok = Рецепт «{ ent-FoodBakedPotatoPirozhok }»
+
+ent-FoodBakedEggPirozhok = пирожок с яйцом и луком
+    .desc = Под плетёным швом начинка из рубленого яйца с луком.
+
+recipe-canteen-baked-egg-pirozhok = Рецепт «{ ent-FoodBakedEggPirozhok }»
+
+ent-FoodPieSharlotka = шарлотка
+    .desc = На пышном бисквите веером разложены тонкие яблочные дольки.
+
+recipe-canteen-pie-sharlotka = Рецепт «{ ent-FoodPieSharlotka }»
+
+ent-FoodPieSharlotkaSlice = кусок шарлотки
+    .desc = В воздушном бисквите запеклись сочные кусочки яблока.
+
+ent-FoodMealOladushki = оладушки со сметаной
+    .desc = На пышных оладушках из кефирного теста медленно тает ложка сметаны.
+
+recipe-canteen-meal-oladushki = Рецепт «{ ent-FoodMealOladushki }»
+
+ent-FoodMealMeatBlini = блинчики с мясом
+    .desc = Тонкие блинчики свёрнуты конвертиками. Из разреза сыплется обжаренный фарш с луком.
+
+recipe-canteen-meal-meat-blini = Рецепт «{ ent-FoodMealMeatBlini }»
+
+ent-FoodMealCurdBlini = блинчики с творогом
+    .desc = Из румяных трубочек выглядывает сладкий творог с изюмом.
+
+recipe-canteen-meal-curd-blini = Рецепт «{ ent-FoodMealCurdBlini }»
+
+ent-FoodBakedWaferRoll = вафельная трубочка со сгущёнкой
+    .desc = Тонкая вафля свёрнута в трубочку и до краёв наполнена варёной сгущёнкой.
+
+recipe-canteen-baked-wafer-roll = Рецепт «{ ent-FoodBakedWaferRoll }»
+
+ent-FoodBakedAnthill = пирожное «Муравейник»
+    .desc = Горка песочной крошки со сгущёнкой. Шоколадная стружка сверху и правда похожа на муравьёв.
+
+recipe-canteen-baked-anthill = Рецепт «{ ent-FoodBakedAnthill }»
+
+ent-FoodChocolateSalami = шоколадная колбаса
+    .desc = Под тёмной шоколадной оболочкой вместо шпика кусочки сахарного печенья.
+
+recipe-canteen-chocolate-salami = Рецепт «{ ent-FoodChocolateSalami }»
+
+ent-FoodChocolateSalamiSlice = ломтик шоколадной колбасы
+    .desc = На тёмном срезе видны светлые кусочки печенья.
+
+ent-FoodBakedOreshki = печенье «Орешки» со сгущёнкой
+    .desc = Половинки песочной скорлупки склеены варёной сгущёнкой. Орехокол здесь ни к чему.
+
+recipe-canteen-baked-oreshki = Рецепт «{ ent-FoodBakedOreshki }»
+
+ent-FoodPieOssetianMeat = осетинский пирог с мясом
+    .desc = Из прорезей в тонкой корочке фыдджына сочится мясной сок. Внутри рубленая говядина с луком и перцем.
+
+recipe-canteen-pie-ossetian-meat = Рецепт «{ ent-FoodPieOssetianMeat }»
+
+ent-FoodPieOssetianMeatSlice = кусок осетинского пирога с мясом
+    .desc = Между тонкими слоями теста щедрая порция рубленого мяса с луком.
+
+ent-FoodPieOssetianPotato = осетинский пирог с картошкой
+    .desc = На горячей корочке картофджына тает сливочное масло. В начинке картофель и тягучий сыр.
+
+recipe-canteen-pie-ossetian-potato = Рецепт «{ ent-FoodPieOssetianPotato }»
+
+ent-FoodPieOssetianPotatoSlice = кусок осетинского пирога с картошкой
+    .desc = Из нежной картофельной начинки тянется ниточка расплавленного сыра.
+
+ent-FoodCrabSticks = крабовые палочки
+    .desc = Красно-белые палочки из рыбного фарша. Ни один краб не пострадал.
+
+recipe-canteen-crab-sticks = Рецепт «{ ent-FoodCrabSticks }»
+
+ent-FoodLavash = лаваш
+    .desc = Тонкий лист пресного хлеба сложили в несколько раз, пока он ещё тёплый.
+
+recipe-canteen-lavash = Рецепт «{ ent-FoodLavash }»
+
+ent-FoodBreadcrumbs = пакет панировочных сухарей
+    .desc = Мелкая крошка из подсушенного хлеба. Хватит на один шницель.
+
+ent-FoodFrozenDumplings = пачка замороженных пельменей
+    .desc = Добавьте 10 единиц воды и готовьте в микроволновке 10 секунд.
+
+recipe-canteen-breadcrumbs = Рецепт «{ ent-FoodBreadcrumbs }»
+
+recipe-canteen-frozen-dumplings = Рецепт «{ ent-FoodBakedDumplings }» из пачки
+
+ent-ReagentContainerCondensedMilk = банка сгущёнки
+    .desc = За кольцо на крышке можно открыть банку даже без консервного ножа.
+
+recipe-canteen-condensed-milk = Рецепт «{ ent-ReagentContainerCondensedMilk }»
+
+reagent-name-condensed-milk = сгущённое молоко
+reagent-desc-condensed-milk = Густое молоко, уваренное с сахаром до кремового цвета.
+
+flavor-complex-condensed-milk = как сгущёнка
+
+flavor-complex-zucchini = как молодой кабачок
+
+flavor-complex-bell-pepper = как сладкий перец
+
+flavor-complex-dill = как свежий укроп
+
+ent-ZucchiniSeeds = пакет семян кабачка
+
+ent-FoodZucchini = кабачок
+    .desc = Пузатый зелёный кабачок со светлыми крапинками и ребристым хвостиком.
+
+seeds-zucchini-name = кабачок
+seeds-zucchini-display-name = кабачок
+
+ent-BellPepperSeeds = пакет семян болгарского перца
+
+ent-FoodBellPepper = болгарский перец
+    .desc = Хрустящий красный перец с толстыми сладкими стенками.
+
+seeds-bell-pepper-name = болгарский перец
+seeds-bell-pepper-display-name = болгарский перец
+
+ent-DillSeeds = пакет семян укропа
+
+ent-FoodDill = укроп
+    .desc = Несколько душистых веточек с тонкими пушистыми листьями.
+
+seeds-dill-name = укроп
+seeds-dill-display-name = укроп

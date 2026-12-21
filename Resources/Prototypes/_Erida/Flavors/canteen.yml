@@ -44,3 +44,23 @@
   id: tangerine
   flavorType: Complex
   description: flavor-complex-tangerine
+
+- type: flavor
+  id: condensed-milk
+  flavorType: Complex
+  description: flavor-complex-condensed-milk
+
+- type: flavor
+  id: zucchini
+  flavorType: Complex
+  description: flavor-complex-zucchini
+
+- type: flavor
+  id: bell-pepper
+  flavorType: Complex
+  description: flavor-complex-bell-pepper
+
+- type: flavor
+  id: dill
+  flavorType: Complex
+  description: flavor-complex-dill

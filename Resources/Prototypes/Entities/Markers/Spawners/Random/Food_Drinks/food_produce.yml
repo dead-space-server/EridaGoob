@@ -42,6 +42,15 @@
       - id: FoodTangerine
         amount: !type:RangeNumberSelector
           range: 1, 5
+      - id: FoodZucchini
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodBellPepper
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodDill
+        amount: !type:RangeNumberSelector
+          range: 1, 5
       # Erida end
       - id: OatBushel
         amount: !type:RangeNumberSelector

@@ -170,3 +170,97 @@ flavor-complex-semolina = like semolina
 flavor-complex-kefir = like fresh kefir
 
 flavor-complex-tangerine = like a ripe tangerine
+
+recipe-canteen-soup-lagman = lagman recipe
+
+recipe-canteen-meal-azu = Tatar-style azu recipe
+
+recipe-canteen-meal-chakhokhbili = chakhokhbili recipe
+
+recipe-canteen-meal-buckwheat-cutlet = buckwheat with a cutlet recipe
+
+recipe-canteen-meal-potato-casserole = potato and beef casserole recipe
+
+recipe-canteen-meal-lazy-vareniki = lazy vareniki recipe
+
+recipe-canteen-meal-schnitzel = schnitzel recipe
+
+recipe-canteen-meal-shashlik = shashlik with pickled onions recipe
+
+recipe-canteen-soup-cheese-mushroom = cheese and mushroom soup recipe
+
+recipe-canteen-soup-svekolnik = cold beet soup recipe
+
+recipe-canteen-soup-shurpa = shurpa recipe
+
+recipe-canteen-salad-korean-carrot = Korean-style carrot salad recipe
+
+recipe-canteen-salad-cucumber-tomato = cucumber and tomato salad recipe
+
+recipe-canteen-salad-crab-stick = crab stick salad recipe
+
+recipe-canteen-salad-beet-garlic = garlic beet salad recipe
+
+recipe-canteen-meal-garlic-croutons = garlic croutons recipe
+
+recipe-canteen-meal-zucchini-fritters = zucchini fritters recipe
+
+recipe-canteen-meal-stuffed-pepper = stuffed pepper recipe
+
+recipe-canteen-baked-sochen = cottage cheese turnover recipe
+
+recipe-canteen-baked-sugar-bun = heart-shaped sugar bun recipe
+
+recipe-canteen-baked-potato-pirozhok = potato pirozhok recipe
+
+recipe-canteen-baked-egg-pirozhok = egg and onion pirozhok recipe
+
+recipe-canteen-pie-sharlotka = apple sharlotka recipe
+
+recipe-canteen-meal-oladushki = kefir pancakes with sour cream recipe
+
+recipe-canteen-meal-meat-blini = meat blini recipe
+
+recipe-canteen-meal-curd-blini = cottage cheese blini recipe
+
+recipe-canteen-baked-wafer-roll = wafer roll with condensed milk recipe
+
+recipe-canteen-baked-anthill = anthill cake recipe
+
+recipe-canteen-chocolate-salami = chocolate salami recipe
+
+recipe-canteen-baked-oreshki = walnut cookies with condensed milk recipe
+
+recipe-canteen-pie-ossetian-meat = Ossetian meat pie recipe
+
+recipe-canteen-pie-ossetian-potato = Ossetian potato pie recipe
+
+recipe-canteen-crab-sticks = crab sticks recipe
+
+recipe-canteen-lavash = lavash recipe
+
+recipe-canteen-breadcrumbs = breadcrumbs recipe
+
+recipe-canteen-frozen-dumplings = dumplings from a frozen pack recipe
+
+recipe-canteen-condensed-milk = condensed milk recipe
+
+reagent-name-condensed-milk = condensed milk
+reagent-desc-condensed-milk = Thick, cream-coloured milk reduced with sugar.
+
+flavor-complex-condensed-milk = like condensed milk
+
+flavor-complex-zucchini = like zucchini
+
+flavor-complex-bell-pepper = like sweet pepper
+
+flavor-complex-dill = like dill
+
+seeds-zucchini-name = zucchini
+seeds-zucchini-display-name = zucchini
+
+seeds-bell-pepper-name = bell pepper
+seeds-bell-pepper-display-name = bell pepper
+
+seeds-dill-name = dill
+seeds-dill-display-name = dill

@@ -25,3 +25,11 @@
   physicalDesc: reagent-physical-desc-creamy
   flavor: kefir
   color: "#F2F1DF"
+
+- type: reagent
+  parent: Cream
+  id: CondensedMilk
+  name: reagent-name-condensed-milk
+  desc: reagent-desc-condensed-milk
+  flavor: condensed-milk
+  color: "#F1DDA6"

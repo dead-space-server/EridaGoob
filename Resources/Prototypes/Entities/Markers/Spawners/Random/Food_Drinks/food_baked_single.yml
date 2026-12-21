@@ -70,6 +70,17 @@
       - FoodBakedTreeCanape
       - FoodBakedBlackCaviarTartlet
       - FoodPieMannikSlice
+      - FoodBakedSochen
+      - FoodBakedSugarBun
+      - FoodBakedPotatoPirozhok
+      - FoodBakedEggPirozhok
+      - FoodPieSharlotkaSlice
+      - FoodBakedWaferRoll
+      - FoodBakedAnthill
+      - FoodChocolateSalamiSlice
+      - FoodBakedOreshki
+      - FoodPieOssetianMeatSlice
+      - FoodPieOssetianPotatoSlice
       # Erida end
       - FoodBakedCookie
       - FoodBakedCookieOatmeal
