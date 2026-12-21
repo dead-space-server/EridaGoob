@@ -23,7 +23,9 @@
     sprite: _Erida/Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockChefvendFilled
-  cost: 680
+  # Erida start
+  cost: 800
+  # Erida end
   category: cargoproduct-category-name-service
   group: market
 
@@ -173,7 +175,9 @@
     sprite: _Erida/Objects/Specific/Service/vending_machine_restock.rsi
     state: base
   product: CrateVendingMachineRestockSeedsFilled
-  cost: 3600
+  # Erida start
+  cost: 4400
+  # Erida end
   category: cargoproduct-category-name-hydroponics
   group: market
 
