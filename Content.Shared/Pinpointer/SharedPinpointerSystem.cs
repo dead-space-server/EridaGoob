@@ -2,7 +2,6 @@
 
 using System.Linq;
 using Content.Shared.Administration.Logs;
-using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -12,7 +11,7 @@ using Content.Shared.Whitelist;
 
 namespace Content.Shared.Pinpointer;
 
-public abstract class SharedPinpointerSystem : EntitySystem
+public abstract partial class SharedPinpointerSystem : EntitySystem // Erida edit
 {
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private readonly EmagSystem _emag = default!;
@@ -40,22 +39,7 @@ public abstract class SharedPinpointerSystem : EntitySystem
 
         // Goob edit start: retargeting has a whitelist
         args.Handled = true;
-
-        if (Whitelist.IsWhitelistFail(component.RetargetingWhitelist, target) ||
-            Whitelist.IsWhitelistFail(component.RetargetingBlacklist, target))
-        {
-            return;
-        }
-
-        // TODO add doafter once the freeze is lifted
-        // ignore can target multiple, because too hard to support
-        component.Targets.Clear();
-        component.Targets.Add(target);
-        _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(args.User):player} set target of {ToPrettyString(uid):pinpointer} to {ToPrettyString(target):target}");
-        if (component.UpdateTargetName)
-            component.TargetName = Identity.Name(target, EntityManager);
-
-        _popup.PopupPredicted(Loc.GetString("pinpointer-link-success"), uid, args.User);
+        TryRetarget((uid, component), args.User, target); // Erida edit
         // Goob edit end
     }
 

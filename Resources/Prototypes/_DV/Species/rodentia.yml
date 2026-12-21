@@ -64,11 +64,11 @@
       defaultMarkings: [ RodentiaTailDefault ]
     HeadTop:
       points: 10
-      required: false
-    HeadSide:
-      points: 10
       required: true
       defaultMarkings: [ RodentiaHeadTopEarDefault ]
+    HeadSide:
+      points: 10
+      required: false
     Chest:
       points: 100
       required: false

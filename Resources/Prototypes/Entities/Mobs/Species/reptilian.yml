@@ -101,6 +101,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -112,6 +119,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     # WWDP-Edit-End
   - type: Consciousness # Idk they are kinda more resistant to pain
     threshold: 105
@@ -152,6 +166,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -163,6 +184,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     # WWDP-Edit-End
 
 #Weh

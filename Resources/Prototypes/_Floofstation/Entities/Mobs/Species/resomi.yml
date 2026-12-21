@@ -107,6 +107,13 @@
           32:
             sprite: _Floofstation/Mobs/Species/Resomi/displacement.rsi
             state: feet
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Resomi/displacement.rsi
+            state: socks
+      # Erida end
       neck:
         sizeMaps:
           32:
@@ -168,6 +175,13 @@
           32:
             sprite: _Floofstation/Mobs/Species/Resomi/displacement.rsi
             state: feet
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Resomi/displacement.rsi
+            state: socks
+      # Erida end
       neck:
         sizeMaps:
           32:
@@ -236,6 +250,7 @@
     - 7,0,7,1
   - type: Sprite # goob - in game visuals
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Erida edit
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -260,10 +275,12 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # Erida edit
     - map: [ "belt" ] #Goobedit - Belts over outerwear
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # Erida edit
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -335,6 +352,13 @@
           32:
             sprite: _Floofstation/Mobs/Species/Resomi/displacement.rsi
             state: feet
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Resomi/displacement.rsi
+            state: socks
+      # Erida end
       neck:
         sizeMaps:
           32:
@@ -362,6 +386,7 @@
             state: belt
   - type: Sprite # goob - makes character setup look consistent with in-game visuals
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Erida edit
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -392,10 +417,12 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # Erida edit
     - map: [ "belt" ] #Goobedit - Belts over outerwear
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # Erida edit
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]

@@ -38,7 +38,7 @@
     CorporatePermaKillRandomPersonObjective: 0.3 # Goobstation specific straight up kill someone with no maroons
     CorporatePermaKillRandomTraitorObjective: 0.8 # Goobstation Specific target traitor
     CorporateKillRandomHeadObjective: 0.8
-    CorporateHijackShuttleObjective: 0.1 # Basically their DAGD (Goodluck rolling it lmao)
+    # CorporateHijackShuttleObjective: 0.1 # Basically their DAGD (Goodluck rolling it lmao) # Erida edit - remove hijack objective
 
 - type: weightedRandom
   id: CorporateObjectiveGroupState

@@ -50,6 +50,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -122,6 +127,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -203,6 +213,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -285,6 +300,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -367,6 +387,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -450,6 +475,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -531,6 +561,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -616,6 +651,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate
@@ -698,6 +738,11 @@
   - type: ContainerContainer
     containers:
       mod-part-stored: !type:ContainerSlot
+  # Erida start
+  - type: SlotBlock
+    blockList: [ UNDERPOCKET, UNDERWEART, UNDERWEARB, LEGS, INNERCLOTHING ]
+    hideList: [ IDCARD, POCKET ]
+  # Erida end
   - type: ModPart
     sealUpPopup: modsuit-part-seal-up-chestplate
     sealDownPopup: modsuit-part-seal-down-chestplate

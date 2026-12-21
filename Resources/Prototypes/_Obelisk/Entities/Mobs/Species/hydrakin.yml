@@ -98,6 +98,13 @@
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Hydrakin/displacement.rsi
+            state: socks
+      # Erida end
       head:
         sizeMaps:
           32:
@@ -148,6 +155,13 @@
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Hydrakin/displacement.rsi
+            state: socks
+      # Erida end
       head:
         sizeMaps:
           32:

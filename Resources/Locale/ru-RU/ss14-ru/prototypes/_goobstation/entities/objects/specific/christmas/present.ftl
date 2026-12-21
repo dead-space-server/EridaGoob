@@ -1,0 +1,10 @@
+ent-SpawnerChristmasPresent100 = спавнер новогоднего подарка
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnerChristmasPresent50 = спавнер новогоднего подарка
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnerChristmasPresent33 = спавнер новогоднего подарка
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnerChristmasPresent20 = спавнер новогоднего подарка
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnerChristmasPresent10 = спавнер новогоднего подарка
+    .desc = { ent-MarkerBase.desc }

@@ -35,6 +35,7 @@
     noRot: true
     drawdepth: Mobs
     layers:
+      - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Erida edit
       - map: [ "enum.HumanoidVisualLayers.Chest" ]
       - map: [ "enum.HumanoidVisualLayers.Groin" ]
       - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -73,10 +74,12 @@
       - map: [ "shoes" ]
       - map: [ "ears" ]
       - map: [ "outerClothing" ]
+      - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # Erida edit
       - map: [ "belt" ] # Goob
       - map: [ "eyes" ]
       - map: [ "neck" ]
       - map: [ "back" ]
+      - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # Erida edit
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "maskalt" ] # Goob - alt mask gooblayer below hair
       - map: [ "enum.HumanoidVisualLayers.Hair" ]
@@ -129,6 +132,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -140,6 +150,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     # Goob-Feroxi-Resprite-End
 
 - type: entity
@@ -159,6 +176,7 @@
     noRot: true
     drawdepth: Mobs
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ] # Erida edit
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -197,10 +215,12 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # Erida edit
     - map: [ "belt" ] # Goob
     - map: [ "eyes" ]
     - map: [ "neck" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ] # Erida edit
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "maskalt" ] # Goob - alt mask gooblayer below hair
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
@@ -228,6 +248,13 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -239,4 +266,11 @@
           32:
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
+      # Erida start
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
+      # Erida end
     # Goob-Feroxi-Resprite-End

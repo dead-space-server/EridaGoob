@@ -2687,3 +2687,63 @@ Entries:
   media:
     - >-
       https://github.com/user-attachments/assets/6ad5fd88-499c-4d49-a300-03c04ed6031c
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: Апстрим
+  id: 195
+  time: '2026-12-19T20:17:10.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/140
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Goob up3
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: 'Цель пинпоинтера теперь можно назначить через пкм меню '
+    - type: Fix
+      message: Дисплейсмент носков
+    - type: Fix
+      message: Анимация хвоста "Короткий хвост (двухцветный)"
+    - type: Fix
+      message: Отсутствие боковых спрайтов у некоторых хвостов
+    - type: Fix
+      message: Исправлен спавн жидкостей губ сборки в кувшинах
+    - type: Fix
+      message: Модсьюты вновь закрывают одежду под ними
+    - type: Fix
+      message: Исправлены баги интеркомов
+    - type: Fix
+      message: Мусорка больше не вызывает рассинхрон инвентаря
+  id: 196
+  time: '2026-12-20T00:55:50.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/141
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Fixes
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: >-
+        Добавлена праздничная обёртка с возможностью упаковать небольшой предмет
+        в подарок 
+    - type: Add
+      message: 'Праздничная обёртка в изучения РНД и тематические автоматы '
+  id: 197
+  time: '2026-12-20T01:11:26.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/142
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Add] Gift wrap'
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Дрон смотрителя больше не проходит под заболтироваными шлюзами
+    - type: Fix
+      message: Трейт на связки вновь добавляет эмоуты своей расы
+    - type: Fix
+      message: Исправлены спрайты бутылки ирп
+    - type: Tweak
+      message: 'Откат изменений губов над инженерными очками до защиты от сварки '
+  id: 198
+  time: '2026-12-21T00:09:39.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/143
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Minor fixes

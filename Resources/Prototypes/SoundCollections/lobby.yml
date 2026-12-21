@@ -3,6 +3,7 @@
 - type: soundCollection
   id: LobbyMusic
   files:
+    # Erida start
     - /Audio/Lobby/thunderdome.ogg
     - /Audio/Lobby/absconditus.ogg
     - /Audio/Lobby/space_asshole.ogg
@@ -17,7 +18,6 @@
     - /Audio/Lobby/lasers_rip_apart_the_bulkhead.ogg
     - /Audio/Lobby/every_light_is_blinking_at_once.ogg
     - /Audio/Lobby/atomicamnesiammx.ogg
-    # Goobstation - Custom lobby music
     - /Audio/Lobby/skubstep.ogg
     - /Audio/Lobby/sneedsfeedandseed.ogg
     - /Audio/Lobby/clownalwayswins.ogg
@@ -33,3 +33,11 @@
     - /Audio/Lobby/the_future_soon.ogg
     - /Audio/Lobby/horn.ogg
     - /Audio/Lobby/CHUDSHIFT.ogg
+    # Erida end
+    # Goobmas
+    - /Audio/_Goobstation/Lobby/jingle_smells.ogg
+    - /Audio/_Goobstation/Lobby/secway_bells.ogg
+    - /Audio/_Goobstation/Lobby/rocking_around.ogg
+    - /Audio/_Goobstation/Lobby/robot_holiday.ogg
+    - /Audio/_Goobstation/Lobby/miniscule_christmas.ogg
+    - /Audio/_Goobstation/Lobby/are_they_clueless_about_christmas.ogg

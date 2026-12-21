@@ -266,7 +266,6 @@
   # Erida start
   - type: ExamineNotice
   - type: TemporaryStatus
-  - type: ESViewcone
   # Erida end
 
 - type: entity
@@ -417,6 +416,7 @@
     - map: [ "eyes" ]
     - map: [ "id" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ] # Erida edit
     - map: [ "belt" ] #Goobedit - Belts over outerwear
     - map: [ "back" ]
     - map: [ "enum.HumanoidVisualLayers.TailOversuit" ]
