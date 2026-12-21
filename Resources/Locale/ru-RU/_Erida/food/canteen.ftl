@@ -3,6 +3,11 @@ ent-FoodBuckwheatPorridge = гречневая каша
 
 recipe-canteen-buckwheat-porridge = Рецепт «{ ent-FoodBuckwheatPorridge }»
 
+ent-FoodLastSmokeBreak = Последний перекур
+    .desc = В пшеничной каше рядом с окурком лежит крыса. Видать, у неё тоже смена не задалась.
+
+recipe-canteen-last-smoke-break = Рецепт «{ ent-FoodLastSmokeBreak }»
+
 ent-FoodNoodlesNavy = макароны по-флотски
     .desc = Внутрь рожков набились кусочки обжаренного мяса и лука.
 
@@ -192,6 +197,11 @@ ent-FoodRicePilaf = плов
     .desc = Среди золотистого риса видны поджаренные кусочки мяса и тонкая соломка моркови. В центре целая головка чеснока.
 
 recipe-canteen-rice-pilaf = Рецепт «{ ent-FoodRicePilaf }»
+
+ent-FoodRiceTraditionalPilaf = традиционный плов
+    .desc = Рассыпчатый золотистый рис с крупными кусочками мяса, морковью и обжаренным луком.
+
+recipe-canteen-rice-traditional-pilaf = Рецепт «{ ent-FoodRiceTraditionalPilaf }»
 
 ent-FoodMealMushroomJulienne = грибной жюльен
     .desc = Под румяной сырной корочкой прячутся тонкие ломтики грибов и лук в густых сливках.

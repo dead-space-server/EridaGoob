@@ -1,5 +1,7 @@
 recipe-canteen-buckwheat-porridge = buckwheat porridge recipe
 
+recipe-canteen-last-smoke-break = Last Smoke Break recipe
+
 recipe-canteen-noodles-navy = navy-style macaroni recipe
 
 recipe-canteen-meal-mash-sausages = mashed potatoes with sausages recipe
@@ -81,6 +83,8 @@ recipe-canteen-soup-rassolnik = rassolnik with rice recipe
 recipe-canteen-meal-beef-stroganoff = beef Stroganoff recipe
 
 recipe-canteen-rice-pilaf = pilaf recipe
+
+recipe-canteen-rice-traditional-pilaf = traditional pilaf recipe
 
 recipe-canteen-meal-mushroom-julienne = mushroom julienne recipe
 

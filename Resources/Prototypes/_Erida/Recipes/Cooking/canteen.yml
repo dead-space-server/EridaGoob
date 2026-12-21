@@ -14,6 +14,20 @@
     FoodButterSlice: 1
 
 - type: microwaveMealRecipe
+  id: RecipeLastSmokeBreak
+  name: recipe-canteen-last-smoke-break
+  result: FoodLastSmokeBreak
+  time: 15
+  group: Savory
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WheatBushel: 1
+    FoodMeatRat: 1
+    Cigarette: 1 # A regular cigarette keeps its prototype when smoked.
+
+- type: microwaveMealRecipe
   id: RecipeNoodlesNavy
   name: recipe-canteen-noodles-navy
   result: FoodNoodlesNavy
@@ -409,6 +423,22 @@
     FoodCarrot: 1
     FoodOnionSlice: 1
     FoodGarlic: 1
+
+- type: microwaveMealRecipe
+  id: RecipeRiceTraditionalPilaf
+  name: recipe-canteen-rice-traditional-pilaf
+  result: FoodRiceTraditionalPilaf
+  time: 20
+  group: Savory
+  reagents:
+    Rice: 15
+    Water: 10
+    OilOlive: 5
+  solids:
+    FoodBowlBig: 1
+    FoodMeat: 1
+    FoodCarrot: 1
+    FoodOnionSlice: 1
 
 - type: microwaveMealRecipe
   id: RecipeMealMushroomJulienne

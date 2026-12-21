@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Created by BerBer0s for Erida",
+  "copyright": "Created by BerBer0s for Erida. low-budget-porridge and traditional-pilaf by helix_croop.",
   "size": {
     "x": 32,
     "y": 32
@@ -9,6 +9,9 @@
   "states": [
     {
       "name": "buckwheat"
+    },
+    {
+      "name": "low-budget-porridge"
     },
     {
       "name": "navy-pasta"
@@ -75,6 +78,9 @@
     },
     {
       "name": "pilaf"
+    },
+    {
+      "name": "traditional-pilaf"
     },
     {
       "name": "mushroom-julienne"
