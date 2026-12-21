@@ -2732,3 +2732,18 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/142
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Add] Gift wrap'
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Дрон смотрителя больше не проходит под заболтироваными шлюзами
+    - type: Fix
+      message: Трейт на связки вновь добавляет эмоуты своей расы
+    - type: Fix
+      message: Исправлены спрайты бутылки ирп
+    - type: Tweak
+      message: 'Откат изменений губов над инженерными очками до защиты от сварки '
+  id: 198
+  time: '2026-12-21T00:09:39.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/143
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Minor fixes
