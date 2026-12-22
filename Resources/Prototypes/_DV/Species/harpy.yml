@@ -30,6 +30,7 @@
     HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
     Tail: MobHumanoidAnyMarking
+    Wings: MobHumanoidAnyMarking # Erida edit
     Eyes: MobHumanoidEyes
     LArm: MobHarpyLArm
     RArm: MobHarpyRArm
@@ -82,7 +83,7 @@
     RightArm:
       points: 10
       required: false
-      defaultMarkings: [ HarpyWingDefaultHuescale ]
+      # defaultMarkings: [ HarpyWingDefaultHuescale ] # Erida edit
     RightHand:
       points: 10
       required: false
@@ -92,6 +93,12 @@
     LeftHand:
       points: 10
       required: false
+    # Erida start
+    Wings:
+      points: 10
+      required: true
+      defaultMarkings: [ HarpyWingDefaultHuescale ]
+    # Erida end
 
 - type: humanoidBaseSprite
   id: MobHarpyHead
