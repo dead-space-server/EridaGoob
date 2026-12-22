@@ -15,7 +15,19 @@
   id: BaseSignDirectional
   abstract: true
   components:
+    # Erida start
+    - type: PointLight
+      radius: 1.4
+      energy: 7
+      castShadows: false
+      color: "#ff8227"
+    - type: MeleeSound
+      soundGroups:
+        Brute:
+          collection: GlassSmash
+    # Erida end
     - type: Sprite
+      sprite: _Trauma/Structures/Wallmounts/signs.rsi # Erida edit
       snapCardinals: false
 
 - type: entity
@@ -25,7 +37,12 @@
   description: A direction sign, pointing out which way the Atmospherics department is.
   components:
   - type: Sprite
-    state: direction_atmos
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_atmos
+      shader: unshaded
+    # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -34,7 +51,14 @@
   description: A direction sign, pointing out which way the bar is.
   components:
   - type: Sprite
-    state: direction_bar
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_bar
+      shader: unshaded
+  - type: PointLight
+    color: "#27ff44"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -43,7 +67,14 @@
   description: A direction sign, pointing out which way the Bridge is.
   components:
   - type: Sprite
-    state: direction_bridge
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_bridge
+      shader: unshaded
+  - type: PointLight
+    color: "#273dff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -52,7 +83,14 @@
   description: A direction sign, pointing out which way the Brig is.
   components:
   - type: Sprite
-    state: direction_brig
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_brig
+      shader: unshaded
+  - type: PointLight
+    color: "#ff2727"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -61,7 +99,14 @@
   description: A direction sign, pointing out which way the Chapel is.
   components:
   - type: Sprite
-    state: direction_chapel
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_chapel
+      shader: unshaded
+  - type: PointLight
+    color: "#ffa127"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -70,7 +115,14 @@
   description: A direction sign, pointing out which way the chemistry lab is.
   components:
   - type: Sprite
-    state: direction_chemistry
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_chemistry
+      shader: unshaded
+  - type: PointLight
+    color: "#ffa927"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -79,7 +131,14 @@
   description: A direction sign, pointing out the way to cryogenics.
   components:
   - type: Sprite
-    state: direction_cryo
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_cryo
+      shader: unshaded
+  - type: PointLight
+    color: "#1ddb36"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -88,7 +147,14 @@
   description: A direction sign, pointing out which way the Dorms are.
   components:
   - type: Sprite
-    state: direction_dorms
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_dorms
+      shader: unshaded
+  - type: PointLight
+    color: "#1ddb36"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -97,7 +163,14 @@
   description: A direction sign, pointing out which way the Engineering department is.
   components:
   - type: Sprite
-    state: direction_eng
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_eng
+      shader: unshaded
+  - type: PointLight
+    color: "#ff8227"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -106,15 +179,14 @@
   description: A direction sign, pointing out which way evac is.
   components:
   - type: Sprite
+    # Erida start
     layers:
+    - state: direction_frame
     - state: direction_evac
-    - state: direction_evac_glow
       shader: unshaded
-    - state: direction_evac_glow
-      shader: shaded
-      #This is a neat trick I found to sort of "hack" an emissive map into ss14. Basically, the direction_evac_glow texture has an alpha channel.
-      #Alpha doesn't work for unshaded, but for *shaded* it does, and by putting a shaded texture infront of the unshaded, we can dim the unshaded texture, effectively allowing brightness control.
-      #I am re-using this from my high-vis vest PR, where I go further into detail, https://github.com/space-wizards/space-station-14/pull/37869
+  - type: PointLight
+    color: "#27ffd0"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -123,7 +195,14 @@
   description: A direction sign, pointing out which way the examination room(s) are.
   components:
   - type: Sprite
-    state: direction_exam
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_exam
+      shader: unshaded
+  - type: PointLight
+    color: "#27f8ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -132,7 +211,14 @@
   description: A direction sign, pointing out which way the kitchen is.
   components:
   - type: Sprite
-    state: direction_food
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_food
+      shader: unshaded
+  - type: PointLight
+    color: "#27ff44"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -141,7 +227,14 @@
   description: A direction sign, pointing out which way the gravity generator is.
   components:
   - type: Sprite
-    state: direction_gravity
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_gravity
+      shader: unshaded
+  - type: PointLight
+    color: "#ff8227"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -150,7 +243,14 @@
   description: A direction sign, pointing out which way Head of Personnel's office is.
   components:
   - type: Sprite
-    state: direction_hop
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_hop
+      shader: unshaded
+  - type: PointLight
+    color: "#273dff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -159,7 +259,14 @@
   description: A direction sign, pointing out which way hydroponics is.
   components:
   - type: Sprite
-    state: direction_hydro
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_hydro
+      shader: unshaded
+  - type: PointLight
+    color: "#27ff44"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -168,7 +275,14 @@
   description: A direction sign, pointing out which way the ICU is.
   components:
   - type: Sprite
-    state: direction_icu
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_icu
+      shader: unshaded
+  - type: PointLight
+    color: "#27f8ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -177,7 +291,14 @@
   description: A direction sign, pointing out which way the janitor's closet is.
   components:
   - type: Sprite
-    state: direction_janitor
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_janitor
+      shader: unshaded
+  - type: PointLight
+    color: "#bb27ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -186,7 +307,14 @@
   description: A direction sign, pointing out which way the library is.
   components:
   - type: Sprite
-    state: direction_library
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_library
+      shader: unshaded
+  - type: PointLight
+    color: "#bb27ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -195,7 +323,14 @@
   description: A direction sign, pointing out which way the Medical department is.
   components:
   - type: Sprite
-    state: direction_med
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_med
+      shader: unshaded
+  - type: PointLight
+    color: "#27f8ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -204,7 +339,14 @@
   description: A direction sign, pointing out which way the Salvage department is.
   components:
   - type: Sprite
-    state: direction_salvage
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_salvage
+      shader: unshaded
+  - type: PointLight
+    color: "#ff7627"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -213,7 +355,14 @@
   description: A direction sign, pointing out which way the Science department is.
   components:
   - type: Sprite
-    state: direction_sci
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_sci
+      shader: unshaded
+  - type: PointLight
+    color: "#bb27ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -222,7 +371,14 @@
   description: A direction sign, pointing out which way Security is.
   components:
   - type: Sprite
-    state: direction_sec
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_sec
+      shader: unshaded
+  - type: PointLight
+    color: "#ff2727"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -231,7 +387,14 @@
   description: A direction sign, pointing out which way solars are.
   components:
   - type: Sprite
-    state: direction_solar
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_solar
+      shader: unshaded
+  - type: PointLight
+    color: "#ff8227"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -240,7 +403,14 @@
   description: A direction sign, pointing to some supplies.
   components:
   - type: Sprite
-    state: direction_supply
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_supply
+      shader: unshaded
+  - type: PointLight
+    color: "#ff7627"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -249,7 +419,14 @@
   description: A direction sign, pointing to the way to a washroom.
   components:
   - type: Sprite
-    state: direction_wash
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_wash
+      shader: unshaded
+  - type: PointLight
+    color: "#27f8ff"
+  # Erida end
 
 - type: entity
   parent: BaseSignDirectional
@@ -258,7 +435,14 @@
   description: A direction sign, pointing out the way to an escape pod dock.
   components:
   - type: Sprite
-    state: direction_pods
+    # Erida start
+    layers:
+    - state: direction_frame
+    - state: direction_pods
+      shader: unshaded
+  - type: PointLight
+    color: "#27ffd0"
+  # Erida end
 
 # Regular Signs
 
