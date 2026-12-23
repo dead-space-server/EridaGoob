@@ -39,6 +39,11 @@ public sealed class TTSManager
     private ISawmill _sawmill = default!;
     private readonly Dictionary<string, byte[]> _cache = new();
     private readonly List<string> _cacheKeysSeq = new();
+    // Erida start
+    private readonly object _cacheLock = new();
+    private readonly Dictionary<string, Task<byte[]?>> _inFlight = [];
+    private int _cacheGeneration;
+    // Erida end
     private int _maxCachedCount = 200;
     private string _apiUrl = string.Empty;
     private string _apiToken = string.Empty;
@@ -60,18 +65,83 @@ public sealed class TTSManager
     /// </summary>
     /// <param name="speaker">Identifier of speaker</param>
     /// <param name="text">SSML formatted text</param>
+    /// <param name="useCache">Whether to read and store the result in the shared cache</param>
     /// <returns>OGG audio bytes or null if failed</returns>
-    public async Task<byte[]?> ConvertTextToSpeech(string speaker, string text)
+    public async Task<byte[]?> ConvertTextToSpeech(string speaker, string text, bool useCache = true) // Erida edit
     {
         WantedCount.Inc();
+        // Erida start
+        if (!useCache)
+            return await RequestAudioAsync(speaker, text);
+
         var cacheKey = GenerateCacheKey(speaker, text);
-        if (_cache.TryGetValue(cacheKey, out var data))
+        TaskCompletionSource<byte[]?>? tcs = null;
+        Task<byte[]?>? existingTask = null;
+        int generation;
+
+        lock (_cacheLock)
         {
-            ReusedCount.Inc();
-            _sawmill.Verbose($"Use cached sound for '{text}' speech by '{speaker}' speaker");
-            return data;
+            if (_cache.TryGetValue(cacheKey, out var data))
+            {
+                ReusedCount.Inc();
+                _sawmill.Verbose($"Use cached sound for '{text}' speech by '{speaker}' speaker");
+                return data;
+            }
+
+            if (_inFlight.TryGetValue(cacheKey, out existingTask))
+            {
+                ReusedCount.Inc();
+            }
+            else
+            {
+                tcs = new TaskCompletionSource<byte[]?>(TaskCreationOptions.RunContinuationsAsynchronously);
+                _inFlight[cacheKey] = tcs.Task;
+            }
+
+            generation = _cacheGeneration;
         }
 
+        if (existingTask != null)
+            return await existingTask;
+
+        byte[]? soundData = null;
+        try
+        {
+            soundData = await RequestAudioAsync(speaker, text);
+            if (soundData != null)
+            {
+                lock (_cacheLock)
+                {
+                    if (generation == _cacheGeneration && _cache.TryAdd(cacheKey, soundData))
+                    {
+                        _cacheKeysSeq.Add(cacheKey);
+                        while (_cache.Count > _maxCachedCount && _cacheKeysSeq.Count > 0)
+                        {
+                            var firstKey = _cacheKeysSeq[0];
+                            _cache.Remove(firstKey);
+                            _cacheKeysSeq.RemoveAt(0);
+                        }
+                    }
+                }
+            }
+
+            return soundData;
+        }
+        finally
+        {
+            lock (_cacheLock)
+            {
+                if (generation == _cacheGeneration)
+                    _inFlight.Remove(cacheKey);
+            }
+
+            tcs!.TrySetResult(soundData);
+        }
+    }
+
+    private async Task<byte[]?> RequestAudioAsync(string speaker, string text)
+    {
+        // Erida end
         _sawmill.Verbose($"Generate new audio for '{text}' speech by '{speaker}' speaker");
 
         var body = new GenerateVoiceRequest
@@ -85,8 +155,8 @@ public sealed class TTSManager
         try
         {
             var timeout = _cfg.GetCVar(CCVars.TTSApiTimeout);
-            var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout));
-            var response = await _httpClient.PostAsJsonAsync(_apiUrl, body, cts.Token);
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)); // Erida edit
+            using var response = await _httpClient.PostAsJsonAsync(_apiUrl, body, cts.Token); // Erida edit
             if (!response.IsSuccessStatusCode)
             {
                 if (response.StatusCode == HttpStatusCode.TooManyRequests)
@@ -115,15 +185,6 @@ public sealed class TTSManager
 
             var soundData = Convert.FromBase64String(firstResult.Audio);
 
-            _cache.Add(cacheKey, soundData);
-            _cacheKeysSeq.Add(cacheKey);
-            if (_cache.Count > _maxCachedCount)
-            {
-                var firstKey = _cacheKeysSeq.First();
-                _cache.Remove(firstKey);
-                _cacheKeysSeq.Remove(firstKey);
-            }
-
             _sawmill.Debug($"Generated new audio for '{text}' speech by '{speaker}' speaker ({soundData.Length} bytes)");
             RequestTimings.WithLabels("Success").Observe((DateTime.UtcNow - reqTime).TotalSeconds);
 
@@ -145,8 +206,15 @@ public sealed class TTSManager
 
     public void ResetCache()
     {
-        _cache.Clear();
-        _cacheKeysSeq.Clear();
+        // Erida start
+        lock (_cacheLock)
+        {
+            _cacheGeneration++;
+            _cache.Clear();
+            _cacheKeysSeq.Clear();
+            _inFlight.Clear();
+        }
+        // Erida end
     }
 
     private string GenerateCacheKey(string speaker, string text)
@@ -181,7 +249,7 @@ public sealed class TTSManager
         public bool PutAccent { get; private set; } = true;
 
         [JsonPropertyName("put_yo")]
-        public bool PutYo { get; private set; } = false;
+        public bool PutYo { get; private set; } = true; // Erida edit
 
         [JsonPropertyName("sample_rate")]
         public int SampleRate { get; private set; } = 24000;

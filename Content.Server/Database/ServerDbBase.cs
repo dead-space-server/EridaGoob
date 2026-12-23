@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared._Erida.Humanoid.Markings;
+using Content.Shared._Erida.TTS;
 using Content.Shared._RMC14.LinkAccount;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
@@ -319,7 +320,15 @@ namespace Content.Server.Database
                 traits.ToHashSet(),
                 loadouts,
                 barkVoice // Goob Station - Barks
-            ) { JobAlternateTitles = ParseJobAltTitles(profile), CDCharacterRecords = ParseCharacterRecords(profile) }; // Erida edit
+            )
+            // Erida start
+            {
+                JobAlternateTitles = ParseJobAltTitles(profile),
+                CDCharacterRecords = ParseCharacterRecords(profile),
+                TTSRate = TTSSsmlPresets.ClampRate((TTSRatePreset) profile.TTSRate),
+                TTSPitch = TTSSsmlPresets.ClampPitch((TTSPitchPreset) profile.TTSPitch),
+            };
+            // Erida end
         }
 
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -354,6 +363,8 @@ namespace Content.Server.Database
             profile.Width = humanoid.Width; // Goobstation: port EE height/width sliders
             profile.CustomSpecies = humanoid.CustomSpecies; // Erida edit
             // Erida start
+            profile.TTSRate = (byte) TTSSsmlPresets.ClampRate(humanoid.TTSRate);
+            profile.TTSPitch = (byte) TTSSsmlPresets.ClampPitch(humanoid.TTSPitch);
             profile.JobAlternateTitles = SerializeJobAltTitles(humanoid);
             profile.CharacterRecords = SerializeCharacterRecords(humanoid);
             // Erida end

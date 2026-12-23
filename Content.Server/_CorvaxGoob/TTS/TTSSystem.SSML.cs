@@ -1,23 +1,22 @@
+using Content.Shared._Erida.TTS;
+
 namespace Content.Server._CorvaxGoob.TTS;
 
 // ReSharper disable once InconsistentNaming
 public sealed partial class TTSSystem
 {
-    private string ToSsmlText(string text, SoundTraits traits = SoundTraits.None)
+    // Erida start
+    private string ToSsmlText(
+        string text,
+        TTSRatePreset rate = TTSSsmlPresets.DefaultRate,
+        TTSPitchPreset pitch = TTSSsmlPresets.DefaultPitch)
     {
-        var result = text;
-        if (traits.HasFlag(SoundTraits.RateFast))
-            result = $"<prosody rate=\"fast\">{result}</prosody>";
-        if (traits.HasFlag(SoundTraits.PitchVerylow))
-            result = $"<prosody pitch=\"x-low\">{result}</prosody>";
-        return $"<speak>{result}</speak>";
-    }
+        var rateAttr = TTSSsmlPresets.ToSsmlValue(rate);
+        if (pitch == TTSPitchPreset.Medium)
+            return $"<speak><prosody rate=\"{rateAttr}\">{text}</prosody></speak>";
 
-    [Flags]
-    private enum SoundTraits : ushort
-    {
-        None = 0,
-        RateFast = 1 << 0,
-        PitchVerylow = 1 << 1,
+        var pitchAttr = TTSSsmlPresets.ToSsmlValue(pitch);
+        return $"<speak><prosody rate=\"{rateAttr}\" pitch=\"{pitchAttr}\">{text}</prosody></speak>";
     }
+    // Erida end
 }

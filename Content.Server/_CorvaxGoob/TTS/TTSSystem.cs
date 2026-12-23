@@ -3,6 +3,7 @@ using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
 using Content.Server.Communications;
 using Content.Shared._CorvaxGoob.TTS;
+using Content.Shared._Erida.TTS;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -77,12 +78,30 @@ public sealed partial class TTSSystem : EntitySystem
         if (HandleRateLimit(args.SenderSession) != RateLimitStatus.Allowed)
             return;
 
-        var previewText = _rng.Pick(_sampleText);
-        var soundData = await GenerateTTS(previewText, protoVoice.Speaker);
+        // Erida start
+        string previewText;
+        var useCache = true;
+        if (!string.IsNullOrWhiteSpace(ev.Text))
+        {
+            var trimmed = ev.Text.Trim();
+            previewText = trimmed.Length > MaxMessageChars
+                ? trimmed[..MaxMessageChars]
+                : trimmed;
+            useCache = false;
+        }
+        else
+        {
+            previewText = _rng.Pick(_sampleText);
+        }
+
+        var rate = TTSSsmlPresets.ClampRate(ev.Rate);
+        var pitch = TTSSsmlPresets.ClampPitch(ev.Pitch);
+        var soundData = await GenerateTTS(previewText, protoVoice.Speaker, useCache: useCache, rate: rate, pitch: pitch);
+        // Erida end
         if (soundData is null)
             return;
 
-        RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession));
+        RaiseNetworkEvent(new PlayTTSEvent(soundData, previewRequestId: ev.RequestId), Filter.SinglePlayer(args.SenderSession)); // Erida edit
     }
 
     private async void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
@@ -109,84 +128,175 @@ public sealed partial class TTSSystem : EntitySystem
 
         var obfuscatedMessage = _lang.ObfuscateSpeech(args.Message, args.Language);
 
+        // Erida start
+        // A disguised voice must not keep the wearer's prosody, otherwise the speaker stays recognizable.
+        var disguised = voiceId != component.VoicePrototypeId;
+        var rate = disguised ? TTSSsmlPresets.DefaultRate : component.Rate;
+        var ssmlPitch = disguised ? TTSSsmlPresets.DefaultPitch : component.SsmlPitch;
+
         if (args.IsWhisper)
-            HandleWhisper(uid, args.Message, obfuscatedMessage, args.Language, protoVoice.Speaker, component.Pitch);
+            HandleWhisper(uid, args.Message, obfuscatedMessage, args.Language, protoVoice.Speaker, component.Pitch, rate, ssmlPitch);
         else
-            HandleSay(uid, args.Message, obfuscatedMessage, args.Language, protoVoice.Speaker, component.Pitch);
+            HandleSay(uid, args.Message, obfuscatedMessage, args.Language, protoVoice.Speaker, component.Pitch, rate, ssmlPitch);
+        // Erida end
     }
 
-    private async void HandleSay(EntityUid uid, string message, string obfMessage, LanguagePrototype language, string speaker, float? pitch = null)
+    private async void HandleSay(
+        EntityUid uid,
+        string message,
+        string obfMessage,
+        LanguagePrototype language,
+        string speaker,
+        float? pitch = null,
+        TTSRatePreset rate = TTSSsmlPresets.DefaultRate,
+        TTSPitchPreset ssmlPitch = TTSSsmlPresets.DefaultPitch) // Erida edit
     {
-        var originalSoundData = await GenerateTTS(message, speaker);
-        var obfuscatedSoundData = await GenerateTTS(obfMessage, speaker);
+        // Erida start
+        var needOriginal = false;
+        var needObfuscated = false;
 
         foreach (var pvsSession in Filter.Pvs(uid).Recipients)
         {
-            if (!pvsSession.AttachedEntity.HasValue)
+            if (pvsSession.AttachedEntity is not { } attached || TerminatingOrDeleted(attached))
                 continue;
 
-            if (obfuscatedSoundData is not null)
-                if (HasComp<LanguageKnowledgeComponent>(pvsSession.AttachedEntity.Value))
-                    if (!_lang.CanUnderstand(pvsSession.AttachedEntity.Value, language))
-                    {
-                        RaiseNetworkEvent(new PlayTTSEvent(obfuscatedSoundData, GetNetEntity(uid), pitch: pitch), pvsSession.AttachedEntity.Value);
-                        continue;
-                    }
-
-            if (originalSoundData is not null)
-                RaiseNetworkEvent(new PlayTTSEvent(originalSoundData, GetNetEntity(uid), pitch: pitch), pvsSession.AttachedEntity.Value);
+            if (HasComp<LanguageKnowledgeComponent>(attached) && !_lang.CanUnderstand(attached, language))
+                needObfuscated = true;
+            else
+                needOriginal = true;
         }
-    }
 
-    private async void HandleWhisper(EntityUid uid, string message, string obfMessage, LanguagePrototype language, string speaker, float? pitch = null)
-    {
-        var fullSoundData = await GenerateTTS(message, speaker, true);
-        var obfSoundData = await GenerateTTS(obfMessage, speaker, true);
-
-        if (obfSoundData is null && fullSoundData is null)
+        if (!needOriginal && !needObfuscated)
             return;
 
-        // TODO: Check obstacles
-        var xformQuery = GetEntityQuery<TransformComponent>();
-        var sourcePos = _xforms.GetWorldPosition(xformQuery.GetComponent(uid), xformQuery);
-        var receptions = Filter.Pvs(uid).Recipients;
-        foreach (var session in receptions)
+        var originalTask = needOriginal ? GenerateTTS(message, speaker, rate: rate, pitch: ssmlPitch) : Task.FromResult<byte[]?>(null);
+        var obfuscatedTask = needObfuscated ? GenerateTTS(obfMessage, speaker, rate: rate, pitch: ssmlPitch) : Task.FromResult<byte[]?>(null);
+
+        var originalSoundData = await originalTask;
+        var obfuscatedSoundData = await obfuscatedTask;
+        if (originalSoundData is null && obfuscatedSoundData is null)
+            return;
+
+        if (TerminatingOrDeleted(uid))
+            return;
+
+        var netUid = GetNetEntity(uid);
+        foreach (var pvsSession in Filter.Pvs(uid).Recipients)
         {
-            if (!session.AttachedEntity.HasValue) continue;
-            var xform = xformQuery.GetComponent(session.AttachedEntity.Value);
+            if (pvsSession.AttachedEntity is not { } attached || TerminatingOrDeleted(attached))
+                continue;
+
+            if (obfuscatedSoundData is not null
+                && HasComp<LanguageKnowledgeComponent>(attached)
+                && !_lang.CanUnderstand(attached, language))
+            {
+                RaiseNetworkEvent(new PlayTTSEvent(obfuscatedSoundData, netUid, pitch: pitch), attached);
+                continue;
+            }
+
+            if (originalSoundData is not null)
+                RaiseNetworkEvent(new PlayTTSEvent(originalSoundData, netUid, pitch: pitch), attached);
+        }
+        // Erida end
+    }
+
+    private async void HandleWhisper(
+        EntityUid uid,
+        string message,
+        string obfMessage,
+        LanguagePrototype language,
+        string speaker,
+        float? pitch = null,
+        TTSRatePreset rate = TTSSsmlPresets.DefaultRate,
+        TTSPitchPreset ssmlPitch = TTSSsmlPresets.DefaultPitch) // Erida edit
+    {
+        // Erida start
+        var xformQuery = GetEntityQuery<TransformComponent>();
+        if (TerminatingOrDeleted(uid) || !xformQuery.TryGetComponent(uid, out var sourceXform))
+            return;
+
+        var sourcePos = _xforms.GetWorldPosition(sourceXform, xformQuery);
+        var needOriginal = false;
+        var needObfuscated = false;
+
+        foreach (var session in Filter.Pvs(uid).Recipients)
+        {
+            if (session.AttachedEntity is not { } attached
+                || TerminatingOrDeleted(attached)
+                || !xformQuery.TryGetComponent(attached, out var xform))
+                continue;
+
             var distance = (sourcePos - _xforms.GetWorldPosition(xform, xformQuery)).Length();
             if (distance > ChatSystem.WhisperClearRange)
                 continue;
 
-            var canUnderstand = _lang.CanUnderstand(session.AttachedEntity.Value, language);
+            if (HasComp<LanguageKnowledgeComponent>(attached) && !_lang.CanUnderstand(attached, language))
+                needObfuscated = true;
+            else
+                needOriginal = true;
+        }
 
-            if (obfSoundData is not null)
-                if (HasComp<LanguageKnowledgeComponent>(session.AttachedEntity.Value))
-                    if (!_lang.CanUnderstand(session.AttachedEntity.Value, language))
-                    {
-                        RaiseNetworkEvent(new PlayTTSEvent(obfSoundData, GetNetEntity(uid), true, pitch: pitch), session);
-                        continue;
-                    }
+        if (!needOriginal && !needObfuscated)
+            return;
+
+        var fullTask = needOriginal ? GenerateTTS(message, speaker, true, rate: rate, pitch: ssmlPitch) : Task.FromResult<byte[]?>(null);
+        var obfTask = needObfuscated ? GenerateTTS(obfMessage, speaker, true, rate: rate, pitch: ssmlPitch) : Task.FromResult<byte[]?>(null);
+
+        var fullSoundData = await fullTask;
+        var obfSoundData = await obfTask;
+        if (obfSoundData is null && fullSoundData is null)
+            return;
+
+        if (TerminatingOrDeleted(uid) || !xformQuery.TryGetComponent(uid, out sourceXform))
+            return;
+
+        sourcePos = _xforms.GetWorldPosition(sourceXform, xformQuery);
+        var netUid = GetNetEntity(uid);
+        foreach (var session in Filter.Pvs(uid).Recipients)
+        {
+            if (session.AttachedEntity is not { } attached
+                || TerminatingOrDeleted(attached)
+                || !xformQuery.TryGetComponent(attached, out var xform))
+                continue;
+
+            var distance = (sourcePos - _xforms.GetWorldPosition(xform, xformQuery)).Length();
+            if (distance > ChatSystem.WhisperClearRange)
+                continue;
+
+            if (obfSoundData is not null
+                && HasComp<LanguageKnowledgeComponent>(attached)
+                && !_lang.CanUnderstand(attached, language))
+            {
+                RaiseNetworkEvent(new PlayTTSEvent(obfSoundData, netUid, true, pitch: pitch), session);
+                continue;
+            }
 
             if (fullSoundData is not null)
-                RaiseNetworkEvent(new PlayTTSEvent(fullSoundData, GetNetEntity(uid), true, pitch: pitch), session);
+                RaiseNetworkEvent(new PlayTTSEvent(fullSoundData, netUid, true, pitch: pitch), session);
         }
+        // Erida end
     }
 
     // ReSharper disable once InconsistentNaming
-    private async Task<byte[]?> GenerateTTS(string text, string speaker, bool isWhisper = false)
+    private async Task<byte[]?> GenerateTTS(
+        string text,
+        string speaker,
+        bool isWhisper = false,
+        bool useCache = true,
+        TTSRatePreset rate = TTSSsmlPresets.DefaultRate,
+        TTSPitchPreset pitch = TTSSsmlPresets.DefaultPitch) // Erida edit
     {
         var textSanitized = Sanitize(text);
         if (textSanitized == "") return null;
         if (char.IsLetter(textSanitized[^1]))
             textSanitized += ".";
 
-        var ssmlTraits = SoundTraits.RateFast;
-        if (isWhisper)
-            ssmlTraits = SoundTraits.PitchVerylow;
-        var textSsml = ToSsmlText(textSanitized, ssmlTraits);
+        // Erida start
+        var effectivePitch = isWhisper ? TTSPitchPreset.XLow : pitch;
+        var textSsml = ToSsmlText(textSanitized, rate, effectivePitch);
 
-        return await _ttsManager.ConvertTextToSpeech(speaker, textSsml);
+        return await _ttsManager.ConvertTextToSpeech(speaker, textSsml, useCache);
+        // Erida end
     }
 
     public void SendTTSAdminAnnouncement(string text, string voice)
