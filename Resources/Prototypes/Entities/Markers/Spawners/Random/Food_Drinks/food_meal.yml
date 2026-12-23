@@ -165,8 +165,6 @@
       - FoodSoupMonkey
       - FoodSoupEyeball
       - FoodSoupElectron
-      # Erida start
-      - FoodLastSmokeBreak
-      # Erida end
+      - FoodLastSmokeBreak # Erida edit
       - FoodNoodlesCopy
     rareChance: 0.05
