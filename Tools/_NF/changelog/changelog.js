@@ -13,6 +13,7 @@ if (!process.env.CHANGELOG_DIR) {
 
 const ChangelogFilePath = `../../../${process.env.CHANGELOG_DIR}`
 const HighlightLabel = "Changelog: Highlight"; // Erida edit
+const ErpLabel = "ERP"; // Erida edit
 const MediaRegex = /!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)|<img[^>]+src=["']([^"']+)["']|(https:\/\/github\.com\/user-attachments\/(?:assets|files)\/[\w\-\/.]+)/gi;
 
 // Regexes
@@ -70,6 +71,7 @@ async function main() {
         title: title,
         ...(media.length && { media }), // Erida edit
         ...((labels || []).some(l => l.name === HighlightLabel) && { highlight: true }), // Erida edit
+        ...((labels || []).some(l => l.name.toLowerCase() === ErpLabel.toLowerCase()) && { erp: true }), // Erida edit
     };
 
     // Erida start

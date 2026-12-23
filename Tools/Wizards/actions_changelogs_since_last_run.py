@@ -244,6 +244,8 @@ def group_changelog_entries_by_pull_request(
         if existing:
             existing["changes"].extend(changes)
             existing["media"] = list(existing.get("media") or []) + list(entry.get("media") or [])
+            existing["highlight"] = bool(existing.get("highlight") or entry.get("highlight"))
+            existing["erp"] = bool(existing.get("erp") or entry.get("erp"))
             continue
 
         grouped[key] = dict(entry, changes=changes)
@@ -540,23 +542,23 @@ def download_media(session: requests.Session, url: str) -> tuple[str, str, bytes
 
 def collect_media(
     session: requests.Session, entries: list[ChangelogEntry]
-) -> tuple[list[tuple], list[str]]:
+) -> tuple[list[tuple], list[tuple[str, ChangelogEntry]]]:
     """
     Downloads PR media for the gallery. Anything over the count or size limit is sent as a link.
     """
     media: list[tuple] = []
-    links: list[str] = []
+    links: list[tuple[str, ChangelogEntry]] = []
     total_size = 0
 
     for entry in entries:
         for url in iter_media_urls(entry):
             if len(media) >= DISCORD_MEDIA_GALLERY_MAX_ITEMS:
-                links.append(url)
+                links.append((url, entry))
                 continue
 
             downloaded = download_media(session, url)
             if not downloaded or total_size + len(downloaded[2]) > MEDIA_MAX_TOTAL_SIZE:
-                links.append(url)
+                links.append((url, entry))
                 continue
 
             ext, mime, data = downloaded
@@ -570,16 +572,20 @@ def collect_media(
 
 # region Sending
 
-def get_webhooks() -> list[tuple[str, str | None]]:
+def get_webhooks() -> list[tuple[str, str, str | None, bool]]:
     """
-    Webhook URL and the optional role pinged in its header. Only the Erida server gets a ping.
+    Webhook name, URL, optional role pinged in its header, and whether ERP entries are included.
+    Only the Erida server gets a ping and ERP entries.
     """
     role_id = os.environ.get("DISCORD_CHANGELOG_ROLE_ERIDA", "").strip()
     webhooks = []
-    for name, role in (("ERIDA", role_id if role_id.isdigit() else None), ("DEADSPACE", None)):
+    for name, role, include_erp in (
+        ("ERIDA", role_id if role_id.isdigit() else None, True),
+        ("DEADSPACE", None, False),
+    ):
         url = os.environ.get(f"DISCORD_WEBHOOK_URL_{name}")
         if url:
-            webhooks.append((url, role))
+            webhooks.append((name, url, role, include_erp))
 
     if not webhooks:
         raise RuntimeError("No Discord webhooks configured!")
@@ -594,16 +600,25 @@ def send_changelog(
     with requests.Session() as session:
         media, media_links = collect_media(session, entries)
 
-    highlights = [e for e in entries if e.get("highlight")]
-    regular = [e for e in entries if not e.get("highlight")]
-    blocks = [
-        *build_highlight_blocks(highlights, media),
-        *build_section_blocks(regular),
-        build_media_block([m for m in media if not m[4].get("highlight")])
-        + build_footer(entries, media_links),
-    ]
+    for webhook_name, webhook_url, role_id, include_erp in get_webhooks():
+        target_entries = entries if include_erp else [e for e in entries if not e.get("erp")]
+        if not target_entries:
+            print(f"No changelog entries for {webhook_name}, skipping")
+            continue
 
-    for webhook_url, role_id in get_webhooks():
+        target_entry_ids = {id(e) for e in target_entries}
+        target_media = [m for m in media if id(m[4]) in target_entry_ids]
+        target_links = [url for url, entry in media_links if id(entry) in target_entry_ids]
+
+        highlights = [e for e in target_entries if e.get("highlight")]
+        regular = [e for e in target_entries if not e.get("highlight")]
+        blocks = [
+            *build_highlight_blocks(highlights, target_media),
+            *build_section_blocks(regular),
+            build_media_block([m for m in target_media if not m[4].get("highlight")])
+            + build_footer(target_entries, target_links),
+        ]
+
         messages = pack_messages(build_header(publish_context, role_id), blocks)
         for index, components in enumerate(messages, start=1):
             body: dict[str, Any] = {
@@ -614,13 +629,13 @@ def send_changelog(
             }
 
             payload = json.dumps(components)
-            attached = [m for m in media if f"attachment://{m[0]}\"" in payload]
+            attached = [m for m in target_media if f"attachment://{m[0]}\"" in payload]
             files = None
             if attached:
                 body["attachments"] = [{"id": i, "filename": m[0]} for i, m in enumerate(attached)]
                 files = [(f"files[{i}]", (m[0], m[2], m[1])) for i, m in enumerate(attached)]
 
-            send_with_retry(webhook_url, body, f"Erida changelog {index}/{len(messages)}", files)
+            send_with_retry(webhook_url, body, f"{webhook_name} changelog {index}/{len(messages)}", files)
             if index != len(messages):
                 time.sleep(DISCORD_MESSAGE_DELAY_SECONDS)
 
