@@ -20,6 +20,17 @@
       uiWindowPos: 2,2
       strippingWindowPos: 2,3
       displayName: ID
+    # Erida start
+    - name: belt
+      slotTexture: belt
+      fullTextureName: template_small
+      slotFlags: BELT
+      slotGroup: SecondHotbar
+      stripTime: 6
+      uiWindowPos: 3,1
+      strippingWindowPos: 1,5
+      displayName: Belt
+    # Erida end
     - name: pocket1 # Goobstation - Pocket 1
       slotTexture: pocket
       fullTextureName: template_small

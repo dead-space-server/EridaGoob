@@ -152,6 +152,7 @@
   equipment:
     back: ClothingBackpackSatchelAdmin
     id: AdminPDA
+    belt: ClothingBeltChiefEngineerFilled # Erida edit
   storage:
     back:
     - GasAnalyzer
