@@ -19,6 +19,7 @@ using Content.Shared.Station.Components;
 using Robust.Server.GameObjects;
 using Content.Shared.Tag;
 using Robust.Server.Containers;
+using Robust.Shared.Map;
 
 namespace Content.Server._Shitmed.Antags.Abductor;
 
@@ -176,5 +177,27 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         if (!HasComp<AbductorScientistComponent>(args.User))
             args.Cancel();
     }
+
+    // Erida start
+    private void TeleportToGridOrMap(EntityUid entity, EntityCoordinates targetCoordinates)
+    {
+        if (TerminatingOrDeleted(entity)
+            || !targetCoordinates.IsValid(EntityManager)
+            || TerminatingOrDeleted(targetCoordinates.EntityId)
+            || Transform(targetCoordinates.EntityId).MapID == MapId.Nullspace)
+        {
+            return;
+        }
+
+        var destination = _xformSys.GetMoverCoordinates(targetCoordinates);
+        if (!destination.IsValid(EntityManager) || TerminatingOrDeleted(destination.EntityId))
+            return;
+
+        if (_container.TryGetContainingContainer((entity, null, null), out var container))
+            _container.Remove(entity, container, force: true, destination: destination);
+        else
+            _xformSys.SetCoordinates(entity, destination);
+    }
+    // Erida end
 
 }

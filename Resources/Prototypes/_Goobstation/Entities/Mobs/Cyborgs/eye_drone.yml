@@ -18,7 +18,7 @@
           radius: 0.2
         density: 30
         mask:
-        - SmallMobMask
+        - FlyingMobMask # Erida edit
         layer:
         - SmallMobLayer
   - type: MovementSpeedModifier
@@ -39,6 +39,7 @@
         acts:
         - Destruction
   - type: RemoteControllable
+  - type: UnboltedDoorPass # Erida edit
   - type: Tag
     tags:
     - DoorBumpOpener  

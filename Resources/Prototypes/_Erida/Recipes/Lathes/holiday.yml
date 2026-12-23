@@ -1,0 +1,6 @@
+- type: latheRecipe
+  id: GiftWrap
+  result: GiftWrap
+  completetime: 2
+  materials:
+    Plastic: 200

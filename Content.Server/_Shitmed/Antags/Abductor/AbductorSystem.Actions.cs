@@ -39,16 +39,20 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
     }
 
     private void AbductorScientistComponentStartup(Entity<AbductorScientistComponent> ent, ref ComponentStartup args)
-        => ent.Comp.SpawnPosition = EnsureComp<TransformComponent>(ent).Coordinates;
+        => ent.Comp.SpawnPosition = _xformSys.GetMoverCoordinates(ent); // Erida edit
 
     private void OnReturn(AbductorReturnToShipEvent ev)
     {
         EnsureComp<AbductorScientistComponent>(ev.Performer, out var abductorScientistComponent);
         AddTeleportationEffect(ev.Performer, 3.0f, TeleportationEffectEntity, out var effectEnt, true, true);
 
-        if (abductorScientistComponent.SpawnPosition.HasValue)
+        // Erida start
+        if (abductorScientistComponent.SpawnPosition is { } spawnPos
+            && spawnPos.IsValid(EntityManager)
+            && !TerminatingOrDeleted(spawnPos.EntityId))
         {
-            var effect = _entityManager.SpawnEntity(TeleportationEffect, abductorScientistComponent.SpawnPosition.Value);
+            var effect = _entityManager.SpawnEntity(TeleportationEffect, spawnPos);
+        // Erida end
             EnsureComp<TimedDespawnComponent>(effect, out var despawnComp);
             despawnComp.Lifetime = 3.0f;
             _audioSystem.PlayPvs("/Audio/_Shitmed/Misc/alien_teleport.ogg", effect);
@@ -69,26 +73,31 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
         _color.RaiseEffect(Color.FromHex("#BA0099"), new List<EntityUid>(1) { ent }, Filter.Pvs(ent, entityManager: EntityManager));
         StopPulls(ent);
         if (ent.Comp.SpawnPosition is not null)
-            _xformSys.SetCoordinates(ent, ent.Comp.SpawnPosition.Value);
+            TeleportToGridOrMap(ent, ent.Comp.SpawnPosition.Value); // Erida edit
         OnCameraExit(ent);
     }
 
     private void OnSendYourself(SendYourselfEvent ev)
     {
         AddTeleportationEffect(ev.Performer, 5.0f, TeleportationEffectEntity, out var effectEnt, true, false);
-        var effect = _entityManager.SpawnEntity(TeleportationEffect, ev.Target);
+        var target = ev.Target.IsValid(EntityManager) ? _xformSys.GetMoverCoordinates(ev.Target) : ev.Target; // Erida edit
+        var effect = _entityManager.SpawnEntity(TeleportationEffect, target); // Erida edit
         EnsureComp<TimedDespawnComponent>(effect, out var _);
 
-        var @event = new AbductorSendYourselfDoAfterEvent(GetNetCoordinates(ev.Target));
+        var @event = new AbductorSendYourselfDoAfterEvent(GetNetCoordinates(target)); // Erida edit
         var doAfter = new DoAfterArgs(EntityManager, ev.Performer, TimeSpan.FromSeconds(5), @event, ev.Performer);
         _doAfter.TryStartDoAfter(doAfter);
         ev.Handled = true;
     }
     private void OnDoAfterSendYourself(Entity<AbductorScientistComponent> ent, ref AbductorSendYourselfDoAfterEvent args)
     {
+        // Erida start
+        if (args.Handled || args.Cancelled)
+            return;
+        // Erida end
         _color.RaiseEffect(Color.FromHex("#BA0099"), new List<EntityUid>(1) { ent }, Filter.Pvs(ent, entityManager: EntityManager));
         StopPulls(ent);
-        _xformSys.SetCoordinates(ent, GetCoordinates(args.TargetCoordinates));
+        TeleportToGridOrMap(ent, GetCoordinates(args.TargetCoordinates)); // Erida edit
         OnCameraExit(ent);
     }
 

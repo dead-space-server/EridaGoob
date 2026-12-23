@@ -38,16 +38,14 @@
     species: IPC
     invert: true
   effects:
-  - !type:AddCompsEffect
-    components:
-     - type: Vocal
-       sounds:
-         Male: MaleFelinid
-         Female: FemaleFelinid
-         Unsexed: MaleFelinid
-     - type: Speech
-       allowedEmotes: [ 'Mew', 'Meow', 'Purr', 'Hiss' ]
-       speechSounds: Alto
+  - !type:ModifyVocalEffect
+    sounds:
+      Male: MaleFelinid
+      Female: FemaleFelinid
+      Unsexed: MaleFelinid
+  - !type:ModifySpeechEffect
+    allowedEmotes: [ 'Mew', 'Meow', 'Purr', 'Hiss' ]
+    speechSounds: Alto
 
 - type: trait # erida edit - IPCs can't have biological traits
   id: dogpLigaments
@@ -59,17 +57,15 @@
     species: IPC
     invert: true
   effects:
-  - !type:AddCompsEffect
-    components:
-     - type: Speech
-       speechSounds: Vulpkanin
-       speechVerb: Vulpkanin
-       allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl' ]
-     - type: Vocal
-       sounds:
-         Male: MaleVulpkanin
-         Female: FemaleVulpkanin
-         Unsexed: MaleVulpkanin
+  - !type:ModifySpeechEffect
+    speechSounds: Vulpkanin
+    speechVerb: Vulpkanin
+    allowedEmotes: [ 'Bark', 'Snarl', 'Whine', 'Howl', 'Growl' ]
+  - !type:ModifyVocalEffect
+    sounds:
+      Male: MaleVulpkanin
+      Female: FemaleVulpkanin
+      Unsexed: MaleVulpkanin
 
 - type: trait
   id: StreetRebelAccent

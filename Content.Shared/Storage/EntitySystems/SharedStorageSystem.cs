@@ -39,6 +39,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.Rounding;
 using Robust.Shared.Collections;
@@ -49,6 +50,7 @@ namespace Content.Shared.Storage.EntitySystems;
 public abstract class SharedStorageSystem : EntitySystem
 {
     [Dependency] private   readonly IConfigurationManager _cfg = default!;
+    [Dependency] private   readonly IGameTiming _timing = default!; // Erida edit
     [Dependency] private   readonly IPrototypeManager _prototype = default!;
     [Dependency] protected readonly IRobustRandom Random = default!;
     [Dependency] private   readonly ISharedAdminLogManager _adminLog = default!;
@@ -884,6 +886,21 @@ public abstract class SharedStorageSystem : EntitySystem
         if (args.Container.ID != StorageComponent.ContainerId)
             return;
 
+        // Erida start
+        if (_timing.ApplyingState)
+        {
+            if (entity.Comp.StoredItems.TryGetValue(args.Entity, out var existingLoc) &&
+                _itemQuery.TryGetComponent(args.Entity, out var itemComp))
+            {
+                AddOccupied((args.Entity, itemComp), existingLoc, entity.Comp.OccupiedGrid);
+            }
+
+            UpdateAppearance((entity, entity.Comp, null));
+            UpdateUI((entity, entity.Comp));
+            return;
+        }
+        // Erida end
+
         if (!entity.Comp.StoredItems.ContainsKey(args.Entity))
         {
             if (!TryGetAvailableGridSpace((entity.Owner, entity.Comp), (args.Entity, null), out var location))
@@ -908,6 +925,15 @@ public abstract class SharedStorageSystem : EntitySystem
 
         if (args.Container.ID != StorageComponent.ContainerId)
             return;
+
+        // Erida start
+        if (_timing.ApplyingState)
+        {
+            UpdateAppearance((entity, entity.Comp, null));
+            UpdateUI((entity, entity.Comp));
+            return;
+        }
+        // Erida end
 
         if (entity.Comp.StoredItems.Remove(args.Entity, out var loc))
         {

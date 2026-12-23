@@ -62,6 +62,7 @@
     baseCritThreshold: 125
   - type: Sprite
     layers:
+    - map: [ "enum.HumanoidVisualLayers.TailBehind" ]
     - map: [ "enum.HumanoidVisualLayers.Groin" ]
     - map: [ "enum.HumanoidVisualLayers.Chest" ]
     - map: [ "enum.HumanoidVisualLayers.Head" ]
@@ -86,10 +87,12 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
+    - map: [ "enum.HumanoidVisualLayers.TailBehindBackpack" ]
     - map: [ "belt" ]
     - map: [ "id" ]
     - map: [ "neck" ]
     - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOversuit" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -135,8 +138,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     displacements:
       jumpsuit:
         sizeMaps:
@@ -151,8 +154,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     maleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -167,8 +170,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
   - type: HumanoidAppearance
     species: HumanoidXeno
     permanentlyHidden:
@@ -214,8 +217,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     displacements:
       jumpsuit:
         sizeMaps:
@@ -230,8 +233,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
     maleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -246,8 +249,8 @@
       socks:
         sizeMaps:
           32:
-            sprite: _White/Mobs/Species/displacement.rsi
-            state: shoes
+            sprite: _Erida/Mobs/Species/Digitigrade/displacement.rsi
+            state: socks
   - type: Body
     prototype: HumanoidXeno
 

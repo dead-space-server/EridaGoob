@@ -1,0 +1,50 @@
+- type: entity
+  parent: BaseItem
+  id: GiftWrap
+  name: gift wrap
+  description: A roll of festive wrapping paper for sealing gifts. You can attach a signed paper note on top.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Misc/ParcelWrap/parcel_wrap.rsi
+    state: brown
+    color: "#D9383A"
+  - type: ParcelWrap
+    parcelPrototype: WrappedGift
+    wrapDelay: 1.0
+    wrapSound:
+      path: /Audio/Items/Handcuffs/rope_start.ogg
+      params:
+        volume: -5
+        variation: 0.05
+    whitelist:
+      components:
+      - Item
+    blacklist:
+      components:
+      - NukeDisk
+      - WrappedParcel
+      tags:
+      - ParcelWrapBlacklist
+      - FakeNukeDisk
+  - type: LimitedCharges
+    maxCharges: 15
+
+- type: entity
+  parent: [ BaseItem, BaseWrappedParcel, BasePaperLabelableVisualized ]
+  id: WrappedGift
+  name: wrapped gift
+  description: A neatly wrapped gift. I wonder what's inside...
+  components:
+  - type: WrappedParcel
+    unwrapDelay: 0.5
+    unwrapSound:
+      path: /Audio/Effects/unwrap.ogg
+    unwrapTrash: PresentTrash
+  - type: Sprite
+    sprite: _Erida/Objects/Decoration/present.rsi
+    layers:
+    - state: present
+    - state: paper
+      visible: false
+      sprite: _Erida/Objects/Misc/ParcelWrap/paper_labels.rsi
+      map: ["enum.PaperLabelVisuals.Layer"]

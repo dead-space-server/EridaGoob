@@ -286,10 +286,19 @@ public sealed class RadioDeviceSystem : SharedRadioDeviceSystem
         {
             mic.BroadcastChannel = channel.Value;
             if (_protoMan.TryIndex<RadioChannelPrototype>(channel, out var channelProto)) // Nuclear-14
-                mic.Frequency = _radio.GetFrequency(ent, channelProto); // Nuclear-14
+                mic.Frequency = channelProto.Frequency; // Erida edit
         }
         if (TryComp<RadioSpeakerComponent>(ent, out var speaker))
+        {
             speaker.Channels = new() { channel.Value };
+            // Erida start
+            if (TryComp<ActiveRadioComponent>(ent, out var activeRadio))
+            {
+                activeRadio.Channels.Clear();
+                activeRadio.Channels.UnionWith(speaker.Channels);
+            }
+            // Erida end
+        }
         Dirty(ent);
     }
     // Nuclear-14-Start

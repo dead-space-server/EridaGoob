@@ -77,7 +77,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
                 _audioSystem.PlayPvs("/Audio/Voice/Human/wilhelm_scream.ogg", experimentatorId);
 
                 if (victimComp.Position is not null)
-                    _xformSys.SetCoordinates(victim, victimComp.Position.Value);
+                    TeleportToGridOrMap(victim, victimComp.Position.Value); // Erida edit
             }
         }
     }
@@ -102,12 +102,13 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
 
         var telepad = GetEntity(ent.Comp.AlienPod.Value);
         var telepadXform = EnsureComp<TransformComponent>(telepad);
-        var effect = _entityManager.SpawnEntity(TeleportationEffect, telepadXform.Coordinates);
+        var telepadCoords = _xformSys.GetMoverCoordinates(telepad, telepadXform); // Erida edit
+        var effect = _entityManager.SpawnEntity(TeleportationEffect, telepadCoords); // Erida edit
         EnsureComp<TimedDespawnComponent>(effect, out var despawnComp);
         despawnComp.Lifetime = 3.0f;
         _audioSystem.PlayPvs("/Audio/_Shitmed/Misc/alien_teleport.ogg", effect);
 
-        var @event = new AbductorAttractDoAfterEvent(GetNetCoordinates(telepadXform.Coordinates), GetNetEntity(target));
+        var @event = new AbductorAttractDoAfterEvent(GetNetCoordinates(telepadCoords), GetNetEntity(target)); // Erida edit
         ent.Comp.Target = null;
         var doAfter = new DoAfterArgs(EntityManager, args.Actor, TimeSpan.FromSeconds(3), @event, args.Actor)
         {
@@ -137,7 +138,7 @@ public sealed partial class AbductorSystem : SharedAbductorSystem
             if (!TryComp<PullableComponent>(victim, out var pullableComp)
                 || !_pullingSystem.TryStopPull(victim, pullableComp)) return;
         }
-        _xformSys.SetCoordinates(victim, GetCoordinates(args.TargetCoordinates));
+        TeleportToGridOrMap(victim, GetCoordinates(args.TargetCoordinates)); // Erida edit
     }
     private void OnBeforeActivatableUIOpen(Entity<AbductorConsoleComponent> ent, ref BeforeActivatableUIOpenEvent args) => UpdateGui(ent.Comp.Target, ent);
 
