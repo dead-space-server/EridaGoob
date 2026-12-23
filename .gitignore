@@ -314,3 +314,7 @@ config.json
 .github/workflows/update-prs.yaml
 
 CLAUDE.md
+
+# Erida TUI launcher
+Tools/_Erida/.venv/
+Tools/_Erida/.launcher_state.json

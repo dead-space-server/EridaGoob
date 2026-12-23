@@ -67,16 +67,17 @@ This is a [Space Station 14](https://spacestation14.com/) server, forked from [G
 
 - Git
 - .NET SDK 10.0
+- Python 3.10+
 
 </details>
 <details>
 <summary>Windows</summary>
 
 1. Clone this repository
-2. Run `Tools/RunScripts/bat/updateEngine.bat` in a terminal or file explorer to download the engine
-3. Run `Tools/RunScripts/bat/buildAllDebug.bat` after making any changes to the source
-4. Run `Tools/RunScripts/bat/runQuickAll.bat` to launch the client and the server
-5. Connect to localhost in the client and play
+2. Double-click `run.bat` (or run it in a terminal) — on first launch it automatically sets up a local Python `.venv` and opens the Erida TUI launcher
+3. On first setup, run **Update Engine (Submodules)** to download `RobustToolbox`
+4. Choose a build configuration (`Tools`, `DebugOpt`, `Debug`, or `Release`) and run **Build & Run All**
+5. Next time just press `Enter` (or run `run.bat --last`) to repeat your last action, then connect to `localhost` in the client
 
 </details>
 
@@ -84,10 +85,10 @@ This is a [Space Station 14](https://spacestation14.com/) server, forked from [G
 <summary>Linux</summary>
 
 1. Clone this repository
-2. Run `Tools/RunScripts/sh/updateEngine.sh` in a terminal to download the engine
-3. Run `Tools/RunScripts/sh/buildAllDebug.sh` after making any changes to the source
-4. Run `Tools/RunScripts/sh/runQuickAll.sh` to launch the client and the server
-5. Connect to localhost in the client and play
+2. Run `./run.sh` in a terminal — on first launch it automatically sets up a local Python `.venv` and opens the Erida TUI launcher
+3. On first setup, run **Update Engine (Submodules)** to download `RobustToolbox`
+4. Choose a build configuration (`Tools`, `DebugOpt`, `Debug`, or `Release`) and run **Build & Run All**
+5. Next time just press `Enter` (or run `./run.sh --last`) to repeat your last action, then connect to `localhost` in the client
 
 </details>
 
