@@ -79,8 +79,7 @@
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "outerClothing" ]
-      - map: [ "enum.HumanoidVisualLayers.
-      Backpack" ] # Erida edit
+      - map: [ "enum.HumanoidVisualLayers.Backpack" ] # Erida edit
       - map: [ "eyes" ]
       - map: [ "belt" ]
       - map: [ "neck" ]
