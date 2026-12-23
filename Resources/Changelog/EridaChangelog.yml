@@ -2747,3 +2747,20 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/143
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: Minor fixes
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: >-
+        Переработана вкладка выбора TTS, а так же удалены нерабочие прототипы
+        ТТС
+    - type: Tweak
+      message: Указатели с нахождением отдела получили небольшое свечение
+    - type: Tweak
+      message: Панцирь капитана заменён на селектор панцирей в разных стилях
+    - type: Fix
+      message: Гарпии вновь имеют выбор крыльев
+  id: 199
+  time: '2026-12-23T10:41:17.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/145
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Rero
