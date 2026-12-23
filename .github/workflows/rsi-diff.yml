@@ -4,7 +4,7 @@ on:
   pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review]
     paths:
-      - '**/*.rsi/*.png'
+      - "**/*.rsi/*.png"
 
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           sparse-checkout: |
-            Tools/Erida/prepare_rsi_diff_comment.py
+            Tools/_Erida/prepare_rsi_diff_comment.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -30,10 +30,10 @@ jobs:
         id: files
         uses: tj-actions/changed-files@v47.0.6
         with:
-          files: '**/*.rsi/*.png'
+          files: "**/*.rsi/*.png"
           use_rest_api: true
           output_renamed_files_as_deleted_and_added: true
-          separator: ' '
+          separator: " "
           quotepath: false
           safe_output: false
 
@@ -80,7 +80,7 @@ jobs:
         if: steps.rsi-size.outputs.skip != 'true'
         id: rsi-comment
         run: >
-          python Tools/Erida/prepare_rsi_diff_comment.py
+          python Tools/_Erida/prepare_rsi_diff_comment.py
           --input rsi-diff-full.md
           --output rsi-diff-comment.md
           --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
