@@ -1,9 +1,7 @@
-# SPDX-License-Identifier: MIT
-
 contact_links:
   - name: Report a Security Vulnerability
-    url: https://github.com/space-wizards/space-station-14/blob/master/SECURITY.md
-    about: Please report security vulnerabilities privately so we can fix them before they are publicly disclosed.
+    url: https://discord.gg/nA4h29Ffts
+    about: Please report security vulnerabilities privately to staff on our Discord server before public disclosure.
   - name: Request a Feature
-    url: https://discord.gg/rGvu9hKffJ
-    about: Submit feature requests on our Discord server (https://discord.gg/rGvu9hKffJ).
+    url: https://discord.gg/nA4h29Ffts
+    about: Submit feature requests on our Discord server (https://discord.gg/nA4h29Ffts).
