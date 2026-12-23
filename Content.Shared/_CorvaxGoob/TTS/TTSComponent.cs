@@ -1,3 +1,4 @@
+using Content.Shared._Erida.TTS;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -23,4 +24,14 @@ public sealed partial class TTSComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField("pitch")]
     public float Pitch { get; set; } = 1;
+
+    // Erida start
+    [ViewVariables(VVAccess.ReadWrite)]
+    [DataField("rate")]
+    public TTSRatePreset Rate { get; set; } = TTSSsmlPresets.DefaultRate;
+
+    [ViewVariables(VVAccess.ReadWrite)]
+    [DataField("ssmlPitch")]
+    public TTSPitchPreset SsmlPitch { get; set; } = TTSSsmlPresets.DefaultPitch;
+    // Erida end
 }

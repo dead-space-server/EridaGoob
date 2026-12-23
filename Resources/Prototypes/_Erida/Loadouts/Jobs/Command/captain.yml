@@ -1,0 +1,89 @@
+# Jumpsuit
+- type: loadout
+  id: CaptainWhiteJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitWhiteCaptain
+
+- type: loadout
+  id: CaptainWhiteJumpskirt
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtWhiteCaptain
+
+- type: loadout
+  id: CaptainSheriffJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSheriff
+
+- type: loadout
+  id: CaptainCommandJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCommandCaptain
+
+# Head
+- type: loadout
+  id: CaptainHatCorvax
+  equipment:
+    head: ClothingHeadCaptainHat
+
+- type: loadout
+  id: CaptainWhiteBeret
+  equipment:
+    head: ClothingHeadHatBeretCaptainWhite
+
+- type: loadout
+  id: CaptainWhiteCap
+  equipment:
+    head: ClothingHeadHatCapcapWhite
+
+- type: loadout
+  id: CaptainSheriffBeret
+  equipment:
+    head: ClothingHeadHatBeretSheriff
+
+- type: loadout
+  id: CaptainSheriffCap
+  equipment:
+    head: ClothingHeadHatCapcapSheriff
+
+# Neck
+- type: loadout
+  id: CaptainWideCloak
+  equipment:
+    neck: ClothingNeckCaptainWide
+
+- type: loadout
+  id: CaptainRoyalCloak
+  equipment:
+    neck: ClothingNeckCloakRoyalCaptain
+
+- type: loadout
+  id: CaptainWhiteMantle
+  equipment:
+    neck: ClothingNeckWhiteMantleCaptain
+
+# OuterClothing
+- type: loadout
+  id: CaptainCoatCorvax
+  equipment:
+    outerClothing: ClothingOuterCoatCaptain
+
+- type: loadout
+  id: CaptainWhiteCarapace
+  equipment:
+    outerClothing: ClothingOuterArmorCaptainCarapaceWhite
+
+- type: loadout
+  id: CaptainSheriffCarapace
+  equipment:
+    outerClothing: ClothingOuterArmorCaptainCarapaceSheriff
+
+# Gloves
+- type: loadout
+  id: CaptainWhiteGloves
+  equipment:
+    gloves: ClothingHandsGlovesCaptainWhite
+
+- type: loadout
+  id: CaptainSheriffGloves
+  equipment:
+    gloves: ClothingHandsGlovesSheriff

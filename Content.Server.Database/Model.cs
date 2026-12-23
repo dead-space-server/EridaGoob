@@ -474,6 +474,8 @@ namespace Content.Server.Database
         [Column("ttsvoice")] public string TTSVoice { get; set; } = null!; // CorvaxGoob-TTS
         public string CustomSpecies { get; set; } = null!; // Erida edit
         // Erida start
+        [Column("tts_rate")] public byte TTSRate { get; set; } = 2;
+        [Column("tts_pitch")] public byte TTSPitch { get; set; } = 2;
         public string JobAlternateTitles { get; set; } = "{}";
         public string CharacterRecords { get; set; } = "";
         // Erida end

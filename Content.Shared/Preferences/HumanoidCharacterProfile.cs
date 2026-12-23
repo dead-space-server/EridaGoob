@@ -53,6 +53,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared.CCVar;
 using Content.Shared._CorvaxGoob.TTS;
+using Content.Shared._Erida.TTS;
 using Content.Shared.Dataset;
 using Content.Shared.GameTicking;
 using Content.Shared.Humanoid;
@@ -172,9 +173,17 @@ namespace Content.Shared.Preferences
         public string TTSVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultVoice;
         // CorvaxGoob-TTS-End
 
+        // Erida start
+        [DataField]
+        public TTSRatePreset TTSRate { get; set; } = TTSSsmlPresets.DefaultRate;
+
+        [DataField]
+        public TTSPitchPreset TTSPitch { get; set; } = TTSSsmlPresets.DefaultPitch;
+        // Erida end
+
         [DataField] // Goob Station - Barks
         public ProtoId<BarkPrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Goob Station - Barks
-        // Erida-start
+        // Erida start
         [DataField]
         public string CustomSpecies { get; set; } = string.Empty;
         // Erida end
@@ -351,6 +360,8 @@ namespace Content.Shared.Preferences
             // Erida start
             JobAlternateTitles = new(other.JobAlternateTitles);
             CDCharacterRecords = other.CDCharacterRecords;
+            TTSRate = other.TTSRate;
+            TTSPitch = other.TTSPitch;
             // Erida end
         }
 
@@ -671,6 +682,18 @@ namespace Content.Shared.Preferences
         }
         // CorvaxGoob-TTS-End
 
+        // Erida start
+        public HumanoidCharacterProfile WithTTSRate(TTSRatePreset rate)
+        {
+            return new(this) { TTSRate = rate };
+        }
+
+        public HumanoidCharacterProfile WithTTSPitch(TTSPitchPreset pitch)
+        {
+            return new(this) { TTSPitch = pitch };
+        }
+        // Erida end
+
         public HumanoidCharacterProfile WithTraitPreference(ProtoId<TraitPrototype> traitId, IPrototypeManager protoManager)
         {
             // null category is assumed to be default.
@@ -745,6 +768,10 @@ namespace Content.Shared.Preferences
             if (Age != other.Age) return false;
             if (Sex != other.Sex) return false;
             if (TTSVoice != other.TTSVoice) return false; // CorvaxGoob-TTS
+            // Erida start
+            if (TTSRate != other.TTSRate) return false;
+            if (TTSPitch != other.TTSPitch) return false;
+            // Erida end
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
             if (Height != other.Height) return false; // Goobstation: port EE height/width sliders
@@ -1094,8 +1121,12 @@ namespace Content.Shared.Preferences
 
             // CorvaxGoob-TTS-Start
             prototypeManager.TryIndex<TTSVoicePrototype>(TTSVoice, out var ttsVoice);
-            if (ttsVoice is null || !CanHaveVoice(ttsVoice, Sex))
+            // Erida start
+            if (ttsVoice is null || !ttsVoice.RoundStart)
                 TTSVoice = SharedHumanoidAppearanceSystem.DefaultSexVoice[sex];
+            TTSRate = TTSSsmlPresets.ClampRate(TTSRate);
+            TTSPitch = TTSSsmlPresets.ClampPitch(TTSPitch);
+            // Erida end
             // CorvaxGoob-TTS-End
 
             // Checks prototypes exist for all loadouts and dump / set to default if not.
@@ -1223,6 +1254,10 @@ namespace Content.Shared.Preferences
             hashCode.Add(Age);
             hashCode.Add((int) Sex);
             hashCode.Add(TTSVoice); // CorvaxGoob-TTS
+            // Erida start
+            hashCode.Add((int) TTSRate);
+            hashCode.Add((int) TTSPitch);
+            // Erida end
             hashCode.Add((int) Gender);
             hashCode.Add(Appearance);
             hashCode.Add(BarkVoice); // Goob Station - Barks

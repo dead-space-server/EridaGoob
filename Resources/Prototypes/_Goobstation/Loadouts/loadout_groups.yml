@@ -1307,6 +1307,10 @@
   maxLimit: 1
   loadouts:
   - CaptainGloves
+  # Erida start
+  - CaptainWhiteGloves
+  - CaptainSheriffGloves
+  # Erida end
 
 - type: loadoutGroup
   id: CaptainShoes

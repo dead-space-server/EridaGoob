@@ -248,7 +248,7 @@
     sprite: _Goobstation/Clothing/Head/Hats/beret_botany.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadHatArmored, ClothingHeadBase] # Erida edit
   id: ClothingHeadSanabi
   name: brigadier general hat
   description: Smells like steel.

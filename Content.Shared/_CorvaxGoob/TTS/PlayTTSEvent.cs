@@ -10,12 +10,14 @@ public sealed class PlayTTSEvent : EntityEventArgs
     public NetEntity? SourceUid { get; }
     public bool IsWhisper { get; }
     public float? Pitch { get; }
+    public uint? PreviewRequestId { get; } // Erida edit
 
-    public PlayTTSEvent(byte[] data, NetEntity? sourceUid = null, bool isWhisper = false, float? pitch = null)
+    public PlayTTSEvent(byte[] data, NetEntity? sourceUid = null, bool isWhisper = false, float? pitch = null, uint? previewRequestId = null) // Erida edit
     {
         Data = data;
         SourceUid = sourceUid;
         IsWhisper = isWhisper;
         Pitch = pitch;
+        PreviewRequestId = previewRequestId; // Erida edit
     }
 }

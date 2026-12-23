@@ -160,6 +160,13 @@
   - CaptainHead
   - CaptainCap
   - CaptainCapcapSenior # goob
+  # Erida start
+  - CaptainHatCorvax
+  - CaptainWhiteBeret
+  - CaptainWhiteCap
+  - CaptainSheriffBeret
+  - CaptainSheriffCap
+  # Erida end
 
 - type: loadoutGroup
   id: CaptainJumpsuit
@@ -171,6 +178,12 @@
   - CaptainFormalSkirt
   - CaptainJumpsuitMilitary # goob
   - CaptainSummerShirt # also goob
+  # Erida start
+  - CaptainWhiteJumpsuit
+  - CaptainWhiteJumpskirt
+  - CaptainSheriffJumpsuit
+  - CaptainCommandJumpsuit
+  # Erida end
 
 - type: loadoutGroup
   id: CaptainNeck
@@ -182,6 +195,11 @@
   - CaptainMantle
   - VeteranCaptainCloak # goob
   - CaptainEnsemble # goob
+  # Erida start
+  - CaptainWideCloak
+  - CaptainRoyalCloak
+  - CaptainWhiteMantle
+  # Erida end
 
 - type: loadoutGroup
   id: CaptainBackpack
@@ -200,6 +218,11 @@
   - CaptainWintercoat
   - CaptainJacket # Goobstation
   - CaptainWintercoatUnarmored #Goobstation
+  # Erida start
+  - CaptainCoatCorvax
+  - CaptainWhiteCarapace
+  - CaptainSheriffCarapace
+  # Erida end
 
 - type: loadoutGroup
   id: CaptainJobTrinkets

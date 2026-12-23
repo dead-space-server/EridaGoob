@@ -1,5 +1,6 @@
 using Content.Shared.Chat;
 using Content.Shared._CorvaxGoob.TTS;
+using Content.Shared._Erida.TTS;
 using Robust.Client.Audio;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Audio;
@@ -46,6 +47,11 @@ public sealed partial class TTSSystem : EntitySystem
 
     private float _volume = 0.0f;
     private int _fileIdx = 0;
+    // Erida start
+    private EntityUid? _previewStream;
+    private uint _lastPreviewRequestId;
+    private uint? _pendingPreviewRequestId;
+    // Erida end
 
     public override void Initialize()
     {
@@ -65,14 +71,29 @@ public sealed partial class TTSSystem : EntitySystem
     public override void Shutdown()
     {
         base.Shutdown();
+        StopPreviewTTS(); // Erida edit
         _cfg.UnsubValueChanged(CCVars.TTSVolume, OnTtsVolumeChanged);
         _cfg.UnsubValueChanged(CCVars.AnnouncementsSound, OnAnnouncementsVolumeChanged);
     }
 
-    public void RequestPreviewTTS(string voiceId)
+    // Erida start
+    public void RequestPreviewTTS(
+        string voiceId,
+        string? text = null,
+        TTSRatePreset rate = TTSSsmlPresets.DefaultRate,
+        TTSPitchPreset pitch = TTSSsmlPresets.DefaultPitch)
     {
-        RaiseNetworkEvent(new RequestPreviewTTSEvent(voiceId));
+        StopPreviewTTS();
+        _pendingPreviewRequestId = ++_lastPreviewRequestId;
+        RaiseNetworkEvent(new RequestPreviewTTSEvent(voiceId, _lastPreviewRequestId, text, rate, pitch));
     }
+
+    public void StopPreviewTTS()
+    {
+        _pendingPreviewRequestId = null;
+        _previewStream = _audio.Stop(_previewStream);
+    }
+    // Erida end
 
     private void OnTtsVolumeChanged(float volume)
     {
@@ -119,7 +140,17 @@ public sealed partial class TTSSystem : EntitySystem
         }
         else
         {
+            // Erida start
+            if (ev.PreviewRequestId == null || ev.PreviewRequestId != _pendingPreviewRequestId)
+            {
+                _contentRoot.RemoveFile(filePath);
+                return;
+            }
+
+            StopPreviewTTS();
             audio = _audio.PlayGlobal(audioResource.AudioStream, soundSpecifier, audioParams);
+            _previewStream = audio?.Entity;
+            // Erida end
         }
 
         // Edits TimedDespawn time property for correctly pitch appling

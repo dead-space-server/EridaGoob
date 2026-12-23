@@ -5,7 +5,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Client._Erida.Lobby;
 using Content.Client._Erida.Stylesheets;
-using Content.Client._Erida.Lobby;
+using Content.Client._Erida.TTS;
+using Content.Shared._Erida.TTS;
 using Content.Client.Humanoid;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Client.Lobby.UI.Roles;
@@ -70,7 +71,7 @@ namespace Content.Client.Lobby.UI
         private int _maxNameLength;
         private int _maxCustomSpeciesLength; // Erida
         private bool _allowFlavorText;
-        private TTSTab? _ttsTab;// CorvaxGoob-TTS
+        private EridaTTSTab? _ttsTab; // Erida edit
         private FlavorText.FlavorText? _flavorText;
         private TextEdit? _flavorTextEdit;
         // Orion-Start
@@ -609,7 +610,7 @@ namespace Content.Client.Lobby.UI
             if (!_cfgManager.GetCVar(CCVars.TTSEnabled))
                 return;
 
-            _ttsTab = new TTSTab();
+            _ttsTab = new EridaTTSTab(); // Erida edit
             var children = new List<Control>();
             foreach (var child in TabContainer.Children)
                 children.Add(child);
@@ -633,10 +634,29 @@ namespace Content.Client.Lobby.UI
                 _ttsTab.SetSelectedVoice(voiceId);
             };
 
-            _ttsTab.OnPreviewRequested += voiceId =>
+            // Erida start
+            _ttsTab.OnRateSelected += rate =>
             {
-                _entManager.System<TTSSystem>().RequestPreviewTTS(voiceId);
+                Profile = Profile?.WithTTSRate(rate);
+                IsDirty = true;
             };
+
+            _ttsTab.OnPitchSelected += pitch =>
+            {
+                Profile = Profile?.WithTTSPitch(pitch);
+                IsDirty = true;
+            };
+
+            _ttsTab.OnPreviewRequested += (voiceId, text, rate, pitch) =>
+            {
+                _entManager.System<TTSSystem>().RequestPreviewTTS(voiceId, text, rate, pitch);
+            };
+
+            _ttsTab.OnStopPreviewRequested += () =>
+            {
+                _entManager.System<TTSSystem>().StopPreviewTTS();
+            };
+            // Erida end
         }
 
         private void UpdateTTSVoicesControls()
@@ -644,8 +664,7 @@ namespace Content.Client.Lobby.UI
             if (Profile is null || _ttsTab is null)
                 return;
 
-            _ttsTab.UpdateControls(Profile, Profile.Sex);
-            _ttsTab.SetSelectedVoice(Profile.TTSVoice);
+            _ttsTab.UpdateControls(Profile); // Erida edit
         }
 
         #endregion
@@ -1390,7 +1409,6 @@ namespace Content.Client.Lobby.UI
             UpdateCMarkingsFacialHair();
             UpdateHeightWidthSliders(); // Goobstation: port EE height/width sliders
             UpdateWeight(); // Goobstation: port EE height/width sliders
-            UpdateTTSVoicesControls(); // Erida edit
 
 
             UpdateTraitsSelection(); // DeltaV - Traits

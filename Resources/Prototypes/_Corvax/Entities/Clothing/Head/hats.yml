@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   parent: ClothingHeadBase
   id: ClothingHeadCapCentcomBlack
   name: special operations officer cap
@@ -76,7 +76,7 @@
       sprite: _Corvax/Clothing/Head/Hats/beret_security_medic.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadHatArmored, ClothingHeadBase] # Erida edit
   id: ClothingHeadCaptainHat
   name: captain's hat
   description: A special hat made to order for the captain.

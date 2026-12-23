@@ -27,6 +27,7 @@ using Robust.Shared.Serialization.Markdown.Sequence;
 using Robust.Shared.Utility;
 using YamlDotNet.RepresentationModel;
 using Content.Shared._CorvaxGoob.TTS;
+using Content.Shared._Erida.TTS;
 using Robust.Shared.Enums;
 
 namespace Content.Shared.Humanoid;
@@ -620,7 +621,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
         }
 
         EnsureDefaultMarkings(uid, humanoid);
-        SetTTSVoice(uid, profile.TTSVoice, humanoid); // CorvaxGoob-TTS
+        SetTTSVoice(uid, profile.TTSVoice, humanoid, profile.TTSRate, profile.TTSPitch); // Erida edit
         SetBarkVoice(uid, profile.BarkVoice, humanoid); // Goob Station - Barks
 
         humanoid.Gender = profile.Gender;
@@ -682,13 +683,22 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem //go
 
     // CorvaxGoob-TTS-Start
     // ReSharper disable once InconsistentNaming
-    public void SetTTSVoice(EntityUid uid, string voiceId, HumanoidAppearanceComponent humanoid)
+    public void SetTTSVoice(
+        EntityUid uid,
+        string voiceId,
+        HumanoidAppearanceComponent humanoid,
+        TTSRatePreset rate = TTSSsmlPresets.DefaultRate,
+        TTSPitchPreset pitch = TTSSsmlPresets.DefaultPitch) // Erida edit
     {
         if (!TryComp<TTSComponent>(uid, out var comp))
             return;
 
         humanoid.Voice = voiceId;
         comp.VoicePrototypeId = voiceId;
+        // Erida start
+        comp.Rate = rate;
+        comp.SsmlPitch = pitch;
+        // Erida end
     }
     // CorvaxGoob-TTS-End
 

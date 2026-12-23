@@ -1,0 +1,45 @@
+- type: entity
+  id: CaptainCarapaceSelector
+  name: captain's carapace selector
+  description: Allows the captain to choose the preferred color of their armored carapace.
+  parent: [ BaseItem, BaseSetSelector, BaseCommandContraband ]
+  components:
+  - type: Sprite
+    sprite: _Erida/Clothing/OuterClothing/Armor/captain_carapace.rsi
+    state: icon
+  - type: SetSelector
+    possibleSets:
+    - CaptainCarapaceSelectorDefault
+    - CaptainCarapaceSelectorWhite
+    - CaptainCarapaceSelectorSheriff
+    maxSelectedSets: 1
+
+- type: selectableSet
+  id: CaptainCarapaceSelectorDefault
+  name: captain-carapace-selector-default-name
+  description: captain-carapace-selector-default-desc
+  sprite:
+    sprite: _Erida/Clothing/OuterClothing/Armor/captain_carapace.rsi
+    state: icon
+  content:
+  - ClothingOuterArmorCaptainCarapace
+
+- type: selectableSet
+  id: CaptainCarapaceSelectorWhite
+  name: captain-carapace-selector-white-name
+  description: captain-carapace-selector-white-desc
+  sprite:
+    sprite: _Erida/Clothing/OuterClothing/Armor/captain_white_carapace.rsi
+    state: icon
+  content:
+  - ClothingOuterArmorCaptainCarapaceWhite
+
+- type: selectableSet
+  id: CaptainCarapaceSelectorSheriff
+  name: captain-carapace-selector-sheriff-name
+  description: captain-carapace-selector-sheriff-desc
+  sprite:
+    sprite: _Erida/Clothing/OuterClothing/Armor/captain_sheriff_carapace.rsi
+    state: icon
+  content:
+  - ClothingOuterArmorCaptainCarapaceSheriff

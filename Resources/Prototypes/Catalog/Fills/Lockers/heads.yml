@@ -42,7 +42,7 @@
       prob: 0.25
     - id: ClothingBeltSheathFilled
     - id: ClothingHeadsetAltCommand
-    - id: ClothingOuterArmorCaptainCarapace
+    - id: CaptainCarapaceSelector # Erida edit
     - id: BoxCaptainCircuitboards
     - id: DoorRemoteCustom
     - id: MedalCase

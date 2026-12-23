@@ -1,0 +1,117 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="8" Margin="6">
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="6">
+            <LineEdit Name="SearchEdit"
+                      HorizontalExpand="True"
+                      PlaceHolder="{Loc 'erida-tts-search-placeholder'}" />
+
+            <BoxContainer Orientation="Horizontal" SeparationOverride="0">
+                <Button Name="SexAllButton"
+                        Text="{Loc 'erida-tts-sex-all'}"
+                        ToolTip="{Loc 'erida-tts-sex-all-tooltip'}"
+                        ToggleMode="True"
+                        StyleClasses="OpenRight" />
+                <Button Name="SexMaleButton"
+                        Text="{Loc 'erida-tts-sex-male-short'}"
+                        MinWidth="34"
+                        ToolTip="{Loc 'erida-tts-sex-male'}"
+                        ToggleMode="True"
+                        StyleClasses="OpenBoth" />
+                <Button Name="SexFemaleButton"
+                        Text="{Loc 'erida-tts-sex-female-short'}"
+                        MinWidth="34"
+                        ToolTip="{Loc 'erida-tts-sex-female'}"
+                        ToggleMode="True"
+                        StyleClasses="OpenLeft" />
+            </BoxContainer>
+
+            <OptionButton Name="CategorySelect"
+                          MinWidth="190"
+                          MaxWidth="240" />
+
+            <Label Name="ResultsLabel"
+                   MinWidth="58"
+                   StyleClasses="LabelSubText"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Center" />
+        </BoxContainer>
+
+        <PanelContainer HorizontalExpand="True">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1A1A22"
+                                       BorderColor="#323244"
+                                       BorderThickness="1"
+                                       ContentMarginLeftOverride="10"
+                                       ContentMarginRightOverride="8"
+                                       ContentMarginTopOverride="5"
+                                       ContentMarginBottomOverride="5" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+                    <Label Name="SelectedVoiceLabel"
+                           HorizontalExpand="True"
+                           SizeFlagsStretchRatio="0.32"
+                           ClipText="True"
+                           StyleClasses="LabelKeyText"
+                           VerticalAlignment="Center" />
+                    <BoxContainer Orientation="Horizontal"
+                                  HorizontalExpand="True"
+                                  SizeFlagsStretchRatio="0.68"
+                                  SeparationOverride="4">
+                        <LineEdit Name="PreviewTextEdit"
+                                  HorizontalExpand="True"
+                                  PlaceHolder="{Loc 'erida-tts-preview-text-placeholder'}" />
+                        <Button Name="ClearPreviewTextButton"
+                                Text="✕"
+                                MinWidth="32"
+                                ToolTip="{Loc 'erida-tts-clear-tooltip'}" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="0">
+                        <Button Name="PlaySelectedButton"
+                                Text="{Loc 'erida-tts-play-button'}"
+                                MinWidth="56"
+                                ToolTip="{Loc 'erida-tts-play-selected-tooltip'}"
+                                StyleClasses="OpenRight" />
+                        <Button Name="StopPreviewButton"
+                                Text="{Loc 'erida-tts-stop-button'}"
+                                MinWidth="56"
+                                ToolTip="{Loc 'erida-tts-stop-tooltip'}"
+                                StyleClasses="OpenLeft" />
+                    </BoxContainer>
+                </BoxContainer>
+
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="12">
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="6">
+                        <Label Text="{Loc 'erida-tts-rate-label'}"
+                               StyleClasses="LabelSubText"
+                               VerticalAlignment="Center" />
+                        <OptionButton Name="RateSelect"
+                                      HorizontalExpand="True"
+                                      ToolTip="{Loc 'erida-tts-rate-tooltip'}" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="6">
+                        <Label Text="{Loc 'erida-tts-pitch-label'}"
+                               StyleClasses="LabelSubText"
+                               VerticalAlignment="Center" />
+                        <OptionButton Name="PitchSelect"
+                                      HorizontalExpand="True"
+                                      ToolTip="{Loc 'erida-tts-pitch-tooltip'}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+
+        <ScrollContainer Name="VoicesScroll"
+                         VerticalExpand="True"
+                         HorizontalExpand="True"
+                         HScrollEnabled="False"
+                         Margin="0 2 0 0">
+            <GridContainer Name="VoicesGrid"
+                           Columns="2"
+                           HorizontalExpand="True"
+                           HSeparationOverride="6"
+                           VSeparationOverride="4" />
+        </ScrollContainer>
+    </BoxContainer>
+</Control>
