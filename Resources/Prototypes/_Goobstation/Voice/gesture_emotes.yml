@@ -69,6 +69,10 @@
     - wink
     - winks
     - winking
+    # Erida start
+    - подмигивает
+    - моргает
+    # Erida end
 
 - type: emote
   id: Facepalm

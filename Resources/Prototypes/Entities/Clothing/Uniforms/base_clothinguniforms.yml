@@ -45,26 +45,6 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 30
-      stain: # Funky
-        maxVol: 5
-  # Funky start
-  - type: Appearance
-  - type: Stainable
-    clothingVisuals:
-      jumpsuit:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: uniformblood
-    itemVisuals:
-      left:
-      - sprite: _Gabystation/Effects/Stains/jumpsuit.rsi
-        state: inhand-right
-      right:
-      - sprite: _Gabystation/Effects/Stains/jumpsuit.rsi
-        state: inhand-left
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: uniformbloodicon
-  # Funky end
   - type: Tag
     tags:
     - ClothMade # Funky
@@ -85,23 +65,6 @@
   - type: SlotBlock # Erida edit
     blockList: [ UNDERWEART ]
     hideList: [ UNDERWEARB, UNDERPOCKET ]
-  # Funky start
-  - type: Stainable
-    clothingVisuals:
-      jumpsuit:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: uniformblood
-    itemVisuals:
-      left:
-      - sprite: _Gabystation/Effects/Stains/jumpskirt.rsi
-        state: inhand-right
-      right:
-      - sprite: _Gabystation/Effects/Stains/jumppskirt.rsi
-        state: inhand-left
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: uniformbloodicon
-  # Funky end
 
 
 - type: entity
@@ -154,20 +117,4 @@
     foldVerbText: fold-verb-clothing-jacket
   - type: FoldableClothing
     foldedEquippedPrefix: folded
-  # Funky start
-  - type: Stainable
-    clothingVisuals:
-      jumpsuit:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: uniformblood
-    itemVisuals:
-      left:
-      - sprite: _Gabystation/Effects/Stains/jumpskirt.rsi
-        state: inhand-right
-      right:
-      - sprite: _Gabystation/Effects/Stains/jumpskirt.rsi
-        state: inhand-left
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: uniformbloodicon
-  # Funky end
+

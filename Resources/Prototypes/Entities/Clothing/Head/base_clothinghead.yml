@@ -36,17 +36,6 @@
     - ClothMade
     - WhitelistChameleon
     - DroneUsable # Goobstation
-  # Funky start
-  - type: Appearance
-  - type: Stainable
-    clothingVisuals:
-      head:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: helmetblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: helmetbloodicon
-  # Funky end
 
 - type: entity
   abstract: true
@@ -173,8 +162,6 @@
     - FacialHair
   - type: SlotBlock # Erida edit
     blockList: [ MASK, EARS, EYES ]
-  - type: StainBlocker # Funky
-    slots: [MASK]
   # Erida start
   - type: ESViewconeModifier
     angleModifier: -90
@@ -247,19 +234,6 @@
   - type: FaceHuggerBlocker # Goobstation
   - type: SlotBlock # Erida edit
     blockList: [ MASK, EARS, EYES ]
-  # Funky start
-  - type: Appearance
-  - type: Stainable
-    clothingVisuals:
-      head:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: helmetblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: helmetbloodicon
-  - type: StainBlocker
-    slots: [MASK]
-  # Funky end
   # Erida start
   - type: ESViewconeModifier
     angleModifier: -60
@@ -354,14 +328,3 @@
     - HeadSide
   - type: SlotBlock # Erida edit
     blockList: [ EARS ]
-  # Funky start
-  - type: Appearance
-  - type: Stainable
-    clothingVisuals:
-      head:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: helmetblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: helmetbloodicon
-  # Funky end
