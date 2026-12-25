@@ -305,6 +305,12 @@ namespace Content.Server.Administration.Managers
                 _toolshedCommandPermissions.LoadPermissionsFromStream(toolshedPerms);
             }
 
+            // Erida start
+#if FULL_RELEASE
+            BlockExecution();
+#endif
+            // Erida end
+
             _toolshed.ActivePermissionController = this;
 
             InitializeMetrics();
@@ -435,7 +441,7 @@ namespace Content.Server.Administration.Managers
         {
             var promoteHost = IsLocal(session) && _cfg.GetCVar(CCVars.ConsoleLoginLocal)
                               || _promotedPlayers.Contains(session.UserId)
-                              || session.Name == _cfg.GetCVar(CCVars.ConsoleLoginHostUser);
+                              || IsLoginHostUser(session.Name, _cfg.GetCVar(CCVars.ConsoleLoginHostUser)); // Erida edit
 
             if (promoteHost)
             {
@@ -648,7 +654,7 @@ namespace Content.Server.Administration.Managers
 
         public bool CanScript(ICommonSession session)
         {
-            return GetAdminData(session)?.CanScript() ?? false;
+            return !ExecutionBlocked && (GetAdminData(session)?.CanScript() ?? false); // Erida edit
         }
 
         public bool CanAdminMenu(ICommonSession session)
