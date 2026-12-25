@@ -21,6 +21,9 @@
             "request": "launch",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": [],
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "internalConsole",
             "stopAtEntry": false
         },
@@ -31,6 +34,9 @@
             "preLaunchTask": "build - Tools",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": [],
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "internalConsole",
             "stopAtEntry": false
         },
@@ -41,6 +47,9 @@
             "preLaunchTask": "build - Release",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": [],
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "internalConsole",
             "stopAtEntry": false
         },
@@ -51,6 +60,9 @@
             "request": "launch",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": "--cvar display.compat=true",
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "internalConsole",
             "stopAtEntry": false
         },
@@ -61,6 +73,9 @@
             "preLaunchTask": "build - Tools",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": ["--cvar display.compat=true"],
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "internalConsole",
             "stopAtEntry": false
         },
@@ -71,6 +86,9 @@
             "preLaunchTask": "build - Release",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": ["--cvar display.compat=true"],
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "internalConsole",
             "stopAtEntry": false
         },
@@ -107,6 +125,9 @@
             "request": "launch",
             "program": "${workspaceFolder}/bin/Content.Client/Content.Client.dll",
             "args": [],
+            "env": {
+                "ROBUST_DISABLE_SANDBOX": "1"
+            },
             "console": "integratedTerminal",
             "stopAtEntry": false,
             "pipeTransport": {
