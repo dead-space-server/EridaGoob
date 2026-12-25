@@ -184,6 +184,14 @@ namespace Content.Server.GameTicking
             if (!_userDb.IsLoadComplete(player))
                 return;
 
+            // Erida start
+            if (ready && !_chunkedUpload.IsClientSynced(player))
+            {
+                _chatManager.DispatchServerMessage(player, Loc.GetString("erida-upload-sync-in-progress"));
+                return;
+            }
+            // Erida end
+
             if (RunLevel != GameRunLevel.PreRoundLobby)
             {
                 return;

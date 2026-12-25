@@ -101,7 +101,7 @@
 - Flags: FUN
   Commands:
   - tippy
-  - loadprototype # Goobstation
+  # - loadprototype # Erida edit
   - tip
 
 - Flags: SERVER
@@ -143,8 +143,14 @@
 
 - Flags: QUERY
   Commands:
-  - uploadfile
-  - uploadfolder
+  # - uploadfile # Erida edit
+  # - uploadfolder # Erida edit
+  # Erida start
+  - uploadres
+  - uploadresfolder
+  - uploadproto
+  - uploadprotofolder
+  # Erida end
 
 - Commands:
   - "|"

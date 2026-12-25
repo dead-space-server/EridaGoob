@@ -94,9 +94,15 @@
 
 - Flags: QUERY
   Commands:
-    - uploadfile
-    - loadprototype
-    - uploadfolder
+    # - uploadfile # Erida edit
+    # - loadprototype # Erida edit
+    # - uploadfolder # Erida edit
+    # Erida start
+    - uploadres
+    - uploadresfolder
+    - uploadproto
+    - uploadprotofolder
+    # Erida end
 
 - Flags: ADMINCHAT
   Commands:

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Shared._Erida.Upload;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Managers;
 using Robust.Client.Console;
@@ -42,6 +43,11 @@ namespace Content.Client.Administration.Managers
 
         public bool CanCommand(string cmdName)
         {
+            // Erida start
+            if (ChunkedUploadConstants.IsDeprecatedEngineUploadCommand(cmdName))
+                return false;
+            // Erida end
+
             if (_adminData != null && _adminData.HasFlag(AdminFlags.Host))
             {
                 // Host can execute all commands when connected.
