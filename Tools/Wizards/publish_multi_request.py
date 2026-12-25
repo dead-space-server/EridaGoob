@@ -61,6 +61,7 @@ def main():
         print(f"Response: {resp.text}")
         if resp.status_code == 409 and "Version already exists" in resp.text:
             print("Version already exists; treating rerun as successful.")
+            write_github_output(VERSION, already_exists=True) # Erida edit
             return
         resp.raise_for_status()
     publish_id = resp.headers.get("Robust-Cdn-Publish-Id")
@@ -116,7 +117,19 @@ def main():
         abort_publish()
         resp.raise_for_status()
 
+    write_github_output(VERSION, already_exists=False) # Erida edit
     print("SUCCESS!")
+
+
+# Erida start
+def write_github_output(version: str, already_exists: bool) -> None:
+    output_path = os.environ.get("GITHUB_OUTPUT")
+    if not output_path:
+        return
+    with open(output_path, "a", encoding="utf-8") as f:
+        f.write(f"version={version}\n")
+        f.write(f"already_exists={'true' if already_exists else 'false'}\n")
+# Erida end
 
 
 def get_files_to_publish() -> Iterable[str]:
