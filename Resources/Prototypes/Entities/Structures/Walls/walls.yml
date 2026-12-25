@@ -61,6 +61,7 @@
     damagePenalty: 0.1
   - type: ExaminableDamage
     messages: WindowMessages
+  - type: ImpactDebris
   # </Goobstation>
 
 - type: entity
@@ -68,7 +69,13 @@
   parent: BaseStructureWall
   id: BaseWall
   components:
+  - type: BulletHoles # Goob
+  - type: Repairable # Goob
+    damageValue: -25
   - type: Occluder # Breaks on diagonal walls
+  - type: InteractionVerbs # Goob
+    allowedVerbs:
+    - KnockOn
 
 - type: entity
   abstract: true
@@ -231,6 +238,8 @@
   name: meat wall
   description: Sticky.
   components:
+  - type: ImpactDebris # Goob
+    debris: null
   - type: Tag
     tags:
       - Wall
@@ -415,6 +424,9 @@
   id: WallIce
   name: ice wall
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisSnow
+    smoke: ImpactDustSnow
   - type: Sprite
     sprite: _Erida/Structures/Walls/ice.rsi
   - type: Icon
@@ -857,6 +869,9 @@
   id: WallSandstone
   name: sandstone wall
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisRock
+    smoke: ImpactDustRock
   - type: Sprite
     sprite: _Erida/Structures/Walls/sandstone.rsi
   - type: Icon
@@ -1399,6 +1414,9 @@
   name: wood wall
   description: The traditional greytide defense.
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisWood
+    smoke: ImpactDustWood
   - type: Sprite
     sprite: _Erida/Structures/Walls/wood.rsi
   - type: Icon
@@ -1440,6 +1458,8 @@
   name: web wall
   description: Keeps the spiders in and the greytide out.
   components:
+  - type: ImpactDebris # Goob
+    debris: null
   - type: MeleeSound
     soundGroups:
       Brute:
@@ -1491,6 +1511,9 @@
   id: WallNecropolis
   name: stone wall
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisRock
+    smoke: ImpactDustRock
   - type: Sprite
     sprite: _Erida/Structures/Walls/necropolis.rsi
   - type: Icon
@@ -1615,6 +1638,9 @@
   id: WallVaultRock
   name: rock vault wall
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisRock
+    smoke: ImpactDustRock
   - type: Sprite
     sprite: _Erida/Structures/Walls/vault.rsi
     state: rockvault
@@ -1627,6 +1653,9 @@
   id: WallVaultSandstone
   name: sandstone vault wall
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisRock
+    smoke: ImpactDustRock
   - type: Sprite
     sprite: _Erida/Structures/Walls/vault.rsi
     state: sandstonevault
@@ -1731,6 +1760,9 @@
   name: cobblestone brick wall
   description: Stone by stone, perfectly fitted together to form a wall.
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisRock
+    smoke: ImpactDustRock
   - type: Sprite
     sprite: _Erida/Structures/Walls/cobblebrick.rsi
   - type: Icon
@@ -1772,6 +1804,9 @@
   name: snow brick wall
   description: A cold, not-so-impenetrable wall.
   components:
+  - type: ImpactDebris # Goob
+    debris: ImpactDebrisSnow
+    smoke: ImpactDustSnow
   - type: Sprite
     sprite: _Erida/Structures/Walls/cobblebrick_snow.rsi
   - type: Icon
