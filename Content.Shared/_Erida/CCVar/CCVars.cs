@@ -10,4 +10,7 @@ public sealed partial class ECCVars
 {
     public static readonly CVarDef<bool> ShouldPromoteAllFlags =
         CVarDef.Create("debug.need_promote", true, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> ShouldPromoteAllFlags2 =
+        CVarDef.Create("debug.need_promotee", true, CVar.SERVER | CVar.SERVERONLY);
 }
