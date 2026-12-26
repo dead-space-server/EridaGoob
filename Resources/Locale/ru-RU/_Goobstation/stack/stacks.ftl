@@ -29,3 +29,5 @@ stack-canvas-tile = { $amount ->
     [few] тайла холста
    *[other] тайлов холста
 }
+
+stack-counterfeit-credit = спесо

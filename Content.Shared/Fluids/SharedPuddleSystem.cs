@@ -25,7 +25,6 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using Content.Shared._Funky.Stains;
 
 namespace Content.Shared.Fluids;
 
@@ -69,7 +68,6 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         SubscribeLocalEvent<PuddleComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         SubscribeLocalEvent<PuddleComponent, SolutionContainerChangedEvent>(OnSolutionUpdate);
         SubscribeLocalEvent<PuddleComponent, GetFootstepSoundEvent>(OnGetFootstepSound);
-        SubscribeLocalEvent<PuddleComponent, GetStainableSolutionEvent>(OnGetStainableSolution);
         SubscribeLocalEvent<PuddleComponent, ExaminedEvent>(HandlePuddleExamined);
         SubscribeLocalEvent<PuddleComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
 
@@ -128,8 +126,11 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         }
 
         _deletionQueue.Remove(entity);
-        UpdateSlip((entity, entity.Comp), args.Solution);
-        UpdateSlow(entity, args.Solution);
+        if (entity.Comp.AffectsMovement) // Goob
+        {
+            UpdateSlip((entity, entity.Comp), args.Solution);
+            UpdateSlow(entity, args.Solution);
+        }
         UpdateEvaporation(entity, args.Solution);
         UpdateAppearance((entity, entity.Comp));
     }
@@ -152,20 +153,6 @@ public abstract partial class SharedPuddleSystem : EntitySystem
             args.Sound = proto.FootstepSound;
         }
     }
-
-    // Funky start
-    private void OnGetStainableSolution(Entity<PuddleComponent> entity, ref GetStainableSolutionEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        if (!_solutionContainerSystem.ResolveSolution(entity.Owner, entity.Comp.SolutionName, ref entity.Comp.Solution, out var solution))
-            return;
-
-        args.Solution = solution;
-        args.Handled = true;
-    }
-    // Funky end
 
     private void HandlePuddleExamined(Entity<PuddleComponent> entity, ref ExaminedEvent args)
     {
@@ -212,7 +199,6 @@ public abstract partial class SharedPuddleSystem : EntitySystem
         if (!Resolve(ent, ref puddle, ref appearance))
             return;
 
-        var spriteSet = DefaultPuddleSpriteSet; // Goob
         var volume = FixedPoint2.Zero;
         var color = Color.White;
 
@@ -227,7 +213,8 @@ public abstract partial class SharedPuddleSystem : EntitySystem
             // Kinda EH
             // Could potentially do alpha per-solution but future problem.
 
-            color = solution.GetPuddleColorWithout(_prototypeManager, _standoutReagents); // Goob
+            color = solution.GetColorWithout(_prototypeManager, _standoutReagents);
+            color = color.WithAlpha(0.7f);
 
             foreach (var standout in _standoutReagents)
             {
@@ -236,18 +223,14 @@ public abstract partial class SharedPuddleSystem : EntitySystem
                     continue;
 
                 var interpolateValue = quantity.Float() / solution.Volume.Float();
-                var standoutReagent = _prototypeManager.Index<ReagentPrototype>(standout); // Goob
                 color = Color.InterpolateBetween(color,
-                    standoutReagent.PuddleColor ?? standoutReagent.SubstanceColor, // Goob
+                    _prototypeManager.Index<ReagentPrototype>(standout).SubstanceColor,
                     interpolateValue);
             }
-
-            spriteSet = GetPuddleSpriteSet(solution); // Goob
         }
 
         _appearance.SetData(ent, PuddleVisuals.CurrentVolume, volume.Float(), appearance);
         _appearance.SetData(ent, PuddleVisuals.SolutionColor, color, appearance);
-        _appearance.SetData(ent, PuddleVisuals.SpriteSet, (string) spriteSet, appearance); // Goob
     }
 
     private void UpdateSlip(Entity<PuddleComponent> entity, Solution solution)

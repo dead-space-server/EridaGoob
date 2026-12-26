@@ -7,3 +7,7 @@ disease-type-debug = Неизвестное
 disease-spread-aerial = Воздушное
 disease-spread-blood = Кровяное
 disease-spread-debug = Debug
+
+disease-spread-contact = Контактный
+
+disease-spread-ingestion = Пероральный

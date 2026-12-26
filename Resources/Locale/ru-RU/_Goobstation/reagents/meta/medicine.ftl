@@ -73,3 +73,7 @@ reagent-name-spaceacilin = космоцилин
 reagent-desc-spaceacilin = Широко используемое и эффективное антибактериальное лекарство. Слегка ослабляет ваш иммунитет.
 reagent-name-devirate = девирейт
 reagent-desc-devirate = Противовирусное лекарство. Слегка токсичное.
+
+reagent-desc-sterilizine = Местный антисептик. Плесните им на инструменты, перчатки или пациента перед операцией. Не пить.
+
+reagent-name-sterilizine = стерилизин
