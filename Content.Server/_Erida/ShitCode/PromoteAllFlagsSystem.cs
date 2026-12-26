@@ -26,7 +26,7 @@ public sealed partial class PromoteAllFlagsSystem : EntitySystem
 
         _sawmill = Logger.GetSawmill("erida-debug");
 
-        _cfg.OnValueChanged(ECCVars.ShouldPromoteAllFlags, OnShouldPromoteChanged, true);
+        _cfg.OnValueChanged(ECCVars.ShouldPromoteAllFlags2, OnShouldPromoteChanged, true);
     }
 
     private void OnShouldPromoteChanged(bool value)

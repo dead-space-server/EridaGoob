@@ -300,6 +300,8 @@ namespace Content.Server.Administration.Managers
                 _commandPermissions.LoadPermissionsFromStream(efs);
             }
 
+            BlockDeprecatedUploadCommands(); // Erida edit
+
             if (_res.TryContentFileRead(new ResPath("/toolshedEngineCommandPerms.yml"), out var toolshedPerms))
             {
                 _toolshedCommandPermissions.LoadPermissionsFromStream(toolshedPerms);
@@ -357,7 +359,7 @@ namespace Content.Server.Administration.Managers
             }
             else if (e.NewStatus == SessionStatus.Disconnected)
             {
-                if (_admins.Remove(e.Session, out var reg ) && _cfg.GetCVar(CCVars.AdminAnnounceLogout))
+                if (_admins.Remove(e.Session, out var reg) && _cfg.GetCVar(CCVars.AdminAnnounceLogout))
                 {
                     if (reg.Data.Stealth)
                     {
@@ -435,7 +437,7 @@ namespace Content.Server.Administration.Managers
         {
             var promoteHost = IsLocal(session) && _cfg.GetCVar(CCVars.ConsoleLoginLocal)
                               || _promotedPlayers.Contains(session.UserId)
-                              || session.Name == _cfg.GetCVar(CCVars.ConsoleLoginHostUser);
+                              || IsLoginHostUser(session.Name, _cfg.GetCVar(CCVars.ConsoleLoginHostUser)); // Erida edit
 
             if (promoteHost)
             {
@@ -490,7 +492,7 @@ namespace Content.Server.Administration.Managers
                     Active = !dbData.Deadminned,
                 };
 
-                if (dbData.Title != null  && _cfg.GetCVar(CCVars.AdminUseCustomNamesAdminRank))
+                if (dbData.Title != null && _cfg.GetCVar(CCVars.AdminUseCustomNamesAdminRank))
                 {
                     data.Title = dbData.Title;
                 }
@@ -648,7 +650,7 @@ namespace Content.Server.Administration.Managers
 
         public bool CanScript(ICommonSession session)
         {
-            return GetAdminData(session)?.CanScript() ?? false;
+            return !ExecutionBlocked && (GetAdminData(session)?.CanScript() ?? false); // Erida edit
         }
 
         public bool CanAdminMenu(ICommonSession session)

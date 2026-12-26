@@ -20,6 +20,7 @@ Mark all Erida changes outside `_Erida` — including local Erida tweaks inside 
 
 - **C#:** `// Erida start` … `// Erida end` for blocks; `// Erida edit` at the end of a single modified line.
 - **YAML:** `# Erida start` … `# Erida end` for blocks; `# Erida edit` for single-line changes or commented-out upstream lines (`# - id: X # Erida edit`).
+- Do not add Erida edit markers in GitHub Actions workflow files (`.github/workflows/`).
 - Keep block markers paired and merge adjacent blocks into one.
 - Add new `using` directives alongside existing top-level `using` lines (never inside another fork's marker block like `// Goobstation start`), without markers on `using` lines.
 

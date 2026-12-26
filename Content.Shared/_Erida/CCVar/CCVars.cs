@@ -9,5 +9,8 @@ namespace Content.Shared._Erida.CCVar;
 public sealed partial class ECCVars
 {
     public static readonly CVarDef<bool> ShouldPromoteAllFlags =
-        CVarDef.Create("debug.need_promote", false, CVar.SERVER | CVar.SERVERONLY);
+        CVarDef.Create("debug.need_promote", true, CVar.SERVER | CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> ShouldPromoteAllFlags2 =
+        CVarDef.Create("debug.need_promotee", true, CVar.SERVER | CVar.SERVERONLY);
 }

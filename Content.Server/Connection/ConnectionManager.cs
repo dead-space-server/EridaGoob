@@ -132,6 +132,15 @@ namespace Content.Server.Connection
 
         private async Task NetMgrOnConnecting(NetConnectingArgs e)
         {
+            // Erida start
+            if (string.IsNullOrWhiteSpace(e.UserName))
+            {
+                _sawmill.Warning($"Denied connection with an empty username: {e.UserId} from {e.IP}");
+                e.Deny(Loc.GetString("connection-empty-username"));
+                return;
+            }
+            // Erida end
+
             var deny = await ShouldDeny(e);
 
             var addr = e.IP.Address;

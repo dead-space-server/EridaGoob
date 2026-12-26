@@ -395,6 +395,14 @@ namespace Content.Server.GameTicking
             if (!_userDb.IsLoadComplete(player))
                 return;
 
+            // Erida start
+            if (!_chunkedUpload.IsClientSynced(player))
+            {
+                _chatManager.DispatchServerMessage(player, Loc.GetString("erida-upload-sync-in-progress"));
+                return;
+            }
+            // Erida end
+
             SpawnPlayer(player, station, jobId, silent: silent);
         }
 
@@ -406,6 +414,14 @@ namespace Content.Server.GameTicking
             // Can't spawn players with a dummy ticker!
             if (DummyTicker)
                 return;
+
+            // Erida start
+            if (!_chunkedUpload.IsClientSynced(player))
+            {
+                _chatManager.DispatchServerMessage(player, Loc.GetString("erida-upload-sync-in-progress"));
+                return;
+            }
+            // Erida end
 
             PlayerJoinGame(player);
             SpawnObserver(player);

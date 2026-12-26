@@ -6,7 +6,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -14,6 +14,8 @@ jobs:
       group: publish
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    env:
+      FORK_ID: dserida
 
     steps:
       - name: Install system dependencies
@@ -44,10 +46,21 @@ jobs:
       - name: Package client
         run: dotnet run --project Content.Packaging client --no-wipe-release
 
+      - name: Generate build attestation
+        run: python3 Tools/_Erida/generate_build_attestation.py --out-dir /tmp/build-attestation
+
       - name: Publish version
-        run: Tools/Wizards/publish_multi_request.py
+        id: publish
+        run: Tools/Wizards/publish_multi_request.py --fork-id "$FORK_ID"
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+
+      - name: Publish build attestation
+        run: python3 Tools/_Erida/publish_build_attestation.py --in-dir /tmp/build-attestation --branch build-attestations
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH_VERSION: ${{ steps.publish.outputs.version }}
+          CDN_ALREADY_EXISTS: ${{ steps.publish.outputs.already_exists }}
 
       - name: Publish changelog (Discord)
         run: Tools/Wizards/actions_changelogs_since_last_run.py

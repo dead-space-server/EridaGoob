@@ -104,7 +104,13 @@ namespace Content.Server.GameTicking
                     }
                     else
                     {
-                        if (_playerManager.SetAttachedEntity(session, mind.CurrentEntity))
+                        // Erida start
+                        if (mindId is { } activeMindId && !_chunkedUpload.IsClientSynced(session))
+                        {
+                            ReattachAfterUploadSync(session, (activeMindId, mind));
+                        }
+                        else if (_playerManager.SetAttachedEntity(session, mind.CurrentEntity))
+                        // Erida end
                         {
                             PlayerJoinGame(session);
                         }
@@ -143,6 +149,9 @@ namespace Content.Server.GameTicking
                 try
                 {
                     await _userDb.WaitLoadComplete(session);
+                    // Erida start
+                    await _chunkedUpload.WaitSyncComplete(session);
+                    // Erida end
                 }
                 catch (OperationCanceledException)
                 {
@@ -150,6 +159,11 @@ namespace Content.Server.GameTicking
                     Log.Debug($"Database load cancelled while waiting to spawn {session}");
                     return;
                 }
+
+                // Erida start
+                if (session.Status == SessionStatus.Disconnected)
+                    return;
+                // Erida end
 
                 SpawnPlayer(session, EntityUid.Invalid);
             }
@@ -159,6 +173,9 @@ namespace Content.Server.GameTicking
                 try
                 {
                     await _userDb.WaitLoadComplete(session);
+                    // Erida start
+                    await _chunkedUpload.WaitSyncComplete(session);
+                    // Erida end
                 }
                 catch (OperationCanceledException)
                 {
@@ -166,6 +183,17 @@ namespace Content.Server.GameTicking
                     Log.Debug($"Database load cancelled while waiting to spawn {session}");
                     return;
                 }
+
+                // Erida start
+                if (session.Status == SessionStatus.Disconnected)
+                    return;
+
+                if (RunLevel == GameRunLevel.PreRoundLobby && LobbyEnabled)
+                {
+                    PlayerJoinLobby(session);
+                    return;
+                }
+                // Erida end
 
                 JoinAsObserver(session);
             }
