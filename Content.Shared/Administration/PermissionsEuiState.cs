@@ -13,6 +13,9 @@ namespace Content.Shared.Administration
 
         public AdminData[] Admins = Array.Empty<AdminData>();
         public Dictionary<int, AdminRankData> AdminRanks = new();
+        // Erida start
+        public OnlinePlayerData[] OnlinePlayers = [];
+        // Erida end
 
         [Serializable, NetSerializable]
         public struct AdminData
@@ -32,6 +35,15 @@ namespace Content.Shared.Administration
             public string Name;
             public AdminFlags Flags;
         }
+        // Erida start
+
+        [Serializable, NetSerializable]
+        public struct OnlinePlayerData
+        {
+            public NetUserId UserId;
+            public string UserName;
+        }
+        // Erida end
     }
 
     public static class PermissionsEuiMsg
@@ -86,5 +98,15 @@ namespace Content.Shared.Administration
             public string Name = string.Empty;
             public AdminFlags Flags;
         }
+        // Erida start
+
+        [Serializable, NetSerializable]
+        public sealed class ActionFeedback : EuiMessageBase
+        {
+            public bool IsError;
+            public string LocKey = string.Empty;
+            public string? Arg;
+        }
+        // Erida end
     }
 }

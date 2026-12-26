@@ -16,7 +16,7 @@ using Content.Server._Erida.Discord;
 
 namespace Content.Server.Administration.UI
 {
-    public sealed class PermissionsEui : BaseEui
+    public sealed partial class PermissionsEui : BaseEui // Erida edit
     {
         [Dependency] private readonly IPlayerManager _playerManager = default!;
         [Dependency] private readonly IServerDbManager _db = default!;
@@ -88,7 +88,8 @@ namespace Content.Server.Administration.UI
                 {
                     Flags = AdminFlagsHelper.NamesToFlags(a.Flags.Select(p => p.Flag)),
                     Name = a.Name
-                })
+                }),
+                OnlinePlayers = GetOnlinePlayers(), // Erida edit
             };
         }
 
@@ -146,12 +147,14 @@ namespace Content.Server.Administration.UI
             var rank = await _db.GetAdminRankAsync(rr.Id);
             if (rank == null)
             {
+                SendFeedback(true, "erida-permissions-error-rank-not-found"); // Erida edit
                 return;
             }
 
             if (!CanTouchRank(rank))
             {
                 _sawmill.Warning($"{Player} tried to remove higher-ranked admin rank {rank.Name}");
+                SendFeedback(true, "erida-permissions-error-no-rank-perms"); // Erida edit
                 return;
             }
 
@@ -159,26 +162,40 @@ namespace Content.Server.Administration.UI
 
             _adminManager.ReloadAdminsWithRank(rr.Id);
 
-            _webhooks.SendRankDeletedMessage(Player.UserId, rank); // Erida edit
+            // Erida start
+            _webhooks.SendRankDeletedMessage(Player.UserId, rank);
+            SendFeedback(false, "erida-permissions-feedback-rank-removed", rank.Name);
+            // Erida end
         }
 
         private async Task HandleUpdateAdminRank(UpdateAdminRank ur)
         {
+            // Erida start
+            if (string.IsNullOrWhiteSpace(ur.Name))
+            {
+                SendFeedback(true, "erida-permissions-error-empty-rank-name");
+                return;
+            }
+            // Erida end
+
             var rank = await _db.GetAdminRankAsync(ur.Id);
             if (rank == null)
             {
+                SendFeedback(true, "erida-permissions-error-rank-not-found"); // Erida edit
                 return;
             }
 
             if (!CanTouchRank(rank))
             {
                 _sawmill.Warning($"{Player} tried to update higher-ranked admin rank {rank.Name}");
+                SendFeedback(true, "erida-permissions-error-no-rank-perms"); // Erida edit
                 return;
             }
 
             if (!UserAdminFlagCheck(ur.Flags))
             {
                 _sawmill.Warning($"{Player} tried to give a rank permissions above their authorization.");
+                SendFeedback(true, "erida-permissions-error-flags-above-auth"); // Erida edit
                 return;
             }
 
@@ -194,7 +211,7 @@ namespace Content.Server.Administration.UI
             // Erida end
 
             rank.Flags = GenRankFlagList(ur.Flags);
-            rank.Name = ur.Name;
+            rank.Name = ur.Name.Trim(); // Erida edit
 
             await _db.UpdateAdminRankAsync(rank);
 
@@ -203,20 +220,32 @@ namespace Content.Server.Administration.UI
 
             _adminManager.ReloadAdminsWithRank(ur.Id);
 
-            _webhooks.SendRankChangedMessage(Player.UserId, oldRank, rank); // Erida add
+            // Erida start
+            _webhooks.SendRankChangedMessage(Player.UserId, oldRank, rank);
+            SendFeedback(false, "erida-permissions-feedback-rank-updated", rank.Name);
+            // Erida end
         }
 
         private async Task HandleAddAdminRank(AddAdminRank ar)
         {
+            // Erida start
+            if (string.IsNullOrWhiteSpace(ar.Name))
+            {
+                SendFeedback(true, "erida-permissions-error-empty-rank-name");
+                return;
+            }
+            // Erida end
+
             if (!UserAdminFlagCheck(ar.Flags))
             {
                 _sawmill.Warning($"{Player} tried to give a rank permissions above their authorization.");
+                SendFeedback(true, "erida-permissions-error-flags-above-auth"); // Erida edit
                 return;
             }
 
             var rank = new DbAdminRank
             {
-                Name = ar.Name,
+                Name = ar.Name.Trim(), // Erida edit
                 Flags = GenRankFlagList(ar.Flags)
             };
 
@@ -225,7 +254,10 @@ namespace Content.Server.Administration.UI
             var flagText = string.Join(' ', AdminFlagsHelper.FlagsToNames(ar.Flags).Select(f => $"+{f}"));
             _sawmill.Info($"{Player} added admin rank {rank.Name}/{flagText}.");
 
-            _webhooks.SendRankCreatedMessage(Player.UserId, rank); // Erida edit
+            // Erida start
+            _webhooks.SendRankCreatedMessage(Player.UserId, rank);
+            SendFeedback(false, "erida-permissions-feedback-rank-added", rank.Name);
+            // Erida end
         }
 
         private async Task HandleRemoveAdmin(RemoveAdmin ra)
@@ -234,32 +266,39 @@ namespace Content.Server.Administration.UI
             if (admin == null)
             {
                 // Doesn't exist.
+                SendFeedback(true, "erida-permissions-error-admin-not-found"); // Erida edit
                 return;
             }
 
             if (!CanTouchAdmin(admin))
             {
                 _sawmill.Warning($"{Player} tried to remove higher-ranked admin {ra.UserId.ToString()}");
+                SendFeedback(true, "erida-permissions-error-no-admin-perms"); // Erida edit
                 return;
             }
 
             await _db.RemoveAdminAsync(ra.UserId);
 
             var record = await _db.GetPlayerRecordByUserId(ra.UserId);
-            _sawmill.Info($"{Player} removed admin {record?.LastSeenUserName ?? ra.UserId.ToString()}");
+            var removedName = record?.LastSeenUserName ?? ra.UserId.ToString(); // Erida edit
+            _sawmill.Info($"{Player} removed admin {removedName}"); // Erida edit
 
             if (_playerManager.TryGetSessionById(ra.UserId, out var player))
             {
                 _adminManager.ReloadAdmin(player);
             }
 
-            _webhooks.SendAdminDeletedMessage(Player.UserId, admin); // Erida edit
+            // Erida start
+            _webhooks.SendAdminDeletedMessage(Player.UserId, admin);
+            SendFeedback(false, "erida-permissions-feedback-admin-removed", removedName);
+            // Erida end
         }
 
         private async Task HandleUpdateAdmin(UpdateAdmin ua)
         {
             if (!CheckCreatePerms(ua.PosFlags, ua.NegFlags))
             {
+                SendFeedback(true, "erida-permissions-error-flags-above-auth"); // Erida edit
                 return;
             }
 
@@ -267,16 +306,25 @@ namespace Content.Server.Administration.UI
             if (admin == null)
             {
                 // Was removed in the mean time I guess?
+                SendFeedback(true, "erida-permissions-error-admin-not-found"); // Erida edit
                 return;
             }
 
             if (!CanTouchAdmin(admin))
             {
                 _sawmill.Warning($"{Player} tried to modify higher-ranked admin {ua.UserId.ToString()}");
+                SendFeedback(true, "erida-permissions-error-no-admin-perms"); // Erida edit
                 return;
             }
 
             // Erida start
+            var (bad, rankName) = await FetchAndCheckRank(ua.RankId);
+            if (bad)
+            {
+                SendFeedback(true, "erida-permissions-error-rank-above-auth");
+                return;
+            }
+
             Admin oldAdmin = new()
             {
                 Title = admin.Title,
@@ -286,7 +334,7 @@ namespace Content.Server.Administration.UI
                 AdminRank = admin.AdminRank,
                 UserId = admin.UserId
             };
-            // Erida
+            // Erida end
 
             admin.Title = ua.Title;
             admin.AdminRankId = ua.RankId;
@@ -296,11 +344,6 @@ namespace Content.Server.Administration.UI
             await _db.UpdateAdminAsync(admin);
 
             var playerRecord = await _db.GetPlayerRecordByUserId(ua.UserId);
-            var (bad, rankName) = await FetchAndCheckRank(ua.RankId);
-            if (bad)
-            {
-                return;
-            }
 
             var name = playerRecord?.LastSeenUserName ?? ua.UserId.ToString();
             var title = ua.Title ?? "<no title>";
@@ -319,19 +362,30 @@ namespace Content.Server.Administration.UI
                 admin.AdminRank = null;
 
             _webhooks.SendAdminChangedMessage(Player.UserId, oldAdmin, admin);
+            SendFeedback(false, "erida-permissions-feedback-admin-updated", name);
             // Erida end
         }
 
         private async Task HandleCreateAdmin(AddAdmin ca)
         {
+            // Erida start
+            if (string.IsNullOrWhiteSpace(ca.UserNameOrId))
+            {
+                SendFeedback(true, "erida-permissions-error-empty-username");
+                return;
+            }
+            // Erida end
+
             if (!CheckCreatePerms(ca.PosFlags, ca.NegFlags))
             {
+                SendFeedback(true, "erida-permissions-error-flags-above-auth"); // Erida edit
                 return;
             }
 
             string name;
             NetUserId userId;
-            if (Guid.TryParse(ca.UserNameOrId, out var guid))
+            var trimmedInput = ca.UserNameOrId.Trim(); // Erida edit
+            if (Guid.TryParse(trimmedInput, out var guid)) // Erida edit
             {
                 userId = new NetUserId(guid);
                 var playerRecord = await _db.GetPlayerRecordByUserId(userId);
@@ -347,29 +401,31 @@ namespace Content.Server.Administration.UI
             else
             {
                 // Username entered, resolve user ID from DB.
-                var dbPlayer = await _db.GetPlayerRecordByUserName(ca.UserNameOrId);
+                var dbPlayer = await _db.GetPlayerRecordByUserName(trimmedInput); // Erida edit
                 if (dbPlayer == null)
                 {
                     // username not in DB.
-                    // TODO: Notify user.
-                    _sawmill.Warning($"{Player} tried to add admin with unknown username {ca.UserNameOrId}.");
+                    _sawmill.Warning($"{Player} tried to add admin with unknown username {trimmedInput}."); // Erida edit
+                    SendFeedback(true, "erida-permissions-error-player-not-found", trimmedInput); // Erida edit
                     return;
                 }
 
                 userId = dbPlayer.UserId;
-                name = ca.UserNameOrId;
+                name = trimmedInput; // Erida edit
             }
 
             var existing = await _db.GetAdminDataForAsync(userId);
             if (existing != null)
             {
                 // Already exists.
+                SendFeedback(true, "erida-permissions-error-already-admin", name); // Erida edit
                 return;
             }
 
             var (bad, rankName) = await FetchAndCheckRank(ca.RankId);
             if (bad)
             {
+                SendFeedback(true, "erida-permissions-error-rank-above-auth"); // Erida edit
                 return;
             }
 
@@ -401,6 +457,7 @@ namespace Content.Server.Administration.UI
                 admin.AdminRank = await _db.GetAdminRankAsync(admin.AdminRankId.Value);
 
             _webhooks.SendAdminAddMessage(Player.UserId, admin);
+            SendFeedback(false, "erida-permissions-feedback-admin-added", name);
             // Erida end
         }
 

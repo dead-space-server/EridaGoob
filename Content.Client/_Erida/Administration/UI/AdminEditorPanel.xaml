@@ -1,0 +1,61 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Orientation="Vertical"
+    HorizontalExpand="True"
+    VerticalExpand="True"
+    SeparationOverride="8">
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+        <Label Name="HeaderLabel" StyleClasses="LabelHeading" ClipText="True" />
+        <Label Name="OnlineStatusLabel" VerticalAlignment="Center" HorizontalExpand="True" />
+        <Label Name="UnsavedLabel" Text="{Loc 'erida-permissions-unsaved-changes'}" StyleClasses="LabelSubText" VerticalAlignment="Center" Visible="False" />
+    </BoxContainer>
+    <Label Name="ReadOnlyLabel" Text="{Loc 'erida-permissions-read-only-admin'}" StyleClasses="LabelSubText" Visible="False" />
+    <cc:HSeparator />
+
+    <GridContainer Name="NewAdminGrid" Columns="2" HSeparationOverride="10" VSeparationOverride="4" Visible="False">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
+            <Label Text="{Loc 'erida-permissions-label-username'}" StyleClasses="LabelSubText" />
+            <LineEdit Name="NameEdit" PlaceHolder="{Loc 'permissions-eui-edit-admin-window-name-edit-placeholder'}" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
+            <Label Text="{Loc 'erida-permissions-label-online-player'}" StyleClasses="LabelSubText" />
+            <OptionButton Name="OnlinePlayerOption" HorizontalExpand="True" />
+        </BoxContainer>
+    </GridContainer>
+
+    <GridContainer Columns="2" HSeparationOverride="10" VSeparationOverride="4">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
+            <Label Text="{Loc 'erida-permissions-label-title'}" StyleClasses="LabelSubText" />
+            <LineEdit Name="TitleEdit" PlaceHolder="{Loc 'permissions-eui-edit-admin-window-title-edit-placeholder'}" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
+            <Label Text="{Loc 'erida-permissions-label-rank'}" StyleClasses="LabelSubText" />
+            <OptionButton Name="RankOption" HorizontalExpand="True" />
+        </BoxContainer>
+    </GridContainer>
+
+    <CheckBox Name="SuspendedCheckBox" Text="{Loc 'erida-permissions-suspended-checkbox'}" />
+    <cc:HSeparator />
+
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+        <LineEdit Name="FlagSearchEdit" PlaceHolder="{Loc 'erida-permissions-search-flags-placeholder'}" MinWidth="160" HorizontalExpand="True" />
+        <Label Name="FlagsSummaryLabel" StyleClasses="LabelSubText" VerticalAlignment="Center" />
+        <Button Name="ResetOverridesButton" Text="{Loc 'erida-permissions-reset-overrides'}" />
+    </BoxContainer>
+
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <GridContainer Name="FlagsGrid" Columns="2" HSeparationOverride="10" VSeparationOverride="4" HorizontalExpand="True" />
+    </ScrollContainer>
+
+    <cc:HSeparator />
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8">
+        <controls:ConfirmButton Name="RemoveButton"
+                                Text="{Loc 'erida-permissions-remove-admin-button'}"
+                                ConfirmationText="{Loc 'erida-permissions-remove-admin-confirm'}" />
+        <Control HorizontalExpand="True" />
+        <Button Name="ResetButton" Text="{Loc 'erida-permissions-reset-button'}" />
+        <Button Name="SaveButton" Text="{Loc 'erida-permissions-save-button'}" />
+    </BoxContainer>
+</BoxContainer>
