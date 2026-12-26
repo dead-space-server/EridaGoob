@@ -13,3 +13,5 @@ disease-analyzer-report-complexity = Сложность: { NATURALFIXED($complex
 disease-analyzer-report-effects-header = Обнаруженные эффекты:
 disease-analyzer-report-effect-line = - { $effect } (Тяжесть { NATURALFIXED($severity, 2) }): { $description }
 disease-analyzer-unknown-effect = НЕИЗВЕСТНО
+
+disease-swab-nothing = На нём нет ничего, что стоило бы культивировать.

@@ -101,3 +101,5 @@ guide-entry-sop-janitor = Уборщик
 guide-entry-sop-librarian = Библиотекарь
 guide-entry-sop-mime = Мим
 guide-entry-sop-reporter = Репортёр
+
+guide-entry-infectioncontrol = Контроль инфекций
