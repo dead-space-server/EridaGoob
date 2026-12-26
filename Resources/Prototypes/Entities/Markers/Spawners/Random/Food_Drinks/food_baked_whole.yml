@@ -27,6 +27,14 @@
       - FoodBreadBaguette
       - FoodCakeBlueberry
       - FoodCakePlain
+      # Erida start
+      - FoodCakeMedovik
+      - FoodPieMannik
+      - FoodPieSharlotka
+      - FoodChocolateSalami
+      - FoodPieOssetianMeat
+      - FoodPieOssetianPotato
+      # Erida end
       - FoodCakeCheese
       - FoodCakeCarrot
       - FoodCakeOrange

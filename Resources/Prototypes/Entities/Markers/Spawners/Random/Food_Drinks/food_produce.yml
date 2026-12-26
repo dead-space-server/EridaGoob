@@ -29,6 +29,29 @@
       - id: WheatBushel
         amount: !type:RangeNumberSelector
           range: 1, 5
+      # Erida start
+      - id: BuckwheatBushel
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodBeetroot
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodCucumber
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodTangerine
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodZucchini
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodBellPepper
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      - id: FoodDill
+        amount: !type:RangeNumberSelector
+          range: 1, 5
+      # Erida end
       - id: OatBushel
         amount: !type:RangeNumberSelector
           range: 1, 5

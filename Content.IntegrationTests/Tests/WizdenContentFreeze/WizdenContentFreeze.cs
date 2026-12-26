@@ -25,6 +25,7 @@ public sealed class WizdenContentFreeze
 
         var recipesCount = protoMan.Count<FoodRecipePrototype>();
         var recipesLimit = 232; // Goobstation lmao?
+        recipesLimit += 106; // Erida edit
 
         if (recipesCount > recipesLimit)
         {

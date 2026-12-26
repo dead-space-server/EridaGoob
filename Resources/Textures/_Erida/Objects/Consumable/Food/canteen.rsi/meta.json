@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Created by BerBer0s for Erida. low-budget-porridge and traditional-pilaf by helix_croop.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "buckwheat"
+    },
+    {
+      "name": "low-budget-porridge"
+    },
+    {
+      "name": "navy-pasta"
+    },
+    {
+      "name": "mash-sausages"
+    },
+    {
+      "name": "olivier"
+    },
+    {
+      "name": "draniki"
+    },
+    {
+      "name": "syrniki"
+    },
+    {
+      "name": "golubtsy"
+    },
+    {
+      "name": "solyanka"
+    },
+    {
+      "name": "cheburek"
+    },
+    {
+      "name": "okroshka"
+    },
+    {
+      "name": "shchi"
+    },
+    {
+      "name": "vinegret"
+    },
+    {
+      "name": "kholodets"
+    },
+    {
+      "name": "chicken-kiev"
+    },
+    {
+      "name": "mushroom-zrazy"
+    },
+    {
+      "name": "cabbage-pirozhok"
+    },
+    {
+      "name": "cherry-vareniki"
+    },
+    {
+      "name": "vatrushka"
+    },
+    {
+      "name": "kartoshka"
+    },
+    {
+      "name": "ukha"
+    },
+    {
+      "name": "rassolnik"
+    },
+    {
+      "name": "beef-stroganoff"
+    },
+    {
+      "name": "pilaf"
+    },
+    {
+      "name": "traditional-pilaf"
+    },
+    {
+      "name": "mushroom-julienne"
+    },
+    {
+      "name": "mimosa-salad"
+    },
+    {
+      "name": "caviar-sandwich"
+    },
+    {
+      "name": "rasstegai"
+    },
+    {
+      "name": "baked-apple"
+    },
+    {
+      "name": "medovik"
+    },
+    {
+      "name": "medovik-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "medovik-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "medovik-slice"
+    },
+    {
+      "name": "medovik-slice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "medovik-slice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "kharcho"
+    },
+    {
+      "name": "chicken-noodle"
+    },
+    {
+      "name": "dressed-carp"
+    },
+    {
+      "name": "crab-salad"
+    },
+    {
+      "name": "eggplant-caviar"
+    },
+    {
+      "name": "deviled-eggs"
+    },
+    {
+      "name": "pot-roast"
+    },
+    {
+      "name": "rice-hedgehogs"
+    },
+    {
+      "name": "french-style-meat"
+    },
+    {
+      "name": "braised-cabbage"
+    },
+    {
+      "name": "fried-potatoes"
+    },
+    {
+      "name": "khinkali"
+    },
+    {
+      "name": "belyash"
+    },
+    {
+      "name": "echpochmak"
+    },
+    {
+      "name": "khachapuri"
+    },
+    {
+      "name": "garlic-pampushky"
+    },
+    {
+      "name": "tula-pryanik"
+    },
+    {
+      "name": "chak-chak"
+    },
+    {
+      "name": "khvorost"
+    },
+    {
+      "name": "curd-casserole"
+    },
+    {
+      "name": "chimes"
+    },
+    {
+      "name": "pinecone"
+    },
+    {
+      "name": "tree-canape"
+    },
+    {
+      "name": "black-caviar-tartlet"
+    },
+    {
+      "name": "eggs-red-caviar"
+    },
+    {
+      "name": "duck-apples"
+    },
+    {
+      "name": "buzhenina"
+    },
+    {
+      "name": "curd-snowman"
+    },
+    {
+      "name": "chocolate-tangerines"
+    },
+    {
+      "name": "semolina-porridge"
+    },
+    {
+      "name": "mannik"
+    },
+    {
+      "name": "mannik-slice"
+    },
+    {
+      "name": "lagman"
+    },
+    {
+      "name": "azu"
+    },
+    {
+      "name": "chakhokhbili"
+    },
+    {
+      "name": "buckwheat-cutlet"
+    },
+    {
+      "name": "potato-casserole"
+    },
+    {
+      "name": "lazy-vareniki"
+    },
+    {
+      "name": "schnitzel"
+    },
+    {
+      "name": "shashlik"
+    },
+    {
+      "name": "cheese-mushroom"
+    },
+    {
+      "name": "svekolnik"
+    },
+    {
+      "name": "shurpa"
+    },
+    {
+      "name": "korean-carrot"
+    },
+    {
+      "name": "cucumber-tomato"
+    },
+    {
+      "name": "crab-stick-salad"
+    },
+    {
+      "name": "beet-garlic"
+    },
+    {
+      "name": "garlic-croutons"
+    },
+    {
+      "name": "zucchini-fritters"
+    },
+    {
+      "name": "stuffed-pepper"
+    },
+    {
+      "name": "sochen"
+    },
+    {
+      "name": "sugar-bun"
+    },
+    {
+      "name": "potato-pirozhok"
+    },
+    {
+      "name": "egg-pirozhok"
+    },
+    {
+      "name": "sharlotka"
+    },
+    {
+      "name": "sharlotka-slice"
+    },
+    {
+      "name": "oladushki"
+    },
+    {
+      "name": "meat-blini"
+    },
+    {
+      "name": "curd-blini"
+    },
+    {
+      "name": "wafer-roll"
+    },
+    {
+      "name": "anthill"
+    },
+    {
+      "name": "chocolate-salami"
+    },
+    {
+      "name": "chocolate-salami-slice"
+    },
+    {
+      "name": "oreshki"
+    },
+    {
+      "name": "ossetian-meat"
+    },
+    {
+      "name": "ossetian-meat-slice"
+    },
+    {
+      "name": "ossetian-potato"
+    },
+    {
+      "name": "ossetian-potato-slice"
+    }
+  ]
+}

@@ -55,6 +55,33 @@
       - FoodBakedBunHoney
       - FoodBakedBunHotX
       - FoodBakedBunMeat
+      # Erida start
+      - FoodBakedCabbagePirozhok
+      - FoodBakedVatrushka
+      - FoodBakedKartoshka
+      - FoodBakedRedCaviarSandwich
+      - FoodBakedRasstegai
+      - FoodBakedApple
+      - FoodCakeMedovikSlice
+      - FoodBakedBelyash
+      - FoodBakedEchpochmak
+      - FoodBakedKhachapuri
+      - FoodBakedTulaPryanik
+      - FoodBakedTreeCanape
+      - FoodBakedBlackCaviarTartlet
+      - FoodPieMannikSlice
+      - FoodBakedSochen
+      - FoodBakedSugarBun
+      - FoodBakedPotatoPirozhok
+      - FoodBakedEggPirozhok
+      - FoodPieSharlotkaSlice
+      - FoodBakedWaferRoll
+      - FoodBakedAnthill
+      - FoodChocolateSalamiSlice
+      - FoodBakedOreshki
+      - FoodPieOssetianMeatSlice
+      - FoodPieOssetianPotatoSlice
+      # Erida end
       - FoodBakedCookie
       - FoodBakedCookieOatmeal
       - FoodBakedCookieRaisin

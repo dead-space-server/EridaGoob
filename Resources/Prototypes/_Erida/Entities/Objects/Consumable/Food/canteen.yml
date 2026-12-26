@@ -1,0 +1,3120 @@
+- type: entity
+  parent: FoodBowlBase
+  id: FoodBuckwheatPorridge
+  name: buckwheat porridge
+  description: A pat of butter melts between the toasted grains.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - buckwheat
+    - butter
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: buckwheat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 13
+        - ReagentId: Butter
+          Quantity: 3
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodLastSmokeBreak
+  name: Last Smoke Break
+  description: A rat lies in the wheat porridge next to a cigarette butt. Rough shift.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - smokey
+    - bitter
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: low-budget-porridge
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Water
+          Quantity: 5
+
+- type: entity
+  parent: FoodNoodlesBase
+  id: FoodNoodlesNavy
+  name: navy-style macaroni
+  description: Short curved pasta tossed with minced meat and browned onions.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - pasta
+    - meaty
+    - onion
+  - type: Sprite
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: navy-pasta
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 15
+        - ReagentId: Protein
+          Quantity: 5
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealMashSausages
+  name: mashed potatoes with sausages
+  description: Two plump milk sausages on a mound of buttery mashed potatoes.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - potatoes
+    - meaty
+    - butter
+    - peas
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: mash-sausages
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Milk
+          Quantity: 2
+        - ReagentId: Butter
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 1
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladOlivier
+  name: Olivier salad
+  description: Diced potatoes, carrots, pickles, egg and bologna mixed with green peas and mayonnaise.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - mayonnaise
+    - potatoes
+    - pickle
+    - meaty
+    - peas
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: olivier
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Mayo
+          Quantity: 2
+        - ReagentId: Milk
+          Quantity: 1
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealDraniki
+  name: draniki
+  description: Thin strands of grated potato crisp up around the edges of these pancakes.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - potatoes
+    - oily
+    - sour-cream
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: draniki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Cream
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 2
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealGolubtsy
+  name: stuffed cabbage rolls
+  description: Cabbage leaves folded around rice and minced meat in tomato sauce.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - rice
+    - meaty
+    - tomato
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: golubtsy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupSolyanka
+  name: solyanka
+  description: A slice of lemon floats in a rich broth with sausage and pickles.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - pickle
+    - tomato
+    - sour
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: solyanka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Milk
+          Quantity: 1
+        - ReagentId: Water
+          Quantity: 8
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealSyrniki
+  name: syrniki
+  description: Golden curd pancakes with a soft, slightly tart centre.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - sweet
+    - sour-cream
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: syrniki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: EggCooked
+          Quantity: 2
+        - ReagentId: Milk
+          Quantity: 3
+        - ReagentId: Cream
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealCheburek
+  name: cheburek
+  description: A crescent of blistered fried dough filled with juicy minced meat and onions.
+  components:
+  - type: Item
+    size: Small
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - meaty
+    - oily
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: cheburek
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: OilOlive
+          Quantity: 4
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupOkroshka
+  name: okroshka with kvass
+  description: Diced cucumber, potato, egg and bologna in cold bread kvass with a swirl of sour cream.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread-kvass
+    - cucumber
+    - sour-cream
+    - cold
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: okroshka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: BreadKvass
+          Quantity: 8
+        - ReagentId: Milk
+          Quantity: 1
+        - ReagentId: Cream
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupShchi
+  name: shchi
+  description: Ribbons of cabbage, carrot and potato in a clear meat broth.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - meaty
+    - onion
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: shchi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 9
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladVinegret
+  name: vinegret
+  description: Beet juice has stained the diced potato deep pink. Green peas and pickles peek through.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - beetroot
+    - pickle
+    - vegetables
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: vinegret
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Vinaigrette
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealKholodets
+  name: kholodets
+  description: Shreds of meat and a round of carrot set in amber aspic, served with sharp mustard.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - garlic
+    - mustard
+    - cold
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: kholodets
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Allicin
+          Quantity: 2
+        - ReagentId: Mustard
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealChickenKiev
+  name: chicken Kiev
+  description: Melted garlic butter pools under a crisp breaded chicken cutlet.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - butter
+    - garlic
+    - bread
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: chicken-kiev
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: EggCooked
+          Quantity: 2
+        - ReagentId: Butter
+          Quantity: 4
+        - ReagentId: Allicin
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealMushroomZrazy
+  name: potato zrazy with mushrooms
+  description: Golden potato patties stuffed with finely chopped mushrooms and browned onions.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - potatoes
+    - mushroom
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: mushroom-zrazy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedCabbagePirozhok
+  name: cabbage pirozhok
+  description: A glossy baked bun with a pinched seam and a soft filling of cabbage and onion.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - cabbage
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: cabbage-pirozhok
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealCherryVareniki
+  name: cherry vareniki
+  description: Dark cherry juice seeps through the crimped edges of these dumplings.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - cherry
+    - dough
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: cherry-vareniki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: JuiceCherry
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedVatrushka
+  name: vatrushka
+  description: A golden ring of sweet dough around a soft centre of cottage cheese.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - sweetdough
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: vatrushka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Milk
+          Quantity: 2
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedKartoshka
+  name: kartoshka cake
+  description: An oval of buttery cookie crumbs dusted with cocoa. Tiny cream sprouts give it the look of a potato.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - sweet
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: kartoshka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Butter
+          Quantity: 2
+        - ReagentId: Cream
+          Quantity: 2
+        - ReagentId: CocoaPowder
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupUkha
+  name: carp ukha
+  description: Flakes of white carp and chunks of potato in a clear broth with black peppercorns.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - fishy
+    - onion
+    - peppery
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: ukha
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Water
+          Quantity: 10
+        - ReagentId: Blackpepper
+          Quantity: 1
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupRassolnik
+  name: rassolnik with rice
+  description: Diced pickles give this thick rice soup a sharp, briny tang. A spoonful of sour cream melts on top.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - pickle
+    - rice
+    - meaty
+    - sour-cream
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: rassolnik
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Water
+          Quantity: 8
+        - ReagentId: Cream
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealBeefStroganoff
+  name: beef Stroganoff
+  description: Thin strips of beef and sliced mushrooms in a sour cream sauce with a hint of mustard.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - mushroom
+    - sour-cream
+    - mustard
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: beef-stroganoff
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Cream
+          Quantity: 3
+        - ReagentId: Mustard
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodRicePilaf
+  name: pilaf
+  description: Golden rice with browned meat, thin strips of carrot and a whole bulb of garlic.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - meaty
+    - carrot
+    - garlic
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: pilaf
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: OilOlive
+          Quantity: 2
+        - ReagentId: Allicin
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodRiceTraditionalPilaf
+  name: traditional pilaf
+  description: Golden rice cooked with chunks of meat, carrots and browned onions.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - meaty
+    - carrot
+    - onion
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: traditional-pilaf
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodMealMushroomJulienne
+  name: mushroom julienne
+  description: A browned cheese crust covers mushrooms and onions in thick cream.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - mushroom
+    - cheesy
+    - creamy
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: mushroom-julienne
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Cream
+          Quantity: 4
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodSaladMimosa
+  name: Mimosa salad
+  description: Layers of fish, potato and carrot topped with a fine dusting of grated egg yolk.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - fishy
+    - egg
+    - mayonnaise
+    - carrot
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: mimosa-salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Mayo
+          Quantity: 3
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedRedCaviarSandwich
+  name: open-faced red caviar sandwich
+  description: Glossy red roe on a thick layer of butter and a slice of white bread.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - salty
+    - fishy
+    - butter
+    - bread
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: caviar-sandwich
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Butter
+          Quantity: 3
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedRasstegai
+  name: fish rasstegai
+  description: A boat-shaped pastry with pinched ends. A strip of carp shows through the opening in the crust.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - fishy
+    - onion
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: rasstegai
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Butter
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedApple
+  name: baked apple
+  description: The wrinkled skin has split, letting sweet apple juice mingle with the honey syrup.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - apple
+    - honey
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: baked-apple
+  - type: Tag
+    tags:
+    - Fruit
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: JuiceApple
+          Quantity: 3
+        - ReagentId: HoneySyrup
+          Quantity: 3
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeMedovik
+  name: medovik
+  description: Thin layers of honey cake and sour cream frosting under a coat of golden crumbs.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - honey
+    - sweetdough
+    - sour-cream
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: medovik
+  - type: SliceableFood
+    slice: FoodCakeMedovikSlice
+  - type: Item
+    heldPrefix: medovik
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 40
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Cream
+          Quantity: 5
+        - ReagentId: HoneySyrup
+          Quantity: 10
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeMedovikSlice
+  name: slice of medovik
+  description: Pale stripes of sour cream frosting separate the honey layers. A few crumbs cling to the tip.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - honey
+    - sweetdough
+    - sour-cream
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: medovik-slice
+  - type: Item
+    heldPrefix: medovik-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: Cream
+          Quantity: 1
+        - ReagentId: HoneySyrup
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupKharcho
+  name: kharcho
+  description: A deep red broth with tender meat and rice. Garlic and hot pepper catch in the back of your throat.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - spicy
+    - rice
+    - garlic
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: kharcho
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Water
+          Quantity: 9
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: CapsaicinOil
+          Quantity: 1
+        - ReagentId: Allicin
+          Quantity: 1
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupChickenNoodle
+  name: chicken noodle soup
+  description: Thin noodles curl around bits of chicken and carrot in a golden broth.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - pasta
+    - carrot
+    - onion
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: chicken-noodle
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Water
+          Quantity: 10
+        - ReagentId: Vitamin
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodSaladDressedCarp
+  name: dressed carp
+  description: A layer of grated beetroot has stained the mayonnaise pink. The bottom layer of carp is barely visible.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - beetroot
+    - fishy
+    - mayonnaise
+    - potatoes
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: dressed-carp
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Mayo
+          Quantity: 3
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladCrab
+  name: crab salad
+  description: Bright kernels of sweet corn and crisp cucumber cubes among shreds of crab meat and chopped egg.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - crabby
+    - corn
+    - cucumber
+    - mayonnaise
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: crab-salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Mayo
+          Quantity: 3
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodMealEggplantCaviar
+  name: eggplant spread
+  description: A thick, smoky spread of roasted eggplants and tomatoes with flecks of purple skin.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - eggplant
+    - tomato
+    - garlic
+    - oily
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: eggplant-caviar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: OilOlive
+          Quantity: 2
+        - ReagentId: Allicin
+          Quantity: 1
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealDeviledEggs
+  name: deviled eggs
+  description: The egg whites hold little mounds of yolk mixed with grated cheese, garlic and mayonnaise.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - cheesy
+    - garlic
+    - mayonnaise
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: deviled-eggs
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Mayo
+          Quantity: 2
+        - ReagentId: Allicin
+          Quantity: 1
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodMealPotRoast
+  name: clay pot roast
+  description: The little clay pot is filled to the rim with chunks of meat, mushrooms and potatoes soaked in gravy.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - potatoes
+    - mushroom
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: pot-roast
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Water
+          Quantity: 4
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealRiceHedgehogs
+  name: porcupine meatballs
+  description: Small grains of rice peek out of the meatballs. A creamy tomato sauce pools around them.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meatballs
+    - rice
+    - tomato
+    - sour-cream
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: rice-hedgehogs
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Cream
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealFrenchStyleMeat
+  name: French-style meat
+  description: A golden cheese crust covers thin layers of potato, onion and tender meat.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - cheesy
+    - potatoes
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: french-style-meat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Mayo
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealBraisedCabbage
+  name: braised cabbage with sausages
+  description: Rounds of sausage peek through soft ribbons of cabbage and carrot glazed with tomato juice.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - cabbage
+    - meaty
+    - tomato
+    - carrot
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: braised-cabbage
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Milk
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealFriedPotatoes
+  name: fried potatoes with mushrooms
+  description: Crisp slices of potato with browned mushrooms and sweet bits of fried onion.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - potatoes
+    - mushroom
+    - onion
+    - oily
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: fried-potatoes
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: OilOlive
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealKhinkali
+  name: khinkali
+  description: The dough gathers into tight pleats at the top. Peppery meat broth spills out at the first bite.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - dough
+    - peppery
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: khinkali
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Water
+          Quantity: 5
+        - ReagentId: Blackpepper
+          Quantity: 1
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedBelyash
+  name: belyash
+  description: A round fried pastry with browned minced meat and onion showing through a hole in the crust.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - meaty
+    - onion
+    - oily
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: belyash
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: OilOlive
+          Quantity: 3
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedEchpochmak
+  name: echpochmak
+  description: A triangular pastry with three pinched seams and a filling of diced potato, meat and onion.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - meaty
+    - potatoes
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: echpochmak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Butter
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedKhachapuri
+  name: Adjarian khachapuri
+  description: A boat of golden bread filled with melted cheese. A glossy yolk sits beside a melting pat of butter.
+  components:
+  - type: Item
+    size: Small
+  - type: FlavorProfile
+    flavors:
+    - cheesy
+    - bread
+    - egg
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: khachapuri
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 5
+        - ReagentId: Butter
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealGarlicPampushky
+  name: garlic pampushky
+  description: Soft rolls with shiny brown tops brushed with garlic oil. The sides are pale where the rolls touched in the oven.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - garlic
+    - oily
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: garlic-pampushky
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 14
+        - ReagentId: OilOlive
+          Quantity: 2
+        - ReagentId: Allicin
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedTulaPryanik
+  name: Tula gingerbread
+  description: Thin sugar icing settles in the stamped pattern. A dark layer of apple jam runs through the honey dough.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - sweetdough
+    - honey
+    - apple
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: tula-pryanik
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: HoneySyrup
+          Quantity: 3
+        - ReagentId: JuiceApple
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealChakChak
+  name: chak-chak
+  description: Short sticks of fried dough cling together in a sticky mound of honey syrup.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - honey
+    - sweetdough
+    - oily
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: chak-chak
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: HoneySyrup
+          Quantity: 6
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealKhvorost
+  name: khvorost
+  description: Twists of thin fried dough snap easily, scattering powdered sugar across the plate.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - sweetdough
+    - sweet
+    - oily
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: khvorost
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Sugar
+          Quantity: 4
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealCurdCasserole
+  name: cottage cheese casserole
+  description: The browned top gives way to soft curds dotted with plump raisins. A spoonful of sour cream slides down one side.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - raisins
+    - sour-cream
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: curd-casserole
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Milk
+          Quantity: 2
+        - ReagentId: EggCooked
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: Cream
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodSaladChimes
+  name: midnight clock salad
+  description: Carrot hands point to five minutes before midnight on a clock face of grated egg and cheese.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - cheesy
+    - egg
+    - meaty
+    - pickle
+    - mayonnaise
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: chimes
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Mayo
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodSaladPinecone
+  name: pine cone salad
+  description: Rows of pistachios form the scales of a pine cone. Underneath are chicken, mushrooms and cheese.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - mushroom
+    - nutty
+    - cheesy
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: pinecone
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Mayo
+          Quantity: 3
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedTreeCanape
+  name: Christmas tree canapé
+  description: A ribbon of cucumber folds into a little fir tree on a square of toast and cheese. A red tomato star tops it off.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - cucumber
+    - cheesy
+    - bread
+    - tomato
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: tree-canape
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Vitamin
+          Quantity: 3
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedBlackCaviarTartlet
+  name: black caviar tartlet
+  description: Glossy black roe fills a fluted pastry shell lined with soft butter.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - salty
+    - fishy
+    - butter
+    - bread
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: black-caviar-tartlet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Butter
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealEggsRedCaviar
+  name: boiled eggs with red caviar
+  description: Glossy orange roe sits on the firm yellow centres of halved hard-boiled eggs.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - egg
+    - salty
+    - fishy
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: eggs-red-caviar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: EggCooked
+          Quantity: 12
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealDuckApples
+  name: roast duck with apples
+  description: The skin is crisp and golden. Wedges of baked apple have soaked up the duck juices.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - duck
+    - apple
+    - salty
+    - peppery
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: duck-apples
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+        - ReagentId: Blackpepper
+          Quantity: 1
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealBuzhenina
+  name: buzhenina
+  description: Thin slices of cold roast meat with slivers of garlic and a dark mustard crust.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - garlic
+    - mustard
+    - peppery
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: buzhenina
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Mustard
+          Quantity: 2
+        - ReagentId: Allicin
+          Quantity: 1
+        - ReagentId: Blackpepper
+          Quantity: 1
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealCurdSnowman
+  name: cottage cheese snowman
+  description: Three balls of sweet cottage cheese with a carrot nose, raisin buttons and a little berry cap.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - sweet
+    - raisins
+    - berry
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: curd-snowman
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Milk
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 4
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealChocolateTangerines
+  name: chocolate-dipped tangerines
+  description: Each tangerine segment is half dipped in dark chocolate. The thin shell cracks as you bite into the juicy fruit.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - tangerine
+    - chocolate
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: chocolate-tangerines
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: CocoaPowder
+          Quantity: 1
+        - ReagentId: Theobromine
+          Quantity: 3
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSemolinaPorridge
+  name: semolina porridge
+  description: The thick milk porridge holds the marks of a spoon. A pat of butter melts into a golden pool in the middle.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - semolina
+    - milk
+    - butter
+    - sweet
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: semolina-porridge
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 9
+        - ReagentId: Milk
+          Quantity: 6
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: Butter
+          Quantity: 2
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieMannik
+  name: mannik
+  description: A golden semolina pie dusted with powdered sugar. Kefir gives the crumb a mild tang.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - semolina
+    - kefir
+    - sweet
+    - butter
+  - type: Sprite
+    layers:
+    - state: tin
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: mannik
+  - type: SliceableFood
+    slice: FoodPieMannikSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Kefir
+          Quantity: 4
+        - ReagentId: EggCooked
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+        - ReagentId: Butter
+          Quantity: 4
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieMannikSlice
+  name: slice of mannik
+  description: A slice of golden semolina pie with a soft, grainy crumb and a dusting of sugar.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - semolina
+    - kefir
+    - sweet
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: mannik-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Kefir
+          Quantity: 1
+        - ReagentId: EggCooked
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 1
+        - ReagentId: Butter
+          Quantity: 1
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupLagman
+  name: lagman
+  description: Long noodles under a thick stew of meat, sweet pepper and tomatoes.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - pasta
+    - meaty
+    - bell-pepper
+    - tomato
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: lagman
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Water
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealAzu
+  name: Tatar-style azu
+  description: Strips of beef and fried potatoes in tomato gravy with chopped pickles.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - potatoes
+    - tomato
+    - pickle
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: azu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealChakhokhbili
+  name: chakhokhbili
+  description: Chicken stewed in its own juices with tomatoes, garlic and onions.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - chicken
+    - tomato
+    - onion
+    - garlic
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: chakhokhbili
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: Vitamin
+          Quantity: 3
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealBuckwheatCutlet
+  name: buckwheat with a cutlet
+  description: A breaded cutlet beside a mound of buckwheat soaked in onion gravy.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - buckwheat
+    - meaty
+    - butter
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: buckwheat-cutlet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 11
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Butter
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealPotatoCasserole
+  name: potato and beef casserole
+  description: A thick layer of minced meat between two layers of mashed potato.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - potatoes
+    - meaty
+    - milk
+    - egg
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: potato-casserole
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Milk
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealLazyVareniki
+  name: lazy vareniki
+  description: Soft little pillows of cottage cheese dough with a spoonful of sour cream.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - sour-cream
+    - dough
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: lazy-vareniki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Cream
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealSchnitzel
+  name: schnitzel
+  description: A thin cut of meat with a crisp, golden coating and a wedge of lemon.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - bread
+    - oily
+    - sour
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: schnitzel
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 7
+        - ReagentId: EggCooked
+          Quantity: 2
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealShashlik
+  name: shashlik with pickled onions
+  description: Charred chunks of meat on thin lavash, topped with pickled onion rings.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - onion
+    - peppery
+    - bread
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: shashlik
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupCheeseMushroom
+  name: cheese and mushroom soup
+  description: Slices of mushroom in a thick broth of melted cheese and cream.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - cheesy
+    - mushroom
+    - creamy
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: cheese-mushroom
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Water
+          Quantity: 8
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Cream
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupSvekolnik
+  name: cold beet soup
+  description: A chilled pink soup with cucumber, half an egg and a sprig of dill.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - beetroot
+    - cucumber
+    - dill
+    - sour-cream
+    - cold
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: svekolnik
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Water
+          Quantity: 10
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: Cream
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSoupShurpa
+  name: shurpa
+  description: A clear golden broth with large pieces of meat, potato and sweet pepper.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - potatoes
+    - carrot
+    - bell-pepper
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: shurpa
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Water
+          Quantity: 7
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladKoreanCarrot
+  name: Korean-style carrot salad
+  description: Thin strips of carrot in a peppery vinaigrette with garlic.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - carrot
+    - garlic
+    - spicy
+    - sour
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: korean-carrot
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Vinaigrette
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladCucumberTomato
+  name: cucumber and tomato salad
+  description: Fresh cucumber and tomato wedges tossed with sour cream and chopped dill.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - cucumber
+    - tomato
+    - sour-cream
+    - dill
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: cucumber-tomato
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Cream
+          Quantity: 3
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladCrabStick
+  name: crab stick salad
+  description: Rice and sweet corn with diced crab sticks, cucumber and mayonnaise.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - rice
+    - fishy
+    - corn
+    - cucumber
+    - mayonnaise
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: crab-stick-salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: Mayo
+          Quantity: 2
+
+- type: entity
+  parent: FoodBowlBase
+  id: FoodSaladBeetGarlic
+  name: garlic beet salad
+  description: Finely grated beets with crushed garlic and a swirl of pink mayonnaise.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - beetroot
+    - garlic
+    - mayonnaise
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: beet-garlic
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: Mayo
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealGarlicCroutons
+  name: garlic croutons
+  description: Crunchy sticks of fried bread rubbed with fresh garlic.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - garlic
+    - salty
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: garlic-croutons
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: OilOlive
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealZucchiniFritters
+  name: zucchini fritters
+  description: Small green-flecked fritters with lacy, crisp edges.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - zucchini
+    - egg
+    - oily
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: zucchini-fritters
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 3
+        - ReagentId: OilOlive
+          Quantity: 1
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealStuffedPepper
+  name: stuffed pepper
+  description: A red bell pepper filled to the rim with seasoned rice and minced meat.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - bell-pepper
+    - rice
+    - meaty
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: stuffed-pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 3
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedSochen
+  name: cottage cheese turnover
+  description: A folded round of short pastry with cottage cheese peeking out along the edge.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - curd
+    - sweetdough
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: sochen
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: Butter
+          Quantity: 1
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedSugarBun
+  name: heart-shaped sugar bun
+  description: A heart of soft, buttery dough with sugar crystals caught in the folds.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - sweetdough
+    - butter
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: sugar-bun
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Butter
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedPotatoPirozhok
+  name: potato pirozhok
+  description: A soft oval bun filled with mashed potatoes and fried onions.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - potatoes
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: potato-pirozhok
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedEggPirozhok
+  name: egg and onion pirozhok
+  description: A small glazed pie with chopped egg and onion inside.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - egg
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: egg-pirozhok
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: EggCooked
+          Quantity: 3
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieSharlotka
+  name: apple sharlotka
+  description: A light sponge cake with a fan of apple slices baked into the top.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - apple
+    - sweetdough
+    - egg
+  - type: Sprite
+    layers:
+    - state: tin
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: sharlotka
+  - type: SliceableFood
+    slice: FoodPieSharlotkaSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: EggCooked
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieSharlotkaSlice
+  name: slice of apple sharlotka
+  description: Juicy pieces of apple nestle in the airy sponge.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - apple
+    - sweetdough
+    - egg
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: sharlotka-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: EggCooked
+          Quantity: 1
+        - ReagentId: Sugar
+          Quantity: 1
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealOladushki
+  name: kefir pancakes with sour cream
+  description: Plump little kefir pancakes with a dollop of sour cream.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - kefir
+    - sour-cream
+    - sweetdough
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: oladushki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Cream
+          Quantity: 3
+        - ReagentId: EggCooked
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealMeatBlini
+  name: meat blini
+  description: Golden pancakes folded around a savoury filling of beef and onion.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - meaty
+    - onion
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: meat-blini
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Butter
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealCurdBlini
+  name: cottage cheese blini
+  description: Two rolled pancakes filled with sweet cottage cheese and raisins.
+  components:
+  - type: Item
+    storedOffset: 0,-4
+  - type: FlavorProfile
+    flavors:
+    - dough
+    - curd
+    - raisins
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/noodles.rsi
+    layers:
+    - state: plate
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: curd-blini
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 25
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: Milk
+          Quantity: 2
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedWaferRoll
+  name: wafer roll with condensed milk
+  description: A crisp rolled wafer with caramelised condensed milk in every bite.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - sweetdough
+    - condensed-milk
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: wafer-roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: CondensedMilk
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 1
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedAnthill
+  name: anthill cake
+  description: A little mound of biscuit crumbs held together with condensed milk and topped with chocolate shavings.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - sweetdough
+    - chocolate
+    - condensed-milk
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: anthill
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 14
+        reagents:
+        - ReagentId: Theobromine
+          Quantity: 3
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: CondensedMilk
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 2
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChocolateSalami
+  name: chocolate salami
+  description: A dense roll of chocolate and butter studded with chunks of sugar biscuit.
+  components:
+  - type: Item
+    size: Normal
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - butter
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: chocolate-salami
+  - type: SliceableFood
+    count: 4
+    slice: FoodChocolateSalamiSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 28
+        reagents:
+        - ReagentId: Theobromine
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Sugar
+          Quantity: 8
+        - ReagentId: Butter
+          Quantity: 4
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodChocolateSalamiSlice
+  name: slice of chocolate salami
+  description: Pale biscuit crumbs dot the dark chocolate.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - chocolate
+    - butter
+    - sweet
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: chocolate-salami-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Theobromine
+          Quantity: 1.5
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Sugar
+          Quantity: 2
+        - ReagentId: Butter
+          Quantity: 1
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedOreshki
+  name: walnut cookies with condensed milk
+  description: Pairs of ridged biscuit shells stuck together with caramelised condensed milk.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - sweetdough
+    - condensed-milk
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: oreshki
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: CondensedMilk
+          Quantity: 3
+        - ReagentId: Butter
+          Quantity: 2
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieOssetianMeat
+  name: Ossetian meat pie
+  description: A thin, round pie filled with minced beef and onion. Meat juices bubble through the slits in the crust.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - meaty
+    - onion
+    - peppery
+  - type: Sprite
+    layers:
+    - state: tin
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: ossetian-meat
+  - type: SliceableFood
+    slice: FoodPieOssetianMeatSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 8
+        - ReagentId: Butter
+          Quantity: 4
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieOssetianMeatSlice
+  name: slice of Ossetian meat pie
+  description: A thick layer of juicy beef and onion between two thin sheets of dough.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - meaty
+    - onion
+    - peppery
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: ossetian-meat-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 2
+        - ReagentId: Butter
+          Quantity: 1
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodPieOssetianPotato
+  name: Ossetian potato pie
+  description: A round, buttered pie with a soft filling of mashed potatoes and cheese.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - potatoes
+    - cheesy
+    - butter
+  - type: Sprite
+    layers:
+    - state: tin
+    - sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+      state: ossetian-potato
+  - type: SliceableFood
+    slice: FoodPieOssetianPotatoSlice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 12
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Butter
+          Quantity: 4
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodPieOssetianPotatoSlice
+  name: slice of Ossetian potato pie
+  description: Melted cheese stretches from the edge of the potato filling.
+  components:
+  - type: FlavorProfile
+    flavors:
+    - bread
+    - potatoes
+    - cheesy
+    - butter
+  - type: Sprite
+    sprite: _Erida/Objects/Consumable/Food/canteen.rsi
+    state: ossetian-potato-slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 1
+        - ReagentId: Butter
+          Quantity: 1
