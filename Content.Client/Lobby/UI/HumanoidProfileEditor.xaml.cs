@@ -649,12 +649,12 @@ namespace Content.Client.Lobby.UI
 
             _ttsTab.OnPreviewRequested += (voiceId, text, rate, pitch) =>
             {
-                _entManager.System<TTSSystem>().RequestPreviewTTS(voiceId, text, rate, pitch);
+                _entManager.SystemOrNull<TTSSystem>()?.RequestPreviewTTS(voiceId, text, rate, pitch);
             };
 
             _ttsTab.OnStopPreviewRequested += () =>
             {
-                _entManager.System<TTSSystem>().StopPreviewTTS();
+                _entManager.SystemOrNull<TTSSystem>()?.StopPreviewTTS();
             };
             // Erida end
         }
