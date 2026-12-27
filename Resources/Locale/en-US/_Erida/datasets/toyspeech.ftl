@@ -1,0 +1,3 @@
+plushie-orlova-1 = Idiots...
+plushie-orlova-2 = GOLD!!!
+plushie-orlova-3 = This is awful.

@@ -1,0 +1,61 @@
+- type: entity
+  parent: [BaseItem, BaseStash]
+  id: BaseSpeechPlushie
+  abstract: true
+  components:
+  - type: UseDelay
+    delay: 10
+  - type: TriggerOnActivate
+  - type: UseDelayOnTrigger
+  - type: UseDelayTriggerCondition
+  - type: EmitSoundOnCollide
+    sound:
+      collection: ToySqueak
+  - type: EmitSoundOnLand
+    sound:
+      collection: ToySqueak
+  - type: Speech
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      collection: ToySqueak
+    delay: 2
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+  - type: MeleeWeapon
+    attackRate: 1
+    wideAnimationRotation: 180
+    soundHit:
+      collection: ToySqueak
+    damage:
+      types:
+        Blunt: 0
+    hidden: true
+  - type: StaticPrice
+    price: 5
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Fiber
+          Quantity: 10
+  - type: Tag
+    tags:
+    - ClothMade
+    - Payload
+
+- type: entity
+  parent: BaseSpeechPlushie
+  id: AnnaOrlovaPlushie
+  name: Anna Orlova plushie
+  description: The legendary and much-loved Anna Orlova in plush form! Careful, she might break your fingers.
+  components:
+  - type: SpeakOnTrigger
+    pack: PlushieAnnaOrlovaSpeech
+  - type: TTS
+    voice: Myra
+  - type: Sprite
+    sprite: _Erida/Items/Toys/misc.rsi
+    state: Orlova
