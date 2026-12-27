@@ -400,7 +400,7 @@ public sealed class ClothingBodyFitTest
             void ApplyStain(EntityUid item)
             {
                 var stain = em.GetComponent<StainableComponent>(item);
-                Assert.That(solutions.EnsureSolution(item, stain.SolutionId, stain.MaxVolume, out _), Is.True);
+                Assert.That(solutions.EnsureSolution(item, stain.SolutionId, out _, stain.MaxVolume), Is.True);
                 Assert.That(solutions.TryGetSolution(item, stain.SolutionId, out var stainSolution), Is.True);
                 Assert.That(solutions.TryAddReagent(stainSolution.Value, "Blood", FixedPoint2.New(1)), Is.True);
                 items.VisualsChanged(item);
