@@ -4,6 +4,8 @@
   markingCategory: Tail
   sprites:
   - sprite: _Erida/Mobs/Demon/custom.rsi
+    state: tail
+  - sprite: _Erida/Mobs/Demon/custom.rsi
     state: demon_tail
 
 - type: marking
@@ -12,6 +14,8 @@
   markingCategory: Tail
   sprites:
   - sprite: _Erida/Mobs/Demon/custom.rsi
+    state: tail
+  - sprite: _Erida/Mobs/Demon/custom.rsi
     state: long
 
 - type: marking
@@ -19,6 +23,8 @@
   bodyPart: Tail
   markingCategory: Tail
   sprites:
+  - sprite: _Erida/Mobs/Demon/custom.rsi
+    state: tail
   - sprite: _Erida/Mobs/Demon/custom.rsi
     state: up
 

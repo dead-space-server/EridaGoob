@@ -1,4 +1,4 @@
-marking-DemonTail = Острый конец
+marking-DemonTail = Хвост с острым концом
 marking-DemonTailLong = Хвост длинный пушистый
 marking-DemonTailUp = Хвост пушистый приподнятый
 marking-DemonCowEars = Коровьи ушки
