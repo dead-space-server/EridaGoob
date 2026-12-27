@@ -123,7 +123,7 @@ public sealed class ChunkedUploadTest
             pair,
             () => server.ProtoMan.HasIndex<EntityPrototype>(childId) && client.ProtoMan.HasIndex<EntityPrototype>(childId));
 
-        // 4. Invalid prototype batch must fail validation on server, roll back cleanly, and NOT reach client.
+        // 4. Invalid prototype batch must fail dry validation BEFORE mutating PrototypeManager (no ReloadPrototypes / Reset).
         var rollbackId = "EridaChunkedShouldRollbackEntity";
         var brokenId = "EridaChunkedBrokenEntity";
         var validExtraYaml = Encoding.UTF8.GetBytes($"""
@@ -137,26 +137,38 @@ public sealed class ChunkedUploadTest
               parent: NonExistentParentPrototype12345
             """);
 
-        await client.WaitPost(() =>
-        {
-            var clientUpload = client.ResolveDependency<ClientChunkedUploadManager>();
-            var files = new List<ChunkedUploadFile>
-            {
-                new(new ResPath("bad_pack/01_ok.yml"), validExtraYaml),
-                new(new ResPath("bad_pack/02_bad.yml"), brokenYaml),
-            };
-            var ok = clientUpload.TryQueueUpload(ChunkedUploadKind.Prototype, files, out var msg);
-            Assert.That(ok, Is.True, msg);
-        });
+        var reloadedDuringInvalidUpload = false;
+        void OnPrototypesReloaded(PrototypesReloadedEventArgs _) => reloadedDuringInvalidUpload = true;
+        server.ProtoMan.PrototypesReloaded += OnPrototypesReloaded;
 
-        await pair.RunTicksSync(30);
+        try
+        {
+            await client.WaitPost(() =>
+            {
+                var clientUpload = client.ResolveDependency<ClientChunkedUploadManager>();
+                var files = new List<ChunkedUploadFile>
+                {
+                    new(new ResPath("bad_pack/01_ok.yml"), validExtraYaml),
+                    new(new ResPath("bad_pack/02_bad.yml"), brokenYaml),
+                };
+                var ok = clientUpload.TryQueueUpload(ChunkedUploadKind.Prototype, files, out var msg);
+                Assert.That(ok, Is.True, msg);
+            });
+
+            await pair.RunTicksSync(30);
+        }
+        finally
+        {
+            server.ProtoMan.PrototypesReloaded -= OnPrototypesReloaded;
+        }
 
         Assert.Multiple(() =>
         {
+            Assert.That(reloadedDuringInvalidUpload, Is.False, "Invalid prototype batch must be rejected without reloading or resetting prototypes.");
             Assert.That(server.ProtoMan.HasIndex<EntityPrototype>(brokenId), Is.False);
             Assert.That(server.ProtoMan.HasIndex<EntityPrototype>(rollbackId), Is.False);
             Assert.That(client.ProtoMan.HasIndex<EntityPrototype>(rollbackId), Is.False);
-            // Previously accepted prototypes must survive rollback intact.
+            // Previously accepted prototypes must survive intact.
             Assert.That(server.ProtoMan.HasIndex<EntityPrototype>(childId), Is.True);
         });
 
