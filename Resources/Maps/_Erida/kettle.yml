@@ -125389,15 +125389,6 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
-- proto: PosterLegitEnlist
-  entities:
-  - uid: 18754
-    components:
-    - type: Transform
-      pos: 47.5,-10.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
 - proto: PosterLegitGetYourLEGS
   entities:
   - uid: 18755
@@ -125652,6 +125643,13 @@ entities:
     components:
     - type: Transform
       pos: -9.5,37.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 18754
+    components:
+    - type: Transform
+      pos: 47.5,-10.5
       parent: 2
     - type: Fixtures
       fixtures: {}

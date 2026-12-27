@@ -6942,13 +6942,6 @@ entities:
     - type: Transform
       pos: -2.5,11.5
       parent: 1
-- proto: PosterLegitEnlist
-  entities:
-  - uid: 895
-    components:
-    - type: Transform
-      pos: 2.5,-7.5
-      parent: 1
 - proto: PosterLegitGetYourLEGS
   entities:
   - uid: 896
@@ -7011,6 +7004,11 @@ entities:
     components:
     - type: Transform
       pos: -13.5,-4.5
+      parent: 1
+  - uid: 895
+    components:
+    - type: Transform
+      pos: 2.5,-7.5
       parent: 1
 - proto: PottedPlantRandom
   entities:

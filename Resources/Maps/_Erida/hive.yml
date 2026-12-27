@@ -124238,16 +124238,6 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
-- proto: PosterLegitEnlist
-  entities:
-  - uid: 18248
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 58.5,6.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
 - proto: PosterLegitFruitBowl
   entities:
   - uid: 18249
@@ -124518,6 +124508,14 @@ entities:
     components:
     - type: Transform
       pos: -46.5,5.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 18248
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 58.5,6.5
       parent: 2
     - type: Fixtures
       fixtures: {}
