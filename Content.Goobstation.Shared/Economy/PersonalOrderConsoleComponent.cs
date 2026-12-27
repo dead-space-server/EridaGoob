@@ -13,6 +13,7 @@ public sealed class PersonalOrderBalanceMessage : BoundUserInterfaceMessage
     public readonly string OwnerName;
     public readonly int AccountNumber;
     public readonly int Balance;
+    public readonly HashSet<int> PrepaidOrderIds = []; // Erida edit
 
     public PersonalOrderBalanceMessage(bool hasAccount, string ownerName, int accountNumber, int balance)
     {

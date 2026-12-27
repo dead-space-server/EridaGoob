@@ -55,6 +55,12 @@ public sealed partial class EridaCargoRequestRow : Control
         if (ReasonField.Visible)
             Reason.SetMessage(order.Reason);
 
+        Payment.Text = Loc.GetString(order.GoobPrepaid
+            ? "erida-cargo-prepaid"
+            : "erida-cargo-station-payment");
+        if (order.GoobPrepaid)
+            Payment.FontColorOverride = Color.FromHex("#79DCAB");
+
         Outstanding.Visible = order.Approved;
         if (order.Approved)
         {
@@ -67,6 +73,9 @@ public sealed partial class EridaCargoRequestRow : Control
         Cancel.Visible = cancel != null;
         if (approve != null)
             Approve.OnPressed += _ => approve(order.OrderId);
+        if (cancel != null && approve == null)
+            Cancel.Text = Loc.GetString("erida-cargo-refund", ("amount", Total.Text));
+
         if (cancel != null)
             Cancel.OnPressed += _ => cancel(order.OrderId);
     }

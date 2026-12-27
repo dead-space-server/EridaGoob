@@ -67,6 +67,12 @@ public sealed partial class PersonalOrderConsoleSystem : EntitySystem
         };
         args.Handled = true;
 
+        // Erida start
+        // TryWithdraw publishes the balance before PrepaidOrders contains the new order.
+        if (HasComp<PersonalOrderConsoleComponent>(args.Console))
+            SendBalance(args.Console, args.User);
+        // Erida end
+
         _adminLog.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(args.User):user} prepaid {args.Cost} spesos from account {account.Number} ({account.OwnerName}) for cargo order {args.OrderId} ({product})");
     }
@@ -135,9 +141,20 @@ public sealed partial class PersonalOrderConsoleSystem : EntitySystem
 
     private void SendBalance(EntityUid console, EntityUid actor)
     {
-        var message = _bank.TryGetUserAccount(actor, out var account, out _, out _)
+        var message = _bank.TryGetUserAccount(actor, out var account, out var station, out _) // Erida edit
             ? new PersonalOrderBalanceMessage(true, account.OwnerName, account.Number, account.Balance)
             : new PersonalOrderBalanceMessage(false, string.Empty, 0, 0);
+
+        // Erida start
+        if (station is { } bank && account != null)
+        {
+            foreach (var (id, order) in bank.Comp.PrepaidOrders)
+            {
+                if (order.Account == account.Number)
+                    message.PrepaidOrderIds.Add(id);
+            }
+        }
+        // Erida end
 
         _ui.ServerSendUiMessage(console, CargoConsoleUiKey.Orders, message, actor);
     }

@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Client.Cargo.Systems;
+using Content.Goobstation.Shared.Economy;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Cargo.Components;
@@ -30,6 +31,7 @@ public sealed partial class EridaCargoOrderWindow
     private TimeSpan _nextAccessCheck;
     private TimeSpan _nextFundsRefresh;
     private int? _lastBalance;
+    private int _lastReserve;
     private int? _lastCooldown;
     private int _transferLimit;
     private bool _canUseAccount;
@@ -72,6 +74,9 @@ public sealed partial class EridaCargoOrderWindow
 
     private void RefreshFunds()
     {
+        if (_personal)
+            return;
+
         if (_state == null ||
             !_entities.TryGetEntity(_state.Station, out var station) ||
             !_bankQuery.TryComp(station, out var bank) ||
@@ -91,9 +96,21 @@ public sealed partial class EridaCargoOrderWindow
             return;
         }
 
+        var reserve = _entities.TryGetComponent<StationEconomyComponent>(station.Value, out var economy) &&
+                      economy.TreasuryAccount == console.Account ? economy.Reserve : 0;
+        balance = Math.Max(0, balance - reserve);
         var limit = (int) Math.Min(balance, Math.Floor(balance * console.TransferLimit));
-        if (_lastBalance != balance)
-            Balance.Text = Loc.GetString("erida-cargo-balance", ("balance", Money(balance)));
+        if (_lastBalance != balance || _lastReserve != reserve)
+        {
+            _lastReserve = reserve;
+            Balance.Text = reserve > 0
+                ? Loc.GetString("erida-cargo-available", ("amount", Money(balance)))
+                : Loc.GetString("erida-cargo-balance", ("balance", Money(balance)));
+            ReserveSummary.Visible = reserve > 0;
+            ReserveSummary.Text = Loc.GetString("erida-cargo-reserve", ("amount", Money(reserve)));
+            ReserveHint.Text = ReserveSummary.Text;
+            ReserveHint.Visible = reserve > 0 && MainTabs.CurrentTab != FundsTab;
+        }
 
         if (_lastBalance == null || limit != _transferLimit || _transferUnbounded != console.TransferUnbounded)
         {
@@ -156,6 +173,8 @@ public sealed partial class EridaCargoOrderWindow
 
     private void SetUnavailableBalance()
     {
+        ReserveSummary.Visible = false;
+        ReserveHint.Visible = false;
         var unavailable = Loc.GetString("erida-cargo-unavailable-value");
         Balance.Text = Loc.GetString("erida-cargo-balance", ("balance", unavailable));
         TransferLimit.Text = Loc.GetString("erida-cargo-transfer-limit", ("limit", unavailable));

@@ -79,7 +79,9 @@
                                     <Label Name="DraftTotal" Margin="8 3" StyleClasses="LabelKeyText"/>
                                 </cargo:EridaCargoStripePanel>
                             </BoxContainer>
+                            <Label Name="PersonalRemainder" StyleClasses="LabelSubText" Visible="False"/>
                             <Button Name="SubmitOrder" StyleClasses="positive" MinHeight="30"/>
+                            <Button Name="PrepayOrder" MinHeight="30" Visible="False"/>
                         </BoxContainer>
                     </BoxContainer>
 
@@ -114,6 +116,7 @@
             <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="420">
                 <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
                     <Control Name="FundsSummaryHost"/>
+                    <Label Name="ReserveSummary" StyleClasses="LabelSubText" Visible="False"/>
                     <PanelContainer StyleClasses="LowDivider"/>
                     <BoxContainer Orientation="Vertical" SeparationOverride="6">
                         <BoxContainer Orientation="Vertical" SeparationOverride="3">
@@ -149,7 +152,10 @@
                     </BoxContainer>
                 </cargo:EridaCargoStripePanel>
                 <cargo:EridaCargoStripePanel>
-                    <Label Name="Balance" Margin="6 0" StyleClasses="LabelKeyText" VerticalAlignment="Center"/>
+                    <BoxContainer Margin="6 0" SeparationOverride="8">
+                        <Label Name="Balance" StyleClasses="LabelKeyText" VerticalAlignment="Center"/>
+                        <Label Name="ReserveHint" StyleClasses="LabelSubText" VerticalAlignment="Center" Visible="False"/>
+                    </BoxContainer>
                 </cargo:EridaCargoStripePanel>
             </cargo:EridaCargoPriceRow>
         </Control>

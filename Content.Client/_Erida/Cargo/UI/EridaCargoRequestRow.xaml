@@ -33,6 +33,7 @@
                         <RichTextLabel Name="Reason" HorizontalExpand="True" VerticalAlignment="Top"/>
                     </BoxContainer>
                 </cargo:EridaCargoStripePanel>
+                <Label Name="Payment" Margin="6 0" StyleClasses="LabelSubText"/>
                 <Label Name="Outstanding" Margin="6 0" StyleClasses="LabelSubText" Visible="False"/>
             </cargo:EridaCargoMeasuredStack>
             <BoxContainer Name="Actions" Orientation="Vertical" SeparationOverride="6" Visible="False">
