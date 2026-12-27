@@ -2764,3 +2764,16 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/145
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: Rero
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: Редактор тела и половых органов в настройке персонажа
+    - type: Add
+      message: Замена конечностей на протезы в редакторе персонажа
+    - type: Add
+      message: Подгонка одежды под выбранные параметры тела
+  id: 200
+  time: '2026-12-27T04:00:45.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/147
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Add] Body settings'
