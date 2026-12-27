@@ -105,7 +105,7 @@ public sealed partial class CCVars
     ///     Forces SSD characters to cryostorage after ICSSDAutoSendToCryostorageTime seconds
     /// </summary>
     public static readonly CVarDef<bool> ICSSDAutoSendToCryostorage =
-        CVarDef.Create("ic.ssd_auto_send_to_cryo", true, CVar.SERVER);
+        CVarDef.Create("ic.ssd_auto_send_to_cryo", false, CVar.SERVER);
 
     /// <summary>
     ///     Time between character getting SSD status and going to Cryostorage
