@@ -20,7 +20,7 @@ namespace Content.Server.ServerUpdates;
 /// This was originally only designed for restarting on *update*,
 /// but now also handles periodic restarting to keep server uptime via <see cref="CCVars.ServerUptimeRestartMinutes"/>.
 /// </remarks>
-public sealed class ServerUpdateManager : IPostInjectInit
+public sealed partial class ServerUpdateManager : IPostInjectInit // Erida edit
 {
     [Dependency] private readonly IGameTiming _gameTiming = default!;
     [Dependency] private readonly IWatchdogApi _watchdog = default!;
@@ -74,6 +74,11 @@ public sealed class ServerUpdateManager : IPostInjectInit
     /// <returns>True if the server is going to restart.</returns>
     public bool RoundEnded()
     {
+        // Erida start
+        if (TryShutdownForScheduledRestart())
+            return true;
+        // Erida end
+
         if (_updateOnRoundEnd || ShouldShutdownDueToUptime())
         {
             DoShutdown();
