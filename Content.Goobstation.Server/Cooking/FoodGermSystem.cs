@@ -43,6 +43,8 @@ public sealed partial class FoodGermSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnParentChanged(Entity<EdibleComponent> ent, ref EntParentChangedMessage args)
     {
+        if (!_enabled) return; // Erida edit
+
         if (ent.Comp.Edible != IngestionSystem.Food || MetaData(ent).EntityLifeStage < EntityLifeStage.MapInitialized)
             return;
 
@@ -64,6 +66,8 @@ public sealed partial class FoodGermSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnIngested(Entity<ContaminationComponent> ent, ref IngestedEvent args)
     {
+        if (!_enabled) return; // Erida edit
+
         var germs = ent.Comp.Germs;
         if (germs <= SafeGerms)
             return;
@@ -78,6 +82,8 @@ public sealed partial class FoodGermSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        if (!_enabled) return; // Erida edit
 
         var now = _timing.CurTime;
         if (now < _nextUpdate)

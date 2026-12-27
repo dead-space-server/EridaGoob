@@ -29,4 +29,10 @@ public sealed partial class ECCVars
     /// </summary>
     public static readonly CVarDef<bool> MouseSwarmEnabled =
         CVarDef.Create("erida.mouse_swarm_enabled", false, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Enables floor contamination, mold and infection from eating contaminated food.
+    /// </summary>
+    public static readonly CVarDef<bool> FoodGermsEnabled =
+        CVarDef.Create("erida.food_germs_enabled", false, CVar.SERVERONLY);
 }
