@@ -16,7 +16,7 @@ using Content.Shared._Erida.Body;
 using Content.Shared._Erida.Clothing.BodyFit;
 using Content.Shared._Funky.Stains;
 using Content.Shared.CCVar;
-using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Clothing.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Foldable;
@@ -25,6 +25,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -286,7 +287,7 @@ public sealed class ClothingBodyFitTest
             var inventory = em.System<ClientInventorySystem>();
             var foldable = em.System<FoldableSystem>();
             var items = em.System<ItemSystem>();
-            var solutions = em.System<SharedSolutionContainerSystem>();
+            var containers = em.System<SharedContainerSystem>();
             var sprites = em.System<SpriteSystem>();
 
             HumanoidCharacterProfile Profile(int? size, Sex sex = Sex.Female, string species = "Human") =>
@@ -400,9 +401,12 @@ public sealed class ClothingBodyFitTest
             void ApplyStain(EntityUid item)
             {
                 var stain = em.GetComponent<StainableComponent>(item);
-                Assert.That(solutions.EnsureSolution(item, stain.SolutionId, out _, stain.MaxVolume), Is.True);
-                Assert.That(solutions.TryGetSolution(item, stain.SolutionId, out var stainSolution), Is.True);
-                Assert.That(solutions.TryAddReagent(stainSolution.Value, "Blood", FixedPoint2.New(1)), Is.True);
+                var slot = containers.EnsureContainer<ContainerSlot>(item, $"solution@{stain.SolutionId}");
+                var solEnt = em.Spawn(null, MapCoordinates.Nullspace);
+                var solComp = em.AddComponent<SolutionComponent>(solEnt);
+                solComp.Solution.MaxVolume = stain.MaxVolume;
+                solComp.Solution.AddReagent("Blood", FixedPoint2.New(1));
+                Assert.That(containers.Insert(solEnt, slot, force: true), Is.True);
                 items.VisualsChanged(item);
             }
 
