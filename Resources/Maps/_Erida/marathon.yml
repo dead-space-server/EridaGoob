@@ -109127,7 +109127,7 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
-- proto: PosterLegitEnlist
+- proto: PosterLegitWorkForAFuture
   entities:
   - uid: 16361
     components:

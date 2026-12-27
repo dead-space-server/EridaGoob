@@ -118231,15 +118231,6 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
-- proto: PosterLegitEnlist
-  entities:
-  - uid: 17728
-    components:
-    - type: Transform
-      pos: -23.5,-17.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
 - proto: PosterLegitFoamForceAd
   entities:
   - uid: 17729
@@ -118803,6 +118794,13 @@ entities:
     components:
     - type: Transform
       pos: -1.5,-26.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 17728
+    components:
+    - type: Transform
+      pos: -23.5,-17.5
       parent: 2
     - type: Fixtures
       fixtures: {}

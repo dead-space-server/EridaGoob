@@ -209072,16 +209072,6 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
-- proto: PosterLegitEnlist
-  entities:
-  - uid: 29240
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -57.5,-29.5
-      parent: 2
-    - type: Fixtures
-      fixtures: {}
 - proto: PosterLegitGetYourLEGS
   entities:
   - uid: 29241
@@ -209664,6 +209654,14 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -10.5,47.5
+      parent: 2
+    - type: Fixtures
+      fixtures: {}
+  - uid: 29240
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -57.5,-29.5
       parent: 2
     - type: Fixtures
       fixtures: {}
