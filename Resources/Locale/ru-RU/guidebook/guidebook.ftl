@@ -6,3 +6,13 @@ guidebook-parser-error = Parser Error
 guidebook-error-message = Error Message
 guidebook-monkey-unspin = Отперевернуть обезьяну
 guidebook-monkey-disco = Диско обезьяна
+
+guidebook-history-back = ◀
+
+guidebook-history-back-tooltip = Назад
+
+guidebook-history-forward = ▶
+
+guidebook-history-forward-tooltip = Вперёд
+
+guidebook-toc-header = Содержание

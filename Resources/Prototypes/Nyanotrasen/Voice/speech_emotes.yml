@@ -32,10 +32,19 @@
     - BorgChassis
   chatMessages: [meows.]
   chatTriggers:
-    - Meows
+    - meow
+    - meows
+    - meowing
+    - meowed
+    - miau
+    - miaus
+    - nya
+    - nyas
+    - mraow
+    - mraows
+    # Erida start
     - Meows.
     - Meows!
-    - Meow
     - Meow.
     - Meow!
     - мяу
@@ -44,7 +53,10 @@
     - мяукает
     - мяукает.
     - мяукает!
-
+    # Erida end
+  effects: # Goob
+  - !type:SpreadEmote
+    emote: Meow
 
 - type: emote
   id: Mew

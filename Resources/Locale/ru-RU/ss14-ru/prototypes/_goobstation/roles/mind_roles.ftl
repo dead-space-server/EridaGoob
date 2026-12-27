@@ -38,3 +38,6 @@ ent-MindRoleGhostRoleSoloAntagonistMimeGoob = Роль антагониста
     .desc = { ent-BaseMindRole.desc }
 ent-MindRoleGhostRoleSoloAntagonistPassengerGoob = Роль антагониста
     .desc = { ent-BaseMindRole.desc }
+
+ent-MindRoleGhostRoleSanta = роль призрака (Санта)
+    .desc = Сущность роли разума.

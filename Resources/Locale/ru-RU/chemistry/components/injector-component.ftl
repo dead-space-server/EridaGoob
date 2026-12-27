@@ -20,7 +20,6 @@ injector-component-cannot-toggle-inject-message = Нечего вводить!
 
 ## mob-inject doafter messages
 
-injector-component-injecting-user = Вы начинаете вводить содержимое шприца.
 injector-component-deny-user = Экзоскелет слишком тонкий!
 
 injector-volume-transfer-label = Объем: [color=white]{ $currentVolume }/{ $totalVolume }ед.[/color]

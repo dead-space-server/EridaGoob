@@ -65,3 +65,7 @@ photocopier-needs-canvases = Сначала вставьте картину и �
 photocopier-nothing-to-copy = Оба холста пустые.
 photocopier-needs-blank = Один из холстов должен быть чистым и неподписанным.
 photocopier-size-mismatch = Чистый холст должен быть того же размера, что и картина.
+
+paint-finished-picket-sign = транспарант «{$title}»
+
+paint-finished-sandwich-board = рекламный штендер «{$title}»

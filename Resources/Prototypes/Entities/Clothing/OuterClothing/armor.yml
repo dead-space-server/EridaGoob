@@ -44,19 +44,6 @@
     knockdownTimeDelta: -2
   - type: StaminaResistance # Goobstation
     damageCoefficient: 0.7
-  # Funky start 
-  - type: Tag
-    tags:
-      - WhitelistChameleon
-  - type: Stainable
-    clothingVisuals:
-      outerClothing:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: armorblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: armorbloodicon
-  # Funky end
 
 #Standard armor vest, allowed for security and bartenders
 - type: entity

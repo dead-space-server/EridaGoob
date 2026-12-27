@@ -29,28 +29,6 @@
   # Goobstation edit end
   - type: Sprite
     state: icon
-  # Funky start
-  - type: Appearance
-  - type: Stainable
-    clothingVisuals:
-      outerClothing:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: outerclothing
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: outerclothing
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 30
-      stain:
-        maxVol: 5
-  - type: StainBlocker
-    slots: [INNERCLOTHING]
-  # Funky end
 
 - type: entity
   abstract: true
@@ -59,6 +37,10 @@
   components:
   - type: Item
     size: Huge
+  - type: StainCover # Goob
+    slots: # Goob
+    - jumpsuit # Goob
+    - shoes # Goob
   - type: Clothing
     slots:
     - outerClothing
@@ -72,18 +54,6 @@
   - type: Tag
     tags:
       - WhitelistChameleon
-  # Funky start
-  - type: Stainable
-    clothingVisuals:
-      outerClothing:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: suitblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: suitbloodicon
-  - type: StainBlocker
-    slots: [INNERCLOTHING, FEET, GLOVES]
-  # Funky end
 
 - type: entity
   abstract: true
@@ -103,14 +73,6 @@
         type: StorageBoundUserInterface
   - type: StaticPrice
     price: 70
-  - type: Stainable # Funky
-    clothingVisuals:
-      outerClothing:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: coatblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: coatbloodicon
 
 - type: entity
   abstract: true
@@ -132,14 +94,6 @@
     - state: icon-open
       map: ["foldedLayer"]
       visible: false
-  - type: Stainable # Funky
-    clothingVisuals:
-      outerClothing:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: outerclothing
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: outerclothing
 
 - type: entity
   abstract: true
@@ -291,8 +245,6 @@
   - type: HideLayerClothing
     layers: { Tail: OUTERCLOTHING }
    # Erida end
-  - type: StainBlocker # Funky
-    slots: [INNERCLOTHING, FEET, GLOVES]
 
 - type: entity
   abstract: true
@@ -345,8 +297,6 @@
   - type: HideLayerClothing
     layers: { Tail: OUTERCLOTHING }
   # Erida end
-  - type: StainBlocker # Funky
-    slots: [INNERCLOTHING, FEET, GLOVES]
 
 - type: entity
   parent: ClothingOuterBase

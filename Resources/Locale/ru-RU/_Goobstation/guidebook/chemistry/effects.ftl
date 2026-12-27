@@ -42,3 +42,9 @@ reagent-effect-guidebook-disease-progress-change =
        *[other] изменяет
     } прогресс заболевания с типом { $type } на { NATURALFIXED($amount, 5) }
 reagent-effect-guidebook-disease-mutate = Мутирует заболевания на { NATURALFIXED($amount, 4) }
+
+reagent-effect-guidebook-site-infection-change =
+    { $chance ->
+        [1] Изменяет
+        *[other] изменяет
+    } инфекцию ран и хирургических разрезов на {NATURALFIXED($amount, 2)}
