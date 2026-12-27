@@ -11,21 +11,18 @@ using Content.Client.Humanoid;
 using Content.Client.Inventory;
 using Content.Client.Items.Systems;
 using Content.Client.Lobby;
+using Content.Goobstation.Shared.Stains;
 using Content.Server.Station.Systems;
 using Content.Shared._Erida.Body;
 using Content.Shared._Erida.Clothing.BodyFit;
-using Content.Shared._Funky.Stains;
 using Content.Shared.CCVar;
-using Content.Shared.Chemistry.Components;
 using Content.Shared.Clothing.Components;
-using Content.Shared.FixedPoint;
 using Content.Shared.Foldable;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Preferences;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
-using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -287,7 +284,6 @@ public sealed class ClothingBodyFitTest
             var inventory = em.System<ClientInventorySystem>();
             var foldable = em.System<FoldableSystem>();
             var items = em.System<ItemSystem>();
-            var containers = em.System<SharedContainerSystem>();
             var sprites = em.System<SpriteSystem>();
 
             HumanoidCharacterProfile Profile(int? size, Sex sex = Sex.Female, string species = "Human") =>
@@ -400,37 +396,33 @@ public sealed class ClothingBodyFitTest
             // Stains receive the same body-fit displacement map through outfit recompute.
             void ApplyStain(EntityUid item)
             {
-                var stain = em.GetComponent<StainableComponent>(item);
-                var slot = containers.EnsureContainer<ContainerSlot>(item, $"solution@{stain.SolutionId}");
-                var solEnt = em.Spawn(null, MapCoordinates.Nullspace);
-                var solComp = em.AddComponent<SolutionComponent>(solEnt);
-                solComp.Solution.MaxVolume = stain.MaxVolume;
-                solComp.Solution.AddReagent("Blood", FixedPoint2.New(1));
-                Assert.That(containers.Insert(solEnt, slot, force: true), Is.True);
+                var stain = em.EnsureComponent<StainableComponent>(item);
+                stain.Color = Color.Red;
+                stain.Intensity = 0.5f;
                 items.VisualsChanged(item);
             }
 
-            const string suitStainKey = "jumpsuit-enum.StainVisualLayers.Layer-0";
-            const string armorStainKey = "outerClothing-enum.StainVisualLayers.Layer-0";
+            const string suitStainKey = "jumpsuit-0-stain";
+            const string armorStainKey = "outerClothing-0-stain";
 
             ApplyStain(suit);
             Assert.That(Layer(dummy, "jumpsuit-0")?.ShaderPrototype, Is.EqualTo("BodyFitDisplacedDraw"));
-            Assert.That(Layer(dummy, suitStainKey)?.ShaderPrototype, Is.EqualTo("BodyFitDisplacedDraw"));
+            Assert.That(Layer(dummy, suitStainKey)?.ShaderPrototype, Is.EqualTo("Stain"));
             Assert.That(Layer(dummy, $"{suitStainKey}-displacement")?.State.Name, Is.EqualTo("female-7"));
 
             var armor = Equip(dummy, "ClothingOuterArmorBasic", "outerClothing");
             ApplyStain(armor);
             Assert.That(Layer(dummy, "jumpsuit-0")?.ShaderPrototype, Is.EqualTo("BodyFitDisplacedDraw"));
-            Assert.That(Layer(dummy, suitStainKey)?.ShaderPrototype, Is.EqualTo("BodyFitDisplacedDraw"));
+            Assert.That(Layer(dummy, suitStainKey)?.ShaderPrototype, Is.EqualTo("Stain"));
             Assert.That(Layer(dummy, $"{suitStainKey}-displacement")?.State.Name, Is.EqualTo("female-3"));
             Assert.That(Layer(dummy, "outerClothing-0")?.ShaderPrototype, Is.EqualTo("DisplacedDraw"));
-            Assert.That(Layer(dummy, armorStainKey)?.ShaderPrototype, Is.EqualTo("DisplacedDraw"));
+            Assert.That(Layer(dummy, armorStainKey)?.ShaderPrototype, Is.EqualTo("Stain"));
             Assert.That(Layer(dummy, $"{armorStainKey}-displacement")?.State.Name, Is.EqualTo("armor-3"));
 
             Assert.That(inventory.TryUnequip(dummy, "outerClothing", silent: true, force: true, reparent: false), Is.True);
             Assert.That(Layer(dummy, armorStainKey), Is.Null);
             Assert.That(Layer(dummy, $"{armorStainKey}-displacement"), Is.Null);
-            Assert.That(Layer(dummy, suitStainKey)?.ShaderPrototype, Is.EqualTo("BodyFitDisplacedDraw"));
+            Assert.That(Layer(dummy, suitStainKey)?.ShaderPrototype, Is.EqualTo("Stain"));
             Assert.That(Layer(dummy, $"{suitStainKey}-displacement")?.State.Name, Is.EqualTo("female-7"));
 
             // Layer colors on clothing visuals survive body-fit displacement selection.
