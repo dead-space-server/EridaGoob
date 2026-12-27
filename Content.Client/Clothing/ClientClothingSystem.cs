@@ -8,6 +8,7 @@ using Content.Goobstation.Common.Clothing;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
+using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -300,6 +301,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem // Erida edit
 
         // Select displacement maps
         var displacementData = NativeMap(inventory, CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex, slot); // Erida edit
+        DisplacementData? bodyFitMap = null; // Erida edit
 
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)
@@ -345,8 +347,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem // Erida edit
                 _sprite.LayerSetVisible(layer, false);
 
             // Erida start
-            var map = SelectBodyFit(equipee, equipment, slot, layer, index, layerData.Shader, displacementData)
-                ?? displacementData;
+            var selectedMap = SelectBodyFit(equipee, equipment, slot, key, layer, index, layerData.Shader,
+                displacementData, bodyFitMap);
+            if (!IsFunkyStainLayer(key))
+                bodyFitMap = selectedMap;
+            var map = selectedMap ?? displacementData;
             if (map is not null)
             // Erida end
             {

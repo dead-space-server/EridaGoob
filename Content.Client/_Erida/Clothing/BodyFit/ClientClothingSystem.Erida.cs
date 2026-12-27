@@ -71,7 +71,7 @@ public sealed partial class ClientClothingSystem
                     if (key.EndsWith("-displacement", StringComparison.Ordinal)
                         || !_sprite.LayerMapTryGet((uid, sprite), key, out var index, false)
                         || sprite[index] is not SpriteComponent.Layer layer
-                        || IsOverlayShader(layer.ShaderPrototype))
+                        || IsOverlayLayer(key, layer.ShaderPrototype))
                         continue;
 
                     hasLayers = true;
@@ -184,7 +184,7 @@ public sealed partial class ClientClothingSystem
                 if (key.EndsWith("-displacement", StringComparison.Ordinal)
                     || !_sprite.LayerMapTryGet((uid, sprite), key, out var index, false)
                     || sprite[index] is not SpriteComponent.Layer layer
-                    || IsOverlayShader(layer.ShaderPrototype)
+                    || IsOverlayLayer(key, layer.ShaderPrototype)
                     || layer.ActualRsi is not { } rsi || !layer.State.IsValid)
                     continue;
 
@@ -254,9 +254,15 @@ public sealed partial class ClientClothingSystem
             && face > original ? face - 1 : original;
     }
 
-    private DisplacementData? SelectBodyFit(EntityUid uid, EntityUid item, string slot, SpriteComponent.Layer layer,
-        int index, string? shader, DisplacementData? original)
+    private const string FunkyStainLayerMarker = "-enum.StainVisualLayers.Layer-";
+
+    private DisplacementData? SelectBodyFit(EntityUid uid, EntityUid item, string slot, string key,
+        SpriteComponent.Layer layer, int index, string? shader, DisplacementData? original,
+        DisplacementData? inherited = null)
     {
+        if (IsFunkyStainLayer(key))
+            return layer.Visible && IsCompatibleShader(shader) ? inherited : null;
+
         if (Array.IndexOf(BodyFitSlots, slot) < 0 || !IsCompatibleShader(shader) || !layer.Visible
             || !TryComp<BodyVisualComponent>(uid, out var visuals)
             || visuals.Fit is not { Species: { } species, Choice: { } choice, Result: { } result }
@@ -270,6 +276,12 @@ public sealed partial class ClientClothingSystem
     }
 
     private static bool IsCompatibleShader(string? shader) => shader == null || IsOverlayShader(shader);
+
+    private static bool IsOverlayLayer(string key, string? shader) =>
+        IsOverlayShader(shader) || IsFunkyStainLayer(key);
+
+    private static bool IsFunkyStainLayer(string key) =>
+        key.Contains(FunkyStainLayerMarker, StringComparison.Ordinal);
 
     private static bool IsOverlayShader(string? shader) => shader is "Stain" or "StainUV";
 

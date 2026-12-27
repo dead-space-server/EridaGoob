@@ -71,8 +71,8 @@ public sealed partial class ClothingBodyFitSystem : EntitySystem
     }
 
     // Prototype data only. No entity references or per-character state survive a calculation.
-    private IReadOnlyDictionary<ExactKey, Rule> _exactRules = new Dictionary<ExactKey, Rule>();
-    private IReadOnlyDictionary<SlotStateKey, List<FamilyRule>> _familyRules = new Dictionary<SlotStateKey, List<FamilyRule>>();
+    private Dictionary<ExactKey, Rule> _exactRules = [];
+    private Dictionary<SlotStateKey, List<FamilyRule>> _familyRules = [];
     private readonly Dictionary<ExactKey, Rule?> _resolvedCache = [];
     private readonly Dictionary<SpriteStateKey, bool> _spriteStateCache = [];
 
