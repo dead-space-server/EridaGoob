@@ -21,7 +21,7 @@ namespace Content.Client.Clothing;
 internal readonly record struct BodyFitContext(
     OrganChoice? Choice, ProtoId<SpeciesPrototype>? Species, Sex? Sex, BodyFitResult? Result = null)
 {
-    public bool UnderwearAboveHands { get; init; }
+    public string? SlotAboveHands { get; init; }
     public int? EffectiveSize => Result?.Size ?? Choice?.Size;
 }
 
@@ -30,7 +30,7 @@ public sealed partial class ClientClothingSystem
     [Dependency] private readonly ClothingBodyFitSystem _bodyFit = default!;
 
     private static readonly string[] BodyFitSlots = ["underweart", Jumpsuit, "outerClothing", "belt", "back"];
-    private static readonly string[] ChestClothingSlots = [Jumpsuit, "outerClothing"];
+    private static readonly string[] ChestClothingSlots = [Jumpsuit, "outerClothing", "underweart"];
     private readonly HashSet<EntityUid> _refreshingBodyFit = [];
 
     [SubscribeNetworkEvent]
@@ -46,7 +46,7 @@ public sealed partial class ClientClothingSystem
     {
         TryComp<HumanoidAppearanceComponent>(uid, out var human);
         var next = new BodyFitContext(choice, human?.Species, human?.Sex);
-        if (next != (visuals.Fit with { Result = null, UnderwearAboveHands = false }))
+        if (next != (visuals.Fit with { Result = null, SlotAboveHands = null }))
             RecomputeBodyFit(uid, visuals, next);
     }
 
@@ -91,7 +91,7 @@ public sealed partial class ClientClothingSystem
                         }
                     }
 
-                    if (IsClosedTop(slot, state))
+                    if (slot == "underweart" || IsClosedTop(slot, state))
                         return true;
                 }
             }
@@ -119,7 +119,7 @@ public sealed partial class ClientClothingSystem
         var previousSize = visuals.Fit.EffectiveSize;
         var redrawn = RecomputeBodyFit(uid, visuals, visuals.Fit, slot);
         var sizeChanged = previousSize != visuals.Fit.EffectiveSize;
-        if (sizeChanged || slot is Jumpsuit or "outerClothing")
+        if (sizeChanged || slot is Jumpsuit or "outerClothing" or "underweart")
         {
             var ev = new BodyFitClothingChangedEvent(slot, sizeChanged);
             RaiseLocalEvent(uid, ref ev);
@@ -146,7 +146,7 @@ public sealed partial class ClientClothingSystem
 
     private bool MapChanged(InventoryComponent inventory, BodyFitLayer layer, BodyFitContext before, BodyFitContext after)
     {
-        if (layer.Slot == "underweart" && before.UnderwearAboveHands != after.UnderwearAboveHands)
+        if ((before.SlotAboveHands == layer.Slot) != (after.SlotAboveHands == layer.Slot))
             return true;
 
         var oldNative = NativeMap(inventory, before.Sex, layer.Slot);
@@ -165,12 +165,12 @@ public sealed partial class ClientClothingSystem
             || !TryComp<InventorySlotsComponent>(uid, out var slots)
             || !TryComp<InventoryComponent>(uid, out var inventory))
         {
-            visuals.Fit = next with { Result = null, UnderwearAboveHands = false };
+            visuals.Fit = next with { Result = null, SlotAboveHands = null };
             return false;
         }
 
         List<BodyFitLayer> layers = [];
-        var closedSuit = false;
+        BodyFitLayer? closedSuit = null;
         BodyFitLayer? underwear = null;
         foreach (var slot in BodyFitSlots)
         {
@@ -189,8 +189,8 @@ public sealed partial class ClientClothingSystem
                     continue;
 
                 var state = layer.State.ToString()!;
-                // Resolve coverage in inventory order even when the exposed cup draws above the hands.
-                if (slot == "underweart" && _sprite.LayerMapTryGet((uid, sprite), slot, out var anchor, false))
+                // Resolve coverage in inventory order even when the fitted top draws above the hands.
+                if (slot is "underweart" or Jumpsuit && _sprite.LayerMapTryGet((uid, sprite), slot, out var anchor, false))
                     index = anchor;
 
                 var actual = new BodyFitLayer(proto.ID, slot, state, rsi.Path, index,
@@ -199,7 +199,7 @@ public sealed partial class ClientClothingSystem
                 if (slot == "underweart" && layer.Visible)
                     underwear = actual;
                 if (slot == Jumpsuit && layer.Visible && actual.ClosedTop)
-                    closedSuit = true;
+                    closedSuit = actual;
             }
         }
 
@@ -209,8 +209,10 @@ public sealed partial class ClientClothingSystem
         };
         next = next with
         {
-            UnderwearAboveHands = !closedSuit && underwear is { } top
-                && MapFor(next, top, NativeMap(inventory, next.Sex, top.Slot)) != null,
+            SlotAboveHands = (closedSuit ?? underwear) is { } top
+                && MapFor(next, top, NativeMap(inventory, next.Sex, top.Slot)) != null
+                    ? top.Slot
+                    : null,
         };
         visuals.Fit = next;
         if (previous == next)
@@ -241,12 +243,12 @@ public sealed partial class ClientClothingSystem
         return redrawn;
     }
 
-    private int UnderwearAnchor(EntityUid uid, SpriteComponent sprite, int original)
+    private int BodyFitAnchor(EntityUid uid, SpriteComponent sprite, string slot, int original)
     {
-        if (!TryComp<BodyVisualComponent>(uid, out var visuals) || !visuals.Fit.UnderwearAboveHands)
+        if (!TryComp<BodyVisualComponent>(uid, out var visuals) || visuals.Fit.SlotAboveHands != slot)
             return original;
 
-        // Shoes follow the entire glove group, even when gloves are equipped after the bra.
+        // Shoes follow the entire glove group, even when gloves are equipped after the top.
         if (_sprite.LayerMapTryGet((uid, sprite), "shoes", out var shoes, false) && shoes > original)
             return shoes - 1;
 

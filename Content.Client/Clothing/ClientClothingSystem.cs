@@ -295,8 +295,8 @@ public sealed partial class ClientClothingSystem : ClothingSystem // Erida edit
         // Goob edit end
 
         // Erida start
-        if (slotLayerExists && slot == "underweart" && mapLayerEv.MapLayer == slot)
-            index = UnderwearAnchor(equipee, sprite, index);
+        if (slotLayerExists && slot is "underweart" or Jumpsuit && mapLayerEv.MapLayer == slot)
+            index = BodyFitAnchor(equipee, sprite, slot, index);
         // Erida end
 
         // Select displacement maps

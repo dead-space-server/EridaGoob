@@ -110,6 +110,22 @@ public sealed class ClothingBodyFitTest
             Assert.That(LayerState(small, "back-0-displacement"), Is.EqualTo("straps-1"));
             Assert.That(inventory.TryUnequip(large, "belt", silent: true, force: true, reparent: false), Is.True);
 
+            string[] panelBelts =
+            [
+                "ClothingBeltMilitaryWebbingMedFilled", "ClothingBeltMilitaryWebbingERT",
+                "ClothingBeltSecurityWebbingMedical", "ClothingBeltSecurityWebbingContractor",
+                "ClothingBeltMercWebbing", "ClothingBeltNTNavyWebbing", "ClothingBeltInteQWebbing",
+                "ClothingBeltMilitaryWebbingCMO", "ClothingBeltMilitaryWebbingBSO", "ClothingBeltDeathsquadWebbing",
+            ];
+            foreach (var proto in panelBelts)
+            {
+                var belt = Equip(large, proto, "belt");
+                Assert.That(LayerState(large, "belt-0-displacement"), Is.EqualTo("panel-5"), proto);
+                Assert.That(LayerState(large, "jumpsuit-0-displacement"), Is.EqualTo("female-5"), proto);
+                Assert.That(inventory.TryUnequip(large, "belt", silent: true, force: true, reparent: false), Is.True);
+                em.DeleteEntity(belt);
+            }
+
             // Security webbing compresses to 5; adding armor compresses the whole outfit to 3.
             var webbing = Equip(large, "ClothingBeltSecurityWebbing", "belt");
             Assert.That(LayerState(large, "jumpsuit-0-displacement"), Is.EqualTo("female-5"));
@@ -347,9 +363,25 @@ public sealed class ClothingBodyFitTest
                 em.DeleteEntity(bra);
             }
 
+            var sprite = em.GetComponent<SpriteComponent>(dummy);
+            var gloves = Equip(dummy, "ClothingHandsGlovesColorYellow", "gloves");
+            foreach (var proto in new[] { "ClothingUndershirtBraKinky", "ClothingUndershirtFishnetBodyAlt" })
+            {
+                var sheer = Equip(dummy, proto, "underweart");
+                Assert.That(Layer(dummy, "underweart-0-displacement"), Is.Not.Null, proto);
+                Assert.That(Layer(dummy, BodyVisualSystem.BreastsLayer)?.Visible, Is.True, proto);
+                var skin = sprites.LayerMapGet((dummy, sprite), BodyVisualSystem.BreastsLayer);
+                Assert.That(skin, Is.GreaterThan(sprites.LayerMapGet((dummy, sprite), "gloves-0")), proto);
+                Assert.That(skin, Is.LessThan(sprites.LayerMapGet((dummy, sprite), "underweart-0-displacement")), proto);
+                Assert.That(inventory.TryUnequip(dummy, "underweart", silent: true, force: true, reparent: false), Is.True);
+                em.DeleteEntity(sheer);
+            }
+
+            Assert.That(inventory.TryUnequip(dummy, "gloves", silent: true, force: true, reparent: false), Is.True);
+            em.DeleteEntity(gloves);
+
             // Hidden chest layers also suppress breast overlays even when the jumpsuit is folded.
             var humanoid = em.GetComponent<HumanoidAppearanceComponent>(dummy);
-            var sprite = em.GetComponent<SpriteComponent>(dummy);
             humanoid.HiddenLayers[HumanoidVisualLayers.Chest] = SlotFlags.OUTERCLOTHING;
             appearance.UpdateSprite((dummy, humanoid, sprite));
             Assert.That(Layer(dummy, BodyVisualSystem.BreastsLayer), Is.Null);
@@ -642,6 +674,8 @@ public sealed class ClothingBodyFitTest
             var blueSuit = Equip(human, "ClothingUniformJumpsuitColorBlue", "jumpsuit");
             Assert.That(sprites.LayerMapGet((human, sprite), "underweart-0"),
                 Is.LessThan(sprites.LayerMapGet((human, sprite), "jumpsuit-0")));
+            Assert.That(sprites.LayerMapGet((human, sprite), "jumpsuit-0"),
+                Is.GreaterThan(sprites.LayerMapGet((human, sprite), "gloves-0")));
             var engPack = Equip(human, "ClothingBackpackEngineering", "back");
 
             foreach (var (shape, prefix, maxSize) in new[]

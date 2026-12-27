@@ -55,3 +55,33 @@
     equipped-UNDERWEART:
       mode: Fitted
       coverage: Full
+
+- type: clothingBodyFit
+  id: SheerBraFit
+  items:
+  - ClothingUndershirtBraKinky
+  - ClothingUndershirtBraThin
+  slot: underweart
+  profile: HumanoidBra
+  states:
+    equipped-UNDERWEART:
+      mode: Fitted
+      coverage: Partial
+
+- type: clothingBodyFit
+  id: SheerShirtFit
+  items:
+  - ClothingUndershirtBabydoll
+  - ClothingUndershirtFishnetBody
+  - ClothingUndershirtFishnetBodyAlt
+  - ClothingUndershirtFishnetGloves
+  - ClothingUndershirtFishnetSleeves
+  - ClothingUndershirtFishnetSleevesAlt
+  - ClothingUndershirtShibari
+  - ClothingUndershirtShibariSleeves
+  slot: underweart
+  profile: HumanoidJumpsuitFamily
+  states:
+    equipped-UNDERWEART:
+      mode: Fitted
+      coverage: Partial

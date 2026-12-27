@@ -135,7 +135,7 @@ public sealed partial class BodyVisualSystem : EntitySystem
     {
         if (!ent.Comp.HidBase && TryComp<HumanoidAppearanceComponent>(ent, out var humanoid)
             && TryComp<SpriteComponent>(ent, out var sprite))
-            SyncBreastLayers((ent.Owner, humanoid, sprite), ent.Comp, args.SizeChanged);
+            SyncBreastLayers((ent.Owner, humanoid, sprite), ent.Comp, args.SizeChanged || args.Slot == "underweart");
     }
 
     [SubscribeLocalEvent]
@@ -408,17 +408,16 @@ public sealed partial class BodyVisualSystem : EntitySystem
         || ent.Comp1.PermanentlyHidden.Contains(HumanoidVisualLayers.Chest)
         || ent.Comp1.MarkingSet.Markings.TryGetValue(MarkingCategories.UndergarmentTop, out var underwear)
         && underwear.Any(m => m.Visible)
-        || _inventory.TryGetSlotEntity(ent, "underweart", out _)
         || _clothing.IsChestCoveredByClothing(ent);
 
     private void SyncBreastLayers(Entity<HumanoidAppearanceComponent, SpriteComponent> ent,
-        BodyVisualComponent visuals, bool sizeChanged = false)
+        BodyVisualComponent visuals, bool redraw = false)
     {
         var sprite = new Entity<SpriteComponent>(ent, ent.Comp2);
         var body = visuals.AppliedBody;
         if (body is { } current && ActiveBreastChoice(visuals, current) is { } breasts && !IsChestCovered(ent))
         {
-            if (!sizeChanged && visuals.AddedLayers.Contains(BreastsLayer))
+            if (!redraw && visuals.AddedLayers.Contains(BreastsLayer))
                 return;
 
             RemoveOrganLayer(sprite, visuals, BreastsLayer);
@@ -524,6 +523,11 @@ public sealed partial class BodyVisualSystem : EntitySystem
             || !_sprites.LayerMapTryGet(sprite.AsNullable(), HumanoidVisualLayers.Chest, out var chest, false)
             || !_sprites.LayerMapTryGet(sprite.AsNullable(), HumanoidVisualLayers.UndergarmentTop, out var top, false))
             return;
+
+        // Keep skin immediately below a sheer top, above the hands and gloves.
+        if (visuals.Fit.SlotAboveHands == "underweart"
+            && _sprites.LayerMapTryGet(sprite.AsNullable(), "underweart-0-displacement", out var cup, false))
+            top = cup;
 
         Add(sprite, visuals, BreastsLayer, shape.Sprite, shape.State(choice.Size, skinTone), color, top);
         if (shape.BehindState(choice.Size, skinTone) is { } behind)

@@ -464,7 +464,7 @@
 
 - type: clothingBodyFit
   id: SalvageWebbingFit
-  items: [ClothingBeltSalvageWebbing]
+  parents: [ClothingBeltSalvageWebbing]
   slot: belt
   profile: HumanSalvageWebbing
   states:
@@ -475,7 +475,18 @@
 - type: clothingBodyFitProfile
   id: HumanSecurityWebbing
   species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
-  sprites: [_Erida/Clothing/Belt/securitywebbing.rsi, _Backmen/Clothing/Belt/bswebbing.rsi]
+  sprites:
+  - _Erida/Clothing/Belt/securitywebbing.rsi
+  - _Erida/Clothing/Belt/mercwebbing.rsi
+  - _Erida/Clothing/Belt/militarywebbing.rsi
+  - _Erida/Clothing/Belt/militarywebbingmed.rsi
+  - _Erida/Clothing/Belt/militarywebbingert.rsi
+  - _Erida/Clothing/Belt/nanotarsen_navy_webbing.rsi
+  - _Backmen/Clothing/Belt/bswebbing.rsi
+  - Clothing/Belt/militarywebbing.rsi
+  - _Goobstation/Clothing/Belt/cmowebbing.rsi
+  - _Goobstation/Clothing/Belt/deathsquadwebbing.rsi
+  - _Orion/Clothing/Belt/inteq_webbing.rsi
   maps: _Erida/Clothing/BodyFit/securitywebbing.rsi
   shapes:
     BreastsPair:
@@ -495,8 +506,18 @@
 
 - type: clothingBodyFit
   id: SecurityWebbingFit
-  items: [ClothingBeltSecurityWebbing, ClothingBeltBlueshieldWebbing]
-  parents: [ClothingBeltSecurityWebbing, ClothingBeltBlueshieldWebbing]
+  parents:
+  - ClothingBeltSecurityWebbing
+  - ClothingBeltSecurityWebbingMedical
+  - ClothingBeltSecurityWebbingContractor
+  - ClothingBeltBlueshieldWebbing
+  - ClothingBeltMercWebbing
+  - ClothingBeltMilitaryWebbing
+  - ClothingBeltMilitaryWebbingBSO
+  - ClothingBeltMilitaryWebbingCMO
+  - ClothingBeltDeathsquadWebbing
+  - ClothingBeltNTNavyWebbing
+  - ClothingBeltInteQWebbing
   slot: belt
   profile: HumanSecurityWebbing
   states:
