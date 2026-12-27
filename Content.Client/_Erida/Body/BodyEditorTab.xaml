@@ -1,0 +1,70 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:ui="clr-namespace:Content.Client._Erida.UserInterface.Controls"
+         HorizontalExpand="True" VerticalExpand="True">
+    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+        <BoxContainer Margin="10" SeparationOverride="10">
+            <PanelContainer StyleClasses="EridaVanillaCard" VerticalAlignment="Top"
+                            HorizontalExpand="True" SizeFlagsStretchRatio="3" MinWidth="205">
+                <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                    <Label Text="{Loc 'body-editor-parts'}" StyleClasses="EridaTextMuted"/>
+                    <BoxContainer Name="Parts" Orientation="Vertical" SeparationOverride="0"/>
+                    <BoxContainer Name="Privacy" Orientation="Vertical" Visible="False">
+                        <Control MinHeight="1" StyleClasses="EridaDivider"/>
+                        <ui:ShapedButton Name="BreastsButton" Text="{Loc 'body-editor-breasts'}"
+                                         StyleClasses="EridaButtonGhost" MinHeight="44"/>
+                        <ui:ShapedButton Name="PrivateButton" Text="{Loc 'body-editor-private'}"
+                                         StyleClasses="EridaButtonGhost" MinHeight="44"/>
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical" VerticalAlignment="Top" HorizontalExpand="True"
+                          SizeFlagsStretchRatio="7" SeparationOverride="10">
+                <PanelContainer StyleClasses="EridaVanillaCard">
+                    <BoxContainer Name="LimbOptions" Orientation="Vertical" SeparationOverride="8">
+                        <BoxContainer>
+                            <Label Name="Heading" StyleClasses="EridaTextMuted" HorizontalExpand="True"/>
+                            <ui:ShapedButton Name="Restore" StyleClasses="EridaButtonGhost"
+                                             ToolTip="{Loc 'body-editor-restore'}"/>
+                        </BoxContainer>
+                        <Button Name="GoToParent" Visible="False" Text="{Loc 'body-editor-error-parent'}"/>
+                        <BoxContainer Name="StateOptions" Orientation="Vertical" SeparationOverride="8">
+                            <BoxContainer>
+                                <Label Text="{Loc 'body-editor-state'}" HorizontalExpand="True"/>
+                                <OptionButton Name="Kind" MinWidth="155"/>
+                            </BoxContainer>
+                            <CheckBox Name="Symmetric" Text="{Loc 'body-editor-symmetry'}"/>
+                            <BoxContainer Name="Prosthetics" Orientation="Vertical" SeparationOverride="6">
+                                <Label Text="{Loc 'body-editor-model'}" StyleClasses="EridaTextMuted"/>
+                                <GridContainer Name="Models" Columns="7" HSeparationOverride="4" VSeparationOverride="4"/>
+                                <BoxContainer>
+                                    <Label Text="{Loc 'body-editor-color'}" StyleClasses="EridaTextMuted" HorizontalExpand="True"/>
+                                    <ui:ShapedButton Name="Original" Text="{Loc 'body-editor-original'}"
+                                                     StyleClasses="EridaButtonTonal"/>
+                                </BoxContainer>
+                                <BoxContainer Name="Sliders" Orientation="Vertical" SeparationOverride="2"/>
+                            </BoxContainer>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <BoxContainer Name="PrivateOptions" Orientation="Vertical" SeparationOverride="10" Visible="False">
+                        <Label Name="PrivateHeading" StyleClasses="EridaTextMuted"/>
+                        <BoxContainer Name="BreastsRow" Orientation="Vertical" Visible="False"/>
+                        <BoxContainer Name="ModeRow">
+                            <Label Text="{Loc 'body-editor-mode'}" HorizontalExpand="True"/>
+                            <OptionButton Name="Mode" MinWidth="155"/>
+                        </BoxContainer>
+                        <BoxContainer Name="CustomOrgans" Orientation="Vertical" SeparationOverride="10">
+                            <Control MinHeight="1" StyleClasses="EridaDivider"/>
+                            <BoxContainer Name="OrganRows" Orientation="Vertical" SeparationOverride="10"/>
+                            <RichTextLabel Name="OrganHint" StyleClasses="EridaTextMuted"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+                <RichTextLabel Name="ErrorMessage" Visible="False"/>
+                <BoxContainer HorizontalAlignment="Right" SeparationOverride="6">
+                    <ui:ShapedButton Name="Undo" Text="{Loc 'body-editor-undo'}" StyleClasses="EridaButtonGhost"/>
+                    <ui:ShapedButton Name="Reset" Text="{Loc 'body-editor-reset'}" StyleClasses="EridaButtonGhost"/>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </ScrollContainer>
+</Control>

@@ -1,0 +1,57 @@
+- type: clothingBodyFitProfile
+  id: HumanoidBra
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  maps: _Erida/Clothing/BodyFit/bra.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: bra-1
+        2: bra-2
+        3: bra-3
+        4: bra-4
+        5: bra-5
+        6: bra-6
+        7: bra-7
+        8: bra-8
+        9: bra-9
+    BreastsPairRound:
+      sizes:
+        1: round-bra-1
+        2: round-bra-2
+        3: round-bra-3
+        4: round-bra-4
+        5: round-bra-5
+        6: round-bra-6
+        7: round-bra-7
+        8: round-bra-8
+        9: round-bra-9
+
+- type: clothingBodyFit
+  id: UndershirtBraFit
+  parents: [ClothingBraBase]
+  slot: underweart
+  profile: HumanoidBra
+  states:
+    equipped-UNDERWEART:
+      mode: Fitted
+      coverage: Full
+
+- type: clothingBodyFit
+  id: BackmenBraAltFit
+  items: [ClothingUnderbra_alt]
+  slot: underweart
+  profile: HumanoidBra
+  states:
+    bra_alt:
+      mode: Fitted
+      coverage: Full
+
+- type: clothingBodyFit
+  id: UndershirtShirtFit
+  parents: [ClothingShirtBase]
+  slot: underweart
+  profile: HumanoidJumpsuitFamily
+  states:
+    equipped-UNDERWEART:
+      mode: Fitted
+      coverage: Full

@@ -1,0 +1,80 @@
+- type: entity
+  parent: BaseHumanOrgan
+  id: EridaOrganPenis
+  name: penis
+  components:
+  - type: Sprite
+    state: vessel
+  - type: Organ
+    slotId: penis
+  - type: EridaPenis
+
+- type: entity
+  parent: BaseHumanOrgan
+  id: EridaOrganVulva
+  name: vulva
+  components:
+  - type: Sprite
+    state: muscle
+  - type: Organ
+    slotId: vulva
+  - type: EridaVulva
+
+- type: entity
+  parent: BaseSurgeryRemoveOrgan
+  id: SurgeryRemoveEridaPenis
+  name: Remove penis
+  components:
+  - type: SurgeryPartCondition
+    parts: [ Groin ]
+  - type: SurgeryOrganCondition
+    organ:
+    - type: EridaPenis
+
+- type: entity
+  parent: BaseSurgeryRemoveOrgan
+  id: SurgeryRemoveEridaVulva
+  name: Remove vulva
+  components:
+  - type: SurgeryPartCondition
+    parts: [ Groin ]
+  - type: SurgeryOrganCondition
+    organ:
+    - type: EridaVulva
+
+- type: entity
+  abstract: true
+  parent: BaseSurgeryInsertOrgan
+  id: BaseSurgeryInsertEridaGroinOrgan
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInsertOrgan
+    - SurgeryStepSealOrganWound
+  - type: SurgeryPartCondition
+    parts: [ Groin ]
+  - type: SurgeryBodyComponentCondition
+    components:
+    - type: BodyOrganRecipient
+
+- type: entity
+  parent: BaseSurgeryInsertEridaGroinOrgan
+  id: SurgeryInsertEridaPenis
+  name: Implant penis
+  components:
+  - type: SurgeryOrganSlotCondition
+    organSlot: penis
+  - type: SurgeryOrganCondition
+    organ:
+    - type: EridaPenis
+
+- type: entity
+  parent: BaseSurgeryInsertEridaGroinOrgan
+  id: SurgeryInsertEridaVulva
+  name: Implant vulva
+  components:
+  - type: SurgeryOrganSlotCondition
+    organSlot: vulva
+  - type: SurgeryOrganCondition
+    organ:
+    - type: EridaVulva

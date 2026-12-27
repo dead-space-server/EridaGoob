@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
+using Content.Client._Erida.Body;
 using Content.Client._Erida.Humanoid;
 using Content.Client.DisplacementMap;
 using Content.Shared.CCVar;
@@ -24,6 +25,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
     [Dependency] private readonly DisplacementMapSystem _displacement = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly MarkingGradientSystem _markingGradient = default!; // Erida edit
+    [Dependency] private readonly BodyVisualSystem _bodyVisual = default!; // Erida edit
 
     public override void Initialize()
     {
@@ -32,6 +34,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         SubscribeLocalEvent<HumanoidAppearanceComponent, AfterAutoHandleStateEvent>(OnHandleState);
         Subs.CVar(_configurationManager, CCVars.AccessibilityClientCensorNudity, OnCvarChanged, true);
         Subs.CVar(_configurationManager, CCVars.AccessibilityServerCensorNudity, OnCvarChanged, true);
+        Subs.CVar(_configurationManager, CCVars.NsfwContentEnabled, OnCvarChanged); // Erida edit
     }
 
     private void OnHandleState(EntityUid uid, HumanoidAppearanceComponent component, ref AfterAutoHandleStateEvent args)
@@ -41,15 +44,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
 
     private void OnCvarChanged(bool value)
     {
-        var humanoidQuery = EntityManager.AllEntityQueryEnumerator<HumanoidAppearanceComponent, SpriteComponent>();
-        while (humanoidQuery.MoveNext(out var _, out var humanoidComp, out var spriteComp))
-        {
-            UpdateSprite(humanoidComp, spriteComp);
-        }
-    }
-
-    private void UpdateSprite(HumanoidAppearanceComponent component, SpriteComponent sprite)
-    {
+        _bodyVisual.RefreshDetachedOrgans(); // Erida edit
         var humanoidQuery = AllEntityQuery<HumanoidAppearanceComponent, SpriteComponent>();
         while (humanoidQuery.MoveNext(out var uid, out var humanoidComp, out var spriteComp))
         {
@@ -77,6 +72,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         // end Goobstation: port EE height/width sliders
 
         sprite[_sprite.LayerMapReserve((entity.Owner, sprite), HumanoidVisualLayers.Eyes)].Color = humanoidAppearance.EyeColor;
+        _bodyVisual.Apply(entity); // Erida edit
     }
 
     private static bool IsHidden(HumanoidAppearanceComponent humanoid, HumanoidVisualLayers layer)
@@ -258,6 +254,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         humanoid.EyeColor = profile.Appearance.EyeColor;
         humanoid.Height = profile.Height; // Goobstation: port EE height/width sliders
         humanoid.Width = profile.Width; // Goobstation: port EE height/width sliders
+        _bodyVisual.SetPreview(uid, profile); // Erida edit
 
         UpdateSprite((uid, humanoid, Comp<SpriteComponent>(uid)));
     }
@@ -524,6 +521,8 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
             var index = _sprite.LayerMapReserve((uid, sprite), layer);
             sprite[index].Color = skinColor.WithAlpha(spriteInfo.LayerAlpha);
         }
+
+        _bodyVisual.Queue(uid); // Erida edit
     }
 
     public override void SetLayerVisibility(
@@ -534,6 +533,7 @@ public sealed class HumanoidAppearanceSystem : SharedHumanoidAppearanceSystem
         ref bool dirty)
     {
         base.SetLayerVisibility(ent, layer, visible, slot, ref dirty);
+        _bodyVisual.Queue(ent); // Erida edit
 
         var sprite = Comp<SpriteComponent>(ent);
         if (!_sprite.LayerMapTryGet((ent.Owner, sprite), layer, out var index, false))

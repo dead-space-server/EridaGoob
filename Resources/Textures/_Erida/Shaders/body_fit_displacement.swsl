@@ -1,0 +1,20 @@
+uniform sampler2D displacementMap;
+uniform highp float displacementSize;
+uniform highp vec4 displacementUV;
+
+varying highp vec2 displacementUVOut;
+
+void vertex() {
+    displacementUVOut = mix(displacementUV.xy, displacementUV.zw, tCoord2);
+}
+
+void fragment() {
+    highp vec4 displacementSample = texture2D(displacementMap, displacementUVOut);
+    highp vec2 displacementValue = (displacementSample.xy - vec2(128.0 / 255.0)) / (1.0 - 128.0 / 255.0);
+    highp vec4 color = zTexture(UV + displacementValue * TEXTURE_PIXEL_SIZE * displacementSize * vec2(1.0, -1.0));
+    highp float shadeDelta = (displacementSample.z - 128.0 / 255.0) / (1.0 - 128.0 / 255.0);
+    highp float shade = shadeDelta >= 0.0 ? 1.0 + shadeDelta * 0.25 : 1.0 + shadeDelta * 0.45;
+    color.rgb = clamp(color.rgb * shade, vec3(0.0), vec3(1.0));
+    color.a *= displacementSample.a;
+    COLOR = color;
+}

@@ -360,6 +360,7 @@ namespace Content.Shared.Preferences
             // Erida start
             JobAlternateTitles = new(other.JobAlternateTitles);
             CDCharacterRecords = other.CDCharacterRecords;
+            BodyCustomization = other.BodyCustomization;
             TTSRate = other.TTSRate;
             TTSPitch = other.TTSPitch;
             // Erida end
@@ -801,6 +802,7 @@ namespace Content.Shared.Preferences
             // Erida start
             if (!JobAltTitlesEqual(other)) return false;
             if (!CharacterRecordsEqual(other)) return false;
+            if (BodyCustomization != other.BodyCustomization) return false;
             // Erida end
             return Appearance.MemberwiseEquals(other.Appearance);
         }
@@ -1111,6 +1113,7 @@ namespace Content.Shared.Preferences
             // Erida start
             ValidateJobAltTitles(prototypeManager);
             ValidateCharacterRecords(prototypeManager);
+            ValidateBodyCustomization(prototypeManager, collection.Resolve<IComponentFactory>());
             // Erida end
 
             _antagPreferences.Clear();
@@ -1257,6 +1260,7 @@ namespace Content.Shared.Preferences
             // Erida start
             hashCode.Add((int) TTSRate);
             hashCode.Add((int) TTSPitch);
+            hashCode.Add(BodyCustomization);
             // Erida end
             hashCode.Add((int) Gender);
             hashCode.Add(Appearance);

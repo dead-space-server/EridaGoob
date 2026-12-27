@@ -1,0 +1,163 @@
+- type: bodyOrganShape
+  id: PenisHuman
+  name: body-editor-shape-penishuman
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_human_1_0_FRONT, penis_human_2_0_FRONT, penis_human_3_0_FRONT]
+  skinStates: [penis_human_1_s_0_FRONT, penis_human_2_s_0_FRONT, penis_human_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisKnotted
+  name: body-editor-shape-penisknotted
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_knotted_1_0_FRONT, penis_knotted_2_0_FRONT, penis_knotted_3_0_FRONT]
+  skinStates: [penis_knotted_1_s_0_FRONT, penis_knotted_2_s_0_FRONT, penis_knotted_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisFlared
+  name: body-editor-shape-penisflared
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_flared_1_0_FRONT, penis_flared_2_0_FRONT, penis_flared_3_0_FRONT]
+  skinStates: [penis_flared_1_s_0_FRONT, penis_flared_2_s_0_FRONT, penis_flared_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisBarbedKnotted
+  name: body-editor-shape-penisbarbedknotted
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_barbknot_1_0_FRONT, penis_barbknot_2_0_FRONT, penis_barbknot_3_0_FRONT]
+  skinStates: [penis_barbknot_1_s_0_FRONT, penis_barbknot_2_s_0_FRONT, penis_barbknot_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisTapered
+  name: body-editor-shape-penistapered
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_tapered_1_0_FRONT, penis_tapered_2_0_FRONT, penis_tapered_3_0_FRONT]
+  skinStates: [penis_tapered_1_s_0_FRONT, penis_tapered_2_s_0_FRONT, penis_tapered_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisHemi
+  name: body-editor-shape-penishemi
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_hemi_1_0_FRONT, penis_hemi_2_0_FRONT, penis_hemi_3_0_FRONT]
+  skinStates: [penis_hemi_1_s_0_FRONT, penis_hemi_2_s_0_FRONT, penis_hemi_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisHemiKnotted
+  name: body-editor-shape-penishemiknotted
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_hemiknot_1_0_FRONT, penis_hemiknot_2_0_FRONT, penis_hemiknot_3_0_FRONT]
+  skinStates: [penis_hemiknot_1_s_0_FRONT, penis_hemiknot_2_s_0_FRONT, penis_hemiknot_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: PenisTentacle
+  name: body-editor-shape-penistentacle
+  kind: Penis
+  sprite: _WolfGate/Mobs/Customization/Genitals/penis.rsi
+  states: [penis_tentacle_1_0_FRONT, penis_tentacle_2_0_FRONT, penis_tentacle_3_0_FRONT]
+  skinStates: [penis_tentacle_1_s_0_FRONT, penis_tentacle_2_s_0_FRONT, penis_tentacle_3_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaHuman
+  name: body-editor-shape-vulvahuman
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_human_1_0_FRONT]
+  skinStates: [vagina_human_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaOpen
+  name: body-editor-shape-vulvaopen
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_gaping_1_0_FRONT]
+  skinStates: [vagina_gaping_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaTentacle
+  name: body-editor-shape-vulvatentacle
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_tentacle_1_0_FRONT]
+  skinStates: [vagina_tentacle_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaDentate
+  name: body-editor-shape-vulvadentate
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_dentata_1_0_FRONT]
+  skinStates: [vagina_dentata_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaHairy
+  name: body-editor-shape-vulvahairy
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_hairy_1_0_FRONT]
+  skinStates: [vagina_hairy_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaFurred
+  name: body-editor-shape-vulvafurred
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_furred_1_0_FRONT]
+  skinStates: [vagina_furred_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: VulvaSpade
+  name: body-editor-shape-vulvaspade
+  kind: Vulva
+  sprite: _WolfGate/Mobs/Customization/Genitals/vagina.rsi
+  states: [vagina_spade_1_0_FRONT]
+  skinStates: [vagina_spade_1_s_0_FRONT]
+
+- type: bodyOrganShape
+  id: BreastsPair
+  name: body-editor-shape-breastspair
+  kind: Breasts
+  sprite: _WolfGate/Mobs/Customization/Genitals/breasts.rsi
+  states: [breasts_pair_a_0_FRONT, breasts_pair_b_0_FRONT, breasts_pair_c_0_FRONT, breasts_pair_d_0_FRONT, breasts_pair_e_0_FRONT, breasts_pair_f_0_FRONT, breasts_pair_g_0_FRONT, breasts_pair_h_0_FRONT, breasts_pair_i_0_FRONT]
+  skinStates: [breasts_pair_a_s_0_FRONT, breasts_pair_b_s_0_FRONT, breasts_pair_c_s_0_FRONT, breasts_pair_d_s_0_FRONT, breasts_pair_e_s_0_FRONT, breasts_pair_f_s_0_FRONT, breasts_pair_g_s_0_FRONT, breasts_pair_h_s_0_FRONT, breasts_pair_i_s_0_FRONT]
+  behindStates:
+    4: breasts_pair_d_0_BEHIND
+    5: breasts_pair_e_0_BEHIND
+    6: breasts_pair_f_0_BEHIND
+    7: breasts_pair_g_0_BEHIND
+    8: breasts_pair_h_0_BEHIND
+    9: breasts_pair_i_0_BEHIND
+  skinBehindStates:
+    4: breasts_pair_d_s_0_BEHIND
+    5: breasts_pair_e_s_0_BEHIND
+    6: breasts_pair_f_s_0_BEHIND
+    7: breasts_pair_g_s_0_BEHIND
+    8: breasts_pair_h_s_0_BEHIND
+    9: breasts_pair_i_s_0_BEHIND
+
+- type: bodyOrganShape
+  id: BreastsPairRound
+  name: body-editor-shape-breastspairround
+  kind: Breasts
+  sprite: _WolfGate/Mobs/Customization/Genitals/breasts.rsi
+  states: [breasts_pairround_a_0_FRONT, breasts_pairround_b_0_FRONT, breasts_pairround_c_0_FRONT, breasts_pairround_d_0_FRONT, breasts_pairround_e_0_FRONT, breasts_pairround_f_0_FRONT, breasts_pairround_g_0_FRONT, breasts_pairround_h_0_FRONT, breasts_pairround_i_0_FRONT]
+  skinStates: [breasts_pairround_a_s_0_FRONT, breasts_pairround_b_s_0_FRONT, breasts_pairround_c_s_0_FRONT, breasts_pairround_d_s_0_FRONT, breasts_pairround_e_s_0_FRONT, breasts_pairround_f_s_0_FRONT, breasts_pairround_g_s_0_FRONT, breasts_pairround_h_s_0_FRONT, breasts_pairround_i_s_0_FRONT]
+  behindStates:
+    4: breasts_pairround_d_0_BEHIND
+    5: breasts_pairround_e_0_BEHIND
+    6: breasts_pairround_f_0_BEHIND
+    7: breasts_pairround_g_0_BEHIND
+    8: breasts_pairround_h_0_BEHIND
+    9: breasts_pairround_i_0_BEHIND
+  skinBehindStates:
+    4: breasts_pairround_d_s_0_BEHIND
+    5: breasts_pairround_e_s_0_BEHIND
+    6: breasts_pairround_f_s_0_BEHIND
+    7: breasts_pairround_g_s_0_BEHIND
+    8: breasts_pairround_h_s_0_BEHIND
+    9: breasts_pairround_i_s_0_BEHIND

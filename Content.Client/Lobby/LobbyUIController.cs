@@ -453,7 +453,7 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
     /// <summary>
     /// Loads the profile onto a dummy entity.
     /// </summary>
-    public EntityUid LoadProfileEntity(HumanoidCharacterProfile? humanoid, JobPrototype? job, bool jobClothes)
+    public EntityUid LoadProfileEntity(HumanoidCharacterProfile? humanoid, JobPrototype? job, bool jobClothes, bool previewJobEntity = true) // Erida edit
     {
         EntityUid dummyEnt;
 
@@ -462,7 +462,8 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         {
             job ??= GetPreferredJob(humanoid);
 
-            previewEntity = job.JobPreviewEntity ?? (EntProtoId?)job?.JobEntity;
+            if (previewJobEntity) // Erida edit
+                previewEntity = job.JobPreviewEntity ?? (EntProtoId?)job?.JobEntity;
         }
 
         if (previewEntity != null)

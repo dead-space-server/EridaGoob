@@ -2,6 +2,7 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Shared._Erida.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -191,6 +192,7 @@ public partial class SharedBodySystem
     /// </summary>
     private void MapInitParts(EntityUid body, EntityUid rootPartId, BodyPartComponent rootPart, BodyPrototype prototype) // Shitmed Change
     {
+        TryComp<InitialBodyComponent>(body, out var initial); // Erida edit
         // Start at the root part and traverse the body graph, setting up parts as we go.
         // Basic BFS pathfind.
         var rootSlot = prototype.Root;
@@ -222,7 +224,10 @@ public partial class SharedBodySystem
                 // Spawn the entity on the target
                 // then get the body part type, create the slot, and finally
                 // we can insert it into the container.
-                var childPart = Spawn(connectionSlot.Part, new EntityCoordinates(parentEntity, Vector2.Zero));
+                // Erida start
+                if (SpawnInitialPart((parentEntity, parentPartComponent), connection, connectionSlot, initial) is not { } childPart)
+                    continue;
+                // Erida end
                 cameFromEntities[connection] = childPart;
 
                 var childPartComponent = Comp<BodyPartComponent>(childPart);
@@ -243,11 +248,20 @@ public partial class SharedBodySystem
 
                 // Add organs
                 SetupOrgans((childPart, childPartComponent), connectionSlot.Organs);
+                // Erida start
+                if (initial is { Body.Capabilities.Organs: true } && connection == "groin")
+                    SetupInitialOrgans(childPart, initial.Body);
+                // Erida end
 
                 // Enqueue it so we can also get its neighbors.
                 frontier.Enqueue(connection);
             }
         }
+
+        // Erida start
+        if (initial != null)
+            RemComp<InitialBodyComponent>(body);
+        // Erida end
     }
 
     private void SetupOrgans(Entity<BodyPartComponent> ent, Dictionary<string, string> organs)

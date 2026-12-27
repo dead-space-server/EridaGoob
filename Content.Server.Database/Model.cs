@@ -478,6 +478,7 @@ namespace Content.Server.Database
         [Column("tts_pitch")] public byte TTSPitch { get; set; } = 2;
         public string JobAlternateTitles { get; set; } = "{}";
         public string CharacterRecords { get; set; } = "";
+        public string BodyCustomization { get; set; } = "";
         // Erida end
         public float Height { get; set; } = 1f; // Goobstation: port EE height/width sliders
         public float Width { get; set; } = 1f; // Goobstation: port EE height/width sliders

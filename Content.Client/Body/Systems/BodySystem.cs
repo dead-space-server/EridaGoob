@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client._Erida.Humanoid;
+using Content.Shared._Erida.Body;
 using Content.Shared.Body.Systems;
 // Shitmed Change Start
 using Content.Shared._Shitmed.Body.Part;
@@ -55,7 +56,7 @@ public sealed class BodySystem : SharedBodySystem
 
     protected override void ApplyPartMarkings(EntityUid target, BodyPartAppearanceComponent component)
     {
-        if (!TryComp(target, out SpriteComponent? sprite))
+        if (HasComp<StartProsthesisComponent>(target) || !TryComp(target, out SpriteComponent? sprite)) // Erida edit
             return;
 
         if (component.Color != null)
