@@ -8,6 +8,18 @@
     anchored: false
   - type: Physics
     bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 97
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
   - type: Sprite
     sprite: _Erida/Structures/Machines/meteor_shield.rsi
     noRot: true
