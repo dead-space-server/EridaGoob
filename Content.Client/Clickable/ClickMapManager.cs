@@ -74,7 +74,7 @@ namespace Content.Client.Clickable
             return SampleClickMap(clickMap, pos, clickMap.Size, Vector2i.Zero);
         }
 
-        public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos)
+        public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos, bool exact = false) // Erida edit
         {
             if (!_rsiMaps.TryGetValue(rsi, out var rsiData))
             {
@@ -93,6 +93,10 @@ namespace Content.Client.Clickable
             }
 
             var offset = dirDat[frame];
+            // Erida start
+            if (exact)
+                return (uint)pos.X < rsi.Size.X && (uint)pos.Y < rsi.Size.Y && rsiData.ClickMap.IsOccluded(pos + offset);
+            // Erida end
             return SampleClickMap(rsiData.ClickMap, pos, rsi.Size, offset);
         }
 
@@ -213,6 +217,6 @@ namespace Content.Client.Clickable
     {
         public bool IsOccluding(Texture texture, Vector2i pos);
 
-        public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
+        public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos, bool exact = false); // Erida edit
     }
 }

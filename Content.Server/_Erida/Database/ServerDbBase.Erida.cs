@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Content.Server._Erida.Records;
+using Content.Shared._Erida.Body;
 using Content.Shared._Erida.Records;
 using Content.Shared._Erida.Roles;
 using Content.Shared.Preferences;
@@ -14,6 +16,65 @@ namespace Content.Server.Database;
 
 public abstract partial class ServerDbBase
 {
+    private static readonly JsonSerializerOptions BodyJson = new()
+    {
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+    };
+
+    private static string SerializeBodyCustomization(HumanoidCharacterProfile profile) =>
+        JsonSerializer.Serialize(profile.BodyCustomization, BodyJson);
+
+    // Keep the remaining choices if a single slot in an old save has an incompatible JSON type.
+    // Profile validation resolves catalogue IDs and limb dependencies after loading.
+    private static BodyCustomization ParseBodyCustomization(Profile profile)
+    {
+        if (string.IsNullOrWhiteSpace(profile.BodyCustomization))
+            return default;
+
+        try
+        {
+            using var json = JsonDocument.Parse(profile.BodyCustomization);
+            var root = json.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+                return default;
+
+            T Read<T>(string name) where T : struct
+            {
+                if (!root.TryGetProperty(name, out var value))
+                    return default;
+
+                try
+                {
+                    return value.Deserialize<T>();
+                }
+                catch (JsonException)
+                {
+                    return default;
+                }
+            }
+
+            var body = new BodyCustomization { Mode = Read<OrganMode>(nameof(BodyCustomization.Mode)) };
+            var breasts = Read<OrganChoice>(nameof(BodyCustomization.Breasts));
+            body.Breasts = breasts == default ? null : breasts;
+            foreach (var slot in Enum.GetValues<BodyLimbSlot>())
+                body = body.WithLimb(slot, Read<LimbChoice>(slot.ToString()));
+
+            if (body.Mode == OrganMode.Custom)
+            {
+                var penis = Read<OrganChoice>(nameof(BodyCustomization.Penis));
+                var vulva = Read<OrganChoice>(nameof(BodyCustomization.Vulva));
+                body.Penis = penis == default ? null : penis;
+                body.Vulva = vulva == default ? null : vulva;
+            }
+
+            return body;
+        }
+        catch (JsonException)
+        {
+            return default;
+        }
+    }
+
     /// <summary>
     /// Stores the alternate job titles as a JSON object of job id to title id.
     /// </summary>

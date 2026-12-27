@@ -1199,6 +1199,11 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("bark_voice");
 
+                    b.Property<string>("BodyCustomization")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("body_customization");
+
                     b.Property<string>("CharacterFlavorText")
                         .IsRequired()
                         .HasColumnType("TEXT")

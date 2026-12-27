@@ -1272,6 +1272,11 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("bark_voice");
 
+                    b.Property<string>("BodyCustomization")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("body_customization");
+
                     b.Property<string>("CharacterFlavorText")
                         .IsRequired()
                         .HasColumnType("text")

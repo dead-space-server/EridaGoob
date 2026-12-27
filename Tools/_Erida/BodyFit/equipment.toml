@@ -1,0 +1,38 @@
+# Front offsets for rows 11..16 (including anchors), East x for rows 12..16.
+[backpack]
+1 = { front = [0, 0, 0, 0, 0, 1], side = [16, 16, 16, 16, 15] }
+2 = { front = [0, 0, 0, 0, 1, 1], side = [16, 16, 16, 16, 15] }
+3 = { front = [0, 0, 0, 1, 1, 1], side = [16, 16, 17, 16, 15] }
+4 = { front = [0, 0, 1, 1, 1, 1], side = [16, 17, 17, 16, 15] }
+5 = { front = [0, 0, 1, 1, 1, 1], side = [16, 17, 17, 16, 15] }
+6 = { front = [0, 1, 1, 1, 1, 1], side = [16, 17, 17, 17, 16] }
+7 = { front = [0, 1, 1, 2, 1, 1], side = [16, 17, 18, 17, 16] }
+8 = { front = [0, 1, 2, 2, 1, 1], side = [16, 17, 18, 17, 16] }
+9 = { front = [0, 1, 2, 2, 2, 1], side = [16, 17, 18, 17, 16] }
+rigid = { front = [0, 1, 1, 1, 1, 1], side = [16, 17, 17, 17, 16] }
+
+# Outward front offsets for rows 13..15, side extension at row 12 and offsets for rows 13..16.
+[salvage]
+1 = { front = [0, 0, 0], side = [0, 0, 0, 0, 0] }
+2 = { front = [0, 0, 1], side = [0, 0, 1, 1, 0] }
+3 = { front = [0, 1, 1], side = [0, 0, 1, 1, 0] }
+4 = { front = [0, 1, 1], side = [0, 1, 1, 1, 1] }
+5 = { front = [0, 1, 1], side = [0, 1, 1, 2, 1] }
+6 = { front = [0, 1, 1], side = [0, 1, 2, 2, 1] }
+7 = { front = [0, 1, 1], side = [0, 1, 2, 2, 1] }
+8 = { front = [1, 2, 1], side = [1, 1, 2, 3, 2] }
+9 = { front = [1, 2, 2], side = [1, 1, 2, 3, 2] }
+
+# Forward offsets for the upper seam (row 11) and panel (rows 12..17).
+[security]
+1 = [0, 1]
+2 = [0, 1]
+3 = [0, 1]
+4 = [1, 2]
+5 = [1, 2]
+
+# Rows of the side plate shifted forward by one pixel.
+[armor]
+1 = [13, 14, 15, 16]
+2 = [13, 14, 15, 16]
+3 = [12, 13, 14, 15, 16, 17]

@@ -1,0 +1,626 @@
+- type: clothingBodyFitProfile
+  id: HumanGreyJumpsuit
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  sprites: [_Goobstation/Clothing/Uniforms/Jumpsuit/color/grey.rsi]
+  maps: _Erida/Clothing/BodyFit/grey.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: plain-1
+        2: plain-2
+        3: plain-3
+        4: plain-4
+        5: plain-5
+        6: plain-6
+        7: plain-7
+        8: plain-8
+        9: plain-9
+      baseMaps:
+      - sprite: Mobs/Species/Human/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: female-1
+          2: female-2
+          3: female-3
+          4: female-4
+          5: female-5
+          6: female-6
+          7: female-7
+          8: female-8
+          9: female-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: digi-plain-1
+          2: digi-plain-2
+          3: digi-plain-3
+          4: digi-plain-4
+          5: digi-plain-5
+          6: digi-plain-6
+          7: digi-plain-7
+          8: digi-plain-8
+          9: digi-plain-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: digi-female-1
+          2: digi-female-2
+          3: digi-female-3
+          4: digi-female-4
+          5: digi-female-5
+          6: digi-female-6
+          7: digi-female-7
+          8: digi-female-8
+          9: digi-female-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: digi-plain-1
+          2: digi-plain-2
+          3: digi-plain-3
+          4: digi-plain-4
+          5: digi-plain-5
+          6: digi-plain-6
+          7: digi-plain-7
+          8: digi-plain-8
+          9: digi-plain-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: digi-female-1
+          2: digi-female-2
+          3: digi-female-3
+          4: digi-female-4
+          5: digi-female-5
+          6: digi-female-6
+          7: digi-female-7
+          8: digi-female-8
+          9: digi-female-9
+    BreastsPairRound:
+      sizes:
+        1: round-plain-1
+        2: round-plain-2
+        3: round-plain-3
+        4: round-plain-4
+        5: round-plain-5
+        6: round-plain-6
+        7: round-plain-7
+        8: round-plain-8
+        9: round-plain-9
+      baseMaps:
+      - sprite: Mobs/Species/Human/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: round-female-1
+          2: round-female-2
+          3: round-female-3
+          4: round-female-4
+          5: round-female-5
+          6: round-female-6
+          7: round-female-7
+          8: round-female-8
+          9: round-female-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: round-digi-plain-1
+          2: round-digi-plain-2
+          3: round-digi-plain-3
+          4: round-digi-plain-4
+          5: round-digi-plain-5
+          6: round-digi-plain-6
+          7: round-digi-plain-7
+          8: round-digi-plain-8
+          9: round-digi-plain-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: round-digi-female-1
+          2: round-digi-female-2
+          3: round-digi-female-3
+          4: round-digi-female-4
+          5: round-digi-female-5
+          6: round-digi-female-6
+          7: round-digi-female-7
+          8: round-digi-female-8
+          9: round-digi-female-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: round-digi-plain-1
+          2: round-digi-plain-2
+          3: round-digi-plain-3
+          4: round-digi-plain-4
+          5: round-digi-plain-5
+          6: round-digi-plain-6
+          7: round-digi-plain-7
+          8: round-digi-plain-8
+          9: round-digi-plain-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: round-digi-female-1
+          2: round-digi-female-2
+          3: round-digi-female-3
+          4: round-digi-female-4
+          5: round-digi-female-5
+          6: round-digi-female-6
+          7: round-digi-female-7
+          8: round-digi-female-8
+          9: round-digi-female-9
+
+- type: clothingBodyFit
+  id: GreyJumpsuitFit
+  items: [ClothingUniformJumpsuitColorGrey]
+  slot: jumpsuit
+  profile: HumanGreyJumpsuit
+  states:
+    equipped-INNERCLOTHING:
+      mode: Fitted
+      coverage: Full
+    folded-equipped-INNERCLOTHING:
+      mode: None
+      coverage: Open
+
+- type: clothingBodyFitProfile
+  id: HumanoidJumpsuitFamily
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  maps: _Erida/Clothing/BodyFit/grey.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: plain-1
+        2: plain-2
+        3: plain-3
+        4: plain-4
+        5: plain-5
+        6: plain-6
+        7: plain-7
+        8: plain-8
+        9: plain-9
+      baseMaps:
+      - sprite: Mobs/Species/Human/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: female-1
+          2: female-2
+          3: female-3
+          4: female-4
+          5: female-5
+          6: female-6
+          7: female-7
+          8: female-8
+          9: female-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: digi-plain-1
+          2: digi-plain-2
+          3: digi-plain-3
+          4: digi-plain-4
+          5: digi-plain-5
+          6: digi-plain-6
+          7: digi-plain-7
+          8: digi-plain-8
+          9: digi-plain-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: digi-female-1
+          2: digi-female-2
+          3: digi-female-3
+          4: digi-female-4
+          5: digi-female-5
+          6: digi-female-6
+          7: digi-female-7
+          8: digi-female-8
+          9: digi-female-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: digi-plain-1
+          2: digi-plain-2
+          3: digi-plain-3
+          4: digi-plain-4
+          5: digi-plain-5
+          6: digi-plain-6
+          7: digi-plain-7
+          8: digi-plain-8
+          9: digi-plain-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: digi-female-1
+          2: digi-female-2
+          3: digi-female-3
+          4: digi-female-4
+          5: digi-female-5
+          6: digi-female-6
+          7: digi-female-7
+          8: digi-female-8
+          9: digi-female-9
+    BreastsPairRound:
+      sizes:
+        1: round-plain-1
+        2: round-plain-2
+        3: round-plain-3
+        4: round-plain-4
+        5: round-plain-5
+        6: round-plain-6
+        7: round-plain-7
+        8: round-plain-8
+        9: round-plain-9
+      baseMaps:
+      - sprite: Mobs/Species/Human/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: round-female-1
+          2: round-female-2
+          3: round-female-3
+          4: round-female-4
+          5: round-female-5
+          6: round-female-6
+          7: round-female-7
+          8: round-female-8
+          9: round-female-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: round-digi-plain-1
+          2: round-digi-plain-2
+          3: round-digi-plain-3
+          4: round-digi-plain-4
+          5: round-digi-plain-5
+          6: round-digi-plain-6
+          7: round-digi-plain-7
+          8: round-digi-plain-8
+          9: round-digi-plain-9
+      - sprite: _White/Mobs/Species/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: round-digi-female-1
+          2: round-digi-female-2
+          3: round-digi-female-3
+          4: round-digi-female-4
+          5: round-digi-female-5
+          6: round-digi-female-6
+          7: round-digi-female-7
+          8: round-digi-female-8
+          9: round-digi-female-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit
+        sizes:
+          1: round-digi-plain-1
+          2: round-digi-plain-2
+          3: round-digi-plain-3
+          4: round-digi-plain-4
+          5: round-digi-plain-5
+          6: round-digi-plain-6
+          7: round-digi-plain-7
+          8: round-digi-plain-8
+          9: round-digi-plain-9
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: jumpsuit-female
+        sizes:
+          1: round-digi-female-1
+          2: round-digi-female-2
+          3: round-digi-female-3
+          4: round-digi-female-4
+          5: round-digi-female-5
+          6: round-digi-female-6
+          7: round-digi-female-7
+          8: round-digi-female-8
+          9: round-digi-female-9
+
+- type: clothingBodyFit
+  id: JumpsuitFamilyFit
+  parents: [ClothingUniformBase]
+  slot: jumpsuit
+  profile: HumanoidJumpsuitFamily
+  states:
+    equipped-INNERCLOTHING:
+      mode: Fitted
+      coverage: Full
+    folded-equipped-INNERCLOTHING:
+      mode: None
+      coverage: Open
+
+- type: clothingBodyFitProfile
+  id: HumanBackpack
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  sprites: [_Erida/Clothing/Back/Backpacks/backpack.rsi]
+  maps: _Erida/Clothing/BodyFit/backpack.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: straps-1
+        2: straps-2
+        3: straps-3
+        4: straps-4
+        5: straps-5
+        6: straps-6
+        7: straps-7
+        8: straps-8
+        9: straps-9
+    BreastsPairRound:
+      sizes:
+        1: straps-1
+        2: straps-2
+        3: straps-3
+        4: straps-4
+        5: straps-5
+        6: straps-6
+        7: straps-7
+        8: straps-8
+        9: straps-9
+  surfaceSizes:
+    HumanEngineeringHardsuit:
+      0: straps-rigid
+    HumanoidHardsuitFamily:
+      0: straps-rigid
+
+- type: clothingBodyFit
+  id: BackpackFit
+  items: [ClothingBackpack]
+  slot: back
+  profile: HumanBackpack
+  states:
+    equipped-BACKPACK:
+      mode: Straps
+      coverage: Open
+
+- type: clothingBodyFitProfile
+  id: HumanoidBackpackFamily
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  # Only RSI with the same front and side strap masks as backpack.rsi.
+  sprites:
+  - _Erida/Clothing/Back/Backpacks/atmospherics.rsi
+  - _Erida/Clothing/Back/Backpacks/backpack.rsi
+  - _Erida/Clothing/Back/Backpacks/brigmedic.rsi
+  - _Erida/Clothing/Back/Backpacks/captain.rsi
+  - _Erida/Clothing/Back/Backpacks/chemistry.rsi
+  - _Erida/Clothing/Back/Backpacks/engineering.rsi
+  - _Erida/Clothing/Back/Backpacks/hydroponics.rsi
+  - _Erida/Clothing/Back/Backpacks/medical.rsi
+  - _Erida/Clothing/Back/Backpacks/mime.rsi
+  - _Erida/Clothing/Back/Backpacks/nanotrasen_navy.rsi
+  - _Erida/Clothing/Back/Backpacks/nanotrasen_navy_captain.rsi
+  - _Erida/Clothing/Back/Backpacks/nanotrasen_navy_ce.rsi
+  - _Erida/Clothing/Back/Backpacks/nanotrasen_navy_engineer.rsi
+  - _Erida/Clothing/Back/Backpacks/nanotrasen_navy_medical.rsi
+  - _Erida/Clothing/Back/Backpacks/science.rsi
+  - _Erida/Clothing/Back/Backpacks/security.rsi
+  - _Erida/Clothing/Back/Backpacks/syndicate.rsi
+  - _Erida/Clothing/Back/Backpacks/virology.rsi
+  maps: _Erida/Clothing/BodyFit/backpack.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: straps-1
+        2: straps-2
+        3: straps-3
+        4: straps-4
+        5: straps-5
+        6: straps-6
+        7: straps-7
+        8: straps-8
+        9: straps-9
+    BreastsPairRound:
+      sizes:
+        1: straps-1
+        2: straps-2
+        3: straps-3
+        4: straps-4
+        5: straps-5
+        6: straps-6
+        7: straps-7
+        8: straps-8
+        9: straps-9
+  surfaceSizes:
+    HumanEngineeringHardsuit:
+      0: straps-rigid
+    HumanoidHardsuitFamily:
+      0: straps-rigid
+
+- type: clothingBodyFit
+  id: BackpackFamilyFit
+  parents: [ClothingBackpack]
+  excludeParents: [ClothingBackpackSatchel, ClothingBackpackDuffel]
+  slot: back
+  profile: HumanoidBackpackFamily
+  states:
+    equipped-BACKPACK:
+      mode: Straps
+      coverage: Open
+
+- type: clothingBodyFitProfile
+  id: HumanSalvageWebbing
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  sprites: [_Erida/Clothing/Belt/salvagewebbing.rsi]
+  maps: _Erida/Clothing/BodyFit/salvagewebbing.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: harness-1
+        2: harness-2
+        3: harness-3
+        4: harness-4
+        5: harness-5
+        6: harness-6
+        7: harness-7
+        8: harness-8
+        9: harness-9
+    BreastsPairRound:
+      sizes:
+        1: harness-1
+        2: harness-2
+        3: harness-3
+        4: harness-4
+        5: harness-5
+        6: harness-6
+        7: harness-7
+        8: harness-8
+        9: harness-9
+
+- type: clothingBodyFit
+  id: SalvageWebbingFit
+  items: [ClothingBeltSalvageWebbing]
+  slot: belt
+  profile: HumanSalvageWebbing
+  states:
+    equipped-BELT:
+      mode: Harness
+      coverage: Open
+
+- type: clothingBodyFitProfile
+  id: HumanSecurityWebbing
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  sprites: [_Erida/Clothing/Belt/securitywebbing.rsi, _Backmen/Clothing/Belt/bswebbing.rsi]
+  maps: _Erida/Clothing/BodyFit/securitywebbing.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: panel-1
+        2: panel-2
+        3: panel-3
+        4: panel-4
+        5: panel-5
+    BreastsPairRound:
+      sizes:
+        1: panel-1
+        2: panel-2
+        3: panel-3
+        4: panel-4
+        5: panel-5
+
+- type: clothingBodyFit
+  id: SecurityWebbingFit
+  items: [ClothingBeltSecurityWebbing, ClothingBeltBlueshieldWebbing]
+  parents: [ClothingBeltSecurityWebbing, ClothingBeltBlueshieldWebbing]
+  slot: belt
+  profile: HumanSecurityWebbing
+  states:
+    equipped-BELT:
+      mode: SemiRigid
+      coverage: Partial
+      maxSize: 5
+
+- type: clothingBodyFitProfile
+  id: HumanBasicArmor
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  sprites: [_Erida/Clothing/OuterClothing/Armor/security.rsi]
+  maps: _Erida/Clothing/BodyFit/armor.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: armor-1
+        2: armor-2
+        3: armor-3
+      baseMaps:
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: outerwear
+        sizes:
+          1: digi-armor-1
+          2: digi-armor-2
+          3: digi-armor-3
+    BreastsPairRound:
+      sizes:
+        1: armor-1
+        2: armor-2
+        3: armor-3
+      baseMaps:
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: outerwear
+        sizes:
+          1: digi-armor-1
+          2: digi-armor-2
+          3: digi-armor-3
+
+- type: clothingBodyFit
+  id: BasicArmorFit
+  items: [ClothingOuterArmorBasic]
+  slot: outerClothing
+  profile: HumanBasicArmor
+  states:
+    equipped-OUTERCLOTHING:
+      mode: SemiRigid
+      coverage: Partial
+      maxSize: 3
+
+- type: clothingBodyFitProfile
+  id: HumanoidArmorFamily
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  maps: _Erida/Clothing/BodyFit/armor.rsi
+  shapes:
+    BreastsPair:
+      sizes:
+        1: armor-1
+        2: armor-2
+        3: armor-3
+      baseMaps:
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: outerwear
+        sizes:
+          1: digi-armor-1
+          2: digi-armor-2
+          3: digi-armor-3
+    BreastsPairRound:
+      sizes:
+        1: armor-1
+        2: armor-2
+        3: armor-3
+      baseMaps:
+      - sprite: _Corvax/Mobs/Species/Vulpkanin/displacement.rsi
+        state: outerwear
+        sizes:
+          1: digi-armor-1
+          2: digi-armor-2
+          3: digi-armor-3
+
+- type: clothingBodyFit
+  id: ArmorFamilyFit
+  parents: [ClothingOuterArmorBasic]
+  slot: outerClothing
+  profile: HumanoidArmorFamily
+  states:
+    equipped-OUTERCLOTHING:
+      mode: SemiRigid
+      coverage: Partial
+      maxSize: 3
+
+- type: clothingBodyFitProfile
+  id: HumanEngineeringHardsuit
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  sprites: [_Erida/Clothing/OuterClothing/Hardsuits/engineering.rsi]
+  shapes:
+    BreastsPair: {}
+    BreastsPairRound: {}
+
+- type: clothingBodyFit
+  id: EngineeringHardsuitFit
+  items: [ClothingOuterHardsuitEngineering]
+  slot: outerClothing
+  profile: HumanEngineeringHardsuit
+  states:
+    equipped-OUTERCLOTHING:
+      mode: Rigid
+      coverage: Full
+      maxSize: 0
+
+- type: clothingBodyFitProfile
+  id: HumanoidHardsuitFamily
+  species: [Human, Dwarf, SlimePerson, Diona, Yowie, Felinid, Oni, Demon, Shadowkin, Tajaran, Rodentia, Arachnid, Chitinid, Plasmaman, Reptilian, HumanoidXeno, Feroxi, Vulpkanin, Anthropomorph]
+  shapes:
+    BreastsPair: {}
+    BreastsPairRound: {}
+
+- type: clothingBodyFit
+  id: HardsuitFamilyFit
+  parents: [ClothingOuterHardsuitBase]
+  slot: outerClothing
+  profile: HumanoidHardsuitFamily
+  states:
+    equipped-OUTERCLOTHING:
+      mode: Rigid
+      coverage: Full
+      maxSize: 0

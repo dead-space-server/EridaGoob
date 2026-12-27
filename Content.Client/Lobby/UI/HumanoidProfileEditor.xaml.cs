@@ -543,6 +543,7 @@ namespace Content.Client.Lobby.UI
             #endregion Left
 
             InitializePreviewClothing(); // Erida edit
+            InitializeBodyTab(); // Erida edit
 
             SpeciesInfoButton.OnPressed += OnSpeciesInfoButtonPressed;
 
@@ -1356,9 +1357,10 @@ namespace Content.Client.Lobby.UI
                 return;
 
             // Erida start
-            PreviewDummy = _controller.LoadProfileEntity(Profile, JobOverride, _previewClothing != PreviewClothing.Naked);
-            if (_previewClothing == PreviewClothing.Underwear)
+            PreviewDummy = _controller.LoadProfileEntity(Profile, JobOverride, CurrentClothing != PreviewClothing.Naked, !EditingBody);
+            if (CurrentClothing == PreviewClothing.Underwear)
                 StripPreviewToUnderwear();
+            UpdateBodyPreview();
             // Erida end
             SpriteView.SetEntity(PreviewDummy);
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
@@ -1387,6 +1389,7 @@ namespace Content.Client.Lobby.UI
         public void SetProfile(HumanoidCharacterProfile? profile, int? slot)
         {
             Profile = profile?.Clone();
+            OpenBodyEditor(); // Erida edit
             CharacterSlot = slot;
             IsDirty = false;
             JobOverride = null;
@@ -1439,7 +1442,13 @@ namespace Content.Client.Lobby.UI
             if (Profile == null || !_entManager.EntityExists(PreviewDummy))
                 return;
 
-            _entManager.System<HumanoidAppearanceSystem>().LoadProfile(PreviewDummy, Profile);
+            // Erida start
+            if (_entManager.HasComponent<HumanoidAppearanceComponent>(PreviewDummy))
+            {
+                _entManager.System<HumanoidAppearanceSystem>().LoadProfile(PreviewDummy, Profile);
+                UpdateBodyPreview();
+            }
+            // Erida end
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
             SetDirty();
@@ -1938,6 +1947,7 @@ namespace Content.Client.Lobby.UI
         private void SetSpecies(string newSpecies)
         {
             Profile = Profile?.WithSpecies(newSpecies);
+            OpenBodyEditor(); // Erida edit
             OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
             Markings.SetSpecies(newSpecies); // Repopulate the markings tab as well.
             // In case there's job restrictions for the species

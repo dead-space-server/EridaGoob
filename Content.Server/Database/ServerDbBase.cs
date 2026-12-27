@@ -325,6 +325,7 @@ namespace Content.Server.Database
             {
                 JobAlternateTitles = ParseJobAltTitles(profile),
                 CDCharacterRecords = ParseCharacterRecords(profile),
+                BodyCustomization = ParseBodyCustomization(profile),
                 TTSRate = TTSSsmlPresets.ClampRate((TTSRatePreset) profile.TTSRate),
                 TTSPitch = TTSSsmlPresets.ClampPitch((TTSPitchPreset) profile.TTSPitch),
             };
@@ -367,6 +368,7 @@ namespace Content.Server.Database
             profile.TTSPitch = (byte) TTSSsmlPresets.ClampPitch(humanoid.TTSPitch);
             profile.JobAlternateTitles = SerializeJobAltTitles(humanoid);
             profile.CharacterRecords = SerializeCharacterRecords(humanoid);
+            profile.BodyCustomization = SerializeBodyCustomization(humanoid);
             // Erida end
             profile.Age = humanoid.Age;
             profile.Sex = humanoid.Sex.ToString();

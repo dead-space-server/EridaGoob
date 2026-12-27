@@ -1,0 +1,98 @@
+# Sprite paths and layer order match the existing four-direction cybernetic RSI files.
+- type: prosthesisModel
+  id: Bishop
+  name: body-editor-model-bishop
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+  layers:
+    RightArm: [r_arm-primary, r_arm-secondary, r_arm-tertiary]
+    LeftArm: [l_arm-primary, l_arm-secondary, l_arm-tertiary]
+    RightHand: [r_hand]
+    LeftHand: [l_hand]
+    RightLeg: [r_leg-primary, r_leg-secondary]
+    LeftLeg: [l_leg-primary, l_leg-secondary]
+    RightFoot: [r_foot]
+    LeftFoot: [l_foot]
+
+- type: prosthesisModel
+  id: Hephaestus
+  name: body-editor-model-hephaestus
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/hesphiastos/hesphiastos_main.rsi
+  layers:
+    RightArm: [r_arm-1, r_arm-2]
+    LeftArm: [l_arm-1, l_arm-2]
+    RightHand: [r_hand-1, r_hand-2]
+    LeftHand: [l_hand-1, l_hand-2]
+    RightLeg: [r_leg-1, r_leg-2]
+    LeftLeg: [l_leg-1, l_leg-2]
+    RightFoot: [r_foot-1, r_foot-2]
+    LeftFoot: [l_foot-1, l_foot-2]
+
+- type: prosthesisModel
+  id: Morpheus
+  name: body-editor-model-morpheus
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi
+  layers:
+    RightArm: [r_arm]
+    LeftArm: [l_arm]
+    RightHand: [r_hand]
+    LeftHand: [l_hand]
+    RightLeg: [r_leg]
+    LeftLeg: [l_leg]
+    RightFoot: [r_foot]
+    LeftFoot: [l_foot]
+
+- type: prosthesisModel
+  id: Shellguard
+  name: body-editor-model-shellguard
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/shellguard/shellguard_main.rsi
+  layers:
+    RightArm: [r_arm-1, r_arm-2]
+    LeftArm: [l_arm-1, l_arm-2]
+    RightHand: [r_hand-1, r_hand-2]
+    LeftHand: [l_hand-1, l_hand-2]
+    RightLeg: [r_leg-1, r_leg-2]
+    LeftLeg: [l_leg-1, l_leg-2]
+    RightFoot: [r_foot-1, r_foot-2]
+    LeftFoot: [l_foot-1, l_foot-2]
+
+- type: prosthesisModel
+  id: WardTakahashi
+  name: body-editor-model-wardtakahashi
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi
+  layers:
+    RightArm: [r_arm]
+    LeftArm: [l_arm]
+    RightHand: [r_hand]
+    LeftHand: [l_hand]
+    RightLeg: [r_leg]
+    LeftLeg: [l_leg]
+    RightFoot: [r_foot]
+    LeftFoot: [l_foot]
+
+- type: prosthesisModel
+  id: Xion
+  name: body-editor-model-xion
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/xion/xion_main.rsi
+  layers:
+    RightArm: [r_arm-1, r_arm-2]
+    LeftArm: [l_arm-1, l_arm-2]
+    RightHand: [r_hand-1, r_hand-2]
+    LeftHand: [l_hand-1, l_hand-2]
+    RightLeg: [r_leg-1, r_leg-2]
+    LeftLeg: [l_leg-1, l_leg-2]
+    RightFoot: [r_foot-1, r_foot-2]
+    LeftFoot: [l_foot-1, l_foot-2]
+
+- type: prosthesisModel
+  id: ZengHu
+  name: body-editor-model-zenghu
+  sprite: _EinsteinEngines/Mobs/Species/Cybernetics/zenghu/zenghu_main.rsi
+  layers:
+    RightArm: [r_arm-1, r_arm-2]
+    LeftArm: [l_arm-1, l_arm-2]
+    RightHand: [r_hand-1, r_hand-2]
+    LeftHand: [l_hand-1, l_hand-2]
+    RightLeg: [r_leg-1, r_leg-2]
+    LeftLeg: [l_leg-1, l_leg-2]
+    RightFoot: [r_foot-1, r_foot-2]
+    LeftFoot: [l_foot-1, l_foot-2]

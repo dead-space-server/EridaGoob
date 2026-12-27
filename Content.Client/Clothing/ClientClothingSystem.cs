@@ -8,6 +8,7 @@ using Content.Goobstation.Common.Clothing;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
+using Content.Shared.DisplacementMap;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
@@ -21,7 +22,7 @@ using static Robust.Client.GameObjects.SpriteComponent;
 
 namespace Content.Client.Clothing;
 
-public sealed class ClientClothingSystem : ClothingSystem
+public sealed partial class ClientClothingSystem : ClothingSystem // Erida edit
 {
     public const string Jumpsuit = "jumpsuit";
 
@@ -215,6 +216,7 @@ public sealed class ClientClothingSystem : ClothingSystem
             _sprite.RemoveLayer(entity.AsNullable(), layer);
         }
         revealedLayers.Clear();
+        OnBodyFitSlotChanged(entity, args.Slot); // Erida edit
     }
 
     public void InitClothing(EntityUid uid, InventoryComponent component)
@@ -270,6 +272,7 @@ public sealed class ClientClothingSystem : ClothingSystem
 
         if (ev.Layers.Count == 0)
         {
+            if (OnBodyFitSlotChanged(equipee, slot)) return; // Erida edit
             RaiseLocalEvent(equipment, new EquipmentVisualsUpdatedEvent(equipee, slot, revealedLayers), true);
             return;
         }
@@ -291,24 +294,14 @@ public sealed class ClientClothingSystem : ClothingSystem
         RaiseLocalEvent(equipee, ref hiddenEv);
         // Goob edit end
 
-        // Select displacement maps
-        var displacementData = inventory.Displacements.GetValueOrDefault(slot); //Default unsexed map
+        // Erida start
+        if (slotLayerExists && slot == "underweart" && mapLayerEv.MapLayer == slot)
+            index = UnderwearAnchor(equipee, sprite, index);
+        // Erida end
 
-        var equipeeSex = CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex;
-        if (equipeeSex != null)
-        {
-            switch (equipeeSex)
-            {
-                case Sex.Male:
-                    if (inventory.MaleDisplacements.Count > 0)
-                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot);
-                    break;
-                case Sex.Female:
-                    if (inventory.FemaleDisplacements.Count > 0)
-                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot);
-                    break;
-            }
-        }
+        // Select displacement maps
+        var displacementData = NativeMap(inventory, CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex, slot); // Erida edit
+        DisplacementData? bodyFitMap = null; // Erida edit
 
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)
@@ -353,13 +346,20 @@ public sealed class ClientClothingSystem : ClothingSystem
             if (!hiddenEv.Visible) // Goobstation
                 _sprite.LayerSetVisible(layer, false);
 
-            if (displacementData is not null)
+            // Erida start
+            var selectedMap = SelectBodyFit(equipee, equipment, slot, key, layer, index, layerData.Shader,
+                displacementData, bodyFitMap);
+            if (!IsFunkyStainLayer(key))
+                bodyFitMap = selectedMap;
+            var map = selectedMap ?? displacementData;
+            if (map is not null)
+            // Erida end
             {
                 //Checking that the state is not tied to the current race. In this case we don't need to use the displacement maps.
                 if (layerData.State is not null && inventory.SpeciesId is not null && layerData.State.EndsWith(inventory.SpeciesId))
                     continue;
 
-                if (_displacement.TryAddDisplacement(displacementData, (equipee, sprite), index, key, out var displacementKey))
+                if (_displacement.TryAddDisplacement(map, (equipee, sprite), index, key, out var displacementKey)) // Erida edit
                 {
                     revealedLayers.Add(displacementKey);
                     index++;
@@ -367,6 +367,7 @@ public sealed class ClientClothingSystem : ClothingSystem
             }
         }
 
+        if (OnBodyFitSlotChanged(equipee, slot)) return; // Erida edit
         RaiseLocalEvent(equipment, new EquipmentVisualsUpdatedEvent(equipee, slot, revealedLayers), true);
     }
 }

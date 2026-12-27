@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Erida.Body;
 using Content.Shared._Erida.Records;
 using Content.Shared._Erida.Roles;
 using Content.Shared.Roles;
@@ -12,6 +13,15 @@ namespace Content.Shared.Preferences;
 
 public sealed partial class HumanoidCharacterProfile
 {
+    [DataField]
+    public BodyCustomization BodyCustomization { get; set; }
+
+    public HumanoidCharacterProfile WithBodyCustomization(BodyCustomization body) =>
+        new(this) { BodyCustomization = body };
+
+    private void ValidateBodyCustomization(IPrototypeManager prototypes, IComponentFactory factory) =>
+        BodyCustomization = BodyCustomizationRules.Resolve(this, prototypes, factory).Settings;
+
     /// <summary>
     /// Alternate title picked for each job, jobs without an entry use their own name.
     /// </summary>
