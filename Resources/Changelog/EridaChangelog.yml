@@ -2777,3 +2777,20 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/147
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Add] Body settings'
+- author: rOmannn299
+  changes:
+    - type: Add
+      message: Добавлены ДормоМат и НижнеМат (Aspid, Federation Box и WonderDelta)
+    - type: Add
+      message: На картах Aspid и Federation Box в дормы возвращены бумажные стены
+    - type: Fix
+      message: На карте Shoukou удалены решётки, мешавшие стыковке шаттла снабжения
+    - type: Fix
+      message: >-
+        На карте WonderDelta экраны шаттла прибытия в отбытии заменены на экраны
+        отбытия
+  id: 201
+  time: '2026-12-27T04:24:28.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/148
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Minor remap
