@@ -5,7 +5,7 @@ meta:
   forkId: dserida
   forkVersion: cf6fec78197bf8e1377ec084123977480d01d71a
   time: 12/23/2026 19:55:43
-  entityCount: 20641
+  entityCount: 20650
 maps:
 - 1
 grids:
@@ -18794,6 +18794,77 @@ entities:
     - type: Transform
       parent: 2
       pos: -1.4743433,117.580284
+- proto: Atm
+  entities:
+  - uid: 20642
+    components:
+    - type: Transform
+      parent: 2
+      pos: 36.5,-10.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20643
+    components:
+    - type: Transform
+      parent: 2
+      pos: -6.5,12.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20644
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -41.5,6.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20645
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 13.5,23.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20646
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 25.5,1.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20647
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 10.5,39.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20648
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 39.5,39.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20649
+    components:
+    - type: Transform
+      parent: 2
+      pos: 3.5,-14.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 20650
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 9.5,4.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 582

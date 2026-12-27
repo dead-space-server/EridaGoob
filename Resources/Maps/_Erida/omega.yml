@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/20/2025 13:36:51
-  entityCount: 14274
+  entityCount: 14280
 maps:
 - 1
 grids:
@@ -11766,6 +11766,54 @@ entities:
     - type: Transform
       pos: -58.5,-1.5
       parent: 2
+- proto: Atm
+  entities:
+  - uid: 14275
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -24.5,10.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 14276
+    components:
+    - type: Transform
+      parent: 2
+      pos: -16.5,18.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 14277
+    components:
+    - type: Transform
+      parent: 2
+      pos: -32.5,-4.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 14278
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -21.5,-37.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 14279
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 10.5,9.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 14280
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -0.5,-24.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 1032

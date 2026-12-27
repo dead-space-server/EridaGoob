@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/12/2025 11:22:43
-  entityCount: 37602
+  entityCount: 37612
 maps:
 - 1
 grids:
@@ -26776,6 +26776,85 @@ entities:
       rot: -6.283185307179586 rad
       pos: 43.361183,39.273872
       parent: 2
+- proto: Atm
+  entities:
+  - uid: 37604
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 78.5,44.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37605
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 105.5,101.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37606
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 137.5,104.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37607
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 70.5,89.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37608
+    components:
+    - type: Transform
+      parent: 2
+      pos: 64.5,62.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37609
+    components:
+    - type: Transform
+      parent: 2
+      pos: 157.5,136.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37610
+    components:
+    - type: Transform
+      parent: 2
+      pos: 143.5,146.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37611
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 41.5,103.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37612
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 142.5,60.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 37613
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 124.5,135.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 1138

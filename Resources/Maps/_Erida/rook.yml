@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/04/2025 12:29:39
-  entityCount: 7759
+  entityCount: 7767
 maps:
 - 1
 grids:
@@ -3685,6 +3685,71 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
+- proto: Atm
+  entities:
+  - uid: 7760
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 5.5,11.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7761
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 13.5,-0.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7762
+    components:
+    - type: Transform
+      parent: 2
+      pos: -3.5,-16.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7763
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -26.5,-5.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7764
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -8.5,20.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7765
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 29.5,-20.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7766
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -15.5,-26.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 7767
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 9.5,-26.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanTiny
   entities:
   - uid: 270

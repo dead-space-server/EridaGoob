@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/04/2025 12:36:37
-  entityCount: 26662
+  entityCount: 26673
 maps:
 - 1
 grids:
@@ -17538,6 +17538,92 @@ entities:
     - type: Transform
       pos: 48.5,58.5
       parent: 2
+- proto: Atm
+  entities:
+  - uid: 26663
+    components:
+    - type: Transform
+      parent: 2
+      pos: 83.5,1.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26664
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -18.5,-11.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26665
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,31.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26666
+    components:
+    - type: Transform
+      parent: 2
+      pos: -40.5,-33.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26667
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -7.5,6.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26668
+    components:
+    - type: Transform
+      parent: 2
+      pos: 6.5,-36.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26669
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -54.5,36.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26670
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 21.5,57.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26671
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 37.5,-6.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26672
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -21.5,36.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26673
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -39.5,-13.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 1116

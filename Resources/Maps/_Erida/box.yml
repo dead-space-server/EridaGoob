@@ -5,7 +5,7 @@ meta:
   forkId: dserida
   forkVersion: cf6fec78197bf8e1377ec084123977480d01d71a
   time: 12/23/2026 20:22:12
-  entityCount: 30190
+  entityCount: 30202
 maps:
 - 1
 grids:
@@ -25680,6 +25680,100 @@ entities:
     - type: Transform
       parent: 29928
       pos: 1.4014459,6.9181337
+- proto: Atm
+  entities:
+  - uid: 30191
+    components:
+    - type: Transform
+      parent: 2
+      pos: 4.5,14.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30192
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -65.5,-1.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30193
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 80.5,-14.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30194
+    components:
+    - type: Transform
+      parent: 2
+      pos: 2.5,-9.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30195
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -2.5,-45.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30196
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -50.5,5.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30197
+    components:
+    - type: Transform
+      parent: 2
+      pos: 21.5,7.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30198
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 30.5,-11.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30199
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 36.5,-18.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30200
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: 73.5,4.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30201
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -18.5,-27.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 30202
+    components:
+    - type: Transform
+      parent: 2
+      pos: 65.5,-16.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 911

@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/04/2025 13:15:50
-  entityCount: 31065
+  entityCount: 31076
 maps:
 - 1
 grids:
@@ -22113,6 +22113,94 @@ entities:
     - type: Transform
       pos: -18.5,116.5
       parent: 2
+- proto: Atm
+  entities:
+  - uid: 31066
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -20.5,-26.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31067
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 21.5,33.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31068
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: 30.5,-23.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31069
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: 16.5,4.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31070
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -36.5,12.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31071
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -20.5,9.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31072
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -54.5,56.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31073
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -49.5,-24.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31074
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -74.5,0.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31075
+    components:
+    - type: Transform
+      parent: 2
+      pos: 38.5,28.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 31076
+    components:
+    - type: Transform
+      parent: 2
+      pos: -9.5,37.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 1303

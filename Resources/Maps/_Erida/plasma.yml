@@ -5,7 +5,7 @@
   forkId: ""
   forkVersion: ""
   time: 10/04/2025 19:58:57
-  entityCount: 26321
+  entityCount: 26332
 maps:
 - 1
 grids:
@@ -23745,6 +23745,92 @@ entities:
     - type: Transform
       pos: -81.5,-60.5
       parent: 2
+- proto: Atm
+  entities:
+  - uid: 26324
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -26.5,13.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26325
+    components:
+    - type: Transform
+      parent: 2
+      pos: -70.5,-23.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26326
+    components:
+    - type: Transform
+      parent: 2
+      rot: 3.141592653589793 rad
+      pos: -108.5,12.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26327
+    components:
+    - type: Transform
+      parent: 2
+      pos: -35.5,-34.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26328
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -57.5,-7.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26329
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -66.5,-61.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26330
+    components:
+    - type: Transform
+      parent: 2
+      rot: 1.5707963267948966 rad
+      pos: -1.5,-15.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26331
+    components:
+    - type: Transform
+      parent: 2
+      pos: -116.5,-48.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26332
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -97.5,-25.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26333
+    components:
+    - type: Transform
+      parent: 2
+      rot: -1.5707963267948966 rad
+      pos: -89.5,-3.5
+    - type: Fixtures
+      fixtures: {}
+  - uid: 26334
+    components:
+    - type: Transform
+      parent: 2
+      pos: -50.5,-25.5
+    - type: Fixtures
+      fixtures: {}
 - proto: AtmosDeviceFanDirectional
   entities:
   - uid: 2173
