@@ -1,0 +1,9 @@
+- type: shader
+  id: SCMHeatHazeSource
+  kind: source
+  path: "/Textures/_SCM/Shaders/heat_haze_source.swsl"
+
+- type: shader
+  id: SCMHeatHaze
+  kind: source
+  path: "/Textures/_SCM/Shaders/heat_haze.swsl"
