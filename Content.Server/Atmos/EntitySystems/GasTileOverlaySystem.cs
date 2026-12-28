@@ -216,17 +216,14 @@ namespace Content.Server.Atmos.EntitySystems
                 return true;
             }
 
-            var changed = false;
-            if (oldData.Equals(default))
-            {
-                changed = true;
-                oldData = new GasOverlayData(tile.Hotspot.State, new byte[VisibleGasId.Length]);
-            }
-            else if (oldData.FireState != tile.Hotspot.State)
-            {
-                changed = true;
-                oldData = new GasOverlayData(tile.Hotspot.State, oldData.Opacity);
-            }
+            // Erida start
+            var kelvin = tile is { NoGridTile: false, Air: { Temperature: > 340f, TotalMoles: > 0f } air }
+                ? air.Temperature
+                : 0f;
+            var updated = new GasOverlayData(tile.Hotspot.State, oldData.Opacity ?? new byte[VisibleGasId.Length], kelvin);
+            var changed = oldData.Opacity == null || !oldData.SameFireAndHeat(updated);
+            oldData = updated;
+            // Erida end
 
             if (tile is {Air: not null, NoGridTile: false})
             {
