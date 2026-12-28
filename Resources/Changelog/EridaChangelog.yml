@@ -2848,3 +2848,12 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/154
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Fix] Aghost welding sparks'
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: Визуальные искажения при высоких температурах газа
+  id: 208
+  time: '2026-12-28T23:13:36.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/153
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Port] Heat haze (SCM)'
