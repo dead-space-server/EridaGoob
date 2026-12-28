@@ -2830,3 +2830,12 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/151
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Fix] Splash reaction order'
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Исправлены известные баги дисплейсмента настроек груди
+  id: 206
+  time: '2026-12-28T21:39:46.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/152
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Bra and jumpsuit displacement'
