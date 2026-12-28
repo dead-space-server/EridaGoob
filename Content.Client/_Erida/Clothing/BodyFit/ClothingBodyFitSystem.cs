@@ -380,7 +380,9 @@ public sealed partial class ClothingBodyFitSystem : EntitySystem
 
     private bool TryMatch(ProtoId<SpeciesPrototype> species, OrganChoice choice, BodyFitLayer layer, out Rule rule)
     {
-        return TryResolveRule(layer.Item, layer.Slot, layer.State, out rule)
+        // Named states (especially folded clothing) take precedence over a family default.
+        return (TryResolveRule(layer.Item, layer.Slot, layer.State, out rule)
+                || TryResolveRule(layer.Item, layer.Slot, "*", out rule))
             && rule.Profile.Species.Contains(species)
             && rule.Profile.ShapeSizes.TryGetValue(choice.Shape, out var maxSize)
             && choice.Size >= 1 && choice.Size <= maxSize

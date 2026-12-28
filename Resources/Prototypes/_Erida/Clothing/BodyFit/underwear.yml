@@ -37,14 +37,38 @@
       coverage: Full
 
 - type: clothingBodyFit
-  id: BackmenBraAltFit
-  items: [ClothingUnderbra_alt]
+  id: BackmenBraFit
+  parents: [ClothingUnderShirtBase]
   slot: underweart
   profile: HumanoidBra
   states:
-    bra_alt:
-      mode: Fitted
-      coverage: Full
+    bra_alt: { mode: Fitted, coverage: Full }
+    bra_assblastusa: { mode: Fitted, coverage: Full }
+    bra_bee-kini: { mode: Fitted, coverage: Full }
+    bra_binder_strapless: { mode: Fitted, coverage: Full }
+    bra_binder: { mode: Fitted, coverage: Full }
+    bra_commie: { mode: Fitted, coverage: Full }
+    bra_neko: { mode: Fitted, coverage: Full }
+    bra_strapless_alt: { mode: Fitted, coverage: Full }
+    bra_strapless: { mode: Fitted, coverage: Full }
+    bra_swimming_alt: { mode: Fitted, coverage: Full }
+    bra_swimming: { mode: Fitted, coverage: Full }
+    bra_uk: { mode: Fitted, coverage: Full }
+    bra: { mode: Fitted, coverage: Full }
+    halterneck_bra: { mode: Fitted, coverage: Full }
+    sports_bra_alt: { mode: Fitted, coverage: Full }
+    sports_bra: { mode: Fitted, coverage: Full }
+    striped_bra: { mode: Fitted, coverage: Full }
+    tubetop: { mode: Fitted, coverage: Full }
+
+- type: clothingBodyFit
+  id: BackmenShirtFit
+  parents: [ClothingUnderShirtBase]
+  slot: underweart
+  profile: HumanoidJumpsuitFamily
+  states:
+    babydoll: { mode: Fitted, coverage: Partial }
+    "*": { mode: Fitted, coverage: Full }
 
 - type: clothingBodyFit
   id: UndershirtShirtFit
