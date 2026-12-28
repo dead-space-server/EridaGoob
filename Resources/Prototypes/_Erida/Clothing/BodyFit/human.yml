@@ -314,11 +314,12 @@
 
 - type: clothingBodyFit
   id: JumpsuitFamilyFit
-  parents: [ClothingUniformBase]
+  parents: [UnsensoredClothingUniformBase]
   slot: jumpsuit
   profile: HumanoidJumpsuitFamily
   states:
-    equipped-INNERCLOTHING:
+    # Multi-layer uniforms use separate RSI states for fabric and details.
+    "*":
       mode: Fitted
       coverage: Full
     folded-equipped-INNERCLOTHING:

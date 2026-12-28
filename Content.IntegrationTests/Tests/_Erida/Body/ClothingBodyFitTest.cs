@@ -326,6 +326,20 @@ public sealed class ClothingBodyFitTest
             }
 
             var dummy = controller.LoadProfileEntity(Profile(7), null, false);
+            foreach (var (proto, count) in new[]
+            {
+                ("ClothingUniformJumpsuitPyjamaSyndicateBlack", 1),
+                ("ClothingUniformJumpsuitCasualBlue", 2),
+            })
+            {
+                var uniform = Equip(dummy, proto, "jumpsuit");
+                for (var i = 0; i < count; i++)
+                    Assert.That(Layer(dummy, $"jumpsuit-{i}-displacement")?.State.Name, Is.EqualTo("female-7"), proto);
+
+                Assert.That(inventory.TryUnequip(dummy, "jumpsuit", silent: true, force: true, reparent: false), Is.True);
+                em.DeleteEntity(uniform);
+            }
+
             var suit = Equip(dummy, "ClothingUniformJumpsuitColorGrey", "jumpsuit");
             var pack = Equip(dummy, "ClothingBackpack", "back");
 
@@ -351,7 +365,7 @@ public sealed class ClothingBodyFitTest
             Assert.That(Layer(dummy, BodyVisualSystem.BreastsLayer)?.Visible, Is.True);
 
             // Underwear still covers the chest under a folded jumpsuit.
-            string[] braProtos = ["ClothingUndershirtBra", "ClothingUnderbra_alt"];
+            string[] braProtos = ["ClothingUndershirtBra", "ClothingUnderbra_alt", "ClothingUnderbra", "ClothingUndersports_bra", "ClothingUnderbra_strapless"];
             foreach (var proto in braProtos)
             {
                 var bra = Equip(dummy, proto, "underweart");
