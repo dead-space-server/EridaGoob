@@ -188,7 +188,7 @@ public abstract partial class SharedToolSystem : EntitySystem
         };
 
         // Goobstation - Moved `TryStartDoAfter` into a check and added `UseToolEvent`.
-        if (_doAfterSystem.TryStartDoAfter(doAfterArgs, out id))
+        if (_doAfterSystem.TryStartDoAfter(doAfterArgs, out id) && _doAfterSystem.IsRunning(id)) // Erida edit
         {
             RaiseLocalEvent(tool, new UseToolEvent(user, target, id.Value.Index, doAfterLength));
         }
