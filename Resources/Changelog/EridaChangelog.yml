@@ -2839,3 +2839,12 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/152
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: '[Fix] Bra and jumpsuit displacement'
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Исправлен бесконечный эффект сварки при её использовании в агосте
+  id: 207
+  time: '2026-12-28T23:08:02.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/154
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Aghost welding sparks'
