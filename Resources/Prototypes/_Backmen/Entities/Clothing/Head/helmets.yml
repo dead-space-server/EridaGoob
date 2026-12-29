@@ -19,7 +19,7 @@
     damageCoefficient: 0.8
 
 - type: entity
-  parent: [ClothingHeadHelmetBase, BaseSecurityContraband]
+  parent: [ClothingHeadHelmetArmoredBase, BaseSecurityContraband] # Erida edit
   id: ClothingHeadSecurityPilotHelmet
   name: security pilot helmet
   description: Standard security pilot gear. Protects the head from impacts.
@@ -32,12 +32,3 @@
     tags:
     - WhitelistChameleon
     - SecurityHelmet
-  - type: Armor
-    coverage:
-    - Head
-    modifiers:
-      coefficients:
-        Blunt: 0.8
-        Slash: 0.9
-        Piercing: 0.9
-        Heat: 0.9
