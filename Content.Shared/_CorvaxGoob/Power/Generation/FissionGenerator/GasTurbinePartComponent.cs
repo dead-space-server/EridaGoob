@@ -28,7 +28,12 @@ public abstract partial class GasTurbinePartComponent : Component
 }
 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class GasTurbineBladeComponent : GasTurbinePartComponent;
+public sealed partial class GasTurbineBladeComponent : GasTurbinePartComponent
+{
+    // While installed, the turbine tracks wear and welding repairs.
+    [DataField]
+    public int? DetachedHealth;
+}
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class GasTurbineStatorComponent : GasTurbinePartComponent;
