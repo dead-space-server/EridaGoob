@@ -42,7 +42,7 @@ public sealed class MultiHandedItemSystem : EntitySystem
 
     private void OnUnequipped(Entity<MultiHandedItemComponent> ent, ref GotUnequippedHandEvent args)
     {
-        _virtualItem.DeleteInHandsMatching(args.User, ent.Owner);
+        _virtualItem.DeleteInHandsMatching(args.User, ent.Owner, queueDel: false); // Erida edit
     }
 
     private void OnAttemptPickup(Entity<MultiHandedItemComponent> ent, ref GettingPickedUpAttemptEvent args)
