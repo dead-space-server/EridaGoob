@@ -4,11 +4,15 @@
   name: sakazuki
   description: A ceremonial white cup for drinking sake.
   components:
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Sake
-        Quantity: 20
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 20
+        reagents:
+        - ReagentId: Sake
+          Quantity: 20
+  # Erida end
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Drinks/sakecup.rsi
     state: icon

@@ -7,17 +7,19 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-creek
-  - type: Solution
-
-    solution:
-      maxVol: 7
-      reagents:
-      - ReagentId: Desoxyephedrine
-        Quantity: 5
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Desoxyephedrine
+          Quantity: 5
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  # Erida end
 
 - type: entity
   name: Jelly slug artificer
@@ -28,20 +30,22 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-artificer
-  - type: Solution
-
-    solution:
-      maxVol: 7
-      reagents:
-      - ReagentId: Potassium
-        Quantity: 2.5
-      - ReagentId: Water
-        Quantity: 2.5
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
-      canReact: false
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Potassium
+          Quantity: 2.5
+        - ReagentId: Water
+          Quantity: 2.5
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+        canReact: false
+  # Erida end
 
 - type: entity
   name: Jelly slug gourmet
@@ -55,13 +59,15 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-gourmet
-  - type: Solution
-
-    solution:
-      maxVol: 10
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 10
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+  # Erida end
 
 - type: entity
   name: Jelly slug hunter
@@ -72,17 +78,19 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-hunter
-  - type: Solution
-
-    solution:
-      maxVol: 7
-      reagents:
-      - ReagentId: UnstableMutagen
-        Quantity: 5
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: UnstableMutagen
+          Quantity: 5
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  # Erida end
 
 - type: entity
   name: Jelly Slug Monk
@@ -96,17 +104,19 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-monk
-  - type: Solution
-
-    solution:
-      maxVol: 7
-      reagents:
-      - ReagentId: Pax
-        Quantity: 5
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Pax
+          Quantity: 5
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  # Erida end
 
 - type: entity
   name: Jelly slug saint
@@ -117,15 +127,17 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-saint
-  - type: Solution
-
-    solution:
-      maxVol: 7
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  # Erida end
 
 - type: entity
   name: Jelly slug spear master
@@ -136,15 +148,17 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-spear_master
-  - type: Solution
-
-    solution:
-      maxVol: 7
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 7
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  # Erida end
 
 - type: entity
   name: Jelly slug UwU
@@ -158,12 +172,14 @@
   - type: Sprite
     sprite: _Backmen/Objects/Consumable/Food/Baked/donut.rsi
     state: jelly-slug-UwU
-  - type: Solution
-
-    solution:
-      maxVol: 10
-      reagents:
-      - ReagentId: Nutriment
-        Quantity: 1
-      - ReagentId: Vitamin
-        Quantity: 1
+  # Erida start
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+  # Erida end
