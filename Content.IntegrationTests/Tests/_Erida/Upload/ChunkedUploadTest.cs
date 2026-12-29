@@ -48,7 +48,6 @@ public sealed class ChunkedUploadTest
             serverAdmin.PromoteHost(player);
             // Small chunk and per-tick budgets to exercise multi-chunk, multi-tick pacing.
             server.CfgMan.SetCVar(ECCVars.ChunkedUploadChunkSizeBytes, 1024);
-            server.CfgMan.SetCVar(ECCVars.ChunkedUploadMaxBytesPerTick, 2048);
             server.CfgMan.SetCVar(ECCVars.ChunkedUploadMaxClientBytesPerTick, 1024);
         });
         await PoolManager.WaitUntil(server, () => serverAdmin.GetAdminData(player)?.HasFlag(AdminFlags.Host) == true);
@@ -70,7 +69,14 @@ public sealed class ChunkedUploadTest
             Assert.That(controller.CanCommand(player, "uploadprotofolder"), Is.True);
         });
 
-        // 2. Chunked resource upload (large enough to span multiple chunks).
+        // 2. Multi-chunk resource upload with default unlimited server delivery.
+        Assert.Multiple(() =>
+        {
+            Assert.That(server.CfgMan.GetCVar(ECCVars.ChunkedUploadMaxBytesPerTick), Is.Zero);
+            Assert.That(server.CfgMan.GetCVar(ECCVars.ChunkedUploadMaxDownloadBytesPerTick), Is.Zero);
+            Assert.That(server.CfgMan.GetCVar(ECCVars.ChunkedUploadMaxConcurrentClients), Is.Zero);
+        });
+
         var payload = new byte[4096];
         for (var i = 0; i < payload.Length; i++)
         {
@@ -93,6 +99,12 @@ public sealed class ChunkedUploadTest
         await WaitSyncCondition(pair, () => serverRes.ContentFileExists(expectedVfsPath) && clientRes.ContentFileExists(expectedVfsPath));
 
         // 3. Chunked prototype folder upload (two interdependent files in one batch).
+        await server.WaitPost(() =>
+        {
+            server.CfgMan.SetCVar(ECCVars.ChunkedUploadMaxBytesPerTick, 2048);
+            server.CfgMan.SetCVar(ECCVars.ChunkedUploadMaxDownloadBytesPerTick, 1024);
+            server.CfgMan.SetCVar(ECCVars.ChunkedUploadMaxConcurrentClients, 1);
+        });
         var baseId = "EridaChunkedBaseTestEntity";
         var childId = "EridaChunkedChildTestEntity";
         var baseYaml = Encoding.UTF8.GetBytes($"""

@@ -21,22 +21,28 @@ public sealed partial class ECCVars
         CVarDef.Create("erida.upload.chunk_size_bytes", 4096, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    /// Total outbound upload bytes the server may send across all clients in a single tick.
+    /// Total outbound upload bytes the server may send across all clients in a single tick (0 disables the limit).
     /// </summary>
     public static readonly CVarDef<int> ChunkedUploadMaxBytesPerTick =
-        CVarDef.Create("erida.upload.max_bytes_per_tick", 32768, CVar.SERVERONLY);
+        CVarDef.Create("erida.upload.max_bytes_per_tick", 0, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /// <summary>
-    /// Maximum upload bytes sent per tick to or from a single client.
+    /// Maximum upload bytes a client sends to the server per tick.
     /// </summary>
     public static readonly CVarDef<int> ChunkedUploadMaxClientBytesPerTick =
         CVarDef.Create("erida.upload.max_client_bytes_per_tick", 4096, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    /// Maximum number of clients actively receiving chunks in the same tick window.
+    /// Maximum bytes sent by the server to each client per tick (0 disables the limit).
+    /// </summary>
+    public static readonly CVarDef<int> ChunkedUploadMaxDownloadBytesPerTick =
+        CVarDef.Create("erida.upload.max_download_bytes_per_tick", 0, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Maximum number of clients receiving chunks per tick (0 disables the limit).
     /// </summary>
     public static readonly CVarDef<int> ChunkedUploadMaxConcurrentClients =
-        CVarDef.Create("erida.upload.max_concurrent_clients", 8, CVar.SERVERONLY);
+        CVarDef.Create("erida.upload.max_concurrent_clients", 0, CVar.SERVERONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Maximum uncompressed size in megabytes for a single uploaded file (0 or negative disables).

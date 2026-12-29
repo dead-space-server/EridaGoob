@@ -67,8 +67,8 @@ public sealed partial class ServerChunkedUploadSystem : EntitySystem
 
     private bool _enabled;
     private int _chunkSizeBytes;
-    private int _maxBytesPerTick;
-    private int _maxClientBytesPerTick;
+    private long _maxBytesPerTick;
+    private long _maxDownloadBytesPerTick;
     private int _maxConcurrentClients;
     private float _maxFileSizeMb;
     private float _maxBatchSizeMb;
@@ -88,9 +88,9 @@ public sealed partial class ServerChunkedUploadSystem : EntitySystem
 
         _cfg.OnValueChanged(ECCVars.ChunkedUploadEnabled, v => _enabled = v, true);
         _cfg.OnValueChanged(ECCVars.ChunkedUploadChunkSizeBytes, v => _chunkSizeBytes = ChunkedUploadConstants.ClampChunkSize(v), true);
-        _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxBytesPerTick, v => _maxBytesPerTick = Math.Max(ChunkedUploadConstants.MinChunkSizeBytes, v), true);
-        _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxClientBytesPerTick, v => _maxClientBytesPerTick = Math.Max(ChunkedUploadConstants.MinChunkSizeBytes, v), true);
-        _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxConcurrentClients, v => _maxConcurrentClients = Math.Max(1, v), true);
+        _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxBytesPerTick, v => _maxBytesPerTick = GetByteBudget(v), true);
+        _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxDownloadBytesPerTick, v => _maxDownloadBytesPerTick = GetByteBudget(v), true);
+        _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxConcurrentClients, v => _maxConcurrentClients = v == 0 ? int.MaxValue : Math.Max(1, v), true);
         _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxFileSizeMb, v => _maxFileSizeMb = v, true);
         _cfg.OnValueChanged(ECCVars.ChunkedUploadMaxBatchSizeMb, v => _maxBatchSizeMb = v, true);
         _cfg.OnValueChanged(ECCVars.ChunkedUploadCompressionEnabled, v => _compressionEnabled = v, true);
@@ -635,6 +635,9 @@ public sealed partial class ServerChunkedUploadSystem : EntitySystem
         return transferId;
     }
 
+    private static long GetByteBudget(int limit) =>
+        limit == 0 ? long.MaxValue : Math.Max(ChunkedUploadConstants.MinChunkSizeBytes, limit);
+
     private void PumpOutboundQueues()
     {
         if (_activeRecipients.Count == 0)
@@ -673,7 +676,7 @@ public sealed partial class ServerChunkedUploadSystem : EntitySystem
                 continue;
             }
 
-            var clientBudget = Math.Min(_maxClientBytesPerTick, serverBudget);
+            var clientBudget = Math.Min(_maxDownloadBytesPerTick, serverBudget);
             var bytesSentToClient = SendChunksForChannel(channel, queue, clientBudget);
 
             if (bytesSentToClient > 0)
@@ -696,9 +699,9 @@ public sealed partial class ServerChunkedUploadSystem : EntitySystem
         }
     }
 
-    private int SendChunksForChannel(INetChannel channel, Queue<OutboundTransfer> queue, int clientBudget)
+    private long SendChunksForChannel(INetChannel channel, Queue<OutboundTransfer> queue, long clientBudget)
     {
-        var sentTotal = 0;
+        var sentTotal = 0L;
         var chunkSize = _chunkSizeBytes;
 
         while (queue.Count > 0 && clientBudget > 0)
